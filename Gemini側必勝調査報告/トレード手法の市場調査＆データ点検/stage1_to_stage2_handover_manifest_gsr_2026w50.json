@@ -1,0 +1,154 @@
+{
+  "manifest_version": "1.2.0",
+  "script_version": "1.0.0",
+  "case_id": "GSR-2026W50",
+  "candidate_case_id": "GSR-LDNFIX-002",
+  "executed_at_jst": "2026-11-30T05:35:55+09:00",
+  "oos_locked": true,
+  "label_free_enforced": true,
+  "zero_win_loss_columns": true,
+  "is_month_end_definition": "Calendar last weekday (Mon-Fri) of each month (deterministic, zero lookahead)",
+  "gate1_input_sha256_audits": {
+    "EURUSD": {
+      "label": "EURUSD Raw M1",
+      "file_path": "G:\\マイドライブ\\通貨ペア\\Dukascopy 1分足\\EURUSD\\2026.10.16EURUSD(5)-M1-No Session.csv",
+      "bytes": 258932307,
+      "sha256": "029bc12ccd4b244173cd9ed294c7dc8ec9f9b61cfd4499544722179158433a4d",
+      "expected_sha256": "029bc12ccd4b244173cd9ed294c7dc8ec9f9b61cfd4499544722179158433a4d",
+      "status": "EXACT_MATCH"
+    },
+    "GBPUSD": {
+      "label": "GBPUSD Raw M1",
+      "file_path": "G:\\マイドライブ\\通貨ペア\\Dukascopy 1分足\\GBPUSD\\2026.10.16GBPUSD(3)-M1-No Session.csv",
+      "bytes": 258199124,
+      "sha256": "05468aa45b7e08a47fa7aff608af1d08d190fd6b5298534585f9c9554e7ab803",
+      "expected_sha256": "05468aa45b7e08a47fa7aff608af1d08d190fd6b5298534585f9c9554e7ab803",
+      "status": "EXACT_MATCH"
+    },
+    "W49_LEDGER": {
+      "label": "W49 Reference Ledger",
+      "file_path": "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\トレード手法の市場調査＆データ点検\\is_2015_2021_opportunity_ledger_multifix_gsr_2026w49.csv",
+      "bytes": 1760257,
+      "sha256": "0272871721a3e96b6ace75afaa72e13708c8d398355a2cc971459d8cdec1a1c1",
+      "expected_sha256": "0272871721a3e96b6ace75afaa72e13708c8d398355a2cc971459d8cdec1a1c1",
+      "status": "EXACT_MATCH"
+    }
+  },
+  "raw_m1_stream_audits": {
+    "EURUSD": {
+      "symbol": "EURUSD",
+      "oos_locked": true,
+      "total_raw_rows": 4424366,
+      "dropped_pre_2015_rows": 32055,
+      "is_2015_2021_total_rows": 2610900,
+      "is_range_utc": [
+        "2015-01-01 22:00:00",
+        "2021-12-31 21:59:00"
+      ],
+      "oos_2022_plus_rows_physically_skipped": 1781411,
+      "ohlc_anomalies_dropped": 0,
+      "london_window_bars_loaded": 181593
+    },
+    "GBPUSD": {
+      "symbol": "GBPUSD",
+      "oos_locked": true,
+      "total_raw_rows": 4425542,
+      "dropped_pre_2015_rows": 32137,
+      "is_2015_2021_total_rows": 2612846,
+      "is_range_utc": [
+        "2015-01-01 22:00:00",
+        "2021-12-31 21:59:00"
+      ],
+      "oos_2022_plus_rows_physically_skipped": 1780559,
+      "ohlc_anomalies_dropped": 0,
+      "london_window_bars_loaded": 181577
+    }
+  },
+  "gate1_w49_reconciliation": {
+    "EURUSD": {
+      "expected_rows": 1127,
+      "w50_rows": 1127,
+      "w49_rows": 1127,
+      "diff_count": 0,
+      "status": "100%_EXACT_MATCH"
+    },
+    "GBPUSD": {
+      "expected_rows": 1157,
+      "w50_rows": 1157,
+      "w49_rows": 1157,
+      "diff_count": 0,
+      "status": "100%_EXACT_MATCH"
+    }
+  },
+  "ledger_summary": {
+    "file": "is_2015_2021_opportunity_ledger_gsr_ldnfix002_gsr_2026w50.csv",
+    "sha256": "cfd410194260634a5f87735f1f61b3562d32ea6bf32211e3737c761bd566a253",
+    "bytes": 628824,
+    "label_free_columns_only": true,
+    "oos_locked": true,
+    "total_rows": 2284,
+    "dual_pair_same_day_unique_dates": 754,
+    "by_symbol": {
+      "EURUSD": {
+        "total_rows": 1127,
+        "continuity_pass_rows": 1127,
+        "dst_breakdown": {
+          "BST": 667,
+          "GMT": 460
+        },
+        "direction_breakdown": {
+          "BUY": 609,
+          "SELL": 518
+        },
+        "grade_breakdown": {
+          "NONE": 446,
+          "PURE_STRONG": 420,
+          "WEAK_SUB": 261
+        },
+        "is_month_end_true_rows": 52,
+        "is_dual_pair_same_day_rows": 754,
+        "nan_counts": {
+          "z_vwap_15m": 0,
+          "w_twap_5m_ratio": 0,
+          "cross_corr_15m_eur_gbp": 1
+        }
+      },
+      "GBPUSD": {
+        "total_rows": 1157,
+        "continuity_pass_rows": 1157,
+        "dst_breakdown": {
+          "BST": 657,
+          "GMT": 500
+        },
+        "direction_breakdown": {
+          "BUY": 583,
+          "SELL": 574
+        },
+        "grade_breakdown": {
+          "PURE_STRONG": 462,
+          "NONE": 439,
+          "WEAK_SUB": 256
+        },
+        "is_month_end_true_rows": 60,
+        "is_dual_pair_same_day_rows": 754,
+        "nan_counts": {
+          "z_vwap_15m": 0,
+          "w_twap_5m_ratio": 0,
+          "cross_corr_15m_eur_gbp": 0
+        }
+      }
+    },
+    "exclusions_count": 23,
+    "exclusions_by_reason": {
+      "MISSING_SIGNAL_BAR_HOLIDAY_OR_GAP": 22,
+      "MISSING_ATR_HISTORY": 1
+    }
+  },
+  "exclusions_log": {
+    "file": "exclusions_log_gsr_2026w50.csv",
+    "sha256": "f1074bf6fe179230ee82fe3fd0218f1ddd31ca8ebeb1666abf96ff0d1faab04b",
+    "bytes": 2055,
+    "total_rows": 23
+  },
+  "script_sha256": "3112339fe5a0d04bd2abc2ee4140eb920ed2a6adba6f4ffeffe99c7a3227f213"
+}
