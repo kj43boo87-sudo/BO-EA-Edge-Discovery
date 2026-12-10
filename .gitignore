@@ -252,3 +252,6 @@ gsr_2026w49_stage2_multifix_and_oos_verifier_v1_0.py
 _DEPRECATED_*/
 **/_DEPRECATED_*/
 * (*).*
+
+# --- GSR-2026W51 Mandatory Exclusions ---
+oos_2022_2026_opportunity_ledger_*.csv

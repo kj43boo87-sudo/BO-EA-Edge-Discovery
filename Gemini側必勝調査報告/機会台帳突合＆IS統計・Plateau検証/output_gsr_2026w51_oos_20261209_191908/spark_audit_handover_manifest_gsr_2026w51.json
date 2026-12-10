@@ -1,0 +1,181 @@
+{
+  "schema_version": "2.2",
+  "governance_version": "MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md",
+  "pipeline_case_id": "GSR-2026W51",
+  "record_id": "GSR-202612-W2-WED",
+  "candidate_case_id": "GSR-LDNFIX-002",
+  "script_version": "1.0.0",
+  "generated_at_jst": "2026-12-09 19:19:09",
+  "verification_status": "LOCAL_OOS_517MB_FULL_VERIFIED",
+  "primary_contract_verdict": "OOS_FAIL",
+  "gate1_audit": {
+    "confirmed_sha256": {
+      "stage1_py": "ba0a798b4cecfb5ca9ff773c3ed2996d59237cc0d7e83540677bdfebe75b97a0",
+      "stage1_manifest": "5930f87f9a3f7bf3d128e54e6860275089abcbc8abac245ec45fcd1626cf7728",
+      "oos_ledger_csv": "aa808f341433f5405d713f4e02a4b4d6811698d2706fe0dc31a6c7c0b0c8f6eb",
+      "exclusions_csv": "f5ef7c40de3da1655b86c16855e5f2aaf114e5b3b37020c8462b07ca696c7577",
+      "w50_decision": "58e08cf66dfaf86a6914c5b9f012924ff8c011e007c635b13f851064fa9860e4",
+      "w50_handover": "850fa9e818ddc8b6e66c3f3781f74a8c7bddc3d90f267ecba0439124e661979a",
+      "raw_m1_eurusd": "029bc12ccd4b244173cd9ed294c7dc8ec9f9b61cfd4499544722179158433a4d",
+      "raw_m1_gbpusd": "05468aa45b7e08a47fa7aff608af1d08d190fd6b5298534585f9c9554e7ab803"
+    },
+    "sha256_all_match": true,
+    "oos_rows_pass": 1439,
+    "unique_oos_dates": 957
+  },
+  "primary_contract_scheme1_eurusd": {
+    "case_id": "GSR-LDNFIX-002",
+    "symbol": "EURUSD",
+    "section": "PRIMARY_CONTRACT_SCHEME1",
+    "dimension": "cohort",
+    "slice_value": "EURUSD_ALL_POOLED",
+    "n_valid": 728,
+    "wr_00pip_pct": 56.456,
+    "ev_00pip": 0.044437,
+    "wins_01pip": 406,
+    "losses_01pip": 322,
+    "wr_01pip_pct": 55.7692,
+    "ev_01pip": 0.031731,
+    "se_hac_01pip": 0.036662,
+    "clb975_norm_01pip": -0.040125,
+    "clb975_t_01pip": -0.040245,
+    "t_stat_01pip": 0.8655,
+    "wr_02pip_pct": 53.8462,
+    "ev_02pip": -0.003846,
+    "clb975_norm_02pip": -0.073802,
+    "clb975_t_02pip": -0.073918,
+    "wr_03pip_pct": 52.1978,
+    "ev_03pip": -0.034341,
+    "clb975_norm_03pip": -0.106951,
+    "clb975_t_03pip": -0.107072,
+    "median_signed_move_pips": 0.6,
+    "delta_wr01_vs_base_pctpt": 0.0,
+    "delta_ev01_vs_base": 0.0,
+    "exceeds_be_01pip": true,
+    "clb_norm_pos_01pip": false,
+    "clb_t_pos_01pip": false
+  },
+  "secondary_contract_scheme4_hac": {
+    "0.0p": {
+      "n": 957,
+      "ev": 0.031322,
+      "se_hac": 0.030169,
+      "clb975_norm": -0.027809,
+      "clb975_t": -0.027884,
+      "t_stat": 1.0382,
+      "clb_norm_pos": false,
+      "clb_t_pos": false
+    },
+    "0.1p": {
+      "n": 957,
+      "ev": 0.011991,
+      "se_hac": 0.029993,
+      "clb975_norm": -0.046795,
+      "clb975_t": -0.04687,
+      "t_stat": 0.3998,
+      "clb_norm_pos": false,
+      "clb_t_pos": false
+    },
+    "0.2p": {
+      "n": 957,
+      "ev": -0.009274,
+      "se_hac": 0.02941,
+      "clb975_norm": -0.066917,
+      "clb975_t": -0.06699,
+      "t_stat": -0.3153,
+      "clb_norm_pos": false,
+      "clb_t_pos": false
+    },
+    "0.3p": {
+      "n": 957,
+      "ev": -0.031505,
+      "se_hac": 0.030042,
+      "clb975_norm": -0.090385,
+      "clb975_t": -0.09046,
+      "t_stat": -1.0487,
+      "clb_norm_pos": false,
+      "clb_t_pos": false
+    }
+  },
+  "wmr_phase_shift_diagnostic": {
+    "EURUSD": {
+      "first2m_1600_1602_median_pips": 0.1,
+      "first2m_1600_1602_win_gt0_pct": 50.14,
+      "last3m_1602_1605_median_pips": 0.55,
+      "last3m_1602_1605_win_gt0_pct": 55.36
+    },
+    "GBPUSD": {
+      "first2m_1600_1602_median_pips": 0.0,
+      "first2m_1600_1602_win_gt0_pct": 48.8,
+      "last3m_1602_1605_median_pips": 0.4,
+      "last3m_1602_1605_win_gt0_pct": 52.74
+    }
+  },
+  "sequence_risk_and_bootstrap": {
+    "Scheme1_EURUSD_01pip": {
+      "init_capital_jpy": 50000.0,
+      "final_balance_jpy": 73100.0,
+      "net_profit_jpy": 23100.0,
+      "max_dd_jpy": 27500.0,
+      "max_dd_peak_pct": 29.6177,
+      "max_dd_init_50k_pct": 55.0,
+      "dd_within_25pct_peak": false,
+      "max_consecutive_losses": 7,
+      "bootstrap_b5_n10000_mdd_95pct": 72.6451,
+      "bootstrap_b5_n10000_mdd_99pct": 95.9638,
+      "worst_year": "2025",
+      "worst_year_pnl_jpy": -11600.0
+    },
+    "Scheme1_EURUSD_02pip": {
+      "init_capital_jpy": 50000.0,
+      "final_balance_jpy": 47200.0,
+      "net_profit_jpy": -2800.0,
+      "max_dd_jpy": 35650.0,
+      "max_dd_peak_pct": 44.2033,
+      "max_dd_init_50k_pct": 71.3,
+      "dd_within_25pct_peak": false,
+      "max_consecutive_losses": 7,
+      "bootstrap_b5_n10000_mdd_95pct": 105.7262,
+      "bootstrap_b5_n10000_mdd_99pct": 132.1082,
+      "worst_year": "2025",
+      "worst_year_pnl_jpy": -15300.0
+    },
+    "Scheme4_RiskParity_01pip": {
+      "init_capital_jpy": 50000.0,
+      "final_balance_jpy": 61475.0,
+      "net_profit_jpy": 11475.0,
+      "max_dd_jpy": 29250.0,
+      "max_dd_peak_pct": 35.8346,
+      "max_dd_init_50k_pct": 58.5,
+      "dd_within_25pct_peak": false,
+      "max_consecutive_losses": 9,
+      "bootstrap_b5_n10000_mdd_95pct": 96.0912,
+      "bootstrap_b5_n10000_mdd_99pct": 126.2504,
+      "worst_year": "2025",
+      "worst_year_pnl_jpy": -15750.0
+    },
+    "Scheme4_RiskParity_02pip": {
+      "init_capital_jpy": 50000.0,
+      "final_balance_jpy": 41125.0,
+      "net_profit_jpy": -8875.0,
+      "max_dd_jpy": 38875.0,
+      "max_dd_peak_pct": 52.1113,
+      "max_dd_init_50k_pct": 77.75,
+      "dd_within_25pct_peak": false,
+      "max_consecutive_losses": 9,
+      "bootstrap_b5_n10000_mdd_95pct": 124.1445,
+      "bootstrap_b5_n10000_mdd_99pct": 157.5988,
+      "worst_year": "2025",
+      "worst_year_pnl_jpy": -18525.0
+    }
+  },
+  "output_files": {
+    "output_dir": "output_gsr_2026w51_oos_20261209_191908",
+    "verifier_script": "gsr_2026w51_stage2_ldnfix002_oos_verifier_v1_0.py",
+    "verifier_script_sha256": "011298bbf7f3a29c98069bdf9a54a44806919e54ce9daa3538ff0621ec18582f",
+    "standalone_and_portfolio_csv": "oos_ldnfix002_standalone_and_portfolio_gsr_2026w51.csv",
+    "standalone_and_portfolio_sha256": "9b60075c419d08876cfaf1c47296ec27bc6ea85c37488b7e8522c45f2ef82e43",
+    "disjoint_slices_yearly_csv": "oos_ldnfix002_disjoint_slices_and_yearly_gsr_2026w51.csv",
+    "disjoint_slices_yearly_sha256": "8a3f004603ac4e30996dd48bb154c5111214c49b2cd069a85abea39e8e034976"
+  }
+}

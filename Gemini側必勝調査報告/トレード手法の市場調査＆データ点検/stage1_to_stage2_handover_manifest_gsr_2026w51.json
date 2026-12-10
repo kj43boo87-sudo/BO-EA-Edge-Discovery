@@ -1,0 +1,303 @@
+{
+  "manifest_version": "1.2.0",
+  "script_version": "1.0.0",
+  "case_id": "GSR-2026W51",
+  "candidate_case_id": "GSR-LDNFIX-002",
+  "executed_at_jst": "2026-12-09T01:14:15+09:00",
+  "oos_one_shot_authorized": true,
+  "label_free_enforced": true,
+  "zero_win_loss_columns": true,
+  "w_twap_5m_is_fixed_boundaries": {
+    "Q1": "<= 0.304",
+    "Q2": "(0.304, 0.388]",
+    "Q3": "(0.388, 0.470]",
+    "Q4": "> 0.470"
+  },
+  "gate1_input_sha256_audits": {
+    "EURUSD": {
+      "label": "EURUSD Raw M1",
+      "file_path": "G:\\マイドライブ\\通貨ペア\\Dukascopy 1分足\\EURUSD\\2026.10.16EURUSD(5)-M1-No Session.csv",
+      "bytes": 258932307,
+      "sha256": "029bc12ccd4b244173cd9ed294c7dc8ec9f9b61cfd4499544722179158433a4d",
+      "expected_sha256": "029bc12ccd4b244173cd9ed294c7dc8ec9f9b61cfd4499544722179158433a4d",
+      "status": "EXACT_MATCH"
+    },
+    "GBPUSD": {
+      "label": "GBPUSD Raw M1",
+      "file_path": "G:\\マイドライブ\\通貨ペア\\Dukascopy 1分足\\GBPUSD\\2026.10.16GBPUSD(3)-M1-No Session.csv",
+      "bytes": 258199124,
+      "sha256": "05468aa45b7e08a47fa7aff608af1d08d190fd6b5298534585f9c9554e7ab803",
+      "expected_sha256": "05468aa45b7e08a47fa7aff608af1d08d190fd6b5298534585f9c9554e7ab803",
+      "status": "EXACT_MATCH"
+    },
+    "W50_IS_LEDGER": {
+      "label": "W50 IS Reference Ledger",
+      "file_path": "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\トレード手法の市場調査＆データ点検\\is_2015_2021_opportunity_ledger_gsr_ldnfix002_gsr_2026w50.csv",
+      "bytes": 628824,
+      "sha256": "cfd410194260634a5f87735f1f61b3562d32ea6bf32211e3737c761bd566a253",
+      "expected_sha256": "cfd410194260634a5f87735f1f61b3562d32ea6bf32211e3737c761bd566a253",
+      "status": "EXACT_MATCH"
+    },
+    "W50_DECISION": {
+      "label": "W50 Final Decision",
+      "file_path": "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\執行監査・週次総括・Git資産整理\\GSR-2026W50_decision.md",
+      "bytes": 9378,
+      "sha256": "58e08cf66dfaf86a6914c5b9f012924ff8c011e007c635b13f851064fa9860e4",
+      "expected_sha256": "58e08cf66dfaf86a6914c5b9f012924ff8c011e007c635b13f851064fa9860e4",
+      "status": "EXACT_MATCH"
+    },
+    "W50_HANDOVER": {
+      "label": "W50->W51 Handover",
+      "file_path": "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\トレード手法の市場調査＆データ点検\\GSR-202612-W1-FRI_Stage3_to_Next_Monday_Stage1_Handover.md",
+      "bytes": 3862,
+      "sha256": "850fa9e818ddc8b6e66c3f3781f74a8c7bddc3d90f267ecba0439124e661979a",
+      "expected_sha256": "850fa9e818ddc8b6e66c3f3781f74a8c7bddc3d90f267ecba0439124e661979a",
+      "status": "EXACT_MATCH"
+    }
+  },
+  "raw_m1_stream_audits": {
+    "EURUSD": {
+      "symbol": "EURUSD",
+      "oos_authorized": true,
+      "total_raw_rows": 4424366,
+      "pre_2022_rows_physically_skipped": 2642955,
+      "oos_2022_plus_total_rows": 1781411,
+      "oos_range_utc": [
+        "2022-01-02 22:03:00",
+        "2026-10-14 23:58:00"
+      ],
+      "ohlc_anomalies_dropped": 0,
+      "london_window_bars_loaded": 124186
+    },
+    "GBPUSD": {
+      "symbol": "GBPUSD",
+      "oos_authorized": true,
+      "total_raw_rows": 4425542,
+      "pre_2022_rows_physically_skipped": 2644983,
+      "oos_2022_plus_total_rows": 1780559,
+      "oos_range_utc": [
+        "2022-01-02 22:01:00",
+        "2026-10-14 23:58:00"
+      ],
+      "ohlc_anomalies_dropped": 0,
+      "london_window_bars_loaded": 124193
+    }
+  },
+  "oos_ledger_summary": {
+    "file": "oos_2022_2026_opportunity_ledger_gsr_ldnfix002_gsr_2026w51.csv",
+    "sha256": "aa808f341433f5405d713f4e02a4b4d6811698d2706fe0dc31a6c7c0b0c8f6eb",
+    "bytes": 407196,
+    "label_free_columns_only": true,
+    "oos_period_range": [
+      "2022-01-03",
+      "2026-10-14"
+    ],
+    "total_rows": 1439,
+    "dual_pair_same_day_unique_dates": 482,
+    "by_symbol": {
+      "EURUSD": {
+        "total_rows": 728,
+        "continuity_pass_rows": 728,
+        "date_range": [
+          "2022-01-03",
+          "2026-10-14"
+        ],
+        "dst_breakdown": {
+          "BST": 429,
+          "GMT": 299
+        },
+        "direction_breakdown": {
+          "SELL": 375,
+          "BUY": 353
+        },
+        "grade_breakdown": {
+          "NONE": 271,
+          "PURE_STRONG": 253,
+          "WEAK_SUB": 204
+        },
+        "w_twap_5m_is_fixed_bin_breakdown": {
+          "Q1": 360,
+          "Q2": 205,
+          "Q3": 104,
+          "Q4": 59
+        },
+        "is_month_end_true_rows": 41,
+        "is_dual_pair_same_day_rows": 482,
+        "nan_counts": {
+          "z_vwap_15m": 0,
+          "w_twap_5m_ratio": 0,
+          "cross_corr_15m_eur_gbp": 0
+        }
+      },
+      "GBPUSD": {
+        "total_rows": 711,
+        "continuity_pass_rows": 711,
+        "date_range": [
+          "2022-01-03",
+          "2026-10-14"
+        ],
+        "dst_breakdown": {
+          "BST": 430,
+          "GMT": 281
+        },
+        "direction_breakdown": {
+          "BUY": 361,
+          "SELL": 350
+        },
+        "grade_breakdown": {
+          "NONE": 261,
+          "PURE_STRONG": 237,
+          "WEAK_SUB": 213
+        },
+        "w_twap_5m_is_fixed_bin_breakdown": {
+          "Q1": 366,
+          "Q2": 183,
+          "Q3": 89,
+          "Q4": 73
+        },
+        "is_month_end_true_rows": 42,
+        "is_dual_pair_same_day_rows": 482,
+        "nan_counts": {
+          "z_vwap_15m": 0,
+          "w_twap_5m_ratio": 0,
+          "cross_corr_15m_eur_gbp": 0
+        }
+      }
+    },
+    "exclusions_count": 12,
+    "exclusions_by_reason": {
+      "MISSING_SIGNAL_BAR_HOLIDAY_OR_GAP": 12
+    }
+  },
+  "covariate_shift_is_vs_oos": {
+    "EURUSD": {
+      "n_is": 1127,
+      "n_oos": 728,
+      "feature_distributions": {
+        "atr14_pips": {
+          "is_median": 2.95,
+          "is_iqr": 1.3643,
+          "oos_median": 2.6214,
+          "oos_iqr": 1.503575,
+          "median_diff_oos_minus_is": -0.3286,
+          "median_pct_change": -11.14
+        },
+        "pre_15m_range_pips": {
+          "is_median": 14.1,
+          "is_iqr": 8.2,
+          "oos_median": 12.35,
+          "oos_iqr": 8.4,
+          "median_diff_oos_minus_is": -1.75,
+          "median_pct_change": -12.41
+        },
+        "move15m_atr": {
+          "is_median": 2.9406,
+          "is_iqr": 2.08545,
+          "oos_median": 2.8803,
+          "oos_iqr": 1.822,
+          "median_diff_oos_minus_is": -0.0603,
+          "median_pct_change": -2.05
+        },
+        "w_twap_5m_ratio": {
+          "is_median": 0.387574,
+          "is_iqr": 0.165146,
+          "oos_median": 0.305963,
+          "oos_iqr": 0.14717,
+          "median_diff_oos_minus_is": -0.08161,
+          "median_pct_change": -21.06
+        },
+        "phi_urp": {
+          "is_median": 0.312175,
+          "is_iqr": 0.335391,
+          "oos_median": 0.291866,
+          "oos_iqr": 0.287013,
+          "median_diff_oos_minus_is": -0.020309,
+          "median_pct_change": -6.51
+        }
+      },
+      "buy_ratio": {
+        "is": 0.540373,
+        "oos": 0.48489,
+        "diff_pp": -5.55
+      },
+      "bst_ratio": {
+        "is": 0.591837,
+        "oos": 0.589286,
+        "diff_pp": -0.26
+      },
+      "w_twap_5m_q4_gt_0470_ratio": {
+        "is": 0.248447,
+        "oos": 0.081044,
+        "diff_pp": -16.74
+      }
+    },
+    "GBPUSD": {
+      "n_is": 1157,
+      "n_oos": 711,
+      "feature_distributions": {
+        "atr14_pips": {
+          "is_median": 4.1857,
+          "is_iqr": 2.0428,
+          "oos_median": 3.3643,
+          "oos_iqr": 1.77855,
+          "median_diff_oos_minus_is": -0.8214,
+          "median_pct_change": -19.62
+        },
+        "pre_15m_range_pips": {
+          "is_median": 20.4,
+          "is_iqr": 12.3,
+          "oos_median": 16.0,
+          "oos_iqr": 9.65,
+          "median_diff_oos_minus_is": -4.4,
+          "median_pct_change": -21.57
+        },
+        "move15m_atr": {
+          "is_median": 3.0365,
+          "is_iqr": 2.0432,
+          "oos_median": 2.8807,
+          "oos_iqr": 1.70315,
+          "median_diff_oos_minus_is": -0.1558,
+          "median_pct_change": -5.13
+        },
+        "w_twap_5m_ratio": {
+          "is_median": 0.401515,
+          "is_iqr": 0.178844,
+          "oos_median": 0.299595,
+          "oos_iqr": 0.144193,
+          "median_diff_oos_minus_is": -0.10192,
+          "median_pct_change": -25.38
+        },
+        "phi_urp": {
+          "is_median": 0.330408,
+          "is_iqr": 0.318482,
+          "oos_median": 0.303871,
+          "oos_iqr": 0.298391,
+          "median_diff_oos_minus_is": -0.026537,
+          "median_pct_change": -8.03
+        }
+      },
+      "buy_ratio": {
+        "is": 0.503889,
+        "oos": 0.507736,
+        "diff_pp": 0.38
+      },
+      "bst_ratio": {
+        "is": 0.567848,
+        "oos": 0.604782,
+        "diff_pp": 3.69
+      },
+      "w_twap_5m_q4_gt_0470_ratio": {
+        "is": 0.305964,
+        "oos": 0.102672,
+        "diff_pp": -20.33
+      }
+    }
+  },
+  "exclusions_log": {
+    "file": "exclusions_log_gsr_2026w51.csv",
+    "sha256": "f5ef7c40de3da1655b86c16855e5f2aaf114e5b3b37020c8462b07ca696c7577",
+    "bytes": 1101,
+    "total_rows": 12
+  },
+  "script_sha256": "ba0a798b4cecfb5ca9ff773c3ed2996d59237cc0d7e83540677bdfebe75b97a0"
+}
