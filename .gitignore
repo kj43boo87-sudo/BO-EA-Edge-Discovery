@@ -256,6 +256,7 @@ _DEPRECATED_*/
 # --- GSR-2026W51 Mandatory Exclusions ---
 oos_2022_2026_opportunity_ledger_*.csv
 
-# --- GSR-2026W52 Mandatory Exclusions ---
+# --- GSR-2026W52 M1 Pro Mandatory Exclusions ---
 *TICK-No Session*.csv
 _archived_*/
+**/_archived_*
