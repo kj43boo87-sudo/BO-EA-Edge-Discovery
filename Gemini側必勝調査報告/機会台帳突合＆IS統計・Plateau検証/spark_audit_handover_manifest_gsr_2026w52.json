@@ -1,0 +1,79 @@
+{
+  "schema_version": "gsr_spark_audit_handover_v1.2",
+  "case_id": "GSR-202612-W3-WED",
+  "parent_case_id": "GSR-2026W52",
+  "candidate_id": "GSR-VOLBRK-001",
+  "stage": "Stage 2 -> Spark Independent Audit",
+  "generated_utc": "2026-12-15T21:09:00Z",
+  "execution_status": "CLOUD_STAGED_PENDING_LOCAL_EXECUTION",
+  "governance": {
+    "trading_framework": "BO_STANDARD",
+    "expiry_minutes": 5,
+    "payoff_multiplier": 1.85,
+    "breakeven_winrate_pct": 54.0541,
+    "tie_rule": "LOSE (-1.00)",
+    "oos_locked": true,
+    "oos_rows_inspected": 0,
+    "clb_threshold": "CLB_97.5%,t > 0",
+    "friction_levels_pips": [
+      0.0,
+      0.1,
+      0.2,
+      0.3
+    ]
+  },
+  "gate1_verified_inputs": {
+    "ledger_csv": {
+      "filename": "is_2015_2021_opportunity_ledger_gsr_volbrk001_gsr_2026w52.csv",
+      "sha256": "ecb2b0a8734a4098fd4b089cf06607e0f2dac992e60cbc9c75ed1940ef405f2c",
+      "total_is_candidates": 93977
+    },
+    "stage1_manifest": {
+      "filename": "stage1_to_stage2_handover_manifest_gsr_2026w52.json",
+      "sha256": "fa7cfcf8903b5bf6722b1511884bad031c9f9ba5aba444ab74ba89dc171cf820"
+    },
+    "stage2_verifier": {
+      "filename": "evaluate_stage2_gsr_volbrk001_gsr_2026w52_v1_0.py",
+      "sha256": "8782867e6d110c4e997cf9e1b74eca9f4b3e3c7a94a3ee8d8c9fcc34ba0e6b3c"
+    },
+    "stage2_summary_json": {
+      "filename": "stage2_results_summary_gsr_2026w52.json",
+      "sha256": "9f0ede0b946963235b364b9c379215333254de44218b3c6f4c2ac4e32c978bba"
+    }
+  },
+  "candidates": {
+    "AUDJPY": {
+      "n_is": 26345,
+      "tick_complete": 26342,
+      "tick_missing": 3,
+      "gate1": "PASS",
+      "gate2_hac_clb": "unknown",
+      "gate3_disjoint_plateau": "unknown",
+      "gate5_friction_02p": "unknown",
+      "pseudo_plateau_warning": "unknown",
+      "status": "unknown"
+    },
+    "EURUSD": {
+      "n_is": 34055,
+      "tick_complete": 34048,
+      "tick_missing": 7,
+      "gate1": "PASS",
+      "gate2_hac_clb": "unknown",
+      "gate3_disjoint_plateau": "unknown",
+      "gate5_friction_02p": "unknown",
+      "pseudo_plateau_warning": "unknown",
+      "status": "unknown"
+    },
+    "USDJPY": {
+      "n_is": 33577,
+      "tick_complete": 33577,
+      "tick_missing": 0,
+      "gate1": "PASS",
+      "gate2_hac_clb": "unknown",
+      "gate3_disjoint_plateau": "unknown",
+      "gate5_friction_02p": "unknown",
+      "pseudo_plateau_warning": "unknown",
+      "status": "unknown"
+    }
+  }
+}

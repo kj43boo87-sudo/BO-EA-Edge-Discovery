@@ -1,0 +1,617 @@
+{
+  "schema_version": "gsr_stage1_manifest_v1.3",
+  "case_id": "GSR-2026W52",
+  "candidate_id": "GSR-VOLBRK-001",
+  "parent_case_id": "root",
+  "execution_status": "EXECUTED_LOCAL_M1_PRO",
+  "generated_utc": "2026-12-14T08:37:52Z",
+  "runtime_seconds": 436.69,
+  "environment": {
+    "python_version": "3.12.10",
+    "pandas_version": "3.1.2",
+    "numpy_version": "2.5.5",
+    "chunksize": 2000000,
+    "float_precision": "float64",
+    "downsampling_applied": false
+  },
+  "governance": {
+    "is_period_utc": [
+      "2015-01-01T00:00:00Z",
+      "2021-12-31T23:59:59Z"
+    ],
+    "oos_locked": true,
+    "oos_physically_blocked": true,
+    "oos_rows_inspected": 0,
+    "label_free_verified": true,
+    "trading_framework": "BO_STANDARD",
+    "expiry_minutes": 5,
+    "payoff_multiplier": 1.85,
+    "breakeven_winrate_pct": 54.0541,
+    "prefixed_parameters": {
+      "parkinson_short_n": 15,
+      "parkinson_long_n": 120,
+      "box_lookback_n": 15,
+      "c_vol_prefilter_max": 0.65,
+      "cooldown_minutes": 5,
+      "tick_window_seconds": 60,
+      "tick_accel_last_seconds": 15
+    }
+  },
+  "ledger": {
+    "file_name": "is_2015_2021_opportunity_ledger_gsr_volbrk001_gsr_2026w52.csv",
+    "local_path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\is_2015_2021_opportunity_ledger_gsr_volbrk001_gsr_2026w52.csv",
+    "file_size_bytes": 28080301,
+    "sha256": "ecb2b0a8734a4098fd4b089cf06607e0f2dac992e60cbc9c75ed1940ef405f2c",
+    "total_is_candidates": 93977,
+    "layer1_meta_columns": [
+      "case_id",
+      "candidate_id",
+      "symbol",
+      "bar_open_utc",
+      "signal_confirm_utc",
+      "signal_confirm_jst",
+      "year_utc",
+      "session_utc",
+      "direction",
+      "viewed_band_clean",
+      "has_t_plus_1_and_6_bars"
+    ],
+    "layer2_ea_input_columns": [
+      "c_vol_prev",
+      "c_vol_t",
+      "parkinson_15_pips_prev",
+      "parkinson_120_pips_prev",
+      "box_range_pips",
+      "breakout_margin_pips",
+      "breakout_body_ratio",
+      "bar_t_range_pips",
+      "atr14_pips",
+      "breakout_to_atr_ratio",
+      "tick_count_60s",
+      "tick_count_first_45s",
+      "tick_count_last_15s",
+      "tick_spread_median_60s",
+      "tick_spread_max_60s",
+      "tick_spread_mean_60s",
+      "tick_accel_ratio_15s",
+      "tick_data_complete_flag"
+    ],
+    "layer3_stage2_outcome_columns": []
+  },
+  "symbols": {
+    "AUDJPY": {
+      "priority_rank": 1,
+      "pip_size": 0.01,
+      "oos_status": "UNTOUCHED_100PCT",
+      "elapsed_seconds": 155.12,
+      "m1_audit": {
+        "file_name": "2026.10.16AUDJPY(3)-M1-No Session.csv",
+        "file_path": "C:\\GSR_EdgeDiscovery\\data\\raw_m1\\AUDJPY\\2026.10.16AUDJPY(3)-M1-No Session.csv",
+        "file_size_bytes": 243363064,
+        "delimiter": ",",
+        "has_header": false,
+        "columns": [
+          "Date",
+          "Time",
+          "Open",
+          "High",
+          "Low",
+          "Close",
+          "Volume"
+        ],
+        "timestamp_format": "%Y.%m.%d %H:%M",
+        "is_rows_loaded_raw": 2614638,
+        "is_rows_deduped": 2614638,
+        "is_duplicate_timestamps_dropped": 0,
+        "is_invalid_ts_dropped": 0,
+        "is_invalid_ohlc_dropped": 0,
+        "is_first_bar_utc": "2015-01-01T22:00:00+00:00",
+        "is_last_bar_utc": "2021-12-31T21:59:00+00:00",
+        "is_gaps_gt_1m_count": 2559,
+        "is_gaps_gt_60m_count": 371,
+        "is_max_gap_minutes": 4321,
+        "oos_physically_blocked": true,
+        "oos_barrier_triggered_early_stop": true,
+        "oos_rows_inspected": 0,
+        "sha256": "945f86d41648461feb7377775aed48dcb5faa3d5dc85053376f37ed07cea8691",
+        "source_tier": "LOCAL_SSD"
+      },
+      "m1_profile": {
+        "cvol_full_is_valid_bars": 2614519,
+        "cvol_full_is_quantiles": {
+          "p01": 0.40702415,
+          "p05": 0.56593475,
+          "p10": 0.64396329,
+          "p20": 0.7379959,
+          "p25": 0.77481967,
+          "p50": 0.93186923,
+          "p75": 1.11618282,
+          "p90": 1.32773768,
+          "p95": 1.49331101
+        },
+        "prefilter_cvol_max": 0.65,
+        "raw_breakout_signals_before_filters": 43866,
+        "excluded_viewed_band_count": 0,
+        "excluded_viewed_band_rule": "NONE_UNTOUCHED_OOS",
+        "excluded_cooldown_5m_count": 17439,
+        "excluded_missing_fwd_timestamp_count": 82,
+        "accepted_is_candidates_count": 26345,
+        "candidates_by_year_utc": {
+          "2015": 3496,
+          "2016": 3346,
+          "2017": 3327,
+          "2018": 3868,
+          "2019": 4575,
+          "2020": 3712,
+          "2021": 4021
+        },
+        "candidates_by_session_utc": {
+          "NEW_YORK": 8607,
+          "TOKYO_ASIA": 7932,
+          "SYDNEY_LATE_NY": 5996,
+          "LONDON_OPEN": 2323,
+          "LDN_NY_OVERLAP": 1487
+        },
+        "candidates_by_direction": {
+          "BUY": 13605,
+          "SELL": 12740
+        }
+      },
+      "tick_audit": {
+        "files_discovered": 2,
+        "files_active_is": 2,
+        "files_skipped_oos_locked": 0,
+        "total_is_ticks_evaluated": 199823466,
+        "seam_duplicate_ticks_removed": 73,
+        "negative_spread_ticks_detected": 0,
+        "non_monotonic_chunks_resorted": 0,
+        "oos_physically_blocked": true,
+        "oos_barrier_triggered_files": 1,
+        "oos_rows_inspected": 0,
+        "candidates_with_tick_coverage": 26342,
+        "candidates_missing_tick_coverage": 3,
+        "tick_spread_median_60s_p50": 0.7,
+        "tick_spread_max_60s_p95": 2.7,
+        "tick_count_60s_p50": 50.0,
+        "tick_accel_ratio_15s_p50": 0.96610169,
+        "file_details": [
+          {
+            "file_name": "2026.10.15AUDJPY(2)-TICK-No Session.csv",
+            "file_size_bytes": 6343462217,
+            "sha256": null,
+            "delimiter": ",",
+            "has_header": true,
+            "columns": [
+              "DateTime",
+              "Bid",
+              "Ask",
+              "Volume"
+            ],
+            "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+            "is_ticks_read": 141877874,
+            "is_first_tick_utc": "2015-01-01T22:00:02.966000+00:00",
+            "is_last_tick_utc": "2019-12-31T21:59:46.986000+00:00",
+            "oos_barrier_triggered_early_stop": false,
+            "oos_rows_inspected": 0
+          },
+          {
+            "file_name": "2026.10.15AUDJPY-TICK-No Session.csv",
+            "file_size_bytes": 10216886080,
+            "sha256": null,
+            "delimiter": ",",
+            "has_header": true,
+            "columns": [
+              "DateTime",
+              "Bid",
+              "Ask",
+              "Volume"
+            ],
+            "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+            "is_ticks_read": 57945592,
+            "is_first_tick_utc": "2019-12-29T22:02:45.163000+00:00",
+            "is_last_tick_utc": "2021-12-31T21:59:56.124000+00:00",
+            "oos_barrier_triggered_early_stop": true,
+            "oos_rows_inspected": 0
+          }
+        ],
+        "all_discovered_inspections": [
+          {
+            "file_name": "2026.10.15AUDJPY-TICK-No Session.csv",
+            "file_path": "C:\\GSR_EdgeDiscovery\\data\\ticks\\AUDJPY\\2026.10.15AUDJPY-TICK-No Session.csv",
+            "file_size_bytes": 10216886080,
+            "delimiter": ",",
+            "has_header": true,
+            "columns": [
+              "DateTime",
+              "Bid",
+              "Ask",
+              "Volume"
+            ],
+            "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+            "first_ts_utc": "2019-12-29T22:02:45.163000+00:00",
+            "first_ts_utc_ms": 1577656965163,
+            "starts_in_oos_blocked": false,
+            "sha256": null,
+            "processing_status": "ACTIVE_IS_STREAM"
+          },
+          {
+            "file_name": "2026.10.15AUDJPY(2)-TICK-No Session.csv",
+            "file_path": "C:\\GSR_EdgeDiscovery\\data\\ticks\\AUDJPY\\2026.10.15AUDJPY(2)-TICK-No Session.csv",
+            "file_size_bytes": 6343462217,
+            "delimiter": ",",
+            "has_header": true,
+            "columns": [
+              "DateTime",
+              "Bid",
+              "Ask",
+              "Volume"
+            ],
+            "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+            "first_ts_utc": "2014-12-01T00:00:00.172000+00:00",
+            "first_ts_utc_ms": 1417392000172,
+            "starts_in_oos_blocked": false,
+            "sha256": null,
+            "processing_status": "ACTIVE_IS_STREAM"
+          }
+        ],
+        "source_tier": "LOCAL_SSD"
+      }
+    },
+    "EURUSD": {
+      "priority_rank": 2,
+      "pip_size": 0.0001,
+      "oos_status": "PARTIAL_VIEWED_LONDON1600_EXCLUDED",
+      "elapsed_seconds": 153.07,
+      "m1_audit": {
+        "file_name": "2026.10.16EURUSD(5)-M1-No Session.csv",
+        "file_path": "C:\\GSR_EdgeDiscovery\\data\\raw_m1\\EURUSD\\2026.10.16EURUSD(5)-M1-No Session.csv",
+        "file_size_bytes": 258932307,
+        "delimiter": ",",
+        "has_header": false,
+        "columns": [
+          "Date",
+          "Time",
+          "Open",
+          "High",
+          "Low",
+          "Close",
+          "Volume"
+        ],
+        "timestamp_format": "%Y.%m.%d %H:%M",
+        "is_rows_loaded_raw": 2610900,
+        "is_rows_deduped": 2610900,
+        "is_duplicate_timestamps_dropped": 0,
+        "is_invalid_ts_dropped": 0,
+        "is_invalid_ohlc_dropped": 0,
+        "is_first_bar_utc": "2015-01-01T22:00:00+00:00",
+        "is_last_bar_utc": "2021-12-31T21:59:00+00:00",
+        "is_gaps_gt_1m_count": 5645,
+        "is_gaps_gt_60m_count": 371,
+        "is_max_gap_minutes": 4321,
+        "oos_physically_blocked": true,
+        "oos_barrier_triggered_early_stop": true,
+        "oos_rows_inspected": 0,
+        "sha256": "029bc12ccd4b244173cd9ed294c7dc8ec9f9b61cfd4499544722179158433a4d",
+        "source_tier": "LOCAL_SSD"
+      },
+      "m1_profile": {
+        "cvol_full_is_valid_bars": 2610781,
+        "cvol_full_is_quantiles": {
+          "p01": 0.36115217,
+          "p05": 0.51851947,
+          "p10": 0.60176029,
+          "p20": 0.7037331,
+          "p25": 0.74355917,
+          "p50": 0.91745407,
+          "p75": 1.1323796,
+          "p90": 1.38729585,
+          "p95": 1.57408674
+        },
+        "prefilter_cvol_max": 0.65,
+        "raw_breakout_signals_before_filters": 56903,
+        "excluded_viewed_band_count": 829,
+        "excluded_viewed_band_rule": "LONDON_1600_FIX_BAND_1530_1615_EUROPE_LONDON",
+        "excluded_cooldown_5m_count": 21866,
+        "excluded_missing_fwd_timestamp_count": 153,
+        "accepted_is_candidates_count": 34055,
+        "candidates_by_year_utc": {
+          "2015": 5550,
+          "2016": 5309,
+          "2017": 5262,
+          "2018": 4672,
+          "2019": 5125,
+          "2020": 4152,
+          "2021": 3985
+        },
+        "candidates_by_session_utc": {
+          "NEW_YORK": 12246,
+          "TOKYO_ASIA": 8225,
+          "SYDNEY_LATE_NY": 8149,
+          "LONDON_OPEN": 2993,
+          "LDN_NY_OVERLAP": 2442
+        },
+        "candidates_by_direction": {
+          "BUY": 17069,
+          "SELL": 16986
+        }
+      },
+      "tick_audit": {
+        "files_discovered": 2,
+        "files_active_is": 2,
+        "files_skipped_oos_locked": 0,
+        "total_is_ticks_evaluated": 195648875,
+        "seam_duplicate_ticks_removed": 0,
+        "negative_spread_ticks_detected": 0,
+        "non_monotonic_chunks_resorted": 0,
+        "oos_physically_blocked": true,
+        "oos_barrier_triggered_files": 1,
+        "oos_rows_inspected": 0,
+        "candidates_with_tick_coverage": 34048,
+        "candidates_missing_tick_coverage": 7,
+        "tick_spread_median_60s_p50": 0.3,
+        "tick_spread_max_60s_p95": 1.2,
+        "tick_count_60s_p50": 46.0,
+        "tick_accel_ratio_15s_p50": 1.0,
+        "file_details": [
+          {
+            "file_name": "2026.10.15EURUSD(2)-TICK-No Session.csv",
+            "file_size_bytes": 6791303897,
+            "sha256": null,
+            "delimiter": ",",
+            "has_header": true,
+            "columns": [
+              "DateTime",
+              "Bid",
+              "Ask",
+              "Volume"
+            ],
+            "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+            "is_ticks_read": 145998651,
+            "is_first_tick_utc": "2015-01-01T22:00:01.413000+00:00",
+            "is_last_tick_utc": "2019-12-31T21:59:57.829000+00:00",
+            "oos_barrier_triggered_early_stop": false,
+            "oos_rows_inspected": 0
+          },
+          {
+            "file_name": "2026.10.15EURUSD(3)-TICK-No Session.csv",
+            "file_size_bytes": 7882359160,
+            "sha256": null,
+            "delimiter": ",",
+            "has_header": true,
+            "columns": [
+              "DateTime",
+              "Bid",
+              "Ask",
+              "Volume"
+            ],
+            "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+            "is_ticks_read": 49650224,
+            "is_first_tick_utc": "2019-12-29T22:03:26.782000+00:00",
+            "is_last_tick_utc": "2021-12-31T21:59:56.170000+00:00",
+            "oos_barrier_triggered_early_stop": true,
+            "oos_rows_inspected": 0
+          }
+        ],
+        "all_discovered_inspections": [
+          {
+            "file_name": "2026.10.15EURUSD(2)-TICK-No Session.csv",
+            "file_path": "C:\\GSR_EdgeDiscovery\\data\\ticks\\EURUSD\\2026.10.15EURUSD(2)-TICK-No Session.csv",
+            "file_size_bytes": 6791303897,
+            "delimiter": ",",
+            "has_header": true,
+            "columns": [
+              "DateTime",
+              "Bid",
+              "Ask",
+              "Volume"
+            ],
+            "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+            "first_ts_utc": "2014-12-01T00:00:00.548000+00:00",
+            "first_ts_utc_ms": 1417392000548,
+            "starts_in_oos_blocked": false,
+            "sha256": null,
+            "processing_status": "ACTIVE_IS_STREAM"
+          },
+          {
+            "file_name": "2026.10.15EURUSD(3)-TICK-No Session.csv",
+            "file_path": "C:\\GSR_EdgeDiscovery\\data\\ticks\\EURUSD\\2026.10.15EURUSD(3)-TICK-No Session.csv",
+            "file_size_bytes": 7882359160,
+            "delimiter": ",",
+            "has_header": true,
+            "columns": [
+              "DateTime",
+              "Bid",
+              "Ask",
+              "Volume"
+            ],
+            "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+            "first_ts_utc": "2019-12-29T22:03:26.782000+00:00",
+            "first_ts_utc_ms": 1577657006782,
+            "starts_in_oos_blocked": false,
+            "sha256": null,
+            "processing_status": "ACTIVE_IS_STREAM"
+          }
+        ],
+        "source_tier": "LOCAL_SSD"
+      }
+    },
+    "USDJPY": {
+      "priority_rank": 3,
+      "pip_size": 0.01,
+      "oos_status": "PARTIAL_VIEWED_TOKYO0955_EXCLUDED",
+      "elapsed_seconds": 128.48,
+      "m1_audit": {
+        "file_name": "2026.10.16USDJPY(3)-M1-No Session.csv",
+        "file_path": "C:\\GSR_EdgeDiscovery\\data\\raw_m1\\USDJPY\\2026.10.16USDJPY(3)-M1-No Session.csv",
+        "file_size_bytes": 258871846,
+        "delimiter": ",",
+        "has_header": false,
+        "columns": [
+          "Date",
+          "Time",
+          "Open",
+          "High",
+          "Low",
+          "Close",
+          "Volume"
+        ],
+        "timestamp_format": "%Y.%m.%d %H:%M",
+        "is_rows_loaded_raw": 2608784,
+        "is_rows_deduped": 2608784,
+        "is_duplicate_timestamps_dropped": 0,
+        "is_invalid_ts_dropped": 0,
+        "is_invalid_ohlc_dropped": 0,
+        "is_first_bar_utc": "2015-01-01T22:00:00+00:00",
+        "is_last_bar_utc": "2021-12-31T21:59:00+00:00",
+        "is_gaps_gt_1m_count": 7332,
+        "is_gaps_gt_60m_count": 372,
+        "is_max_gap_minutes": 4321,
+        "oos_physically_blocked": true,
+        "oos_barrier_triggered_early_stop": true,
+        "oos_rows_inspected": 0,
+        "sha256": "aa778785e1a0210a17b5a9c8198664cf34f698c139b02b92322118366e929c29",
+        "source_tier": "LOCAL_SSD"
+      },
+      "m1_profile": {
+        "cvol_full_is_valid_bars": 2608665,
+        "cvol_full_is_quantiles": {
+          "p01": 0.36345059,
+          "p05": 0.51971,
+          "p10": 0.60191145,
+          "p20": 0.70376944,
+          "p25": 0.74333255,
+          "p50": 0.91640427,
+          "p75": 1.12485173,
+          "p90": 1.36851456,
+          "p95": 1.55734046
+        },
+        "prefilter_cvol_max": 0.65,
+        "raw_breakout_signals_before_filters": 55827,
+        "excluded_viewed_band_count": 275,
+        "excluded_viewed_band_rule": "TOKYO_0955_FIX_BAND_0930_1015_ASIA_TOKYO",
+        "excluded_cooldown_5m_count": 21728,
+        "excluded_missing_fwd_timestamp_count": 247,
+        "accepted_is_candidates_count": 33577,
+        "candidates_by_year_utc": {
+          "2015": 4536,
+          "2016": 4755,
+          "2017": 4694,
+          "2018": 4941,
+          "2019": 5665,
+          "2020": 4418,
+          "2021": 4568
+        },
+        "candidates_by_session_utc": {
+          "NEW_YORK": 11116,
+          "TOKYO_ASIA": 9206,
+          "SYDNEY_LATE_NY": 6720,
+          "LONDON_OPEN": 3886,
+          "LDN_NY_OVERLAP": 2649
+        },
+        "candidates_by_direction": {
+          "BUY": 16930,
+          "SELL": 16647
+        }
+      },
+      "tick_audit": {
+        "files_discovered": 2,
+        "files_active_is": 2,
+        "files_skipped_oos_locked": 0,
+        "total_is_ticks_evaluated": 159772340,
+        "seam_duplicate_ticks_removed": 27,
+        "negative_spread_ticks_detected": 0,
+        "non_monotonic_chunks_resorted": 0,
+        "oos_physically_blocked": true,
+        "oos_barrier_triggered_files": 1,
+        "oos_rows_inspected": 0,
+        "candidates_with_tick_coverage": 33577,
+        "candidates_missing_tick_coverage": 0,
+        "tick_spread_median_60s_p50": 0.3,
+        "tick_spread_max_60s_p95": 1.3,
+        "tick_count_60s_p50": 40.0,
+        "tick_accel_ratio_15s_p50": 1.0,
+        "file_details": [
+          {
+            "file_name": "2026.12.14USDJPY(2)-TICK-No Session.csv",
+            "file_size_bytes": 5632313336,
+            "sha256": null,
+            "delimiter": ",",
+            "has_header": true,
+            "columns": [
+              "DateTime",
+              "Bid",
+              "Ask",
+              "Volume"
+            ],
+            "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+            "is_ticks_read": 120544977,
+            "is_first_tick_utc": "2015-01-01T22:00:03.297000+00:00",
+            "is_last_tick_utc": "2019-12-31T21:59:43.368000+00:00",
+            "oos_barrier_triggered_early_stop": false,
+            "oos_rows_inspected": 0
+          },
+          {
+            "file_name": "2026.10.15USDJPY-TICK-No Session.csv",
+            "file_size_bytes": 10011498745,
+            "sha256": null,
+            "delimiter": ",",
+            "has_header": true,
+            "columns": [
+              "DateTime",
+              "Bid",
+              "Ask",
+              "Volume"
+            ],
+            "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+            "is_ticks_read": 39227363,
+            "is_first_tick_utc": "2019-12-29T22:00:08.734000+00:00",
+            "is_last_tick_utc": "2021-12-31T21:59:56.151000+00:00",
+            "oos_barrier_triggered_early_stop": true,
+            "oos_rows_inspected": 0
+          }
+        ],
+        "all_discovered_inspections": [
+          {
+            "file_name": "2026.10.15USDJPY-TICK-No Session.csv",
+            "file_path": "C:\\GSR_EdgeDiscovery\\data\\ticks\\USDJPY\\2026.10.15USDJPY-TICK-No Session.csv",
+            "file_size_bytes": 10011498745,
+            "delimiter": ",",
+            "has_header": true,
+            "columns": [
+              "DateTime",
+              "Bid",
+              "Ask",
+              "Volume"
+            ],
+            "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+            "first_ts_utc": "2019-12-29T22:00:08.734000+00:00",
+            "first_ts_utc_ms": 1577656808734,
+            "starts_in_oos_blocked": false,
+            "sha256": null,
+            "processing_status": "ACTIVE_IS_STREAM"
+          },
+          {
+            "file_name": "2026.12.14USDJPY(2)-TICK-No Session.csv",
+            "file_path": "C:\\GSR_EdgeDiscovery\\data\\ticks\\USDJPY\\2026.12.14USDJPY(2)-TICK-No Session.csv",
+            "file_size_bytes": 5632313336,
+            "delimiter": ",",
+            "has_header": true,
+            "columns": [
+              "DateTime",
+              "Bid",
+              "Ask",
+              "Volume"
+            ],
+            "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+            "first_ts_utc": "2014-12-01T00:00:00.187000+00:00",
+            "first_ts_utc_ms": 1417392000187,
+            "starts_in_oos_blocked": false,
+            "sha256": null,
+            "processing_status": "ACTIVE_IS_STREAM"
+          }
+        ],
+        "source_tier": "LOCAL_SSD"
+      }
+    }
+  }
+}
