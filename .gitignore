@@ -260,3 +260,8 @@ oos_2022_2026_opportunity_ledger_*.csv
 *TICK-No Session*.csv
 _archived_*/
 **/_archived_*
+
+
+# --- GSR-2027W01_PREP IS Parquet Cache Exclusions ---
+data/parquet_is/
+*.parquet
