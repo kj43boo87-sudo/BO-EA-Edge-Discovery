@@ -15,6 +15,7 @@ from gsr_audit_core.capital_sim import (
     compare_bo_and_fx_capital,
     simulate_bo_standard,
     simulate_fx_expansion,
+    validate_official_eligibility,
 )
 from gsr_audit_core.contracts import (
     BREAKEVEN_WR,
@@ -122,6 +123,7 @@ __all__ = [
     "friction_stress_test",
     "tick_latency_jitter_test",
     "VALID_AUDIT_MODES",
+    "validate_official_eligibility",
     "simulate_bo_standard",
     "simulate_fx_expansion",
     "compare_bo_and_fx_capital",

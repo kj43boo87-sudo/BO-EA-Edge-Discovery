@@ -22,6 +22,7 @@ Implements CR-03 / CR-03B / CR-03C Remediation
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from typing import Any, Dict, Final, List, Literal, Optional, Sequence, Tuple, Union
 
 import numpy as np
@@ -595,47 +596,106 @@ def simulate_fx_expansion(
     }
 
 
+def validate_official_eligibility(
+    result: Any,
+    *,
+    label: str = "result",
+) -> bool:
+    """
+    CR-03D Strict Official Audit Eligibility Validator (Fail-Closed).
+
+    Rejects with ValueError if:
+      1. result is not a Mapping (dict),
+      2. required key 'audit_mode' is missing or invalid,
+      3. required key 'eligible_for_official_audit' is missing or not a strict bool
+         (rejects "False", "True", 0, 1, None, etc.),
+      4. contradictory state: audit_mode == 'STRESS_NEGATIVE_BALANCE' with
+         eligible_for_official_audit is True.
+
+    Returns True iff audit_mode == 'OFFICIAL_AUDIT' and eligible_for_official_audit is True.
+    """
+    if not isinstance(result, Mapping):
+        raise ValueError(
+            f"Invalid '{label}': expected Mapping/dict, got {type(result).__name__}."
+        )
+    if "audit_mode" not in result:
+        raise ValueError(f"Missing required key 'audit_mode' in '{label}'.")
+    if "eligible_for_official_audit" not in result:
+        raise ValueError(f"Missing required key 'eligible_for_official_audit' in '{label}'.")
+
+    mode = _validate_audit_mode(result["audit_mode"])
+    eligible = _validate_strict_bool(
+        result["eligible_for_official_audit"],
+        f"{label}.eligible_for_official_audit",
+    )
+
+    if mode == "STRESS_NEGATIVE_BALANCE" and eligible:
+        raise ValueError(
+            f"Contradictory eligibility in '{label}': audit_mode='STRESS_NEGATIVE_BALANCE' "
+            f"cannot have eligible_for_official_audit=True."
+        )
+
+    return mode == "OFFICIAL_AUDIT" and eligible
+
+
 def compare_bo_and_fx_capital(
-    bo_result: Dict[str, Any],
-    fx_result: Dict[str, Any],
+    bo_result: Mapping[str, Any],
+    fx_result: Mapping[str, Any],
     *,
     max_dd_limit_pct: float = 25.0,
 ) -> Dict[str, Any]:
-    """Compare BO_STANDARD and FX_EXPANSION results on the same capital & <=25% DD scale."""
-    bo_eligible = bool(bo_result.get("eligible_for_official_audit", True))
-    fx_eligible = bool(fx_result.get("eligible_for_official_audit", True))
+    """
+    Compare BO_STANDARD and FX_EXPANSION results on the same capital & <=25% DD scale.
+
+    CR-03D: Strictly validates official eligibility on BOTH inputs via validate_official_eligibility()
+    (no implicit bool coercion, no missing-key True fallback). Exposes official_audit_dd_pass
+    which requires BOTH official eligibility AND DD within limit.
+    """
+    dd_lim = _validate_finite_float(max_dd_limit_pct, "max_dd_limit_pct", strictly_positive=True)
+    bo_eligible = validate_official_eligibility(bo_result, label="bo_result")
+    fx_eligible = validate_official_eligibility(fx_result, label="fx_result")
+    bo_dd_pct = _validate_finite_float(bo_result.get("max_dd_pct"), "bo_result.max_dd_pct", non_negative=True)
+    fx_dd_pct = _validate_finite_float(fx_result.get("max_dd_pct"), "fx_result.max_dd_pct", non_negative=True)
+
+    combined_eligible = bo_eligible and fx_eligible
+    bo_dd_ok = bo_dd_pct <= dd_lim
+    fx_dd_ok = fx_dd_pct <= dd_lim
+    both_dd_ok = bo_dd_ok and fx_dd_ok
+    official_dd_pass = combined_eligible and both_dd_ok
+
     return {
-        "max_dd_limit_pct": float(max_dd_limit_pct),
-        "eligible_for_official_audit": bool(bo_eligible and fx_eligible),
+        "max_dd_limit_pct": dd_lim,
+        "eligible_for_official_audit": combined_eligible,
+        "both_dd_within_limit": both_dd_ok,
+        "both_within_dd_limit": both_dd_ok,
+        "official_audit_dd_pass": official_dd_pass,
         "bo_standard": {
-            "audit_mode": bo_result.get("audit_mode", "OFFICIAL_AUDIT"),
+            "audit_mode": bo_result["audit_mode"],
             "eligible_for_official_audit": bo_eligible,
             "executed_trades": bo_result["executed_trades"],
             "skipped_insufficient_balance_trades": bo_result["skipped_insufficient_balance_trades"],
             "final_capital_jpy": bo_result["final_capital_jpy"],
             "net_profit_jpy": bo_result["net_profit_jpy"],
             "return_pct": bo_result["return_pct"],
-            "max_dd_pct": bo_result["max_dd_pct"],
-            "dd_within_limit": bool(bo_result["max_dd_pct"] <= max_dd_limit_pct),
+            "max_dd_pct": bo_dd_pct,
+            "dd_within_limit": bo_dd_ok,
+            "official_audit_dd_pass": bo_eligible and bo_dd_ok,
             "profit_factor": bo_result["profit_factor"],
         },
         "fx_expansion": {
-            "audit_mode": fx_result.get("audit_mode", "OFFICIAL_AUDIT"),
+            "audit_mode": fx_result["audit_mode"],
             "eligible_for_official_audit": fx_eligible,
             "executed_trades": fx_result["executed_trades"],
             "skipped_insufficient_balance_trades": fx_result["skipped_insufficient_balance_trades"],
             "final_capital_jpy": fx_result["final_capital_jpy"],
             "net_profit_jpy": fx_result["net_profit_jpy"],
             "return_pct": fx_result["return_pct"],
-            "max_dd_pct": fx_result["max_dd_pct"],
-            "dd_within_limit": bool(fx_result["max_dd_pct"] <= max_dd_limit_pct),
+            "max_dd_pct": fx_dd_pct,
+            "dd_within_limit": fx_dd_ok,
+            "official_audit_dd_pass": fx_eligible and fx_dd_ok,
             "profit_factor": fx_result["profit_factor"],
             "same_bar_sl_first_count": fx_result["same_bar_sl_first_count"],
             "theoretical_uncapped_loss_jpy": fx_result.get("theoretical_uncapped_loss_jpy", 0.0),
             "total_negative_balance_clipped_jpy": fx_result.get("total_negative_balance_clipped_jpy", 0.0),
         },
-        "both_dd_within_limit": bool(
-            bo_result["max_dd_pct"] <= max_dd_limit_pct
-            and fx_result["max_dd_pct"] <= max_dd_limit_pct
-        ),
     }

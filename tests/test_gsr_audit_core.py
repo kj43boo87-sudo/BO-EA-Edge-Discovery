@@ -76,6 +76,7 @@ from gsr_audit_core import (
     simulate_fx_expansion,
     tick_latency_jitter_test,
     validate_max_workers,
+    validate_official_eligibility,
     verify_sha256,
     write_strict_json,
 )
@@ -649,6 +650,104 @@ class TestGsrAuditCore(unittest.TestCase):
         bo_ref = simulate_bo_standard([1.0], initial_capital_jpy=50_000.0)
         cmp_stress = compare_bo_and_fx_capital(bo_ref, stress)
         self.assertFalse(cmp_stress["eligible_for_official_audit"])
+        self.assertFalse(cmp_stress["official_audit_dd_pass"])
+
+    def test_17_cr03d_champ_compare_official_eligibility_all_6_cases(self) -> None:
+        """
+        Champ CR-03D Counterexample Reproduction (50,000 JPY, SL=10p, TP=20p, Spread=1p,
+        exit=-20p, allow_gap_slippage=True, STRESS_NEGATIVE_BALANCE, protection=False
+        -> final=48,090.91 JPY, max_dd=3.8182%):
+          (1) Valid stress result (eligible=False) -> compare returns eligible=False, official_audit_dd_pass=False
+          (2) Tampered eligible_for_official_audit="False" -> ValueError
+          (3) Missing eligible_for_official_audit key -> ValueError
+          (4) Missing or invalid audit_mode key -> ValueError
+          (5) Contradictory audit_mode="STRESS_NEGATIVE_BALANCE" & eligible=True -> ValueError
+          (6) Valid OFFICIAL_AUDIT on BOTH BO & FX -> eligible=True, official_audit_dd_pass=True
+        """
+        bo_official = simulate_bo_standard([1.0, 1.0, -1.0], initial_capital_jpy=50_000.0)
+        fx_stress = simulate_fx_expansion(
+            [
+                {
+                    "direction": 1,
+                    "sl_pips": 10.0,
+                    "tp_pips": 20.0,
+                    "spread_pips": 1.0,
+                    "hit_sl": False,
+                    "hit_tp": False,
+                    "exit_pips": -20.0,
+                }
+            ],
+            initial_capital_jpy=50_000.0,
+            max_risk_per_trade_jpy=1_000.0,
+            allow_gap_slippage=True,
+            negative_balance_protection=False,
+            audit_mode="STRESS_NEGATIVE_BALANCE",
+        )
+        # Verify exact Champ scenario numbers: 50,000 - 1,909.0909 = 48,090.9091, max_dd = 3.8182%
+        self.assertAlmostEqual(fx_stress["final_capital_jpy"], 50_000.0 - 21_000.0 / 11.0, places=4)
+        self.assertAlmostEqual(fx_stress["max_dd_pct"], (21_000.0 / 11.0) / 50_000.0 * 100.0, places=4)
+        self.assertFalse(validate_official_eligibility(fx_stress, label="fx_stress"))
+
+        # (1) Normal stress result -> compare marks ineligible and official_audit_dd_pass=False
+        cmp1 = compare_bo_and_fx_capital(bo_official, fx_stress, max_dd_limit_pct=25.0)
+        self.assertFalse(cmp1["eligible_for_official_audit"])
+        self.assertTrue(cmp1["both_within_dd_limit"])
+        self.assertFalse(cmp1["official_audit_dd_pass"])
+
+        # (2) Tampered eligible_for_official_audit="False" (and other non-bools) -> ValueError
+        for bad_elig in ("False", "True", 0, 1, None):
+            tampered = dict(fx_stress)
+            tampered["eligible_for_official_audit"] = bad_elig
+            with self.assertRaises(ValueError):
+                compare_bo_and_fx_capital(bo_official, tampered)
+
+        # (3) Missing eligible_for_official_audit key -> ValueError
+        missing_elig = dict(fx_stress)
+        del missing_elig["eligible_for_official_audit"]
+        with self.assertRaises(ValueError):
+            compare_bo_and_fx_capital(bo_official, missing_elig)
+
+        # (4) Missing or invalid audit_mode key -> ValueError
+        missing_mode = dict(fx_stress)
+        del missing_mode["audit_mode"]
+        with self.assertRaises(ValueError):
+            compare_bo_and_fx_capital(bo_official, missing_mode)
+        bad_mode = dict(fx_stress)
+        bad_mode["audit_mode"] = "BOGUS_MODE"
+        with self.assertRaises(ValueError):
+            compare_bo_and_fx_capital(bo_official, bad_mode)
+
+        # (5) Contradictory STRESS_NEGATIVE_BALANCE + eligible=True -> ValueError
+        contradictory = dict(fx_stress)
+        contradictory["eligible_for_official_audit"] = True
+        with self.assertRaises(ValueError):
+            compare_bo_and_fx_capital(bo_official, contradictory)
+
+        # Non-mapping input -> ValueError
+        with self.assertRaises(ValueError):
+            validate_official_eligibility(None)
+
+        # (6) Valid OFFICIAL_AUDIT on BOTH BO & FX -> eligible=True, official_audit_dd_pass=True
+        fx_official = simulate_fx_expansion(
+            [
+                {
+                    "direction": 1,
+                    "sl_pips": 10.0,
+                    "tp_pips": 20.0,
+                    "spread_pips": 0.5,
+                    "hit_sl": False,
+                    "hit_tp": True,
+                }
+            ],
+            initial_capital_jpy=50_000.0,
+            max_risk_per_trade_jpy=1_000.0,
+            audit_mode="OFFICIAL_AUDIT",
+        )
+        self.assertTrue(validate_official_eligibility(bo_official, label="bo_official"))
+        self.assertTrue(validate_official_eligibility(fx_official, label="fx_official"))
+        cmp6 = compare_bo_and_fx_capital(bo_official, fx_official, max_dd_limit_pct=25.0)
+        self.assertTrue(cmp6["eligible_for_official_audit"])
+        self.assertTrue(cmp6["official_audit_dd_pass"])
 
     # =========================================================================
     # 8. Integrity: Strict JSON allow_nan=False & SHA256

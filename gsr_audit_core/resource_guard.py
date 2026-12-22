@@ -277,6 +277,7 @@ class ResourceGuard:
         root_pid: Optional[int] = None,
         strict_child_nosuchprocess: bool = False,
         shared_stop_event: Optional[Any] = None,
+        commit_stop_lock: Optional[Any] = None,
     ) -> None:
         hard_gib = (
             max_process_tree_ram_gib
@@ -312,8 +313,17 @@ class ResourceGuard:
         self.label = label
         self.poll_interval_sec = float(poll_interval_sec)
         self.root_pid = os.getpid() if root_pid is None else int(root_pid)
-        self.strict_child_nosuchprocess = bool(strict_child_nosuchprocess)
+        if not isinstance(strict_child_nosuchprocess, bool):
+            raise ValueError(
+                f"strict_child_nosuchprocess must be strict bool, got {type(strict_child_nosuchprocess).__name__}."
+            )
+        if not isinstance(enforce_threads, bool):
+            raise ValueError(
+                f"enforce_threads must be strict bool, got {type(enforce_threads).__name__}."
+            )
+        self.strict_child_nosuchprocess = strict_child_nosuchprocess
         self.shared_stop_event = shared_stop_event
+        self.commit_stop_lock = commit_stop_lock
 
         self.forced_thread_env = enforce_single_thread_env(override=True) if enforce_threads else {}
 
@@ -347,8 +357,20 @@ class ResourceGuard:
             pass
 
     def signal_stop(self) -> None:
-        """Broadcast stop signal across parent and all child worker processes."""
-        if self.shared_stop_event is not None:
+        """
+        Broadcast stop signal across parent and all child worker processes.
+        CR-01C: Acquires commit_stop_lock (when provided) around shared_stop_event.set()
+        so STOP issuance and Worker atomic os.replace() commits are strictly serialized.
+        """
+        if self.shared_stop_event is None:
+            return
+        if self.commit_stop_lock is not None:
+            with self.commit_stop_lock:
+                try:
+                    self.shared_stop_event.set()
+                except Exception:
+                    pass
+        else:
             try:
                 self.shared_stop_event.set()
             except Exception:

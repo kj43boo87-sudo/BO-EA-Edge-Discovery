@@ -47,6 +47,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 import argparse
+import contextlib
 import gc
 import io
 import multiprocessing
@@ -54,6 +55,7 @@ import platform
 import random
 import shutil
 import tempfile
+import threading
 import time
 import unittest
 from collections import deque
@@ -113,6 +115,12 @@ COMPRESSION_RATIO_NOTE = (
     "pure_is_zstd_compression_ratio は IS対象CSV生バイト数→出力Parquet容量の総合圧縮倍率"
     "（Zstd圧縮に加え、分割重複排除およびテキスト→列指向バイナリ変換効果を含む）。"
     "total_input_csv_reduction_ratio は OOS・2014年ウォームアップを含む全入力CSV容量との比較倍率。"
+)
+
+COMMIT_STOP_SERIALIZATION_CONTRACT = (
+    "STOP が共有ロック (commit_stop_lock) を取得して共有停止フラグ (shared_stop_event) をセットするより前に、"
+    "同ロックを取得して未停止を確認した検証済み .tmp の1回のみを受理済み確定 (accepted-before-stop) として許容し、"
+    "STOP フラグ設定後の新規確定受理 (os.replace) は構造的に0件（完全禁止）とする。"
 )
 
 M1_SCHEMA = pa.schema(
@@ -504,6 +512,7 @@ def convert_symbol_dataset(
     evidence_dir: Optional[str] = None,
     strict_monotonic_input: bool = True,
     shared_stop_event: Optional[Any] = None,
+    commit_stop_lock: Optional[Any] = None,
     _worker_delay_sec: float = 0.0,
     _worker_started_dir: Optional[str] = None,
 ) -> Dict[str, Any]:
@@ -530,6 +539,7 @@ def convert_symbol_dataset(
         label=f"{data_type}_{symbol}",
         enforce_threads=True,
         shared_stop_event=shared_stop_event,
+        commit_stop_lock=commit_stop_lock,
     )
 
     def _check_stop(stage: str) -> None:
@@ -848,10 +858,13 @@ def convert_symbol_dataset(
                     "pre_is_rows_skipped": f_pre_is,
                     "is_rows_streamed": f_is_lines,
                     "oos_4stage_proof": {
+                        "measurement_scope": "DATASET_OUTPUT_VERIFICATION",
+                        "oos_rows_aggregated_measurement_scope": "DATASET_OUTPUT_VERIFICATION",
                         "measured_runtime_counters": {
                             "oos_boundary_timestamp_lines_seen": f_oos_boundary_seen,
                             "oos_price_parse_attempted_count": f_oos_price_parse_attempted,
                             "oos_rows_aggregated": 0,  # updated after final output verification
+                            "oos_rows_aggregated_measurement_scope": "DATASET_OUTPUT_VERIFICATION",
                         },
                         "structural_contract": {
                             "oos_price_rows_parsed": f_oos_price_parse_attempted,
@@ -1003,10 +1016,36 @@ def convert_symbol_dataset(
             del rb_table, rb_ts, rb_cols_np
             gc.collect()
 
-            # Checkpoint (3): Immediately BEFORE atomic commit (.tmp -> final.parquet)
+            # Checkpoint (3) CR-01C Atomic Commit Serialization Critical Section:
+            # Step (1): Finish all .tmp I/O, verification, and final ResourceGuard.sample()
+            #           OUTSIDE commit_stop_lock.
             _check_stop(f"before_atomic_commit_{data_type}_{symbol}_{yr}")
-            os.replace(tmp_path, final_path)
-            active_tmp_files.remove(tmp_path)
+
+            # Step (2)-(4): Acquire commit_stop_lock, re-check shared_stop_event inside lock
+            #               (eliminating TOCTOU window), and atomically os.replace ONLY if unset.
+            # Contract (COMMIT_STOP_SERIALIZATION_CONTRACT):
+            #   Only a verified .tmp that acquires commit_stop_lock and observes unset BEFORE
+            #   STOP sets shared_stop_event under the same lock is accepted (accepted-before-stop).
+            #   Zero new os.replace commits are structurally possible after STOP is set.
+            lock_ctx = commit_stop_lock if commit_stop_lock is not None else contextlib.nullcontext()
+            aborted_under_lock = False
+            with lock_ctx:
+                if shared_stop_event is not None:
+                    try:
+                        stop_now = bool(shared_stop_event.is_set())
+                    except Exception:
+                        stop_now = True
+                    if stop_now:
+                        aborted_under_lock = True
+                if not aborted_under_lock:
+                    os.replace(tmp_path, final_path)
+                    active_tmp_files.remove(tmp_path)
+
+            if aborted_under_lock:
+                raise SharedStopRequestedError(
+                    f"[CR-01C:{data_type}/{symbol}/{yr}] STOP observed inside commit_stop_lock "
+                    f"before os.replace; aborting commit and discarding {tmp_path.name}."
+                )
 
             pq_size = final_path.stat().st_size
             pq_sha = compute_sha256(final_path)
@@ -1207,9 +1246,10 @@ def build_all_is_parquet_cache(
                 guard.check(stage=f"after_{dt}_{sym}", halt_on_warning=False)
         telemetry = guard.telemetry()
     else:
-        # CR-01B: Windows spawn-safe cross-process stop event & strictly bounded in-flight dispatch
+        # CR-01B / CR-01C: Windows spawn-safe cross-process stop event & commit_stop_lock
         with multiprocessing.Manager() as mp_manager:
             shared_stop_event = mp_manager.Event()
+            commit_stop_lock = mp_manager.Lock()
             with ResourceGuard(
                 max_process_tree_ram_gib=max_process_ram_gib,
                 warning_rss_gib=warning_rss_gib,
@@ -1219,6 +1259,7 @@ def build_all_is_parquet_cache(
                 poll_interval_sec=poll_interval_sec,
                 enforce_threads=True,
                 shared_stop_event=shared_stop_event,
+                commit_stop_lock=commit_stop_lock,
             ) as guard:
                 pending: deque[Tuple[str, str, List[str]]] = deque(jobs)
                 in_flight: Dict[Future[Dict[str, Any]], Tuple[str, str]] = {}
@@ -1249,6 +1290,7 @@ def build_all_is_parquet_cache(
                                     evidence_dir=str(parquet_is_root),
                                     strict_monotonic_input=strict_monotonic_input,
                                     shared_stop_event=shared_stop_event,
+                                    commit_stop_lock=commit_stop_lock,
                                     _worker_delay_sec=_worker_delay_sec,
                                     _worker_started_dir=str(_worker_started_dir) if _worker_started_dir else None,
                                 )
@@ -1286,8 +1328,7 @@ def build_all_is_parquet_cache(
                             if done:
                                 guard.check(stage="after_job_complete", halt_on_warning=bool(pending))
                     except BaseException:
-                        # Broadcast stop to all running workers and prevent any pending job from running
-                        shared_stop_event.set()
+                        # CR-01C: Always serialize STOP issuance under commit_stop_lock via guard.signal_stop()
                         guard.signal_stop()
                         pending.clear()
                         for f_rem in list(in_flight.keys()):
@@ -1330,8 +1371,9 @@ def build_all_is_parquet_cache(
     )
 
     manifest = {
-        "schema_version": "1.2",
-        "order_id": "GSR-INFRA-20261222-01R4",
+        "schema_version": "1.3",
+        "order_id": "GSR-INFRA-20261222-01R5",
+        "parent_order_id": "GSR-INFRA-20261222-01R4",
         "generated_at_jst": datetime.now(JST).isoformat(),
         "machine": platform.node(),
         "python_version": platform.python_version(),
@@ -1355,8 +1397,10 @@ def build_all_is_parquet_cache(
             "buffer_lines": buffer_lines,
             "strict_monotonic_input": strict_monotonic_input,
             "dedup_policy": "ticks: cross_file_overlap_only (preserves intra-CSV identical ticks); raw_m1: timestamp_ms",
-            "dispatch_policy": "bounded_in_flight_le_max_workers_with_cross_process_stop_event_and_atomic_commit",
+            "dispatch_policy": "bounded_in_flight_le_max_workers_with_cross_process_stop_event_and_locked_atomic_commit",
+            "commit_stop_serialization_contract": COMMIT_STOP_SERIALIZATION_CONTRACT,
         },
+        "commit_stop_serialization_contract": COMMIT_STOP_SERIALIZATION_CONTRACT,
         "oos_locked": True,
         "oos_4stage_proof": {
             "audit_policy_statement": OOS_AUDIT_POLICY_STATEMENT,
@@ -1776,6 +1820,101 @@ class TestBuildIsParquetCache(unittest.TestCase):
         self.assertEqual(sym_c_parquets, [])
         leftover_tmps = list(self.out_pq.rglob("*.tmp.*"))
         self.assertEqual(leftover_tmps, [])
+
+    def test_09_cr01c_champ_toctou_stop_during_final_sample_blocks_os_replace(self) -> None:
+        """
+        Champ CR-01C TOCTOU Counterexample Test:
+        While Worker is executing final ResourceGuard.sample() at stage='before_atomic_commit_...',
+        another thread acquires commit_stop_lock and sets shared_stop_event (STOP issued mid-sample).
+        Verify:
+          (1) Worker does NOT execute os.replace and raises SharedStopRequestedError,
+          (2) Official .parquet files == 0,
+          (3) Leftover .tmp files == 0 (completely discarded).
+        """
+        tk_dir = self.raw_ticks / "AUDJPY"
+        tk_dir.mkdir(parents=True)
+        csv_path = tk_dir / "AUDJPY-TOCTOU.csv"
+        csv_path.write_text(
+            "\n".join(
+                [
+                    "DateTime,Bid,Ask,Volume",
+                    "20210101 00:00:01.000,79.500,79.510,1.0",
+                    "20210101 00:00:02.000,79.505,79.515,2.0",
+                ]
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+
+        stop_evt = threading.Event()
+        commit_lock = threading.Lock()
+        orig_sample = ResourceGuard.sample
+        stop_injected = {"done": False}
+        os_replace_called = {"count": 0}
+        orig_replace = os.replace
+
+        def hooked_sample(rg_self: ResourceGuard, stage: str = "") -> Dict[str, Any]:
+            snap = orig_sample(rg_self, stage=stage)
+            if stage.startswith("before_atomic_commit_") and not stop_injected["done"]:
+                stop_injected["done"] = True
+                # Simulate concurrent parent thread issuing STOP under commit_stop_lock
+                # right in the middle of final ResourceGuard.sample()!
+                def _issue_stop() -> None:
+                    with commit_lock:
+                        stop_evt.set()
+
+                t = threading.Thread(target=_issue_stop)
+                t.start()
+                t.join(timeout=5.0)
+            return snap
+
+        def spying_replace(src: Any, dst: Any) -> None:
+            os_replace_called["count"] += 1
+            orig_replace(src, dst)
+
+        with mock.patch.object(ResourceGuard, "sample", new=hooked_sample):
+            with mock.patch("tools.build_is_parquet_cache.os.replace", side_effect=spying_replace):
+                with self.assertRaises(SharedStopRequestedError):
+                    convert_symbol_dataset(
+                        data_type="ticks",
+                        symbol="AUDJPY",
+                        input_files=[str(csv_path)],
+                        output_root=str(self.out_pq),
+                        shared_stop_event=stop_evt,
+                        commit_stop_lock=commit_lock,
+                    )
+
+        self.assertTrue(stop_injected["done"])
+        self.assertEqual(os_replace_called["count"], 0)
+        official_parquets = list(self.out_pq.rglob("*.parquet"))
+        leftover_tmps = list(self.out_pq.rglob("*.tmp.*"))
+        self.assertEqual(official_parquets, [])
+        self.assertEqual(leftover_tmps, [])
+
+    def test_10_r5_measurement_scope_and_serialization_contract_in_manifest(self) -> None:
+        tk_dir = self.raw_ticks / "AUDJPY"
+        tk_dir.mkdir(parents=True)
+        (tk_dir / "AUDJPY-SCOPE.csv").write_text(
+            "DateTime,Bid,Ask,Volume\n20210101 00:00:01.000,79.500,79.510,1.0\n",
+            encoding="utf-8",
+        )
+        manifest = build_all_is_parquet_cache(
+            raw_m1_root=self.raw_m1,
+            raw_ticks_root=self.raw_ticks,
+            parquet_is_root=self.out_pq,
+            symbols=("AUDJPY",),
+            data_types=("ticks",),
+            max_workers=1,
+        )
+        self.assertEqual(manifest["schema_version"], "1.3")
+        self.assertEqual(manifest["commit_stop_serialization_contract"], COMMIT_STOP_SERIALIZATION_CONTRACT)
+        inf_oos = manifest["datasets"][0]["input_files"][0]["oos_4stage_proof"]
+        self.assertEqual(inf_oos["measurement_scope"], "DATASET_OUTPUT_VERIFICATION")
+        self.assertEqual(inf_oos["oos_rows_aggregated_measurement_scope"], "DATASET_OUTPUT_VERIFICATION")
+        self.assertEqual(
+            inf_oos["measured_runtime_counters"]["oos_rows_aggregated_measurement_scope"],
+            "DATASET_OUTPUT_VERIFICATION",
+        )
 
 
 def run_unit_tests() -> int:
