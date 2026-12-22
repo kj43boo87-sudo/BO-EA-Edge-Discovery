@@ -545,9 +545,115 @@ class TestGsrAuditCore(unittest.TestCase):
         self.assertAlmostEqual(fx_ruin["max_dd_pct"], 100.0, places=6)
 
     # =========================================================================
-    # 7. Integrity: Strict JSON allow_nan=False & SHA256
+    # 7. CR-03B / CR-03C: Strict Bool Config & Audit Mode Separation
     # =========================================================================
-    def test_13_integrity_strict_json_and_sha256(self) -> None:
+    def test_14_cr03b_champ_strict_bool_config_rejected(self) -> None:
+        """
+        Champ CR-03B Counterexample Reproduction:
+        Passing non-bool config values ("False", "True", 0, 1, None) for
+        allow_gap_slippage, negative_balance_protection, or is_wins_mask MUST raise ValueError.
+        """
+        valid_fx = [
+            {
+                "direction": 1,
+                "sl_pips": 10.0,
+                "tp_pips": 20.0,
+                "spread_pips": 0.5,
+                "hit_sl": False,
+                "hit_tp": True,
+            }
+        ]
+        bad_bools = ("False", "True", 0, 1, None, 1.0)
+        for bad in bad_bools:
+            with self.assertRaises(ValueError):
+                simulate_fx_expansion(valid_fx, allow_gap_slippage=bad)  # type: ignore[arg-type]
+            with self.assertRaises(ValueError):
+                simulate_fx_expansion(valid_fx, negative_balance_protection=bad)  # type: ignore[arg-type]
+            with self.assertRaises(ValueError):
+                simulate_bo_standard([1.0], is_wins_mask=bad)  # type: ignore[arg-type]
+
+        for bad_mode in ("INVALID_MODE", "", None, 123, True):
+            with self.assertRaises(ValueError):
+                simulate_fx_expansion(valid_fx, audit_mode=bad_mode)  # type: ignore[arg-type]
+
+    def test_15_cr03c_champ_audit_mode_and_theoretical_uncapped_loss(self) -> None:
+        """
+        Champ CR-03C Counterexample Reproduction:
+        Initial 1,000 JPY, max_risk=1,000 JPY, SL=10p, Spread=1p, exit=-20p, allow_gap_slippage=True:
+          (1) OFFICIAL_AUDIT + negative_balance_protection=False -> ValueError
+          (2) OFFICIAL_AUDIT (protection ON) -> final=0, max_dd=100.0%, eligible=True,
+              while recording theoretical_uncapped_loss_jpy=1909.0909 & clipped=909.0909
+          (3) STRESS_NEGATIVE_BALANCE (protection OFF) -> final=-909.0909, max_dd=190.9091%,
+              eligible_for_official_audit=False
+        """
+        gap_trade = [
+            {
+                "direction": 1,
+                "sl_pips": 10.0,
+                "tp_pips": 20.0,
+                "spread_pips": 1.0,
+                "hit_sl": False,
+                "hit_tp": False,
+                "exit_pips": -20.0,
+            }
+        ]
+        expected_theo_loss = 1_000.0 * (21.0 / 11.0)  # 1909.090909...
+        expected_clipped = expected_theo_loss - 1_000.0  # 909.090909...
+        expected_stress_dd_pct = (expected_theo_loss / 1_000.0) * 100.0  # 190.909090...%
+
+        # (1) OFFICIAL_AUDIT strictly forbids negative_balance_protection=False
+        with self.assertRaises(ValueError):
+            simulate_fx_expansion(
+                gap_trade,
+                initial_capital_jpy=1_000.0,
+                max_risk_per_trade_jpy=1_000.0,
+                allow_gap_slippage=True,
+                negative_balance_protection=False,
+                audit_mode="OFFICIAL_AUDIT",
+            )
+
+        # (2) OFFICIAL_AUDIT with protection ON
+        official = simulate_fx_expansion(
+            gap_trade,
+            initial_capital_jpy=1_000.0,
+            max_risk_per_trade_jpy=1_000.0,
+            allow_gap_slippage=True,
+            negative_balance_protection=True,
+            audit_mode="OFFICIAL_AUDIT",
+        )
+        self.assertEqual(official["audit_mode"], "OFFICIAL_AUDIT")
+        self.assertTrue(official["eligible_for_official_audit"])
+        self.assertAlmostEqual(official["final_capital_jpy"], 0.0, places=6)
+        self.assertAlmostEqual(official["max_dd_pct"], 100.0, places=6)
+        self.assertAlmostEqual(official["theoretical_uncapped_loss_jpy"], expected_theo_loss, places=4)
+        self.assertAlmostEqual(official["total_negative_balance_clipped_jpy"], expected_clipped, places=4)
+        self.assertAlmostEqual(official["theoretical_uncapped_min_balance_jpy"], -expected_clipped, places=4)
+        self.assertEqual(official["negative_balance_clip_events_count"], 1)
+
+        # (3) STRESS_NEGATIVE_BALANCE with protection OFF
+        stress = simulate_fx_expansion(
+            gap_trade,
+            initial_capital_jpy=1_000.0,
+            max_risk_per_trade_jpy=1_000.0,
+            allow_gap_slippage=True,
+            negative_balance_protection=False,
+            audit_mode="STRESS_NEGATIVE_BALANCE",
+        )
+        self.assertEqual(stress["audit_mode"], "STRESS_NEGATIVE_BALANCE")
+        self.assertFalse(stress["eligible_for_official_audit"])
+        self.assertAlmostEqual(stress["final_capital_jpy"], -expected_clipped, places=4)
+        self.assertAlmostEqual(stress["max_dd_pct"], expected_stress_dd_pct, places=4)
+        self.assertAlmostEqual(stress["total_negative_balance_clipped_jpy"], 0.0, places=6)
+        self.assertEqual(stress["negative_balance_clip_events_count"], 0)
+
+        bo_ref = simulate_bo_standard([1.0], initial_capital_jpy=50_000.0)
+        cmp_stress = compare_bo_and_fx_capital(bo_ref, stress)
+        self.assertFalse(cmp_stress["eligible_for_official_audit"])
+
+    # =========================================================================
+    # 8. Integrity: Strict JSON allow_nan=False & SHA256
+    # =========================================================================
+    def test_16_integrity_strict_json_and_sha256(self) -> None:
         with self.assertRaises(ValueError):
             dumps_strict_json({"bad": float("nan")})
         with self.assertRaises(ValueError):

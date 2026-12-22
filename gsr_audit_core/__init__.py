@@ -11,6 +11,7 @@ Modules:
 """
 
 from gsr_audit_core.capital_sim import (
+    VALID_AUDIT_MODES,
     compare_bo_and_fx_capital,
     simulate_bo_standard,
     simulate_fx_expansion,
@@ -50,6 +51,7 @@ from gsr_audit_core.resource_guard import (
     ResourceLimitBreachError,
     ResourceMonitoringError,
     ResourceWarningThresholdError,
+    SharedStopRequestedError,
     enforce_single_thread_env,
     get_process_tree_rss_bytes,
     get_system_ram_snapshot,
@@ -104,6 +106,7 @@ __all__ = [
     "ResourceLimitBreachError",
     "ResourceMonitoringError",
     "ResourceWarningThresholdError",
+    "SharedStopRequestedError",
     "enforce_single_thread_env",
     "get_process_tree_rss_bytes",
     "get_system_ram_snapshot",
@@ -118,6 +121,7 @@ __all__ = [
     "block_bootstrap_test",
     "friction_stress_test",
     "tick_latency_jitter_test",
+    "VALID_AUDIT_MODES",
     "simulate_bo_standard",
     "simulate_fx_expansion",
     "compare_bo_and_fx_capital",

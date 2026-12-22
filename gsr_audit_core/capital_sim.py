@@ -1,28 +1,37 @@
 """
 gsr_audit_core.capital_sim — Unified Capital Curve Simulator for BO_STANDARD & FX_EXPANSION.
 
-Implements CR-03 Remediation (Order GSR-INFRA-20261220-01R3):
-- Strict input validation: rejects NaN, Inf, non-boolean truth values, invalid directions,
-  and negative spread / non-positive SL or TP immediately with ValueError.
-- Contradictory SL/exit rejection: when hit_sl=False and hit_tp=False, rejects exit_pips < -sl_pips
-  (or exit_pips > tp_pips) with ValueError unless allow_gap_slippage=True is explicitly specified.
-  When allow_gap_slippage=True, separates expected_max_loss_jpy vs realized_loss_jpy cleanly.
-- Insufficient balance / post-ruin auto-halt: stops executing new trades once equity <= 0 or
-  equity < required stake/risk cap (BO: 1,000 JPY; FX: max_risk_per_trade_jpy), separating
-  executed_trades and skipped_insufficient_balance_trades, structurally guaranteeing
-  max_dd_pct <= 100.0% (preventing W51-style >100% DD anomalies).
+Implements CR-03 / CR-03B / CR-03C Remediation
+(Orders GSR-INFRA-20261220-01R3 & GSR-INFRA-20261222-01R4):
+- CR-03: Strict input validation (NaN, Inf, non-bool flags, invalid directions, negative spread,
+  non-positive SL/TP), contradictory SL/exit rejection, and insufficient balance / post-ruin auto-halt.
+- CR-03B: Strict _validate_strict_bool() applied to ALL boolean config arguments
+  (is_wins_mask, allow_gap_slippage, negative_balance_protection) so non-bools like "False"/"True"/0/1/None
+  are immediately rejected with ValueError instead of implicit truthy coercion.
+- CR-03C: Explicit structural separation between:
+  * audit_mode="OFFICIAL_AUDIT" (default): forbids negative_balance_protection=False with ValueError,
+    guarantees equity >= 0 and max_dd_pct <= 100.0%, sets eligible_for_official_audit=True.
+  * audit_mode="STRESS_NEGATIVE_BALANCE": explicitly permits negative_balance_protection=False for
+    reference-only gap/loss stress testing, always sets eligible_for_official_audit=False.
+  * Always records pre-protection theoretical loss evidence: theoretical_uncapped_loss_jpy,
+    theoretical_uncapped_pnl_jpy, theoretical_uncapped_final_balance_jpy,
+    theoretical_uncapped_min_balance_jpy, total_negative_balance_clipped_jpy,
+    negative_balance_clip_events_count.
 """
 
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, List, Optional, Sequence, Union
+from typing import Any, Dict, Final, List, Literal, Optional, Sequence, Tuple, Union
 
 import numpy as np
 import pandas as pd
 
 from gsr_audit_core.contracts import EPS, PAYOFF
 from gsr_audit_core.stats_engine import classify_bo_outcomes
+
+AuditMode = Literal["OFFICIAL_AUDIT", "STRESS_NEGATIVE_BALANCE"]
+VALID_AUDIT_MODES: Final[Tuple[str, ...]] = ("OFFICIAL_AUDIT", "STRESS_NEGATIVE_BALANCE")
 
 
 def _validate_finite_float(
@@ -61,6 +70,14 @@ def _validate_strict_bool(val: Any, name: str) -> bool:
     raise ValueError(
         f"Invalid boolean value for '{name}': expected strict bool/np.bool_, got {type(val).__name__} ({val!r})."
     )
+
+
+def _validate_audit_mode(val: Any) -> AuditMode:
+    if not isinstance(val, str) or val not in VALID_AUDIT_MODES:
+        raise ValueError(
+            f"Invalid 'audit_mode': expected one of {VALID_AUDIT_MODES}, got {type(val).__name__} ({val!r})."
+        )
+    return val  # type: ignore[return-value]
 
 
 def _validate_direction(val: Any) -> int:
@@ -167,8 +184,9 @@ def simulate_bo_standard(
 ) -> Dict[str, Any]:
     """
     Simulate BO_STANDARD capital curve with fixed 1,000 JPY stake on 50,000 JPY capital scale.
-    Strictly validates inputs and automatically halts new trades when balance < stake_jpy or <= 0.
+    Strictly validates all config & trade inputs and automatically halts when balance < stake_jpy or <= 0.
     """
+    is_wins_flag = _validate_strict_bool(is_wins_mask, "is_wins_mask")
     init_cap = _validate_finite_float(initial_capital_jpy, "initial_capital_jpy", strictly_positive=True)
     stake = _validate_finite_float(stake_jpy, "stake_jpy", strictly_positive=True)
     payoff_f = _validate_finite_float(payoff, "payoff", strictly_positive=True)
@@ -180,7 +198,7 @@ def simulate_bo_standard(
     raw_list = list(net_pips_or_wins) if not isinstance(net_pips_or_wins, np.ndarray) else net_pips_or_wins
     total_input = int(len(raw_list))
 
-    if is_wins_mask:
+    if is_wins_flag:
         if isinstance(raw_list, np.ndarray) and raw_list.dtype == np.bool_:
             wins_all = raw_list.ravel()
         else:
@@ -244,6 +262,8 @@ def simulate_bo_standard(
 
     return {
         "mode": "BO_STANDARD",
+        "audit_mode": "OFFICIAL_AUDIT",
+        "eligible_for_official_audit": True,
         "stake_jpy": stake,
         "payoff": payoff_f,
         "wins": wins,
@@ -264,23 +284,40 @@ def simulate_fx_expansion(
     max_dd_limit_pct: float = 25.0,
     allow_gap_slippage: bool = False,
     negative_balance_protection: bool = True,
+    audit_mode: AuditMode = "OFFICIAL_AUDIT",
     eps: float = EPS,
 ) -> Dict[str, Any]:
     """
     Simulate FX_EXPANSION capital curve on the same 50,000 JPY / max DD <= 25% scale.
 
-    CR-03 Hard Rules:
-    1. Strict validation: rejects NaN, Inf, non-bool hit_sl/hit_tp, invalid direction,
-       negative spread, or non-positive SL/TP immediately with ValueError.
-    2. Contradictory SL/exit guard: when hit_sl=False and hit_tp=False, rejects
-       exit_pips < -sl_pips - eps (or exit_pips > tp_pips + eps) with ValueError unless
-       allow_gap_slippage=True is explicitly enabled. When allow_gap_slippage=True,
-       tracks expected_max_loss_jpy separately from realized_loss_jpy.
-    3. Insufficient balance / ruin stop: halts trading if equity <= 0 or equity < required
-       minimum balance (default max_risk_per_trade_jpy=1,000 JPY), recording executed_trades
-       and skipped_insufficient_balance_trades separately and preventing >100% DD.
-    4. Conservative same-bar SL-first penalty: hit_sl=True & hit_tp=True -> SL LOSS.
+    CR-03 / CR-03B / CR-03C Hard Rules:
+    1. Strict config & trade validation: ALL bool settings (allow_gap_slippage,
+       negative_balance_protection) and trade flags (hit_sl, hit_tp) are validated via
+       _validate_strict_bool(); NaN/Inf/non-bool/negative spread/non-positive SL&TP -> ValueError.
+    2. Explicit audit_mode separation:
+       - "OFFICIAL_AUDIT" (default): forbids negative_balance_protection=False with ValueError,
+         guarantees equity >= 0 and max_dd_pct <= 100.0%, outputs eligible_for_official_audit=True.
+       - "STRESS_NEGATIVE_BALANCE": explicitly permits negative_balance_protection=False for
+         reference-only stress testing, always outputs eligible_for_official_audit=False.
+    3. Pre-protection theoretical loss evidence is ALWAYS recorded (theoretical_uncapped_loss_jpy,
+       theoretical_uncapped_pnl_jpy, theoretical_uncapped_final_balance_jpy,
+       theoretical_uncapped_min_balance_jpy, total_negative_balance_clipped_jpy,
+       negative_balance_clip_events_count).
+    4. Contradictory SL/exit guard & conservative same-bar SL-first penalty.
+    5. Insufficient balance / ruin stop: halts when equity <= 0 or equity < min_balance_jpy.
     """
+    mode_checked = _validate_audit_mode(audit_mode)
+    gap_allowed = _validate_strict_bool(allow_gap_slippage, "allow_gap_slippage")
+    nbp_enabled = _validate_strict_bool(negative_balance_protection, "negative_balance_protection")
+
+    if mode_checked == "OFFICIAL_AUDIT" and not nbp_enabled:
+        raise ValueError(
+            "negative_balance_protection=False is prohibited when audit_mode='OFFICIAL_AUDIT'. "
+            "Explicitly specify audit_mode='STRESS_NEGATIVE_BALANCE' for non-official stress testing."
+        )
+
+    eligible_for_official = mode_checked == "OFFICIAL_AUDIT"
+
     init_cap = _validate_finite_float(initial_capital_jpy, "initial_capital_jpy", strictly_positive=True)
     max_risk_jpy = _validate_finite_float(max_risk_per_trade_jpy, "max_risk_per_trade_jpy", strictly_positive=True)
     dd_lim = _validate_finite_float(max_dd_limit_pct, "max_dd_limit_pct", strictly_positive=True)
@@ -312,12 +349,15 @@ def simulate_fx_expansion(
             skipped_insufficient_balance_trades=0,
             stopped_insufficient_balance=False,
             halt_trade_index=None,
-            negative_balance_protection=negative_balance_protection,
+            negative_balance_protection=nbp_enabled,
         )
         return {
             "mode": "FX_EXPANSION",
+            "audit_mode": mode_checked,
+            "eligible_for_official_audit": eligible_for_official,
+            "negative_balance_protection": nbp_enabled,
             "max_risk_per_trade_jpy": max_risk_jpy,
-            "allow_gap_slippage": bool(allow_gap_slippage),
+            "allow_gap_slippage": gap_allowed,
             "wins": 0,
             "losses": 0,
             "breakevens": 0,
@@ -330,6 +370,13 @@ def simulate_fx_expansion(
             "total_realized_loss_jpy": 0.0,
             "max_single_trade_expected_loss_jpy": 0.0,
             "max_single_trade_realized_loss_jpy": 0.0,
+            "theoretical_uncapped_pnl_jpy": 0.0,
+            "theoretical_uncapped_loss_jpy": 0.0,
+            "max_single_trade_theoretical_uncapped_loss_jpy": 0.0,
+            "theoretical_uncapped_final_balance_jpy": init_cap,
+            "theoretical_uncapped_min_balance_jpy": init_cap,
+            "total_negative_balance_clipped_jpy": 0.0,
+            "negative_balance_clip_events_count": 0,
             **metrics,
         }
 
@@ -371,7 +418,7 @@ def simulate_fx_expansion(
                 )
             exit_pips = _validate_finite_float(row["exit_pips"], f"trades[{idx}].exit_pips")
             if exit_pips < -sl_pips - eps_f:
-                if not allow_gap_slippage:
+                if not gap_allowed:
                     raise ValueError(
                         f"Contradictory FX input at trades[{idx}]: hit_sl=False and hit_tp=False "
                         f"but exit_pips={exit_pips} < -sl_pips={-sl_pips}. "
@@ -379,7 +426,7 @@ def simulate_fx_expansion(
                     )
                 is_gap_slippage = True
             elif exit_pips > tp_pips + eps_f:
-                if not allow_gap_slippage:
+                if not gap_allowed:
                     raise ValueError(
                         f"Contradictory FX input at trades[{idx}]: hit_sl=False and hit_tp=False "
                         f"but exit_pips={exit_pips} > tp_pips={tp_pips}. "
@@ -400,6 +447,14 @@ def simulate_fx_expansion(
         )
 
     equity_cur = init_cap
+    theoretical_equity_cur = init_cap
+    theoretical_min_balance = init_cap
+    theoretical_total_pnl = 0.0
+    theoretical_total_loss = 0.0
+    max_single_theoretical_loss = 0.0
+    total_clipped_jpy = 0.0
+    clip_events_count = 0
+
     pnl_list: List[float] = []
     r_list: List[float] = []
     spreads: List[float] = []
@@ -453,8 +508,23 @@ def simulate_fx_expansion(
             r_mult = net_exit_pips / effective_risk_pips
 
         raw_trade_pnl = risk_jpy * r_mult
-        if negative_balance_protection and (equity_cur + raw_trade_pnl < 0.0):
+
+        # Track pre-protection theoretical (uncapped) loss & balance strictly before any zero-cut
+        theoretical_total_pnl += raw_trade_pnl
+        theoretical_equity_cur = equity_cur + raw_trade_pnl
+        if theoretical_equity_cur < theoretical_min_balance:
+            theoretical_min_balance = theoretical_equity_cur
+        if raw_trade_pnl < -eps_f:
+            theo_loss_i = -raw_trade_pnl
+            theoretical_total_loss += theo_loss_i
+            if theo_loss_i > max_single_theoretical_loss:
+                max_single_theoretical_loss = theo_loss_i
+
+        if nbp_enabled and (equity_cur + raw_trade_pnl < 0.0):
             applied_trade_pnl = -equity_cur
+            clipped_i = applied_trade_pnl - raw_trade_pnl  # positive amount waived by zero-cut
+            total_clipped_jpy += clipped_i
+            clip_events_count += 1
         else:
             applied_trade_pnl = raw_trade_pnl
 
@@ -476,7 +546,7 @@ def simulate_fx_expansion(
             losses += 1
 
         equity_cur += applied_trade_pnl
-        if negative_balance_protection and equity_cur < 0.0:
+        if nbp_enabled and equity_cur < 0.0:
             equity_cur = 0.0
         pnl_list.append(applied_trade_pnl)
         r_list.append(r_mult)
@@ -492,13 +562,16 @@ def simulate_fx_expansion(
         skipped_insufficient_balance_trades=skipped,
         stopped_insufficient_balance=stopped_insufficient,
         halt_trade_index=halt_idx,
-        negative_balance_protection=negative_balance_protection,
+        negative_balance_protection=nbp_enabled,
     )
 
     return {
         "mode": "FX_EXPANSION",
+        "audit_mode": mode_checked,
+        "eligible_for_official_audit": eligible_for_official,
+        "negative_balance_protection": nbp_enabled,
         "max_risk_per_trade_jpy": max_risk_jpy,
-        "allow_gap_slippage": bool(allow_gap_slippage),
+        "allow_gap_slippage": gap_allowed,
         "wins": wins,
         "losses": losses,
         "breakevens": breakevens,
@@ -511,6 +584,13 @@ def simulate_fx_expansion(
         "total_realized_loss_jpy": round(total_realized_loss, 4),
         "max_single_trade_expected_loss_jpy": round(max_single_expected_loss, 4),
         "max_single_trade_realized_loss_jpy": round(max_single_realized_loss, 4),
+        "theoretical_uncapped_pnl_jpy": round(theoretical_total_pnl, 4),
+        "theoretical_uncapped_loss_jpy": round(theoretical_total_loss, 4),
+        "max_single_trade_theoretical_uncapped_loss_jpy": round(max_single_theoretical_loss, 4),
+        "theoretical_uncapped_final_balance_jpy": round(theoretical_equity_cur, 4),
+        "theoretical_uncapped_min_balance_jpy": round(theoretical_min_balance, 4),
+        "total_negative_balance_clipped_jpy": round(total_clipped_jpy, 4),
+        "negative_balance_clip_events_count": clip_events_count,
         **metrics,
     }
 
@@ -522,9 +602,14 @@ def compare_bo_and_fx_capital(
     max_dd_limit_pct: float = 25.0,
 ) -> Dict[str, Any]:
     """Compare BO_STANDARD and FX_EXPANSION results on the same capital & <=25% DD scale."""
+    bo_eligible = bool(bo_result.get("eligible_for_official_audit", True))
+    fx_eligible = bool(fx_result.get("eligible_for_official_audit", True))
     return {
         "max_dd_limit_pct": float(max_dd_limit_pct),
+        "eligible_for_official_audit": bool(bo_eligible and fx_eligible),
         "bo_standard": {
+            "audit_mode": bo_result.get("audit_mode", "OFFICIAL_AUDIT"),
+            "eligible_for_official_audit": bo_eligible,
             "executed_trades": bo_result["executed_trades"],
             "skipped_insufficient_balance_trades": bo_result["skipped_insufficient_balance_trades"],
             "final_capital_jpy": bo_result["final_capital_jpy"],
@@ -535,6 +620,8 @@ def compare_bo_and_fx_capital(
             "profit_factor": bo_result["profit_factor"],
         },
         "fx_expansion": {
+            "audit_mode": fx_result.get("audit_mode", "OFFICIAL_AUDIT"),
+            "eligible_for_official_audit": fx_eligible,
             "executed_trades": fx_result["executed_trades"],
             "skipped_insufficient_balance_trades": fx_result["skipped_insufficient_balance_trades"],
             "final_capital_jpy": fx_result["final_capital_jpy"],
@@ -544,6 +631,8 @@ def compare_bo_and_fx_capital(
             "dd_within_limit": bool(fx_result["max_dd_pct"] <= max_dd_limit_pct),
             "profit_factor": fx_result["profit_factor"],
             "same_bar_sl_first_count": fx_result["same_bar_sl_first_count"],
+            "theoretical_uncapped_loss_jpy": fx_result.get("theoretical_uncapped_loss_jpy", 0.0),
+            "total_negative_balance_clipped_jpy": fx_result.get("total_negative_balance_clipped_jpy", 0.0),
         },
         "both_dd_within_limit": bool(
             bo_result["max_dd_pct"] <= max_dd_limit_pct

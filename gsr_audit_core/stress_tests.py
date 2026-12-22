@@ -6,7 +6,8 @@ Friction Stress (+0.0 to +0.3 pip), and Tick Execution Latency Jitter (+0.5s/+1s
 from __future__ import annotations
 
 import math
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from collections import deque
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -124,20 +125,32 @@ def block_bootstrap_test(
                 max_workers=workers,
                 initializer=_bootstrap_worker_init,
             ) as executor:
-                fut_map = {}
-                for idx, (c_n, c_seed) in enumerate(zip(chunk_sizes, child_seeds)):
-                    active_guard.check_can_submit(stage=f"bootstrap_submit_{idx}")
-                    fut = executor.submit(_block_bootstrap_chunk, arr, c_n, b, c_seed)
-                    fut_map[fut] = idx
-                for fut in as_completed(fut_map):
-                    idx = fut_map[fut]
-                    try:
-                        active_guard.check(stage=f"bootstrap_complete_{idx}")
-                    except ResourceLimitBreachError:
-                        for f_rem in fut_map:
-                            f_rem.cancel()
-                        raise
-                    chunk_results.append((idx, fut.result()))
+                pending = deque(enumerate(zip(chunk_sizes, child_seeds)))
+                in_flight = {}
+                try:
+                    while pending or in_flight:
+                        while pending and len(in_flight) < workers:
+                            idx, (c_n, c_seed) = pending[0]
+                            active_guard.check_can_submit(stage=f"bootstrap_submit_{idx}")
+                            pending.popleft()
+                            fut = executor.submit(_block_bootstrap_chunk, arr, c_n, b, c_seed)
+                            in_flight[fut] = idx
+
+                        if not in_flight:
+                            break
+
+                        done, _ = wait(in_flight.keys(), timeout=0.05, return_when=FIRST_COMPLETED)
+                        active_guard.raise_if_breached()
+                        for fut in done:
+                            idx = in_flight.pop(fut)
+                            chunk_results.append((idx, fut.result()))
+                        if done:
+                            active_guard.check(stage="bootstrap_after_complete", halt_on_warning=bool(pending))
+                except ResourceLimitBreachError:
+                    active_guard.signal_stop()
+                    for f_rem in list(in_flight.keys()):
+                        f_rem.cancel()
+                    raise
 
         chunk_results.sort(key=lambda t: t[0])
         boot_means = np.concatenate([res for _, res in chunk_results])

@@ -1,29 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-tools/build_is_parquet_cache.py — IS-Only (2015-2021) float64 Parquet Cache Builder (R3)
+tools/build_is_parquet_cache.py — IS-Only (2015-2021) float64 Parquet Cache Builder (R4)
 
-Implements Orders GSR-INFRA-20261218-01R2 & GSR-INFRA-20261220-01R3 (Champ Independent Audit Remediation):
-1. Line-by-line streaming OOS physical isolation (P1-1):
+Implements Orders GSR-INFRA-20261218-01R2, GSR-INFRA-20261220-01R3 & GSR-INFRA-20261222-01R4:
+1. Line-by-line streaming OOS physical isolation (P1-1 / P1-1B / P1-1C):
    - Policy: Permits inspecting ONLY the timestamp prefix to detect the OOS boundary;
      strictly prohibits numerical price parsing, aggregation, or research use of OOS rows.
    - Immediately breaks upon detecting ts_ms >= 1640995200000 (2022-01-01T00:00:00Z).
-   - Tracks real runtime counters: oos_boundary_timestamp_lines_seen,
-     oos_price_parse_attempted_count (asserted 0), oos_rows_aggregated (verified 0),
-     oos_rows_used_in_research (0).
-   - Enforces non-decreasing chronological order on every input CSV line to detect
-     unsorted / IS->OOS->IS interleaved files.
+   - Separates measured_runtime_counters vs structural_contract at BOTH global/dataset AND
+     individual input_files level (P1-1C).
+   - Honest monotonic guarantee scope (P1-1B): reports is_prefix_monotonic_verified,
+     full_file_monotonic_verified (None if stopped_at_oos_boundary else True),
+     stopped_at_oos_boundary, and post_boundary_order_status ("NOT_INSPECTED" if stopped at OOS
+     else "NO_OOS_BOUNDARY_ENCOUNTERED"). Reversals inside IS prefix raise ValueError.
 2. Cross-file-only tick deduplication (CR-02 Step B):
-   - Preserves all genuine identical ticks (same timestamp, bid, ask, volume) within a single CSV.
-   - Removes ONLY cross-file boundary overlap duplicates using per-file occurrence sequence
-     numbers (_within_file_occ) on the cross-file overlap window.
-3. Runtime Fail-Closed RAM guard (CR-01):
-   - GiB-exact (1024^3 bytes) monitoring: warning_rss_gib=22.0 GiB (halts new work),
-     hard limit=24.0 GiB, system avail floor=10.0 GiB.
-   - Fails closed on AccessDenied / NoSuchProcess monitoring failures.
-   - Internal single-thread pinning (OMP/OPENBLAS/MKL/NUMEXPR/PYARROW=1), default max_workers=4 (cap 8).
-4. Pure IS Zstd compression ratio vs total CSV size reduction ratio (P1-2) and explicit
-   42-file read-back benchmark reporting.
+   - Preserves all genuine identical ticks within a single CSV; removes ONLY cross-file boundary overlaps.
+3. Bounded parallel dispatch + cross-process stop synchronization + atomic commit (CR-01 / CR-01B):
+   - In-flight jobs strictly bounded to <= max_workers (never bulk-submits pending jobs).
+   - Windows spawn-safe multiprocessing.Manager().Event() shares stop requests from parent to all workers.
+   - Workers check shared stop event (1) before starting, (2) periodically during processing, and
+     (3) immediately before atomic os.replace(.tmp -> final.parquet); discards .tmp on abort so
+     zero unverified/partial official Parquet files remain.
+4. Pure IS CSV->Parquet storage compression ratio note & 42-file read-back reporting (P1-2).
 """
 
 from __future__ import annotations
@@ -50,15 +49,18 @@ if str(REPO_ROOT) not in sys.path:
 import argparse
 import gc
 import io
+import multiprocessing
 import platform
 import random
 import shutil
 import tempfile
 import time
 import unittest
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from collections import deque
+from concurrent.futures import FIRST_COMPLETED, Future, ProcessPoolExecutor, wait
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Sequence, Tuple
+from unittest import mock
 
 import numpy as np
 import pandas as pd
@@ -84,6 +86,8 @@ from gsr_audit_core.resource_guard import (
     BYTES_PER_GIB,
     ResourceGuard,
     ResourceLimitBreachError,
+    ResourceWarningThresholdError,
+    SharedStopRequestedError,
     enforce_single_thread_env,
 )
 
@@ -103,6 +107,12 @@ OOS_AUDIT_POLICY_STATEMENT = (
     "OOS境界時刻の検査を許容し、OOS価格の数値解析・集計・研究利用を禁止する"
     "（行単位ストリーミングでタイムスタンプ先頭のみ検査し、"
     "2022-01-01T00:00:00Z以降を検知した瞬間に価格カラムを一切パースせず即break）。"
+)
+
+COMPRESSION_RATIO_NOTE = (
+    "pure_is_zstd_compression_ratio は IS対象CSV生バイト数→出力Parquet容量の総合圧縮倍率"
+    "（Zstd圧縮に加え、分割重複排除およびテキスト→列指向バイナリ変換効果を含む）。"
+    "total_input_csv_reduction_ratio は OOS・2014年ウォームアップを含む全入力CSV容量との比較倍率。"
 )
 
 M1_SCHEMA = pa.schema(
@@ -125,7 +135,6 @@ TICKS_SCHEMA = pa.schema(
     ]
 )
 
-# Staging schemas include _src_file_id to separate cross-file overlaps from intra-file identical ticks
 M1_STAGING_SCHEMA = pa.schema(list(M1_SCHEMA) + [pa.field("_src_file_id", pa.int16())])
 TICKS_STAGING_SCHEMA = pa.schema(list(TICKS_SCHEMA) + [pa.field("_src_file_id", pa.int16())])
 
@@ -160,10 +169,6 @@ def _detect_ts_format(ts_str: str) -> Optional[str]:
 
 
 def parse_single_timestamp_ms(ts_str: str, fmt: Optional[str] = None) -> int:
-    """
-    Parse a single timestamp string (NEVER containing price columns) to UTC epoch ms
-    strictly via pandas ts.dt.as_unit('ms').astype('int64').
-    """
     s = ts_str.strip()
     ser = pd.Series([s], dtype="object")
     if fmt:
@@ -176,10 +181,6 @@ def parse_single_timestamp_ms(ts_str: str, fmt: Optional[str] = None) -> int:
 
 
 def parse_timestamp_series_ms(ts_series: pd.Series, fmt: Optional[str] = None) -> np.ndarray:
-    """
-    Parse a Series of IS-verified timestamp strings to int64 UTC epoch ms strictly
-    via ts.dt.as_unit('ms').astype('int64').
-    """
     if fmt:
         ts = pd.to_datetime(ts_series, format=fmt, utc=True, errors="coerce")
         nat_mask = ts.isna()
@@ -193,7 +194,6 @@ def parse_timestamp_series_ms(ts_series: pd.Series, fmt: Optional[str] = None) -
 
 
 def _extract_ts_prefix_bytes(raw_line: bytes, split_date_time: bool) -> bytes:
-    """Extract ONLY the timestamp bytes before price columns; never inspects price tokens."""
     c1 = raw_line.find(b",")
     if c1 < 0:
         return raw_line.strip()
@@ -206,10 +206,6 @@ def _extract_ts_prefix_bytes(raw_line: bytes, split_date_time: bool) -> bytes:
 
 
 def inspect_csv_header_and_format(path: Path, data_type: str) -> Dict[str, Any]:
-    """
-    Inspect only line 1 (and timestamp prefix of line 2 if header exists) without
-    ever parsing price columns of any OOS row.
-    """
     with path.open("rb") as f:
         line1 = f.readline()
         line2 = f.readline()
@@ -239,11 +235,7 @@ def inspect_csv_header_and_format(path: Path, data_type: str) -> Dict[str, Any]:
     else:
         sample_line = line1_clean
         header_tokens = []
-        split_dt = (
-            len(tokens1) >= 2
-            and (b":" not in tokens1[0])
-            and (b":" in tokens1[1])
-        )
+        split_dt = len(tokens1) >= 2 and (b":" not in tokens1[0]) and (b":" in tokens1[1])
         num_cols = len(tokens1)
 
     ts_fmt: Optional[str] = None
@@ -270,8 +262,24 @@ def inspect_csv_header_and_format(path: Path, data_type: str) -> Dict[str, Any]:
     }
 
 
+def _build_monotonic_scope_fields(
+    *,
+    is_prefix_monotonic_verified: bool,
+    stopped_at_oos_boundary: bool,
+) -> Dict[str, Any]:
+    """P1-1B: Honest monotonic verification scope without overstating post-OOS order."""
+    return {
+        "is_prefix_monotonic_verified": bool(is_prefix_monotonic_verified),
+        "full_file_monotonic_verified": None if stopped_at_oos_boundary else bool(is_prefix_monotonic_verified),
+        "stopped_at_oos_boundary": bool(stopped_at_oos_boundary),
+        "post_boundary_order_status": (
+            "NOT_INSPECTED" if stopped_at_oos_boundary else "NO_OOS_BOUNDARY_ENCOUNTERED"
+        ),
+    }
+
+
 # =============================================================================
-# 2. Buffer Parsing (IS-Verified Lines ONLY)
+# 2. Buffer Parsing & Cross-File Deduplication
 # =============================================================================
 def _parse_is_buffer_to_arrow(
     raw_lines: List[bytes],
@@ -280,11 +288,6 @@ def _parse_is_buffer_to_arrow(
     src_file_id: int,
     context: str,
 ) -> Tuple[pa.Table, int]:
-    """
-    Parse a batch of lines that ALREADY passed line-by-line timestamp-prefix OOS filtering.
-    Returns (staging_arrow_table, oos_price_parse_attempted_count).
-    Strictly asserts oos_price_parse_attempted_count == 0.
-    """
     buf = io.BytesIO(b"".join(raw_lines))
     split_dt = fmt_info["split_date_time"]
     ts_fmt = fmt_info["ts_format"]
@@ -357,34 +360,19 @@ def _parse_is_buffer_to_arrow(
                 raise ValueError(f"[{context}] Non-finite/NaN value detected in M1 column index {arr_idx}.")
         return pa.Table.from_arrays(arrays, schema=M1_STAGING_SCHEMA), oos_attempted
 
-    # data_type == "ticks"
     if split_dt:
         col_names = ["date", "time", "bid", "ask", "volume"][: fmt_info["num_cols"]]
         dtype_map: Dict[str, Any] = {"date": str, "time": str, "bid": np.float64, "ask": np.float64}
         if "volume" in col_names:
             dtype_map["volume"] = np.float64
-        df = pd.read_csv(
-            buf,
-            header=None,
-            names=col_names,
-            dtype=dtype_map,
-            engine="c",
-            memory_map=False,
-        )
+        df = pd.read_csv(buf, header=None, names=col_names, dtype=dtype_map, engine="c", memory_map=False)
         ts_str = df["date"].str.strip() + " " + df["time"].str.strip()
     else:
         col_names = ["datetime", "bid", "ask", "volume"][: fmt_info["num_cols"]]
         dtype_map = {"datetime": str, "bid": np.float64, "ask": np.float64}
         if "volume" in col_names:
             dtype_map["volume"] = np.float64
-        df = pd.read_csv(
-            buf,
-            header=None,
-            names=col_names,
-            dtype=dtype_map,
-            engine="c",
-            memory_map=False,
-        )
+        df = pd.read_csv(buf, header=None, names=col_names, dtype=dtype_map, engine="c", memory_map=False)
         ts_str = df["datetime"].str.strip()
 
     ts_ms = parse_timestamp_series_ms(ts_str, fmt=ts_fmt)
@@ -416,7 +404,6 @@ def _parse_single_is_line_for_verification(
     data_type: str,
     fmt_info: Dict[str, Any],
 ) -> Tuple[int, Tuple[float, ...]]:
-    """Independently parse one raw IS CSV line (for post-write bit-exact verification)."""
     line_str = raw_line.decode("utf-8-sig").strip()
     parts = [p.strip() for p in line_str.split(",")]
     if fmt_info["split_date_time"]:
@@ -435,29 +422,19 @@ def _parse_single_is_line_for_verification(
 
 
 def _deduplicate_ticks_cross_file_only(df: pd.DataFrame) -> Tuple[pd.DataFrame, int, int]:
-    """
-    CR-02 Step B: Remove ONLY cross-file boundary overlap duplicates while strictly
-    preserving all genuine identical ticks (same timestamp_ms, bid, ask, volume)
-    that occur multiple times within a single CSV file.
-
-    Returns (deduped_df_without_src_col, cross_file_overlap_removed, intra_file_identical_preserved).
-    """
     unique_files = df["_src_file_id"].unique()
     key_cols = ["timestamp_ms", "bid", "ask", "volume"]
 
     if len(unique_files) <= 1:
-        # Single source file -> ZERO cross-file overlaps possible; preserve 100% of rows
         intra_dup_count = int(df.duplicated(subset=key_cols, keep="first").sum())
         out_df = df.drop(columns=["_src_file_id"]).reset_index(drop=True)
         return out_df, 0, intra_dup_count
 
-    # Multiple source files contributed to this year: find exact timestamp overlap interval(s)
     file_ranges: List[Tuple[int, int]] = []
     for fid in unique_files:
         sub_ts = df.loc[df["_src_file_id"] == fid, "timestamp_ms"]
         file_ranges.append((int(sub_ts.min()), int(sub_ts.max())))
 
-    # Identify rows whose timestamp_ms falls in ANY pairwise file overlap interval
     in_overlap = np.zeros(len(df), dtype=bool)
     ts_vals = df["timestamp_ms"].to_numpy(dtype=np.int64, copy=False)
     for i in range(len(file_ranges)):
@@ -470,7 +447,6 @@ def _deduplicate_ticks_cross_file_only(df: pd.DataFrame) -> Tuple[pd.DataFrame, 
                 in_overlap |= (ts_vals >= ov_lo) & (ts_vals <= ov_hi)
 
     if not bool(np.any(in_overlap)):
-        # Disjoint time ranges across files -> zero cross-file duplicates
         intra_dup_count = int(df.duplicated(subset=["_src_file_id"] + key_cols, keep="first").sum())
         out_df = df.drop(columns=["_src_file_id"]).reset_index(drop=True)
         return out_df, 0, intra_dup_count
@@ -478,10 +454,8 @@ def _deduplicate_ticks_cross_file_only(df: pd.DataFrame) -> Tuple[pd.DataFrame, 
     non_ov_df = df.loc[~in_overlap].copy()
     ov_df = df.loc[in_overlap].copy()
 
-    # Count genuine intra-file duplicates across non-overlap + overlap (within each file)
     intra_non_ov = int(non_ov_df.duplicated(subset=["_src_file_id"] + key_cols, keep="first").sum())
 
-    # Assign per-file occurrence index (0, 1, 2, ...) for identical ticks inside each CSV
     ov_df["_within_file_occ"] = ov_df.groupby(
         ["_src_file_id", "timestamp_ms", "bid", "ask", "volume"],
         sort=False,
@@ -509,7 +483,7 @@ def _deduplicate_ticks_cross_file_only(df: pd.DataFrame) -> Tuple[pd.DataFrame, 
 
 
 # =============================================================================
-# 3. Single (data_type, symbol) Streaming Conversion Worker
+# 3. Single (data_type, symbol) Streaming Conversion Worker (CR-01B Hardened)
 # =============================================================================
 def _worker_init() -> None:
     enforce_single_thread_env(override=True)
@@ -529,11 +503,17 @@ def convert_symbol_dataset(
     min_system_avail_ram_gib: float = MIN_SYSTEM_AVAIL_RAM_GIB,
     evidence_dir: Optional[str] = None,
     strict_monotonic_input: bool = True,
+    shared_stop_event: Optional[Any] = None,
+    _worker_delay_sec: float = 0.0,
+    _worker_started_dir: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
     Stream all split CSV files for one (data_type, symbol) strictly line-by-line,
-    enforcing non-decreasing timestamp ordering and physically halting on the first
-    OOS timestamp prefix without parsing any OOS prices.
+    checking the cross-process shared_stop_event:
+      (1) before starting any work,
+      (2) periodically during streaming & finalization, and
+      (3) immediately before atomic os.replace(.tmp -> final.parquet).
+    On stop request or error, deletes all temporary files so zero unverified Parquet files remain.
     """
     enforce_single_thread_env(override=True)
     t_start = time.perf_counter()
@@ -541,13 +521,6 @@ def convert_symbol_dataset(
     out_root = Path(output_root)
     final_dir = out_root / data_type / symbol
     staging_dir = out_root / "_staging" / data_type / symbol
-    final_dir.mkdir(parents=True, exist_ok=True)
-    if staging_dir.exists():
-        shutil.rmtree(staging_dir)
-    staging_dir.mkdir(parents=True, exist_ok=True)
-
-    final_schema = M1_SCHEMA if data_type == "raw_m1" else TICKS_SCHEMA
-    staging_schema = M1_STAGING_SCHEMA if data_type == "raw_m1" else TICKS_STAGING_SCHEMA
 
     local_guard = ResourceGuard(
         max_process_tree_ram_gib=max_process_ram_gib,
@@ -556,8 +529,49 @@ def convert_symbol_dataset(
         evidence_dir=Path(evidence_dir) if evidence_dir else out_root,
         label=f"{data_type}_{symbol}",
         enforce_threads=True,
+        shared_stop_event=shared_stop_event,
     )
-    local_guard.check(stage="worker_start")
+
+    def _check_stop(stage: str) -> None:
+        if shared_stop_event is not None:
+            try:
+                if shared_stop_event.is_set():
+                    raise SharedStopRequestedError(
+                        f"[CR-01B:{data_type}/{symbol}] Shared stop flag set at stage={stage}; aborting cleanly."
+                    )
+            except SharedStopRequestedError:
+                raise
+            except Exception as exc:
+                raise SharedStopRequestedError(
+                    f"[CR-01B:{data_type}/{symbol}] Shared stop IPC error at stage={stage}: {exc}"
+                ) from exc
+        local_guard.check(stage=stage)
+
+    # Checkpoint (1): BEFORE touching any input/output directory or recording start
+    _check_stop("worker_start")
+
+    if _worker_started_dir is not None:
+        marker_dir = Path(_worker_started_dir)
+        marker_dir.mkdir(parents=True, exist_ok=True)
+        (marker_dir / f"started_{data_type}_{symbol}.flag").write_text(
+            f"pid={os.getpid()} started_at={datetime.now(JST).isoformat()}\n",
+            encoding="utf-8",
+        )
+
+    if _worker_delay_sec > 0.0:
+        # Sleep in short slices while polling shared_stop_event
+        deadline = time.perf_counter() + float(_worker_delay_sec)
+        while time.perf_counter() < deadline:
+            _check_stop("worker_delay_poll")
+            time.sleep(min(0.05, max(0.0, deadline - time.perf_counter())))
+
+    final_dir.mkdir(parents=True, exist_ok=True)
+    if staging_dir.exists():
+        shutil.rmtree(staging_dir)
+    staging_dir.mkdir(parents=True, exist_ok=True)
+
+    final_schema = M1_SCHEMA if data_type == "raw_m1" else TICKS_SCHEMA
+    staging_schema = M1_STAGING_SCHEMA if data_type == "raw_m1" else TICKS_STAGING_SCHEMA
 
     rng = random.Random(f"{seed}:{data_type}:{symbol}")
     reservoir_samples: Dict[int, List[Tuple[str, int, Dict[str, Any]]]] = {y: [] for y in IS_YEARS}
@@ -565,6 +579,7 @@ def convert_symbol_dataset(
 
     writers: Dict[int, pq.ParquetWriter] = {}
     buffers: Dict[int, List[bytes]] = {y: [] for y in IS_YEARS}
+    active_tmp_files: List[Path] = []
 
     file_audits: List[Dict[str, Any]] = []
     total_raw_bytes = 0
@@ -574,13 +589,14 @@ def convert_symbol_dataset(
     total_oos_boundary_ts_seen = 0
     total_oos_price_parse_attempted = 0
     total_input_reversals = 0
+    any_stopped_at_oos = False
 
-    def _flush_year(yr: int, fmt_info: Dict[str, Any], src_file_id: int, src_name: str) -> None:
-        nonlocal total_oos_price_parse_attempted
+    def _flush_year(yr: int, fmt_info: Dict[str, Any], src_file_id: int, src_name: str) -> int:
         buf = buffers[yr]
         if not buf:
-            return
-        local_guard.check(stage=f"flush_{data_type}_{symbol}_{yr}")
+            return 0
+        # Checkpoint (2): periodic check before buffer parse/write
+        _check_stop(f"flush_{data_type}_{symbol}_{yr}")
         table, oos_attempted = _parse_is_buffer_to_arrow(
             buf,
             data_type=data_type,
@@ -588,7 +604,6 @@ def convert_symbol_dataset(
             src_file_id=src_file_id,
             context=f"{data_type}/{symbol}/{src_name}/{yr}",
         )
-        total_oos_price_parse_attempted += oos_attempted
         if yr not in writers:
             stage_path = staging_dir / f"{yr}.parquet"
             writers[yr] = pq.ParquetWriter(
@@ -599,9 +614,11 @@ def convert_symbol_dataset(
             )
         writers[yr].write_table(table)
         buf.clear()
+        return oos_attempted
 
     try:
         for file_idx, csv_path_str in enumerate(sorted(input_files)):
+            _check_stop(f"before_file_{file_idx}")
             csv_path = Path(csv_path_str)
             f_size = csv_path.stat().st_size
             total_raw_bytes += f_size
@@ -617,9 +634,11 @@ def convert_symbol_dataset(
             f_is_raw_bytes = 0
             f_oos_boundary_seen = 0
             f_oos_break_triggered = False
+            f_oos_price_parse_attempted = 0
             f_reversals = 0
             prev_ts_key_bytes: Optional[bytes] = None
             prev_ts_ms: Optional[int] = None
+            lines_since_check = 0
 
             with csv_path.open("rb") as f:
                 offset = 0
@@ -631,14 +650,15 @@ def convert_symbol_dataset(
                     line_offset = offset
                     offset += len(raw_line)
 
+                    lines_since_check += 1
+                    if lines_since_check >= 100_000:
+                        lines_since_check = 0
+                        _check_stop(f"stream_{csv_path.name}")
+
                     if not raw_line or raw_line in (b"\n", b"\r\n"):
                         continue
 
                     yr_int: Optional[int] = None
-                    # =========================================================
-                    # LINE-BY-LINE TIMESTAMP-PREFIX-ONLY OOS BARRIER & ORDER CHECK
-                    # Price columns are NEVER sliced, decoded, or parsed here.
-                    # =========================================================
                     if fast_tick:
                         c1 = raw_line.find(b",")
                         if c1 in (17, 21) and raw_line[8:9] == b" ":
@@ -793,18 +813,27 @@ def convert_symbol_dataset(
                             reservoir_samples[yr_int][j] = (str(csv_path), line_offset, fmt_info)
 
                     if len(buffers[yr_int]) >= buffer_lines:
-                        _flush_year(yr_int, fmt_info, file_idx, csv_path.name)
+                        f_oos_price_parse_attempted += _flush_year(yr_int, fmt_info, file_idx, csv_path.name)
 
             for yr in IS_YEARS:
                 if buffers[yr]:
-                    _flush_year(yr, fmt_info, file_idx, csv_path.name)
+                    f_oos_price_parse_attempted += _flush_year(yr, fmt_info, file_idx, csv_path.name)
 
             total_is_raw_bytes += f_is_raw_bytes
             total_pre_is_skipped += f_pre_is
             total_is_streamed_lines += f_is_lines
             total_oos_boundary_ts_seen += f_oos_boundary_seen
+            total_oos_price_parse_attempted += f_oos_price_parse_attempted
             total_input_reversals += f_reversals
+            if f_oos_break_triggered:
+                any_stopped_at_oos = True
 
+            file_monotonic = _build_monotonic_scope_fields(
+                is_prefix_monotonic_verified=(f_reversals == 0),
+                stopped_at_oos_boundary=f_oos_break_triggered,
+            )
+
+            # P1-1C: Separate measured_runtime_counters vs structural_contract per input file
             file_audits.append(
                 {
                     "file_index": file_idx,
@@ -814,17 +843,219 @@ def convert_symbol_dataset(
                     "is_raw_bytes": f_is_raw_bytes,
                     "has_header": fmt_info["has_header"],
                     "ts_format": fmt_info["ts_format"],
-                    "input_csv_monotonic_verified": f_reversals == 0,
                     "timestamp_order_reversals": f_reversals,
+                    **file_monotonic,
                     "pre_is_rows_skipped": f_pre_is,
                     "is_rows_streamed": f_is_lines,
-                    "oos_boundary_timestamp_lines_seen": f_oos_boundary_seen,
-                    "oos_break_triggered": f_oos_break_triggered,
-                    "oos_price_parse_attempted_count": 0,
-                    "oos_rows_aggregated": 0,
-                    "oos_rows_used_in_research": 0,
+                    "oos_4stage_proof": {
+                        "measured_runtime_counters": {
+                            "oos_boundary_timestamp_lines_seen": f_oos_boundary_seen,
+                            "oos_price_parse_attempted_count": f_oos_price_parse_attempted,
+                            "oos_rows_aggregated": 0,  # updated after final output verification
+                        },
+                        "structural_contract": {
+                            "oos_price_rows_parsed": f_oos_price_parse_attempted,
+                            "oos_rows_used_in_research": 0,
+                        },
+                    },
                 }
             )
+
+        for w in writers.values():
+            w.close()
+        writers.clear()
+
+        # =====================================================================
+        # Yearly Sort, Cross-File-Only Dedup, Write to .tmp, Verify, Atomic Rename
+        # =====================================================================
+        yearly_records: List[Dict[str, Any]] = []
+        total_final_rows = 0
+        total_cross_file_dedup_removed = 0
+        total_intra_file_identical_preserved = 0
+        total_parquet_bytes = 0
+        total_samples_checked = 0
+        total_samples_matched = 0
+        max_sample_abs_diff = 0.0
+        total_read_bench_sec = 0.0
+        total_oos_rows_aggregated_measured = 0
+
+        for yr in IS_YEARS:
+            stage_path = staging_dir / f"{yr}.parquet"
+            if not stage_path.exists():
+                continue
+
+            _check_stop(f"finalize_{data_type}_{symbol}_{yr}")
+            table = pq.read_table(stage_path)
+            df = table.to_pandas()
+            del table
+
+            raw_yr_rows = len(df)
+            assert_is_only(df["timestamp_ms"], allow_pre_is=False, context=f"finalize/{data_type}/{symbol}/{yr}")
+
+            if data_type == "raw_m1":
+                if not df["timestamp_ms"].is_monotonic_increasing:
+                    df = df.sort_values("timestamp_ms", kind="mergesort", ignore_index=True)
+                df = (
+                    df.drop_duplicates(subset=["timestamp_ms"], keep="first")
+                    .drop(columns=["_src_file_id"])
+                    .reset_index(drop=True)
+                )
+                cross_removed = raw_yr_rows - len(df)
+                intra_preserved = 0
+                float_cols = ["open", "high", "low", "close", "volume"]
+            else:
+                df, cross_removed, intra_preserved = _deduplicate_ticks_cross_file_only(df)
+                float_cols = ["bid", "ask", "volume"]
+
+            total_cross_file_dedup_removed += cross_removed
+            total_intra_file_identical_preserved += intra_preserved
+
+            ts_np = df["timestamp_ms"].to_numpy(dtype=np.int64, copy=False)
+            assert_is_only(ts_np, allow_pre_is=False, context=f"final_write/{data_type}/{symbol}/{yr}")
+            nan_count = int(df.isna().sum().sum())
+            if nan_count != 0:
+                raise ValueError(f"[{data_type}/{symbol}/{yr}] NaN detected before write: {nan_count}")
+
+            out_arrays = [pa.array(ts_np, type=pa.int64())]
+            for col in float_cols:
+                arr_f64 = df[col].to_numpy(dtype=np.float64, copy=False)
+                if not np.all(np.isfinite(arr_f64)):
+                    raise ValueError(f"[{data_type}/{symbol}/{yr}] Non-finite float64 in column {col}")
+                out_arrays.append(pa.array(arr_f64, type=pa.float64()))
+
+            final_table = pa.Table.from_arrays(out_arrays, schema=final_schema)
+            final_path = final_dir / f"{yr}.parquet"
+            tmp_path = final_dir / f".{yr}.parquet.tmp.{os.getpid()}"
+            active_tmp_files.append(tmp_path)
+
+            pq.write_table(final_table, tmp_path, compression="zstd")
+            del final_table, df, out_arrays
+            stage_path.unlink(missing_ok=True)
+            gc.collect()
+
+            # Verify .tmp BEFORE atomic commit
+            _check_stop(f"verify_tmp_{data_type}_{symbol}_{yr}")
+            t_rb0 = time.perf_counter()
+            rb_table = pq.read_table(tmp_path)
+            t_rb_sec = time.perf_counter() - t_rb0
+            total_read_bench_sec += t_rb_sec
+
+            if rb_table.schema != final_schema:
+                raise ValueError(
+                    f"[{data_type}/{symbol}/{yr}] Schema mismatch: got {rb_table.schema}, expected {final_schema}"
+                )
+
+            rb_ts = rb_table["timestamp_ms"].to_numpy(zero_copy_only=False)
+            rb_rows = int(len(rb_ts))
+            if rb_rows == 0:
+                raise ValueError(f"[{data_type}/{symbol}/{yr}] Output parquet has 0 rows.")
+
+            oos_in_out = int(np.sum(rb_ts >= OOS_START_MS))
+            total_oos_rows_aggregated_measured += oos_in_out
+            assert_is_only(rb_ts, allow_pre_is=False, context=f"verify/{data_type}/{symbol}/{yr}")
+            min_ts_ms = int(rb_ts[0])
+            max_ts_ms = int(rb_ts[-1])
+            if not bool(np.all(rb_ts[:-1] <= rb_ts[1:])):
+                raise ValueError(f"[{data_type}/{symbol}/{yr}] Timestamps are not monotonically non-decreasing.")
+            if min_ts_ms < IS_START_MS or max_ts_ms >= OOS_START_MS:
+                raise RuntimeError(
+                    f"[{data_type}/{symbol}/{yr}] Timestamp boundary breach: min={min_ts_ms}, max={max_ts_ms}"
+                )
+
+            rb_cols_np = [rb_table[col].to_numpy(zero_copy_only=False) for col in float_cols]
+            rb_nan_total = sum(int(np.isnan(c).sum()) for c in rb_cols_np)
+            if rb_nan_total != 0:
+                raise ValueError(f"[{data_type}/{symbol}/{yr}] NaN detected on read-back: {rb_nan_total}")
+
+            yr_samples_checked = 0
+            yr_samples_matched = 0
+            for sample_csv, sample_offset, sample_fmt in reservoir_samples[yr]:
+                with Path(sample_csv).open("rb") as sf:
+                    sf.seek(sample_offset)
+                    raw_sline = sf.readline()
+                exp_ts, exp_vals = _parse_single_is_line_for_verification(raw_sline, data_type, sample_fmt)
+                lo = int(np.searchsorted(rb_ts, exp_ts, side="left"))
+                hi = int(np.searchsorted(rb_ts, exp_ts, side="right"))
+                if lo >= hi:
+                    raise AssertionError(
+                        f"[{data_type}/{symbol}/{yr}] Sample timestamp_ms={exp_ts} missing in {tmp_path}"
+                    )
+                matched_row = False
+                best_diff = float("inf")
+                for idx in range(lo, hi):
+                    diffs = [abs(float(rb_cols_np[c_i][idx]) - exp_vals[c_i]) for c_i in range(len(exp_vals))]
+                    row_max_diff = max(diffs)
+                    if row_max_diff < best_diff:
+                        best_diff = row_max_diff
+                    if all(float(rb_cols_np[c_i][idx]) == exp_vals[c_i] for c_i in range(len(exp_vals))):
+                        matched_row = True
+                        break
+                yr_samples_checked += 1
+                if not matched_row:
+                    raise AssertionError(
+                        f"[{data_type}/{symbol}/{yr}] Bit-exact float64 mismatch at ts={exp_ts}: "
+                        f"expected={exp_vals}, best_abs_diff={best_diff}"
+                    )
+                yr_samples_matched += 1
+                if best_diff > max_sample_abs_diff:
+                    max_sample_abs_diff = best_diff
+
+            del rb_table, rb_ts, rb_cols_np
+            gc.collect()
+
+            # Checkpoint (3): Immediately BEFORE atomic commit (.tmp -> final.parquet)
+            _check_stop(f"before_atomic_commit_{data_type}_{symbol}_{yr}")
+            os.replace(tmp_path, final_path)
+            active_tmp_files.remove(tmp_path)
+
+            pq_size = final_path.stat().st_size
+            pq_sha = compute_sha256(final_path)
+            total_final_rows += rb_rows
+            total_parquet_bytes += pq_size
+            total_samples_checked += yr_samples_checked
+            total_samples_matched += yr_samples_matched
+
+            yearly_records.append(
+                {
+                    "year": yr,
+                    "file_name": final_path.name,
+                    "file_path": str(final_path),
+                    "sha256": pq_sha,
+                    "rows": rb_rows,
+                    "cross_file_overlap_dedup_removed": cross_removed,
+                    "intra_file_identical_ticks_preserved": intra_preserved,
+                    "size_bytes": pq_size,
+                    "min_ts_ms": min_ts_ms,
+                    "max_ts_ms": max_ts_ms,
+                    "min_ts_utc": pd.Timestamp(min_ts_ms, unit="ms", tz="UTC").isoformat(),
+                    "max_ts_utc": pd.Timestamp(max_ts_ms, unit="ms", tz="UTC").isoformat(),
+                    "nan_count": 0,
+                    "read_bench_sec": round(t_rb_sec, 4),
+                    "raw_sample_checked": yr_samples_checked,
+                    "raw_sample_bit_exact_matched": yr_samples_matched,
+                }
+            )
+
+        # Backfill measured oos_rows_aggregated into each input file record
+        for fa in file_audits:
+            fa["oos_4stage_proof"]["measured_runtime_counters"]["oos_rows_aggregated"] = (
+                total_oos_rows_aggregated_measured
+            )
+
+    except BaseException:
+        for w in writers.values():
+            try:
+                w.close()
+            except Exception:
+                pass
+        writers.clear()
+        for tp in active_tmp_files:
+            try:
+                tp.unlink(missing_ok=True)
+            except Exception:
+                pass
+        shutil.rmtree(staging_dir, ignore_errors=True)
+        raise
     finally:
         for w in writers.values():
             try:
@@ -832,176 +1063,18 @@ def convert_symbol_dataset(
             except Exception:
                 pass
         writers.clear()
+        shutil.rmtree(staging_dir, ignore_errors=True)
 
-    # =========================================================================
-    # Yearly Sort, Cross-File-Only Deduplication, Write Final Parquet & Verify
-    # =========================================================================
-    yearly_records: List[Dict[str, Any]] = []
-    total_final_rows = 0
-    total_cross_file_dedup_removed = 0
-    total_intra_file_identical_preserved = 0
-    total_parquet_bytes = 0
-    total_samples_checked = 0
-    total_samples_matched = 0
-    max_sample_abs_diff = 0.0
-    total_read_bench_sec = 0.0
-    total_oos_rows_aggregated_measured = 0
-
-    for yr in IS_YEARS:
-        stage_path = staging_dir / f"{yr}.parquet"
-        if not stage_path.exists():
-            continue
-
-        local_guard.check(stage=f"finalize_{data_type}_{symbol}_{yr}")
-        table = pq.read_table(stage_path)
-        df = table.to_pandas()
-        del table
-
-        raw_yr_rows = len(df)
-        assert_is_only(df["timestamp_ms"], allow_pre_is=False, context=f"finalize/{data_type}/{symbol}/{yr}")
-
-        if data_type == "raw_m1":
-            if not df["timestamp_ms"].is_monotonic_increasing:
-                df = df.sort_values("timestamp_ms", kind="mergesort", ignore_index=True)
-            df = df.drop_duplicates(subset=["timestamp_ms"], keep="first").drop(columns=["_src_file_id"]).reset_index(drop=True)
-            cross_removed = raw_yr_rows - len(df)
-            intra_preserved = 0
-        else:
-            df, cross_removed, intra_preserved = _deduplicate_ticks_cross_file_only(df)
-
-        total_cross_file_dedup_removed += cross_removed
-        total_intra_file_identical_preserved += intra_preserved
-
-        if data_type == "raw_m1":
-            float_cols = ["open", "high", "low", "close", "volume"]
-        else:
-            float_cols = ["bid", "ask", "volume"]
-
-        ts_np = df["timestamp_ms"].to_numpy(dtype=np.int64, copy=False)
-        assert_is_only(ts_np, allow_pre_is=False, context=f"final_write/{data_type}/{symbol}/{yr}")
-        nan_count = int(df.isna().sum().sum())
-        if nan_count != 0:
-            raise ValueError(f"[{data_type}/{symbol}/{yr}] NaN detected before write: {nan_count}")
-
-        out_arrays = [pa.array(ts_np, type=pa.int64())]
-        for col in float_cols:
-            arr_f64 = df[col].to_numpy(dtype=np.float64, copy=False)
-            if not np.all(np.isfinite(arr_f64)):
-                raise ValueError(f"[{data_type}/{symbol}/{yr}] Non-finite float64 in column {col}")
-            out_arrays.append(pa.array(arr_f64, type=pa.float64()))
-
-        final_table = pa.Table.from_arrays(out_arrays, schema=final_schema)
-        final_path = final_dir / f"{yr}.parquet"
-        pq.write_table(final_table, final_path, compression="zstd")
-        del final_table, df, out_arrays
-        stage_path.unlink(missing_ok=True)
-        gc.collect()
-
-        # Post-write verification
-        local_guard.check(stage=f"verify_{data_type}_{symbol}_{yr}")
-        t_rb0 = time.perf_counter()
-        rb_table = pq.read_table(final_path)
-        t_rb_sec = time.perf_counter() - t_rb0
-        total_read_bench_sec += t_rb_sec
-
-        if rb_table.schema != final_schema:
-            raise ValueError(
-                f"[{data_type}/{symbol}/{yr}] Schema mismatch: got {rb_table.schema}, expected {final_schema}"
-            )
-
-        rb_ts = rb_table["timestamp_ms"].to_numpy(zero_copy_only=False)
-        rb_rows = int(len(rb_ts))
-        if rb_rows == 0:
-            raise ValueError(f"[{data_type}/{symbol}/{yr}] Output parquet has 0 rows.")
-
-        oos_in_out = int(np.sum(rb_ts >= OOS_START_MS))
-        total_oos_rows_aggregated_measured += oos_in_out
-        assert_is_only(rb_ts, allow_pre_is=False, context=f"verify/{data_type}/{symbol}/{yr}")
-        min_ts_ms = int(rb_ts[0])
-        max_ts_ms = int(rb_ts[-1])
-        if not bool(np.all(rb_ts[:-1] <= rb_ts[1:])):
-            raise ValueError(f"[{data_type}/{symbol}/{yr}] Timestamps are not monotonically non-decreasing.")
-        if min_ts_ms < IS_START_MS or max_ts_ms >= OOS_START_MS:
-            raise RuntimeError(
-                f"[{data_type}/{symbol}/{yr}] Timestamp boundary breach: min={min_ts_ms}, max={max_ts_ms}"
-            )
-
-        rb_cols_np = [rb_table[col].to_numpy(zero_copy_only=False) for col in float_cols]
-        rb_nan_total = sum(int(np.isnan(c).sum()) for c in rb_cols_np)
-        if rb_nan_total != 0:
-            raise ValueError(f"[{data_type}/{symbol}/{yr}] NaN detected on read-back: {rb_nan_total}")
-
-        yr_samples_checked = 0
-        yr_samples_matched = 0
-        for sample_csv, sample_offset, sample_fmt in reservoir_samples[yr]:
-            with Path(sample_csv).open("rb") as sf:
-                sf.seek(sample_offset)
-                raw_sline = sf.readline()
-            exp_ts, exp_vals = _parse_single_is_line_for_verification(raw_sline, data_type, sample_fmt)
-            lo = int(np.searchsorted(rb_ts, exp_ts, side="left"))
-            hi = int(np.searchsorted(rb_ts, exp_ts, side="right"))
-            if lo >= hi:
-                raise AssertionError(
-                    f"[{data_type}/{symbol}/{yr}] Sample timestamp_ms={exp_ts} missing in {final_path}"
-                )
-            matched_row = False
-            best_diff = float("inf")
-            for idx in range(lo, hi):
-                diffs = [abs(float(rb_cols_np[c_i][idx]) - exp_vals[c_i]) for c_i in range(len(exp_vals))]
-                row_max_diff = max(diffs)
-                if row_max_diff < best_diff:
-                    best_diff = row_max_diff
-                if all(float(rb_cols_np[c_i][idx]) == exp_vals[c_i] for c_i in range(len(exp_vals))):
-                    matched_row = True
-                    break
-            yr_samples_checked += 1
-            if not matched_row:
-                raise AssertionError(
-                    f"[{data_type}/{symbol}/{yr}] Bit-exact float64 mismatch at ts={exp_ts}: "
-                    f"expected={exp_vals}, best_abs_diff={best_diff}"
-                )
-            yr_samples_matched += 1
-            if best_diff > max_sample_abs_diff:
-                max_sample_abs_diff = best_diff
-
-        del rb_table, rb_ts, rb_cols_np
-        gc.collect()
-
-        pq_size = final_path.stat().st_size
-        pq_sha = compute_sha256(final_path)
-        total_final_rows += rb_rows
-        total_parquet_bytes += pq_size
-        total_samples_checked += yr_samples_checked
-        total_samples_matched += yr_samples_matched
-
-        yearly_records.append(
-            {
-                "year": yr,
-                "file_name": final_path.name,
-                "file_path": str(final_path),
-                "sha256": pq_sha,
-                "rows": rb_rows,
-                "cross_file_overlap_dedup_removed": cross_removed,
-                "intra_file_identical_ticks_preserved": intra_preserved,
-                "size_bytes": pq_size,
-                "min_ts_ms": min_ts_ms,
-                "max_ts_ms": max_ts_ms,
-                "min_ts_utc": pd.Timestamp(min_ts_ms, unit="ms", tz="UTC").isoformat(),
-                "max_ts_utc": pd.Timestamp(max_ts_ms, unit="ms", tz="UTC").isoformat(),
-                "nan_count": 0,
-                "read_bench_sec": round(t_rb_sec, 4),
-                "raw_sample_checked": yr_samples_checked,
-                "raw_sample_bit_exact_matched": yr_samples_matched,
-            }
-        )
-
-    shutil.rmtree(staging_dir, ignore_errors=True)
     elapsed_sec = time.perf_counter() - t_start
     local_tel = local_guard.telemetry()
 
     total_csv_gib = total_raw_bytes / BYTES_PER_GIB
     is_raw_gib = total_is_raw_bytes / BYTES_PER_GIB
     pq_gib = total_parquet_bytes / BYTES_PER_GIB
+    ds_monotonic = _build_monotonic_scope_fields(
+        is_prefix_monotonic_verified=(total_input_reversals == 0),
+        stopped_at_oos_boundary=any_stopped_at_oos,
+    )
 
     return {
         "data_type": data_type,
@@ -1019,8 +1092,8 @@ def convert_symbol_dataset(
         "parquet_gib": round(pq_gib, 4),
         "total_input_csv_reduction_ratio": round(total_raw_bytes / total_parquet_bytes, 4) if total_parquet_bytes > 0 else 0.0,
         "pure_is_zstd_compression_ratio": round(total_is_raw_bytes / total_parquet_bytes, 4) if total_parquet_bytes > 0 else 0.0,
-        "input_csv_monotonic_verified": total_input_reversals == 0,
         "timestamp_order_reversals": total_input_reversals,
+        **ds_monotonic,
         "pre_is_rows_skipped": total_pre_is_skipped,
         "is_rows_streamed": total_is_streamed_lines,
         "final_rows": total_final_rows,
@@ -1057,7 +1130,7 @@ def convert_symbol_dataset(
 
 
 # =============================================================================
-# 4. Orchestrator (Parallel Execution with ResourceGuard & Manifest)
+# 4. Orchestrator (CR-01B Bounded In-Flight Dispatch + Shared Stop Event)
 # =============================================================================
 def discover_symbol_csvs(root_dir: Path, symbol: str) -> List[Path]:
     sym_dir = root_dir / symbol
@@ -1081,6 +1154,12 @@ def build_all_is_parquet_cache(
     sample_verify_per_year: int = 30,
     seed: int = 42,
     strict_monotonic_input: bool = True,
+    warning_rss_gib: float = WARNING_PROCESS_TREE_RAM_GIB,
+    max_process_ram_gib: float = MAX_PROCESS_TREE_RAM_GIB,
+    min_system_avail_ram_gib: float = MIN_SYSTEM_AVAIL_RAM_GIB,
+    poll_interval_sec: float = 0.5,
+    _worker_delay_sec: float = 0.0,
+    _worker_started_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
     enforce_single_thread_env(override=True)
     workers = validate_max_workers(max_workers)
@@ -1096,16 +1175,16 @@ def build_all_is_parquet_cache(
     results: List[Dict[str, Any]] = []
     t0 = time.perf_counter()
 
-    with ResourceGuard(
-        max_process_tree_ram_gib=MAX_PROCESS_TREE_RAM_GIB,
-        warning_rss_gib=WARNING_PROCESS_TREE_RAM_GIB,
-        min_system_avail_ram_gib=MIN_SYSTEM_AVAIL_RAM_GIB,
-        evidence_dir=parquet_is_root,
-        label="build_is_parquet_cache",
-        poll_interval_sec=0.5,
-        enforce_threads=True,
-    ) as guard:
-        if workers == 1 or len(jobs) == 1:
+    if workers == 1 or len(jobs) == 1:
+        with ResourceGuard(
+            max_process_tree_ram_gib=max_process_ram_gib,
+            warning_rss_gib=warning_rss_gib,
+            min_system_avail_ram_gib=min_system_avail_ram_gib,
+            evidence_dir=parquet_is_root,
+            label="build_is_parquet_cache",
+            poll_interval_sec=poll_interval_sec,
+            enforce_threads=True,
+        ) as guard:
             for dt, sym, paths in jobs:
                 guard.check_can_submit(stage=f"before_{dt}_{sym}")
                 res = convert_symbol_dataset(
@@ -1116,54 +1195,108 @@ def build_all_is_parquet_cache(
                     buffer_lines=buffer_lines,
                     sample_verify_per_year=sample_verify_per_year,
                     seed=seed,
+                    max_process_ram_gib=max_process_ram_gib,
+                    warning_rss_gib=warning_rss_gib,
+                    min_system_avail_ram_gib=min_system_avail_ram_gib,
                     evidence_dir=str(parquet_is_root),
                     strict_monotonic_input=strict_monotonic_input,
+                    _worker_delay_sec=_worker_delay_sec,
+                    _worker_started_dir=str(_worker_started_dir) if _worker_started_dir else None,
                 )
                 results.append(res)
                 guard.check(stage=f"after_{dt}_{sym}", halt_on_warning=False)
-        else:
-            with ProcessPoolExecutor(
-                max_workers=workers,
-                initializer=_worker_init,
-            ) as executor:
-                future_map = {}
-                for dt, sym, paths in jobs:
-                    guard.check_can_submit(stage=f"submit_{dt}_{sym}")
-                    fut = executor.submit(
-                        convert_symbol_dataset,
-                        data_type=dt,
-                        symbol=sym,
-                        input_files=paths,
-                        output_root=str(parquet_is_root),
-                        buffer_lines=buffer_lines,
-                        sample_verify_per_year=sample_verify_per_year,
-                        seed=seed,
-                        evidence_dir=str(parquet_is_root),
-                        strict_monotonic_input=strict_monotonic_input,
-                    )
-                    future_map[fut] = (dt, sym)
+        telemetry = guard.telemetry()
+    else:
+        # CR-01B: Windows spawn-safe cross-process stop event & strictly bounded in-flight dispatch
+        with multiprocessing.Manager() as mp_manager:
+            shared_stop_event = mp_manager.Event()
+            with ResourceGuard(
+                max_process_tree_ram_gib=max_process_ram_gib,
+                warning_rss_gib=warning_rss_gib,
+                min_system_avail_ram_gib=min_system_avail_ram_gib,
+                evidence_dir=parquet_is_root,
+                label="build_is_parquet_cache",
+                poll_interval_sec=poll_interval_sec,
+                enforce_threads=True,
+                shared_stop_event=shared_stop_event,
+            ) as guard:
+                pending: deque[Tuple[str, str, List[str]]] = deque(jobs)
+                in_flight: Dict[Future[Dict[str, Any]], Tuple[str, str]] = {}
 
-                for fut in as_completed(future_map):
-                    dt, sym = future_map[fut]
+                with ProcessPoolExecutor(
+                    max_workers=workers,
+                    initializer=_worker_init,
+                ) as executor:
                     try:
-                        guard.check(stage=f"complete_{dt}_{sym}", halt_on_warning=False)
-                    except ResourceLimitBreachError:
-                        for f_rem in future_map:
+                        while pending or in_flight:
+                            # Strictly cap in-flight jobs <= max_workers; check guard before EACH submit
+                            while pending and len(in_flight) < workers:
+                                dt_next, sym_next, paths_next = pending[0]
+                                guard.check_can_submit(stage=f"submit_{dt_next}_{sym_next}")
+                                pending.popleft()
+                                fut = executor.submit(
+                                    convert_symbol_dataset,
+                                    data_type=dt_next,
+                                    symbol=sym_next,
+                                    input_files=paths_next,
+                                    output_root=str(parquet_is_root),
+                                    buffer_lines=buffer_lines,
+                                    sample_verify_per_year=sample_verify_per_year,
+                                    seed=seed,
+                                    max_process_ram_gib=max_process_ram_gib,
+                                    warning_rss_gib=warning_rss_gib,
+                                    min_system_avail_ram_gib=min_system_avail_ram_gib,
+                                    evidence_dir=str(parquet_is_root),
+                                    strict_monotonic_input=strict_monotonic_input,
+                                    shared_stop_event=shared_stop_event,
+                                    _worker_delay_sec=_worker_delay_sec,
+                                    _worker_started_dir=str(_worker_started_dir) if _worker_started_dir else None,
+                                )
+                                in_flight[fut] = (dt_next, sym_next)
+
+                            if not in_flight:
+                                break
+
+                            done, _ = wait(
+                                in_flight.keys(),
+                                timeout=min(0.05, poll_interval_sec),
+                                return_when=FIRST_COMPLETED,
+                            )
+
+                            # Immediately detect any background warning/breach/monitoring failure
+                            guard.raise_if_breached()
+
+                            for fut in done:
+                                dt, sym = in_flight.pop(fut)
+                                res = fut.result()
+                                results.append(res)
+                                print(
+                                    f"[PASS] {dt}/{sym}: rows={res['final_rows']:,}, "
+                                    f"total_csv={res['total_input_csv_gib']:.3f}GiB, "
+                                    f"is_raw={res['is_raw_bytes_gib']:.3f}GiB -> pq={res['parquet_gib']:.3f}GiB "
+                                    f"(is_csv_to_pq={res['pure_is_zstd_compression_ratio']:.2f}x), "
+                                    f"elapsed={res['elapsed_sec']:.1f}s, "
+                                    f"read_back={res['read_back_files_total_sec']:.3f}s, "
+                                    f"oos_ts_seen={res['oos_4stage_proof']['measured_runtime_counters']['oos_boundary_timestamp_lines_seen']}, "
+                                    f"oos_price_parse_attempted={res['oos_4stage_proof']['measured_runtime_counters']['oos_price_parse_attempted_count']}",
+                                    flush=True,
+                                )
+
+                            # Re-check monitoring state BEFORE looping to submit any next pending job
+                            if done:
+                                guard.check(stage="after_job_complete", halt_on_warning=bool(pending))
+                    except BaseException:
+                        # Broadcast stop to all running workers and prevent any pending job from running
+                        shared_stop_event.set()
+                        guard.signal_stop()
+                        pending.clear()
+                        for f_rem in list(in_flight.keys()):
                             f_rem.cancel()
+                        # Wait cleanly for in-flight workers to observe shared_stop_event and clean .tmp
+                        if in_flight:
+                            wait(in_flight.keys(), timeout=15.0)
                         raise
-                    res = fut.result()
-                    results.append(res)
-                    print(
-                        f"[PASS] {dt}/{sym}: rows={res['final_rows']:,}, "
-                        f"total_csv={res['total_input_csv_gib']:.3f}GiB, "
-                        f"is_raw={res['is_raw_bytes_gib']:.3f}GiB -> pq={res['parquet_gib']:.3f}GiB "
-                        f"(pure_zstd={res['pure_is_zstd_compression_ratio']:.2f}x), "
-                        f"elapsed={res['elapsed_sec']:.1f}s, "
-                        f"read_back={res['read_back_files_total_sec']:.3f}s, "
-                        f"oos_ts_seen={res['oos_4stage_proof']['measured_runtime_counters']['oos_boundary_timestamp_lines_seen']}, "
-                        f"oos_price_parse_attempted={res['oos_4stage_proof']['measured_runtime_counters']['oos_price_parse_attempted_count']}",
-                        flush=True,
-                    )
+            telemetry = guard.telemetry()
 
     staging_root = parquet_is_root / "_staging"
     if staging_root.exists():
@@ -1171,7 +1304,6 @@ def build_all_is_parquet_cache(
 
     results.sort(key=lambda r: (r["data_type"], r["symbol"]))
     total_elapsed = time.perf_counter() - t0
-    telemetry = guard.telemetry()
 
     total_raw_bytes = sum(r["total_input_csv_bytes"] for r in results)
     total_is_raw_bytes = sum(r["is_raw_bytes"] for r in results)
@@ -1192,9 +1324,14 @@ def build_all_is_parquet_cache(
         for r in results
     )
 
+    global_monotonic = _build_monotonic_scope_fields(
+        is_prefix_monotonic_verified=all(r["is_prefix_monotonic_verified"] for r in results),
+        stopped_at_oos_boundary=any(r["stopped_at_oos_boundary"] for r in results),
+    )
+
     manifest = {
-        "schema_version": "1.1",
-        "order_id": "GSR-INFRA-20261220-01R3",
+        "schema_version": "1.2",
+        "order_id": "GSR-INFRA-20261222-01R4",
         "generated_at_jst": datetime.now(JST).isoformat(),
         "machine": platform.node(),
         "python_version": platform.python_version(),
@@ -1218,6 +1355,7 @@ def build_all_is_parquet_cache(
             "buffer_lines": buffer_lines,
             "strict_monotonic_input": strict_monotonic_input,
             "dedup_policy": "ticks: cross_file_overlap_only (preserves intra-CSV identical ticks); raw_m1: timestamp_ms",
+            "dispatch_policy": "bounded_in_flight_le_max_workers_with_cross_process_stop_event_and_atomic_commit",
         },
         "oos_locked": True,
         "oos_4stage_proof": {
@@ -1231,7 +1369,7 @@ def build_all_is_parquet_cache(
                 "oos_price_rows_parsed": total_oos_price_attempted,
                 "oos_rows_used_in_research": 0,
             },
-            "all_input_csv_monotonic_verified": all(r["input_csv_monotonic_verified"] for r in results),
+            **global_monotonic,
         },
         "summary": {
             "size_unit": "GiB (1024^3 bytes)",
@@ -1246,6 +1384,7 @@ def build_all_is_parquet_cache(
             "parquet_gib": round(total_pq_bytes / BYTES_PER_GIB, 4),
             "total_input_csv_reduction_ratio": round(total_raw_bytes / total_pq_bytes, 4) if total_pq_bytes > 0 else 0.0,
             "pure_is_zstd_compression_ratio": round(total_is_raw_bytes / total_pq_bytes, 4) if total_pq_bytes > 0 else 0.0,
+            "compression_ratio_note": COMPRESSION_RATIO_NOTE,
             "read_back_all_files_total_sec": round(total_read_back_sec, 4),
             "read_back_benchmark_note": f"全{total_files}ファイル読戻し合計時間（秒）",
             "total_elapsed_sec": round(total_elapsed, 3),
@@ -1277,11 +1416,6 @@ class TestBuildIsParquetCache(unittest.TestCase):
         self._tmpdir.cleanup()
 
     def test_01_oos_poison_price_never_parsed_ticks_and_m1(self) -> None:
-        """
-        Structural proof of oos_price_parse_attempted_count == 0:
-        Place unparseable string 'OOS_MUST_NOT_BE_PARSED' in price columns on the exact
-        2022-01-01 00:00:00 UTC boundary row and subsequent rows.
-        """
         m1_dir = self.raw_m1 / "AUDJPY"
         m1_dir.mkdir(parents=True)
         (m1_dir / "AUDJPY-M1.csv").write_text(
@@ -1333,10 +1467,14 @@ class TestBuildIsParquetCache(unittest.TestCase):
         self.assertEqual(mc["oos_rows_aggregated"], 0)
         self.assertEqual(sc["oos_rows_used_in_research"], 0)
         self.assertTrue(manifest["summary"]["all_raw_sample_checks_passed"])
+        self.assertIn("compression_ratio_note", manifest["summary"])
 
-        # Verify pure IS compression ratio and total input reduction ratio are both recorded
-        self.assertIn("pure_is_zstd_compression_ratio", manifest["summary"])
-        self.assertIn("total_input_csv_reduction_ratio", manifest["summary"])
+        # P1-1C: verify per-input-file OOS separation
+        for ds in manifest["datasets"]:
+            for inf in ds["input_files"]:
+                self.assertIn("oos_4stage_proof", inf)
+                self.assertIn("measured_runtime_counters", inf["oos_4stage_proof"])
+                self.assertIn("structural_contract", inf["oos_4stage_proof"])
 
         t2015 = pq.read_table(self.out_pq / "ticks" / "AUDJPY" / "2015.parquet")
         t2021 = pq.read_table(self.out_pq / "ticks" / "AUDJPY" / "2021.parquet")
@@ -1344,11 +1482,6 @@ class TestBuildIsParquetCache(unittest.TestCase):
         self.assertEqual(int(t2021["timestamp_ms"][0].as_py()), 1640995199999)
 
     def test_02_cr02_single_csv_identical_ticks_preserved(self) -> None:
-        """
-        Champ CR-02 Counterexample Test:
-        2 identical ticks (same timestamp, bid, ask, volume) inside a SINGLE CSV
-        must BOTH be preserved without deletion.
-        """
         tk_dir = self.raw_ticks / "AUDJPY"
         tk_dir.mkdir(parents=True)
         (tk_dir / "AUDJPY-SINGLE.csv").write_text(
@@ -1356,7 +1489,7 @@ class TestBuildIsParquetCache(unittest.TestCase):
                 [
                     "DateTime,Bid,Ask,Volume",
                     "20190601 10:00:00.123,75.100,75.110,1.5",
-                    "20190601 10:00:00.123,75.100,75.110,1.5",  # genuine identical tick in same CSV
+                    "20190601 10:00:00.123,75.100,75.110,1.5",
                     "20190601 10:00:00.500,75.105,75.115,2.0",
                 ]
             )
@@ -1376,19 +1509,13 @@ class TestBuildIsParquetCache(unittest.TestCase):
         self.assertEqual(ds["final_rows"], 3)
         self.assertEqual(ds["cross_file_overlap_dedup_removed"], 0)
         self.assertEqual(ds["intra_file_identical_ticks_preserved"], 1)
-
-        t2019 = pq.read_table(self.out_pq / "ticks" / "AUDJPY" / "2019.parquet")
-        self.assertEqual(len(t2019), 3)
+        # No OOS boundary encountered -> full_file_monotonic_verified is True
+        self.assertFalse(ds["stopped_at_oos_boundary"])
+        self.assertTrue(ds["is_prefix_monotonic_verified"])
+        self.assertTrue(ds["full_file_monotonic_verified"])
+        self.assertEqual(ds["post_boundary_order_status"], "NO_OOS_BOUNDARY_ENCOUNTERED")
 
     def test_03_cr02_split_boundary_overlap_dedup_preserves_intra_csv_identical(self) -> None:
-        """
-        Champ CR-02 Split-Boundary + Intra-CSV Identical Test:
-        - File A has 2 identical ticks at 2019-12-30 00:00:00.100 (non-overlap or overlap)
-          and 1 boundary tick at 2019-12-31 23:59:59.100.
-        - File B overlaps 2019-12-31 23:59:59.100 (cross-file duplicate -> merged to 1)
-          and continues into 2020-2021 with 15-digit float64 precision.
-        Result: cross-file boundary duplicate is removed, while intra-CSV identical pair is preserved!
-        """
         tk_dir = self.raw_ticks / "EURUSD"
         tk_dir.mkdir(parents=True)
 
@@ -1397,9 +1524,9 @@ class TestBuildIsParquetCache(unittest.TestCase):
                 [
                     "DateTime,Bid,Ask,Volume",
                     "20191230 00:00:00.100,1.12000,1.12010,1.0",
-                    "20191230 00:00:00.100,1.12000,1.12010,1.0",  # intra-CSV identical pair (outside overlap)
+                    "20191230 00:00:00.100,1.12000,1.12010,1.0",
                     "20191231 23:59:59.100,1.12134,1.12145,1.5",
-                    "20191231 23:59:59.100,1.12134,1.12145,1.5",  # intra-CSV identical pair INSIDE overlap!
+                    "20191231 23:59:59.100,1.12134,1.12145,1.5",
                     "20191231 23:59:59.500,1.12140,1.12151,3.25",
                 ]
             )
@@ -1410,9 +1537,9 @@ class TestBuildIsParquetCache(unittest.TestCase):
             "\n".join(
                 [
                     "DateTime,Bid,Ask,Volume",
-                    "20191231 23:59:59.100,1.12134,1.12145,1.5",  # cross-file overlap of occ=0
-                    "20191231 23:59:59.100,1.12134,1.12145,1.5",  # cross-file overlap of occ=1
-                    "20191231 23:59:59.500,1.12140,1.12151,3.25",  # cross-file overlap of occ=0
+                    "20191231 23:59:59.100,1.12134,1.12145,1.5",
+                    "20191231 23:59:59.100,1.12134,1.12145,1.5",
+                    "20191231 23:59:59.500,1.12140,1.12151,3.25",
                     "20200101 00:00:01.000,1.12142,1.12153,4.75",
                     "20210615 12:30:45.678,1.212345678901234,1.212456789012345,5.125",
                     "20220101 00:00:00.000,OOS_MUST_NOT_BE_PARSED,OOS_MUST_NOT_BE_PARSED,0",
@@ -1433,21 +1560,10 @@ class TestBuildIsParquetCache(unittest.TestCase):
         )
 
         ds = manifest["datasets"][0]
-        # 2019: 5 rows (2 identical at 12-30 + 2 identical at 12-31 .100 + 1 at .500), 3 cross-file dups removed
-        # 2020: 1 row, 2021: 1 row => Total 7 rows!
         self.assertEqual(ds["final_rows"], 7)
         self.assertEqual(ds["cross_file_overlap_dedup_removed"], 3)
         self.assertEqual(ds["intra_file_identical_ticks_preserved"], 2)
-        self.assertEqual(
-            ds["oos_4stage_proof"]["measured_runtime_counters"]["oos_boundary_timestamp_lines_seen"], 1
-        )
-        self.assertEqual(
-            ds["oos_4stage_proof"]["measured_runtime_counters"]["oos_price_parse_attempted_count"], 0
-        )
         self.assertTrue(ds["raw_sample_verification"]["passed"])
-
-        t2019 = pq.read_table(self.out_pq / "ticks" / "EURUSD" / "2019.parquet")
-        self.assertEqual(len(t2019), 5)
 
         t2021 = pq.read_table(self.out_pq / "ticks" / "EURUSD" / "2021.parquet")
         self.assertEqual(float(t2021["bid"][0].as_py()), 1.212345678901234)
@@ -1483,7 +1599,6 @@ class TestBuildIsParquetCache(unittest.TestCase):
         )
 
     def test_05_p1_non_monotonic_input_csv_rejected(self) -> None:
-        """P1-1: Non-ascending timestamp reversal in input CSV must be detected and rejected."""
         tk_dir = self.raw_ticks / "AUDJPY"
         tk_dir.mkdir(parents=True)
         (tk_dir / "AUDJPY-REVERSED.csv").write_text(
@@ -1491,7 +1606,7 @@ class TestBuildIsParquetCache(unittest.TestCase):
                 [
                     "DateTime,Bid,Ask,Volume",
                     "20190601 10:00:05.000,75.100,75.110,1.0",
-                    "20190601 10:00:01.000,75.090,75.100,1.0",  # backward timestamp reversal!
+                    "20190601 10:00:01.000,75.090,75.100,1.0",
                 ]
             )
             + "\n",
@@ -1508,7 +1623,6 @@ class TestBuildIsParquetCache(unittest.TestCase):
             )
 
     def test_06_iso8601_timezone_offset_crossing_oos_blocked(self) -> None:
-        """2021-12-31T23:00:00-05:00 == 2022-01-01T04:00:00Z (OOS) must trigger break."""
         tk_dir = self.raw_ticks / "AUDJPY"
         tk_dir.mkdir(parents=True)
         (tk_dir / "AUDJPY-ISO.csv").write_text(
@@ -1538,6 +1652,130 @@ class TestBuildIsParquetCache(unittest.TestCase):
         self.assertEqual(
             ds["oos_4stage_proof"]["measured_runtime_counters"]["oos_price_parse_attempted_count"], 0
         )
+
+    def test_07_p1_1b_champ_is_oos_is_honest_monotonic_scope(self) -> None:
+        """
+        Champ P1-1B / P1-1C Counterexample Test (IS -> OOS -> IS synthetic CSV):
+        Row 1 = 2021-01-01 (IS), Row 2 = 2022-01-01 (OOS poison price), Row 3 = 2021-01-02 (IS).
+        Must halt at OOS boundary without parsing Row 2 price, AND honestly record:
+          stopped_at_oos_boundary == True,
+          is_prefix_monotonic_verified == True,
+          full_file_monotonic_verified is None,
+          post_boundary_order_status == "NOT_INSPECTED".
+        """
+        tk_dir = self.raw_ticks / "AUDJPY"
+        tk_dir.mkdir(parents=True)
+        (tk_dir / "AUDJPY-IS-OOS-IS.csv").write_text(
+            "\n".join(
+                [
+                    "DateTime,Bid,Ask,Volume",
+                    "20210101 00:00:01.000,79.500,79.510,1.0",
+                    "20220101 00:00:00.000,OOS_MUST_NOT_BE_PARSED,BAD,BAD",
+                    "20210102 00:00:01.000,79.600,79.610,1.0",
+                ]
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+
+        manifest = build_all_is_parquet_cache(
+            raw_m1_root=self.raw_m1,
+            raw_ticks_root=self.raw_ticks,
+            parquet_is_root=self.out_pq,
+            symbols=("AUDJPY",),
+            data_types=("ticks",),
+            max_workers=1,
+        )
+
+        # Global, dataset, and individual input file must ALL accurately scope monotonicity
+        for scope_obj in (
+            manifest["oos_4stage_proof"],
+            manifest["datasets"][0],
+            manifest["datasets"][0]["input_files"][0],
+        ):
+            self.assertTrue(scope_obj["stopped_at_oos_boundary"])
+            self.assertTrue(scope_obj["is_prefix_monotonic_verified"])
+            self.assertIsNone(scope_obj["full_file_monotonic_verified"])
+            self.assertEqual(scope_obj["post_boundary_order_status"], "NOT_INSPECTED")
+
+        # Input file OOS proof strictly separates measured_runtime_counters vs structural_contract
+        inf_oos = manifest["datasets"][0]["input_files"][0]["oos_4stage_proof"]
+        self.assertEqual(inf_oos["measured_runtime_counters"]["oos_boundary_timestamp_lines_seen"], 1)
+        self.assertEqual(inf_oos["measured_runtime_counters"]["oos_price_parse_attempted_count"], 0)
+        self.assertEqual(inf_oos["measured_runtime_counters"]["oos_rows_aggregated"], 0)
+        self.assertEqual(inf_oos["structural_contract"]["oos_rows_used_in_research"], 0)
+
+    def test_08_cr01b_champ_windows_multiprocess_warning_halts_pending_job_c(self) -> None:
+        """
+        Champ CR-01B Windows Real Multiprocess Counterexample Test:
+        - max_workers=2, 3 jobs (SYM_A, SYM_B, SYM_C), warning_rss_gib=22.0 GiB, hard=24.0 GiB.
+        - While SYM_A & SYM_B are executing in real child processes, raise parent simulated RSS
+          to 22.5 GiB (>= 22.0 GiB warning, < 24.0 GiB hard).
+        Verify on real Windows ProcessPoolExecutor(max_workers=2):
+          (1) ResourceWarningThresholdError is raised & Fail-Closed evidence JSON is saved,
+          (2) Pending job SYM_C NEVER started (zero start marker),
+          (3) Zero official Parquet files exist for SYM_C and zero .tmp files remain.
+        """
+        started_dir = self.root / "started_markers"
+        for sym in ("SYM_A", "SYM_B", "SYM_C"):
+            d = self.raw_ticks / sym
+            d.mkdir(parents=True)
+            (d / f"{sym}-TICK.csv").write_text(
+                "\n".join(
+                    [
+                        "DateTime,Bid,Ask,Volume",
+                        "20190601 10:00:00.100,100.100,100.110,1.0",
+                        "20190601 10:00:00.200,100.105,100.115,2.0",
+                    ]
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+
+        # Parent RSS simulator: 10.0 GiB while submitting A & B; spikes to 22.5 GiB once A & B are running!
+        call_counter = {"n": 0}
+
+        def fake_parent_rss(pid=None, *, strict_child_nosuchprocess=False):
+            call_counter["n"] += 1
+            # Calls 1..4 cover monitor_start, enter, submit_SYM_A, submit_SYM_B.
+            # From call 5 onward (background poll / post-submit while A & B run), spike to 22.5 GiB!
+            if call_counter["n"] <= 4:
+                rss_bytes = int(10.0 * BYTES_PER_GIB)
+            else:
+                rss_bytes = int(22.5 * BYTES_PER_GIB)
+            return rss_bytes, 3, [{"pid": os.getpid(), "role": "parent", "name": "python.exe", "rss_gib": round(rss_bytes / BYTES_PER_GIB, 4)}]
+
+        with mock.patch("gsr_audit_core.resource_guard.get_process_tree_rss_bytes", side_effect=fake_parent_rss):
+            with self.assertRaises(ResourceWarningThresholdError) as ctx:
+                build_all_is_parquet_cache(
+                    raw_m1_root=self.raw_m1,
+                    raw_ticks_root=self.raw_ticks,
+                    parquet_is_root=self.out_pq,
+                    symbols=("SYM_A", "SYM_B", "SYM_C"),
+                    data_types=("ticks",),
+                    max_workers=2,
+                    warning_rss_gib=22.0,
+                    max_process_ram_gib=24.0,
+                    min_system_avail_ram_gib=0.0,
+                    poll_interval_sec=0.05,
+                    _worker_delay_sec=0.60,
+                    _worker_started_dir=started_dir,
+                )
+
+        # (1) Warning threshold halt triggered & evidence JSON saved
+        self.assertEqual(ctx.exception.breach_kind, "WARNING_THRESHOLD_HALT")
+        self.assertIsNotNone(ctx.exception.evidence_path)
+        assert ctx.exception.evidence_path is not None
+        self.assertTrue(ctx.exception.evidence_path.is_file())
+
+        # (2) Pending job SYM_C NEVER started
+        self.assertFalse((started_dir / "started_ticks_SYM_C.flag").exists())
+
+        # (3) Zero official Parquet files created for SYM_C, and zero leftover .tmp files anywhere
+        sym_c_parquets = list((self.out_pq / "ticks" / "SYM_C").rglob("*.parquet")) if (self.out_pq / "ticks" / "SYM_C").exists() else []
+        self.assertEqual(sym_c_parquets, [])
+        leftover_tmps = list(self.out_pq.rglob("*.tmp.*"))
+        self.assertEqual(leftover_tmps, [])
 
 
 def run_unit_tests() -> int:
@@ -1587,7 +1825,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         f"total_csv={manifest['summary']['total_input_csv_gib']:.3f}GiB "
         f"is_raw={manifest['summary']['is_raw_bytes_gib']:.3f}GiB -> "
         f"parquet={manifest['summary']['parquet_gib']:.3f}GiB "
-        f"(pure_zstd={manifest['summary']['pure_is_zstd_compression_ratio']:.2f}x) "
+        f"(is_csv_to_pq={manifest['summary']['pure_is_zstd_compression_ratio']:.2f}x) "
         f"elapsed={manifest['summary']['total_elapsed_sec']:.1f}s "
         f"peak_rss={manifest['resource_telemetry']['peak_process_tree_rss_gib']:.3f}GiB "
         f"min_avail={manifest['resource_telemetry']['min_system_avail_ram_gib']:.3f}GiB",

@@ -1,7 +1,8 @@
 """
 gsr_audit_core.resource_guard — Runtime RAM fail-closed guard, thread caps, and telemetry.
 
-Implements Champ Independent Audit controls & CR-01 Remediation (Order GSR-INFRA-20261220-01R3):
+Implements Champ Independent Audit controls & CR-01 / CR-01B Remediation
+(Orders GSR-INFRA-20261220-01R3 & GSR-INFRA-20261222-01R4):
 - Internal BLAS/OpenMP/PyArrow thread count pinned to 1
 - Real-time parent + recursive children RSS monitoring (warning: 22.0 GiB, hard limit: 24.0 GiB)
 - System available RAM monitoring (floor: 10.0 GiB)
@@ -9,7 +10,9 @@ Implements Champ Independent Audit controls & CR-01 Remediation (Order GSR-INFRA
   * Parent process memory inspection failure -> immediate Fail-Closed exception + evidence JSON
   * Child process AccessDenied -> immediate Fail-Closed exception + evidence JSON (never silenced)
   * Background monitor thread exceptions -> never swallowed; recorded & re-raised on parent checkpoints
-- Pre-limit warning threshold (warning_rss_gib=22.0 GiB) halts new worker submission / new work safely
+- Cross-process shared stop event (Windows spawn-safe multiprocessing.Manager().Event()):
+  * Immediately signaled on warning threshold, hard limit breach, or monitoring failure so
+    workers abort before starting/committing and no pending jobs are dispatched.
 - All memory units strictly measured and reported in GiB (1024^3 bytes)
 """
 
@@ -90,6 +93,13 @@ class ResourceWarningThresholdError(ResourceLimitBreachError):
         )
 
 
+class SharedStopRequestedError(ResourceLimitBreachError):
+    """Raised inside a worker when the parent's cross-process shared stop event is signaled."""
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message, breach_kind="SHARED_STOP_REQUESTED")
+
+
 def enforce_single_thread_env(override: bool = True) -> Dict[str, str]:
     """
     Pin OMP/OpenBLAS/MKL/NumExpr/PyArrow internal thread environment variables to '1'.
@@ -164,7 +174,6 @@ def get_process_tree_rss_bytes(
                 raise ResourceMonitoringError(
                     f"Child process (pid={c_pid}) NoSuchProcess anomaly during RSS monitoring ({exc})."
                 ) from exc
-            # Child legitimately terminated between children() enumeration and memory_info()
             continue
         except psutil.Error as exc:
             raise ResourceMonitoringError(
@@ -249,16 +258,8 @@ def probe_cpu_temperature_c() -> Dict[str, Any]:
 
 class ResourceGuard:
     """
-    Real-time process-tree RSS & system available RAM guard with Fail-Closed evidence logging.
-
-    CR-01 Controls:
-    - Hard RSS limit: max_process_tree_ram_gib (default 24.0 GiB)
-    - Pre-limit warning threshold: warning_rss_gib (default 22.0 GiB); reaching warning zone
-      sets new_work_halted=True, writes evidence JSON, and raises ResourceWarningThresholdError
-      on check_can_submit() / check(halt_on_warning=True).
-    - System available RAM floor: min_system_avail_ram_gib (default 10.0 GiB)
-    - Monitoring failures (AccessDenied/NoSuchProcess) and background thread exceptions NEVER
-      return 0 or get swallowed; they trigger Fail-Closed evidence logging and re-raise on parent.
+    Real-time process-tree RSS & system available RAM guard with Fail-Closed evidence logging
+    and cross-process shared stop signaling (CR-01 / CR-01B).
     """
 
     def __init__(
@@ -267,7 +268,6 @@ class ResourceGuard:
         max_process_tree_ram_gib: Optional[float] = None,
         warning_rss_gib: Optional[float] = None,
         min_system_avail_ram_gib: Optional[float] = None,
-        # Legacy kwarg aliases (interpreted strictly as GiB)
         max_process_tree_ram_gb: Optional[float] = None,
         min_system_avail_ram_gb: Optional[float] = None,
         evidence_dir: Optional[Union[str, Path]] = None,
@@ -276,6 +276,7 @@ class ResourceGuard:
         enforce_threads: bool = True,
         root_pid: Optional[int] = None,
         strict_child_nosuchprocess: bool = False,
+        shared_stop_event: Optional[Any] = None,
     ) -> None:
         hard_gib = (
             max_process_tree_ram_gib
@@ -291,7 +292,6 @@ class ResourceGuard:
         self.min_system_avail_ram_gib = float(avail_gib)
 
         if warning_rss_gib is None:
-            # Default 22.0 GiB, or 90% of hard limit when caller specifies a custom smaller hard limit
             self.warning_rss_gib = (
                 WARNING_PROCESS_TREE_RAM_GIB
                 if self.max_process_tree_ram_gib >= WARNING_PROCESS_TREE_RAM_GIB
@@ -313,6 +313,7 @@ class ResourceGuard:
         self.poll_interval_sec = float(poll_interval_sec)
         self.root_pid = os.getpid() if root_pid is None else int(root_pid)
         self.strict_child_nosuchprocess = bool(strict_child_nosuchprocess)
+        self.shared_stop_event = shared_stop_event
 
         self.forced_thread_env = enforce_single_thread_env(override=True) if enforce_threads else {}
 
@@ -345,10 +346,28 @@ class ResourceGuard:
         except Exception:
             pass
 
+    def signal_stop(self) -> None:
+        """Broadcast stop signal across parent and all child worker processes."""
+        if self.shared_stop_event is not None:
+            try:
+                self.shared_stop_event.set()
+            except Exception:
+                pass
+
+    def is_shared_stop_set(self) -> bool:
+        """Check whether the cross-process shared stop event has been signaled."""
+        if self.shared_stop_event is None:
+            return False
+        try:
+            return bool(self.shared_stop_event.is_set())
+        except Exception:
+            return True  # Fail-closed if IPC event proxy breaks
+
     def can_accept_new_work(self) -> bool:
-        """Return False if warning threshold, hard limit, or monitoring failure occurred."""
+        """Return False if warning threshold, hard limit, monitoring failure, or shared stop occurred."""
         with self._lock:
-            return not (self.breached or self.warning_triggered or self.new_work_halted)
+            local_ok = not (self.breached or self.warning_triggered or self.new_work_halted)
+        return local_ok and (not self.is_shared_stop_set())
 
     def _write_evidence_locked(
         self,
@@ -374,6 +393,7 @@ class ResourceGuard:
             "timestamp_jst": datetime.now(JST).isoformat(),
             "reason": reason,
             "error_detail": error_detail,
+            "shared_stop_signaled": self.shared_stop_event is not None,
             "limits_gib": {
                 "warning_rss_gib": self.warning_rss_gib,
                 "max_process_tree_ram_gib": self.max_process_tree_ram_gib,
@@ -396,13 +416,14 @@ class ResourceGuard:
         self.breach_reason = reason
         self.breach_evidence = evidence
         self.breach_evidence_path = ev_path
+        self.signal_stop()
         return ev_path
 
     def sample(self, stage: str = "") -> Dict[str, Any]:
         """
         Take a point-in-time RAM/CPU sample in GiB and update running peaks/minimums.
-        On monitoring failure (AccessDenied / NoSuchProcess), writes Fail-Closed evidence JSON
-        and raises ResourceMonitoringError (NEVER returns RSS=0).
+        On monitoring failure (AccessDenied / NoSuchProcess), writes Fail-Closed evidence JSON,
+        signals shared_stop_event, and raises ResourceMonitoringError (NEVER returns RSS=0).
         """
         try:
             rss_bytes, proc_count, proc_list = get_process_tree_rss_bytes(
@@ -424,6 +445,7 @@ class ResourceGuard:
                     )
                 else:
                     ev_path = self.breach_evidence_path  # type: ignore[assignment]
+                    self.signal_stop()
             raise ResourceMonitoringError(
                 f"[FAIL-CLOSED:{self.label}] {reason}. Evidence saved to: {ev_path}",
                 evidence=self.breach_evidence,
@@ -488,6 +510,7 @@ class ResourceGuard:
                     )
                 else:
                     ev_path = self.breach_evidence_path  # type: ignore[assignment]
+                    self.signal_stop()
             raise ResourceLimitBreachError(
                 f"[FAIL-CLOSED:{self.label}] Hard resource limit breached ({reason_str}). "
                 f"Evidence saved to: {ev_path}",
@@ -513,6 +536,7 @@ class ResourceGuard:
                     )
                 else:
                     ev_path = self.breach_evidence_path  # type: ignore[assignment]
+                    self.signal_stop()
             if halt_on_warning:
                 raise ResourceWarningThresholdError(
                     f"[FAIL-CLOSED-WARNING:{self.label}] {warn_reason}. Evidence saved to: {ev_path}",
@@ -522,16 +546,20 @@ class ResourceGuard:
 
     def check(self, stage: str = "", *, halt_on_warning: bool = True) -> Dict[str, Any]:
         """
-        Sample current resource usage in GiB and enforce Fail-Closed limits (including
-        pre-limit warning threshold by default). Re-raises any background monitor failure.
+        Check shared stop event, sample current resource usage in GiB, and enforce Fail-Closed limits.
+        Re-raises any background monitor failure.
         """
         self.raise_if_breached()
+        if self.is_shared_stop_set():
+            raise SharedStopRequestedError(
+                f"[FAIL-CLOSED:{self.label}] Shared stop event signaled before stage={stage}."
+            )
         snap = self.sample(stage=stage)
         self._evaluate_snapshot(snap, halt_on_warning=halt_on_warning)
         return snap
 
     def check_can_submit(self, stage: str = "submit_new_work") -> Dict[str, Any]:
-        """Explicit pre-submission gate: halts new worker/task dispatch on warning or hard limit."""
+        """Explicit pre-submission gate: halts new worker/task dispatch on warning, breach, or stop."""
         return self.check(stage=stage, halt_on_warning=True)
 
     def raise_if_breached(self) -> None:
@@ -563,10 +591,10 @@ class ResourceGuard:
             except ResourceLimitBreachError as exc:
                 with self._lock:
                     self._monitor_exception = exc
+                self.signal_stop()
                 self._stop_event.set()
                 return
             except Exception as exc:
-                # Never swallow unexpected exceptions in the background monitor thread
                 reason = f"background_monitor_unexpected_exception: {type(exc).__name__}: {exc}"
                 with self._lock:
                     self._monitor_exception = exc
@@ -584,6 +612,7 @@ class ResourceGuard:
                             self.new_work_halted = True
                             self.breach_kind = "MONITORING_UNAVAILABLE"
                             self.breach_reason = reason
+                            self.signal_stop()
                 self._stop_event.set()
                 return
 
@@ -622,7 +651,6 @@ class ResourceGuard:
 
     def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
         self.stop_monitor(suppress_final_sample_error=(exc_type is not None))
-        # If body exited normally without raising, propagate any background monitor failure
         if exc_type is None:
             self.raise_if_breached()
 
@@ -657,6 +685,7 @@ class ResourceGuard:
                 },
                 "warning_triggered": self.warning_triggered,
                 "new_work_halted": self.new_work_halted,
+                "shared_stop_signaled": self.is_shared_stop_set(),
                 "breached": self.breached,
                 "breach_kind": self.breach_kind,
                 "breach_reason": self.breach_reason,
