@@ -124,10 +124,11 @@ def block_bootstrap_test(
                 max_workers=workers,
                 initializer=_bootstrap_worker_init,
             ) as executor:
-                fut_map = {
-                    executor.submit(_block_bootstrap_chunk, arr, c_n, b, c_seed): idx
-                    for idx, (c_n, c_seed) in enumerate(zip(chunk_sizes, child_seeds))
-                }
+                fut_map = {}
+                for idx, (c_n, c_seed) in enumerate(zip(chunk_sizes, child_seeds)):
+                    active_guard.check_can_submit(stage=f"bootstrap_submit_{idx}")
+                    fut = executor.submit(_block_bootstrap_chunk, arr, c_n, b, c_seed)
+                    fut_map[fut] = idx
                 for fut in as_completed(fut_map):
                     idx = fut_map[fut]
                     try:

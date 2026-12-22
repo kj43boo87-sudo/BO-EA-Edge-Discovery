@@ -1,16 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-tests/test_gsr_audit_core.py — Comprehensive unit tests for gsr_audit_core v1.0.0.
+tests/test_gsr_audit_core.py — Comprehensive unit tests for gsr_audit_core v1.0 (R3).
 
-Covers all mandatory verification gates from Order GSR-INFRA-20261218-01R2:
-1. EPS=1e-9 boundary test (IEEE-754 floating-point noise like 1.1e-16 -> Draw/LOSE, never WIN)
-2. OOS guard test (ts_ms == 1640995200000 -> RuntimeError)
-3. RAM Fail-Closed monitor test (strict simulated threshold -> ResourceLimitBreachError + evidence JSON)
-4. Pseudo-plateau detection test (profitable cumulative vs losing peripheral slice -> PSEUDO_PLATEAU_WARNING)
-5. Numerical verification of Newey-West HAC 97.5% CLB (z & t), 10,000-resample Block Bootstrap,
-   Friction Stress, Tick Latency Jitter, Capital Simulators (BO_STANDARD & FX_EXPANSION with same-bar SL-first),
-   and Strict JSON allow_nan=False / SHA256 integrity.
+Covers all mandatory verification gates from Orders GSR-INFRA-20261218-01R2 & GSR-INFRA-20261220-01R3:
+1. Immutable constants & EPS=1e-9 boundary tests (IEEE-754 residuals -> Draw/LOSE)
+2. OOS guard test (ts_ms == 1640995200000 -> RuntimeError) & pandas 3.1.2 dt.as_unit('ms')
+3. CR-01 ResourceGuard tests:
+   - Champ counterexample: simulated psutil.AccessDenied on parent & child -> Fail-Closed + evidence JSON (never RSS=0)
+   - Background monitor thread exception propagation -> never swallowed, re-raised on parent
+   - Pre-limit warning threshold (warning_rss_gib) -> proactive halt of new work + evidence JSON
+   - GiB unit standardization in telemetry & evidence JSON
+4. Pseudo-plateau detection test (3D disjoint marginals -> PSEUDO_PLATEAU_WARNING)
+5. Numerical verification: Newey-West HAC 97.5% CLB (z & t), 10,000-resample Block Bootstrap,
+   Friction Stress, Tick Latency Jitter
+6. CR-03 Capital Simulator tests:
+   - Champ counterexample: initial 50,000 JPY, SL 10p, hit_sl=False, hit_tp=False, exit_pips=-20p -> ValueError
+   - Explicit allow_gap_slippage=True separates expected_max_loss_jpy vs realized_loss_jpy
+   - Strict rejection of NaN, Inf, non-bool flags, negative spread, non-positive SL/TP
+   - Insufficient balance / post-ruin auto-halt for both BO (1,000 JPY stake) and FX (1,000 JPY cap),
+     ensuring max_dd_pct <= 100.0% structurally
+7. Strict JSON (allow_nan=False) & SHA256 integrity
 """
 
 from __future__ import annotations
@@ -20,8 +30,10 @@ import math
 import os
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
@@ -29,6 +41,7 @@ if str(REPO_ROOT) not in sys.path:
 
 import numpy as np
 import pandas as pd
+import psutil
 from scipy import stats
 
 from gsr_audit_core import (
@@ -37,12 +50,15 @@ from gsr_audit_core import (
     EPS,
     HARD_MAX_WORKERS,
     IS_START_MS,
-    MAX_PROCESS_TREE_RAM_GB,
-    MIN_SYSTEM_AVAIL_RAM_GB,
+    MAX_PROCESS_TREE_RAM_GIB,
+    MIN_SYSTEM_AVAIL_RAM_GIB,
     OOS_START_MS,
     PAYOFF,
+    WARNING_PROCESS_TREE_RAM_GIB,
     ResourceGuard,
     ResourceLimitBreachError,
+    ResourceMonitoringError,
+    ResourceWarningThresholdError,
     assert_is_only,
     block_bootstrap_test,
     classify_bo_outcomes,
@@ -76,8 +92,9 @@ class TestGsrAuditCore(unittest.TestCase):
         self.assertEqual(OOS_START_MS, 1640995200000)
         self.assertEqual(DEFAULT_WORKERS, 4)
         self.assertEqual(HARD_MAX_WORKERS, 8)
-        self.assertEqual(MAX_PROCESS_TREE_RAM_GB, 24.0)
-        self.assertEqual(MIN_SYSTEM_AVAIL_RAM_GB, 10.0)
+        self.assertEqual(WARNING_PROCESS_TREE_RAM_GIB, 22.0)
+        self.assertEqual(MAX_PROCESS_TREE_RAM_GIB, 24.0)
+        self.assertEqual(MIN_SYSTEM_AVAIL_RAM_GIB, 10.0)
 
         self.assertEqual(validate_max_workers(None), 4)
         self.assertEqual(validate_max_workers(4), 4)
@@ -89,7 +106,7 @@ class TestGsrAuditCore(unittest.TestCase):
 
     def test_02_eps_1e9_ieee754_draw_is_lose(self) -> None:
         """IEEE-754 residuals like 1.1e-16 or (0.3 - 0.1 - 0.2) must NOT be classified as WIN."""
-        ieee_noise = (0.3 - 0.1 - 0.2)  # -2.77e-17
+        ieee_noise = 0.3 - 0.1 - 0.2
         pos_noise = 1.1e-16
         at_eps = 1e-9
         neg_eps = -1e-9
@@ -99,9 +116,7 @@ class TestGsrAuditCore(unittest.TestCase):
         net_pips = np.array([0.0, pos_noise, ieee_noise, at_eps, neg_eps, true_win, true_loss], dtype=np.float64)
         wins, draws, losses = classify_bo_outcomes(net_pips)
 
-        # Only true_win (index 5) is WIN
         np.testing.assert_array_equal(wins, np.array([False, False, False, False, False, True, False]))
-        # Indices 0..4 are all DRAW (abs <= 1e-9) and strictly LOSE
         np.testing.assert_array_equal(draws, np.array([True, True, True, True, True, False, False]))
         np.testing.assert_array_equal(losses, np.array([True, True, True, True, True, False, True]))
 
@@ -114,11 +129,9 @@ class TestGsrAuditCore(unittest.TestCase):
     # 2. OOS Physical Guard Tests & pandas 3.1.2 dt.as_unit('ms')
     # =========================================================================
     def test_03_oos_guard_blocks_exact_boundary_and_after(self) -> None:
-        # 1 ms before OOS passes
         assert_is_only(OOS_START_MS - 1)
         assert_is_only(np.array([IS_START_MS, OOS_START_MS - 1], dtype=np.int64))
 
-        # Exact OOS boundary (1640995200000) MUST raise RuntimeError
         with self.assertRaises(RuntimeError):
             assert_is_only(1640995200000)
         with self.assertRaises(RuntimeError):
@@ -128,45 +141,58 @@ class TestGsrAuditCore(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             assert_is_only(np.array([float("nan")]))
 
-        # pandas 3.1.2 dt.as_unit('ms') verification
         ts_ser = pd.Series(pd.to_datetime(["2015-01-01 00:00:00.001", "2021-12-31 23:59:59.999"], utc=True))
         ms_ser = series_to_epoch_ms(ts_ser)
         self.assertEqual(int(ms_ser.iloc[0]), 1420070400001)
         self.assertEqual(int(ms_ser.iloc[1]), 1640995199999)
 
     # =========================================================================
-    # 3. Runtime RAM Fail-Closed Guard & Single-Thread Enforcement Tests
+    # 3. CR-01 Runtime RAM Fail-Closed Guard, AccessDenied & Warning Tests
     # =========================================================================
-    def test_04_resource_guard_fail_closed_and_evidence_json(self) -> None:
+    def test_04_cr01_hard_limit_and_gib_telemetry(self) -> None:
         applied = enforce_single_thread_env(override=True)
-        for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "PYARROW_NUM_THREADS"):
+        for key in (
+            "OMP_NUM_THREADS",
+            "OPENBLAS_NUM_THREADS",
+            "MKL_NUM_THREADS",
+            "NUMEXPR_NUM_THREADS",
+            "PYARROW_NUM_THREADS",
+        ):
             self.assertEqual(applied[key], "1")
             self.assertEqual(os.environ[key], "1")
 
         with tempfile.TemporaryDirectory(prefix="gsr_rg_test_") as td:
-            # Deliberately impossible RSS threshold (0.0001 GB) to trigger Fail-Closed
             guard = ResourceGuard(
-                max_process_tree_ram_gb=0.0001,
-                min_system_avail_ram_gb=0.0,
+                max_process_tree_ram_gib=0.0001,
+                warning_rss_gib=0.00005,
+                min_system_avail_ram_gib=0.0,
                 evidence_dir=Path(td),
-                label="unit_test_breach",
+                label="unit_test_hard_breach",
             )
             with self.assertRaises(ResourceLimitBreachError) as ctx:
-                guard.check(stage="simulated_breach")
+                guard.check(stage="simulated_hard_breach")
 
             exc = ctx.exception
+            self.assertEqual(exc.breach_kind, "HARD_LIMIT_BREACH")
             self.assertIsNotNone(exc.evidence_path)
             assert exc.evidence_path is not None
             self.assertTrue(exc.evidence_path.is_file())
             ev_data = json.loads(exc.evidence_path.read_text(encoding="utf-8"))
             self.assertEqual(ev_data["event"], "FAIL_CLOSED_RESOURCE_LIMIT_BREACH")
-            self.assertEqual(ev_data["label"], "unit_test_breach")
-            self.assertGreater(ev_data["snapshot"]["process_tree_rss_gb"], 0.0001)
+            self.assertEqual(ev_data["memory_unit"], "GiB (1024^3 bytes)")
+            self.assertGreater(ev_data["snapshot"]["process_tree_rss_gib"], 0.0001)
 
-            # Also verify system available RAM floor breach (999999 GB)
+            tel = guard.telemetry()
+            self.assertEqual(tel["memory_unit"], "GiB (1024^3 bytes)")
+            self.assertIn("peak_process_tree_rss_gib", tel)
+            self.assertIn("min_system_avail_ram_gib", tel)
+            self.assertIn("limits_gib", tel)
+
+            # System available RAM floor breach
             guard2 = ResourceGuard(
-                max_process_tree_ram_gb=1000.0,
-                min_system_avail_ram_gb=999_999.0,
+                max_process_tree_ram_gib=1000.0,
+                warning_rss_gib=900.0,
+                min_system_avail_ram_gib=999_999.0,
                 evidence_dir=Path(td),
                 label="unit_test_sys_floor",
             )
@@ -176,22 +202,106 @@ class TestGsrAuditCore(unittest.TestCase):
             assert ctx2.exception.evidence_path is not None
             self.assertTrue(ctx2.exception.evidence_path.is_file())
 
+    def test_05_cr01_champ_access_denied_parent_and_child_fail_closed(self) -> None:
+        """
+        Champ CR-01 Counterexample Reproduction:
+        Simulated psutil.AccessDenied on parent OR child MUST NOT return RSS=0;
+        it MUST raise ResourceMonitoringError and save Fail-Closed evidence JSON.
+        """
+        with tempfile.TemporaryDirectory(prefix="gsr_rg_ad_") as td:
+            # Case A: Parent process raises AccessDenied
+            guard_parent = ResourceGuard(
+                evidence_dir=Path(td),
+                label="champ_parent_access_denied",
+            )
+            with mock.patch("gsr_audit_core.resource_guard.psutil.Process") as mock_proc:
+                mock_proc.side_effect = psutil.AccessDenied(pid=os.getpid())
+                with self.assertRaises(ResourceMonitoringError) as ctx:
+                    guard_parent.check(stage="parent_denied")
+            self.assertEqual(ctx.exception.breach_kind, "MONITORING_UNAVAILABLE")
+            self.assertIsNotNone(ctx.exception.evidence_path)
+            assert ctx.exception.evidence_path is not None
+            self.assertTrue(ctx.exception.evidence_path.is_file())
+            ev = json.loads(ctx.exception.evidence_path.read_text(encoding="utf-8"))
+            self.assertEqual(ev["event"], "FAIL_CLOSED_MONITORING_FAILURE")
+            self.assertEqual(ev["breach_kind"], "MONITORING_UNAVAILABLE")
+
+            # Case B: Child process raises AccessDenied (must NOT be silenced as 0)
+            guard_child = ResourceGuard(
+                evidence_dir=Path(td),
+                label="champ_child_access_denied",
+            )
+            fake_child = mock.MagicMock()
+            fake_child.pid = 999999
+            fake_child.memory_info.side_effect = psutil.AccessDenied(pid=999999)
+
+            fake_parent = mock.MagicMock()
+            fake_parent.pid = os.getpid()
+            fake_parent.name.return_value = "python.exe"
+            fake_parent.memory_info.return_value = mock.MagicMock(rss=100 * 1024 * 1024)
+            fake_parent.children.return_value = [fake_child]
+
+            with mock.patch("gsr_audit_core.resource_guard.psutil.Process", return_value=fake_parent):
+                with self.assertRaises(ResourceMonitoringError) as ctx_c:
+                    guard_child.check(stage="child_denied")
+            self.assertEqual(ctx_c.exception.breach_kind, "MONITORING_UNAVAILABLE")
+            self.assertIsNotNone(ctx_c.exception.evidence_path)
+            assert ctx_c.exception.evidence_path is not None
+            self.assertTrue(ctx_c.exception.evidence_path.is_file())
+
+    def test_06_cr01_warning_threshold_and_background_thread_exception_propagation(self) -> None:
+        """
+        CR-01 Warning Threshold & Background Thread Propagation:
+        - Warning threshold (below hard limit) halts new work proactively + saves evidence JSON.
+        - Background monitor thread exceptions are never swallowed and re-raise on parent check.
+        """
+        with tempfile.TemporaryDirectory(prefix="gsr_rg_warn_") as td:
+            # Warning threshold below current RSS, hard limit far above current RSS
+            guard_w = ResourceGuard(
+                warning_rss_gib=0.0001,
+                max_process_tree_ram_gib=100.0,
+                min_system_avail_ram_gib=0.0,
+                evidence_dir=Path(td),
+                label="champ_warning_halt",
+            )
+            with self.assertRaises(ResourceWarningThresholdError) as ctx_w:
+                guard_w.check_can_submit(stage="submit_worker")
+            self.assertTrue(guard_w.warning_triggered)
+            self.assertTrue(guard_w.new_work_halted)
+            self.assertFalse(guard_w.can_accept_new_work())
+            self.assertEqual(ctx_w.exception.breach_kind, "WARNING_THRESHOLD_HALT")
+            self.assertIsNotNone(ctx_w.exception.evidence_path)
+            assert ctx_w.exception.evidence_path is not None
+            self.assertTrue(ctx_w.exception.evidence_path.is_file())
+
+            # Background monitor thread encounters AccessDenied -> propagates to parent
+            guard_bg = ResourceGuard(
+                max_process_tree_ram_gib=100.0,
+                warning_rss_gib=90.0,
+                min_system_avail_ram_gib=0.0,
+                evidence_dir=Path(td),
+                label="champ_bg_propagation",
+                poll_interval_sec=0.05,
+            )
+            guard_bg.start_monitor()
+            try:
+                with mock.patch("gsr_audit_core.resource_guard.psutil.Process") as mock_proc:
+                    mock_proc.side_effect = psutil.AccessDenied(pid=os.getpid())
+                    time.sleep(0.20)
+                with self.assertRaises(ResourceMonitoringError) as ctx_bg:
+                    guard_bg.raise_if_breached()
+                self.assertEqual(ctx_bg.exception.breach_kind, "MONITORING_UNAVAILABLE")
+                self.assertIsNotNone(ctx_bg.exception.evidence_path)
+            finally:
+                guard_bg.stop_monitor(suppress_final_sample_error=True)
+
     # =========================================================================
     # 4. Pseudo-Plateau Detection Test (3D Disjoint Marginals)
     # =========================================================================
-    def test_05_pseudo_plateau_warning_triggered(self) -> None:
-        """
-        Construct synthetic 3D grid data where:
-        - Level 1 of axis 'x' is a strong profitable spike (80% WR, n=100 -> EV=+0.48)
-        - Level 2 of axis 'x' is unprofitable (45% WR, n=50 -> EV=-0.1675)
-        - Cumulative (x <= 2) is STILL profitable (102.5/150 -> ~68.3% WR, EV=+0.264 > 0)
-        Therefore PSEUDO_PLATEAU_WARNING MUST fire!
-        """
+    def test_07_pseudo_plateau_warning_triggered(self) -> None:
         rows = []
-        # Level 1: 80 wins (+1.0 pip), 20 losses (-1.0 pip)
         for i in range(100):
             rows.append({"x": 1, "y": "A", "z": "P1", "diff_pips": 1.0 if i < 80 else -1.0})
-        # Level 2: 20 wins (+1.0 pip), 30 losses (-1.0 pip) -> 40% WR (< 54.054% BE)
         for i in range(50):
             rows.append({"x": 2, "y": "A", "z": "P1", "diff_pips": 1.0 if i < 20 else -1.0})
 
@@ -202,7 +312,6 @@ class TestGsrAuditCore(unittest.TestCase):
         self.assertIn("PSEUDO_PLATEAU_WARNING", res["warning_codes"])
         self.assertTrue(any(w["axis"] == "x" and w["level"] == 2 for w in res["warnings"]))
 
-        # Contrast: genuinely profitable plateau across all levels -> NO warning
         good_rows = []
         for lvl in (1, 2, 3):
             for i in range(50):
@@ -212,18 +321,16 @@ class TestGsrAuditCore(unittest.TestCase):
         self.assertEqual(res_good["warning_codes"], [])
 
     # =========================================================================
-    # 5. Numerical Verification: HAC CLB, Block Bootstrap, Friction, Jitter, Capital Sim
+    # 5. Numerical Verification: HAC CLB, Block Bootstrap, Friction, Jitter
     # =========================================================================
-    def test_06_hac_clb975_manual_reconciliation(self) -> None:
-        # Exact closed-form verification on small deterministic series with lag=1
+    def test_08_hac_clb975_manual_reconciliation(self) -> None:
         x = np.array([1.0, 2.0, 3.0, 4.0, 5.0], dtype=np.float64)
         mu = 3.0
-        u = x - mu  # [-2, -1, 0, 1, 2]
+        u = x - mu
         n = 5
-        gamma0 = float(np.dot(u, u) / n)  # 10/5 = 2.0
-        gamma1 = float(np.dot(u[1:], u[:-1]) / n)  # (2 + 0 + 0 + 2)/5 = 0.8
-        # Bartlett weight for lag=1, L=1 is 1 - 1/2 = 0.5
-        expected_lrv = gamma0 + 2.0 * 0.5 * gamma1  # 2.8
+        gamma0 = float(np.dot(u, u) / n)
+        gamma1 = float(np.dot(u[1:], u[:-1]) / n)
+        expected_lrv = gamma0 + 2.0 * 0.5 * gamma1
         expected_se = math.sqrt(expected_lrv / n)
 
         se, lag = newey_west_hac_se(x, max_lag=1)
@@ -233,39 +340,30 @@ class TestGsrAuditCore(unittest.TestCase):
         clb = compute_hac_clb_975(x, max_lag=1)
         self.assertAlmostEqual(clb["clb_norm"], mu - stats.norm.ppf(0.975) * expected_se, places=12)
         self.assertAlmostEqual(clb["clb_t"], mu - stats.t.ppf(0.975, df=n - 1) * expected_se, places=12)
-        # Student-t CLB is strictly more conservative than Normal z CLB
         self.assertLess(clb["clb_t"], clb["clb_norm"])
 
-    def test_07_block_bootstrap_10000_and_friction_and_jitter(self) -> None:
+    def test_09_block_bootstrap_10000_and_friction_and_jitter(self) -> None:
         rng = np.random.default_rng(12345)
-        # Clearly positive series (mean ~ +0.20)
         rets = rng.normal(loc=0.20, scale=0.80, size=400).astype(np.float64)
 
         boot1 = block_bootstrap_test(rets, n_resamples=10_000, block_size=10, seed=42, max_workers=4)
         boot2 = block_bootstrap_test(rets, n_resamples=10_000, block_size=10, seed=42, max_workers=4)
 
-        # Deterministic reproducibility across parallel runs
         self.assertEqual(boot1["bootstrap_mean"], boot2["bootstrap_mean"])
         self.assertEqual(boot1["ci_lower_975"], boot2["ci_lower_975"])
         self.assertEqual(boot1["n_resamples"], 10_000)
         self.assertAlmostEqual(boot1["bootstrap_mean"], float(np.mean(rets)), delta=0.03)
         self.assertTrue(boot1["beats_zero_ci_975"])
 
-        # Friction stress test (+0.0 to +0.3 pip)
         diffs = np.array([0.25] * 60 + [-0.50] * 40, dtype=np.float64)
         fr = friction_stress_test(diffs, friction_levels=(0.0, 0.1, 0.2, 0.3))
         self.assertTrue(fr["results"]["friction_0.0pip"]["beats_be_raw"])
         self.assertTrue(fr["results"]["friction_0.2pip"]["beats_be_raw"])
-        # At +0.3 pip, +0.25 - 0.30 = -0.05 -> 0% WR
         self.assertEqual(fr["results"]["friction_0.3pip"]["wins"], 0)
         self.assertFalse(fr["survives_all_raw"])
 
-        # Tick latency jitter test (+0.5s/+1s/+2s/+3s)
-        base_ms = 1600000000000  # 2020-09-13 UTC (strictly IS)
-        tick_ts = np.array(
-            [base_ms + i * 500 for i in range(40)], dtype=np.int64
-        )
-        # Rising price then flat
+        base_ms = 1600000000000
+        tick_ts = np.array([base_ms + i * 500 for i in range(40)], dtype=np.int64)
         tick_bid = 100.00 + np.linspace(0.0, 0.195, 40, dtype=np.float64)
         tick_ask = tick_bid + 0.01
         entry_ts = np.array([base_ms, base_ms + 2000], dtype=np.int64)
@@ -287,8 +385,10 @@ class TestGsrAuditCore(unittest.TestCase):
             self.assertIn(k, jt["results"])
             self.assertEqual(jt["results"][k]["wins"], 2)
 
-    def test_08_capital_sim_bo_and_fx_with_same_bar_sl_first(self) -> None:
-        # BO_STANDARD: 3 wins (+850*3 = +2550), 2 losses (-1000*2 = -2000) -> net +550 JPY
+    # =========================================================================
+    # 6. CR-03 Capital Simulator: Validation, Contradictory SL/Exit, Post-Ruin Halt
+    # =========================================================================
+    def test_10_capital_sim_bo_and_fx_with_same_bar_sl_first(self) -> None:
         bo = simulate_bo_standard(
             np.array([1.0, -1.0, -1.0, 1.0, 1.0], dtype=np.float64),
             stake_jpy=1_000.0,
@@ -298,18 +398,15 @@ class TestGsrAuditCore(unittest.TestCase):
         )
         self.assertAlmostEqual(bo["final_capital_jpy"], 50_550.0, places=6)
         self.assertAlmostEqual(bo["net_profit_jpy"], 550.0, places=6)
-        # Peak after trade 1 = 50,850; trough after trade 3 = 48,850 -> DD = 2,000 JPY (2000/50850*100%)
         self.assertAlmostEqual(bo["max_dd_jpy"], 2_000.0, places=6)
         self.assertAlmostEqual(bo["max_dd_pct"], (2_000.0 / 50_850.0) * 100.0, places=6)
+        self.assertEqual(bo["executed_trades"], 5)
+        self.assertEqual(bo["skipped_insufficient_balance_trades"], 0)
         self.assertTrue(bo["dd_within_limit"])
 
-        # FX_EXPANSION: asymmetric RR (SL=10p, TP=25p), variable spread, same-bar SL-first penalty!
         fx_trades = [
-            # Trade 1: Clean TP hit, spread=1.0p -> effective_risk=11p, net_tp=24p -> PnL = 1000 * (24/11)
             {"direction": 1, "sl_pips": 10.0, "tp_pips": 25.0, "spread_pips": 1.0, "hit_sl": False, "hit_tp": True},
-            # Trade 2: BOTH SL and TP hit in same bar -> MUST resolve conservatively as SL LOSS (-1000 JPY)
             {"direction": 1, "sl_pips": 10.0, "tp_pips": 25.0, "spread_pips": 0.5, "hit_sl": True, "hit_tp": True},
-            # Trade 3: Clean SL hit -> -1000 JPY
             {"direction": -1, "sl_pips": 10.0, "tp_pips": 25.0, "spread_pips": 0.8, "hit_sl": True, "hit_tp": False},
         ]
         fx = simulate_fx_expansion(
@@ -330,8 +427,127 @@ class TestGsrAuditCore(unittest.TestCase):
         cmp_res = compare_bo_and_fx_capital(bo, fx, max_dd_limit_pct=25.0)
         self.assertTrue(cmp_res["both_dd_within_limit"])
 
-    def test_09_integrity_strict_json_and_sha256(self) -> None:
-        # allow_nan=False MUST reject NaN and Inf
+    def test_11_cr03_champ_contradictory_sl_exit_and_malformed_inputs_rejected(self) -> None:
+        """
+        Champ CR-03 Counterexample Reproduction:
+        - Initial 50,000 JPY, SL=10p, hit_sl=False, hit_tp=False, exit_pips=-20p -> ValueError!
+        - allow_gap_slippage=True permits modeling gap slippage while separating expected vs realized loss.
+        - NaN, Inf, non-bool flags, negative spread/SL/TP -> ValueError!
+        """
+        contradictory_trade = [
+            {
+                "direction": 1,
+                "sl_pips": 10.0,
+                "tp_pips": 20.0,
+                "spread_pips": 0.5,
+                "hit_sl": False,
+                "hit_tp": False,
+                "exit_pips": -20.0,
+            }
+        ]
+        with self.assertRaises(ValueError):
+            simulate_fx_expansion(
+                contradictory_trade,
+                initial_capital_jpy=50_000.0,
+                max_risk_per_trade_jpy=1_000.0,
+            )
+
+        # Explicit opt-in gap/slippage mode records expected vs realized loss separately
+        gap_res = simulate_fx_expansion(
+            contradictory_trade,
+            initial_capital_jpy=50_000.0,
+            max_risk_per_trade_jpy=1_000.0,
+            allow_gap_slippage=True,
+        )
+        self.assertEqual(gap_res["gap_slippage_trades_count"], 1)
+        self.assertAlmostEqual(gap_res["total_expected_max_loss_jpy"], 1_000.0, places=4)
+        self.assertGreater(gap_res["total_realized_loss_jpy"], gap_res["total_expected_max_loss_jpy"])
+
+        # Reject NaN, Inf, non-bool hit_sl/hit_tp, negative spread, non-positive SL/TP
+        bad_cases = [
+            {"direction": 1, "sl_pips": float("nan"), "tp_pips": 20.0, "spread_pips": 0.5, "hit_sl": True, "hit_tp": False},
+            {"direction": 1, "sl_pips": 10.0, "tp_pips": float("inf"), "spread_pips": 0.5, "hit_sl": True, "hit_tp": False},
+            {"direction": 1, "sl_pips": 10.0, "tp_pips": 20.0, "spread_pips": -0.1, "hit_sl": True, "hit_tp": False},
+            {"direction": 1, "sl_pips": 10.0, "tp_pips": 20.0, "spread_pips": 0.5, "hit_sl": "false", "hit_tp": False},
+            {"direction": 1, "sl_pips": 10.0, "tp_pips": 20.0, "spread_pips": 0.5, "hit_sl": 0, "hit_tp": 1},
+            {"direction": 0, "sl_pips": 10.0, "tp_pips": 20.0, "spread_pips": 0.5, "hit_sl": True, "hit_tp": False},
+            {"direction": True, "sl_pips": 10.0, "tp_pips": 20.0, "spread_pips": 0.5, "hit_sl": True, "hit_tp": False},
+        ]
+        for bad in bad_cases:
+            with self.assertRaises(ValueError):
+                simulate_fx_expansion([bad])
+
+        # BO strict rejection of NaN/Inf and non-bool wins_mask
+        with self.assertRaises(ValueError):
+            simulate_bo_standard([1.0, float("nan")])
+        with self.assertRaises(ValueError):
+            simulate_bo_standard([1.0, float("inf")])
+        with self.assertRaises(ValueError):
+            simulate_bo_standard(["true", "false"], is_wins_mask=True)
+        with self.assertRaises(ValueError):
+            simulate_bo_standard([1, 0], is_wins_mask=True)
+
+    def test_12_cr03_insufficient_balance_auto_halt_and_dd_capped_at_100(self) -> None:
+        """
+        CR-03 Post-Ruin / Insufficient Balance Halt:
+        - BO (1,000 JPY stake) & FX (1,000 JPY cap) stop executing trades when balance < 1,000 JPY or <= 0.
+        - executed_trades and skipped_insufficient_balance_trades are cleanly separated.
+        - max_dd_pct NEVER exceeds 100.0% (structurally prevents W51 105.7% anomaly).
+        """
+        # BO: initial 2,500 JPY, 10 losses -> executes 2 trades (2500 -> 1500 -> 500 < 1000), skips 8
+        bo_partial = simulate_bo_standard(
+            [-1.0] * 10,
+            stake_jpy=1_000.0,
+            initial_capital_jpy=2_500.0,
+        )
+        self.assertEqual(bo_partial["total_input_trades"], 10)
+        self.assertEqual(bo_partial["executed_trades"], 2)
+        self.assertEqual(bo_partial["skipped_insufficient_balance_trades"], 8)
+        self.assertTrue(bo_partial["stopped_insufficient_balance"])
+        self.assertEqual(bo_partial["halt_trade_index"], 2)
+        self.assertAlmostEqual(bo_partial["final_capital_jpy"], 500.0, places=6)
+        self.assertAlmostEqual(bo_partial["max_dd_pct"], 80.0, places=6)
+
+        # BO: initial 50,000 JPY, 60 consecutive losses -> executes 50, skips 10, max_dd_pct == 100.0%
+        bo_ruin = simulate_bo_standard([-1.0] * 60, stake_jpy=1_000.0, initial_capital_jpy=50_000.0)
+        self.assertEqual(bo_ruin["executed_trades"], 50)
+        self.assertEqual(bo_ruin["skipped_insufficient_balance_trades"], 10)
+        self.assertTrue(bo_ruin["ruined"])
+        self.assertAlmostEqual(bo_ruin["final_capital_jpy"], 0.0, places=6)
+        self.assertLessEqual(bo_ruin["max_dd_pct"], 100.0)
+        self.assertAlmostEqual(bo_ruin["max_dd_pct"], 100.0, places=6)
+
+        # FX: initial 2,500 JPY, 10 SL losses -> executes 2, skips 8, stops at 500 JPY
+        sl_trade = {"direction": 1, "sl_pips": 10.0, "tp_pips": 20.0, "spread_pips": 0.5, "hit_sl": True, "hit_tp": False}
+        fx_partial = simulate_fx_expansion(
+            [sl_trade] * 10,
+            initial_capital_jpy=2_500.0,
+            max_risk_per_trade_jpy=1_000.0,
+        )
+        self.assertEqual(fx_partial["total_input_trades"], 10)
+        self.assertEqual(fx_partial["executed_trades"], 2)
+        self.assertEqual(fx_partial["skipped_insufficient_balance_trades"], 8)
+        self.assertTrue(fx_partial["stopped_insufficient_balance"])
+        self.assertAlmostEqual(fx_partial["final_capital_jpy"], 500.0, places=6)
+        self.assertAlmostEqual(fx_partial["max_dd_pct"], 80.0, places=6)
+
+        # FX: initial 50,000 JPY, 60 SL losses -> executes 50, skips 10, max_dd_pct == 100.0%
+        fx_ruin = simulate_fx_expansion(
+            [sl_trade] * 60,
+            initial_capital_jpy=50_000.0,
+            max_risk_per_trade_jpy=1_000.0,
+        )
+        self.assertEqual(fx_ruin["executed_trades"], 50)
+        self.assertEqual(fx_ruin["skipped_insufficient_balance_trades"], 10)
+        self.assertTrue(fx_ruin["ruined"])
+        self.assertAlmostEqual(fx_ruin["final_capital_jpy"], 0.0, places=6)
+        self.assertLessEqual(fx_ruin["max_dd_pct"], 100.0)
+        self.assertAlmostEqual(fx_ruin["max_dd_pct"], 100.0, places=6)
+
+    # =========================================================================
+    # 7. Integrity: Strict JSON allow_nan=False & SHA256
+    # =========================================================================
+    def test_13_integrity_strict_json_and_sha256(self) -> None:
         with self.assertRaises(ValueError):
             dumps_strict_json({"bad": float("nan")})
         with self.assertRaises(ValueError):

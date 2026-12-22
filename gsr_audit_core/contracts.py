@@ -6,7 +6,7 @@ DO NOT MODIFY without explicit Master_Director order and Champ independent audit
 
 from __future__ import annotations
 
-from typing import Any, Dict, Final, Iterable, Optional, Union
+from typing import Dict, Final, Iterable, Optional, Union
 
 import numpy as np
 import pandas as pd
@@ -27,8 +27,15 @@ OOS_START_MS: Final[int] = 1640995200000  # 2022-01-01 00:00:00 UTC
 
 DEFAULT_WORKERS: Final[int] = 4
 HARD_MAX_WORKERS: Final[int] = 8
-MAX_PROCESS_TREE_RAM_GB: Final[float] = 24.0
-MIN_SYSTEM_AVAIL_RAM_GB: Final[float] = 10.0
+
+# Canonical GiB (1024^3 bytes) memory limits (CR-01 remediation)
+WARNING_PROCESS_TREE_RAM_GIB: Final[float] = 22.0
+MAX_PROCESS_TREE_RAM_GIB: Final[float] = 24.0
+MIN_SYSTEM_AVAIL_RAM_GIB: Final[float] = 10.0
+
+# Legacy aliases retained for import compatibility (strictly identical GiB values)
+MAX_PROCESS_TREE_RAM_GB: Final[float] = MAX_PROCESS_TREE_RAM_GIB
+MIN_SYSTEM_AVAIL_RAM_GB: Final[float] = MIN_SYSTEM_AVAIL_RAM_GIB
 
 FORCED_THREAD_ENV: Final[Dict[str, str]] = {
     "OMP_NUM_THREADS": "1",
@@ -120,7 +127,6 @@ def assert_is_only(
     elif np.issubdtype(arr.dtype, np.integer):
         arr_i64 = arr.astype(np.int64, copy=False)
     else:
-        # Handle pandas Series/object arrays containing None/NaN safely
         if pd.isna(arr).any():
             raise RuntimeError(f"{prefix}Missing/NaN timestamp detected in assert_is_only.")
         arr_i64 = arr.astype(np.int64)
