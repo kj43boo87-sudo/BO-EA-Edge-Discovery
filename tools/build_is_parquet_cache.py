@@ -1197,6 +1197,8 @@ def build_all_is_parquet_cache(
     max_process_ram_gib: float = MAX_PROCESS_TREE_RAM_GIB,
     min_system_avail_ram_gib: float = MIN_SYSTEM_AVAIL_RAM_GIB,
     poll_interval_sec: float = 0.5,
+    shared_stop_event: Optional[Any] = None,
+    commit_stop_lock: Optional[Any] = None,
     _worker_delay_sec: float = 0.0,
     _worker_started_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
@@ -1215,6 +1217,10 @@ def build_all_is_parquet_cache(
     t0 = time.perf_counter()
 
     if workers == 1 or len(jobs) == 1:
+        # CR-01C-SERIAL: Wire thread-safe Event & Lock between parent ResourceGuard and worker
+        # so serial mode enforces the exact same STOP/os.replace serialization contract as parallel mode.
+        serial_stop_event = shared_stop_event if shared_stop_event is not None else threading.Event()
+        serial_commit_lock = commit_stop_lock if commit_stop_lock is not None else threading.Lock()
         with ResourceGuard(
             max_process_tree_ram_gib=max_process_ram_gib,
             warning_rss_gib=warning_rss_gib,
@@ -1223,27 +1229,36 @@ def build_all_is_parquet_cache(
             label="build_is_parquet_cache",
             poll_interval_sec=poll_interval_sec,
             enforce_threads=True,
+            shared_stop_event=serial_stop_event,
+            commit_stop_lock=serial_commit_lock,
         ) as guard:
-            for dt, sym, paths in jobs:
-                guard.check_can_submit(stage=f"before_{dt}_{sym}")
-                res = convert_symbol_dataset(
-                    data_type=dt,
-                    symbol=sym,
-                    input_files=paths,
-                    output_root=str(parquet_is_root),
-                    buffer_lines=buffer_lines,
-                    sample_verify_per_year=sample_verify_per_year,
-                    seed=seed,
-                    max_process_ram_gib=max_process_ram_gib,
-                    warning_rss_gib=warning_rss_gib,
-                    min_system_avail_ram_gib=min_system_avail_ram_gib,
-                    evidence_dir=str(parquet_is_root),
-                    strict_monotonic_input=strict_monotonic_input,
-                    _worker_delay_sec=_worker_delay_sec,
-                    _worker_started_dir=str(_worker_started_dir) if _worker_started_dir else None,
-                )
-                results.append(res)
-                guard.check(stage=f"after_{dt}_{sym}", halt_on_warning=False)
+            try:
+                for job_idx, (dt, sym, paths) in enumerate(jobs):
+                    guard.check_can_submit(stage=f"before_{dt}_{sym}")
+                    res = convert_symbol_dataset(
+                        data_type=dt,
+                        symbol=sym,
+                        input_files=paths,
+                        output_root=str(parquet_is_root),
+                        buffer_lines=buffer_lines,
+                        sample_verify_per_year=sample_verify_per_year,
+                        seed=seed,
+                        max_process_ram_gib=max_process_ram_gib,
+                        warning_rss_gib=warning_rss_gib,
+                        min_system_avail_ram_gib=min_system_avail_ram_gib,
+                        evidence_dir=str(parquet_is_root),
+                        strict_monotonic_input=strict_monotonic_input,
+                        shared_stop_event=serial_stop_event,
+                        commit_stop_lock=serial_commit_lock,
+                        _worker_delay_sec=_worker_delay_sec,
+                        _worker_started_dir=str(_worker_started_dir) if _worker_started_dir else None,
+                    )
+                    results.append(res)
+                    has_more = (job_idx + 1) < len(jobs)
+                    guard.check(stage=f"after_{dt}_{sym}", halt_on_warning=has_more)
+            except BaseException:
+                guard.signal_stop()
+                raise
         telemetry = guard.telemetry()
     else:
         # CR-01B / CR-01C: Windows spawn-safe cross-process stop event & commit_stop_lock
@@ -1915,6 +1930,131 @@ class TestBuildIsParquetCache(unittest.TestCase):
             inf_oos["measured_runtime_counters"]["oos_rows_aggregated_measurement_scope"],
             "DATASET_OUTPUT_VERIFICATION",
         )
+
+    def _run_cr01c_serial_case(
+        self,
+        *,
+        case_name: str,
+        max_workers: int,
+        symbols: Tuple[str, ...],
+    ) -> Dict[str, Any]:
+        case_root = self.root / f"serial_case_{case_name}"
+        raw_m1 = case_root / "raw_m1"
+        raw_ticks = case_root / "ticks"
+        out_pq = case_root / "parquet_is"
+        started_dir = case_root / "started_markers"
+
+        for sym in symbols:
+            d = raw_ticks / sym
+            d.mkdir(parents=True)
+            (d / f"{sym}-TICK.csv").write_text(
+                "\n".join(
+                    [
+                        "DateTime,Bid,Ask,Volume",
+                        "20210101 00:00:01.000,79.500,79.510,1.0",
+                        "20210101 00:00:02.000,79.505,79.515,2.0",
+                    ]
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+
+        stop_evt = threading.Event()
+        commit_lock = threading.Lock()
+        in_final_sample = threading.Event()
+        os_replace_called = {"count": 0}
+        orig_sample = ResourceGuard.sample
+        orig_replace = os.replace
+
+        def fake_rss(pid=None, *, strict_child_nosuchprocess=False):
+            # Parent background monitor thread observes 22.5 GiB spike while Worker is inside final sample()
+            is_bg = threading.current_thread().name.startswith("ResourceGuard-")
+            if is_bg and in_final_sample.is_set():
+                rss_bytes = int(22.5 * BYTES_PER_GIB)
+            else:
+                rss_bytes = int(10.0 * BYTES_PER_GIB)
+            return rss_bytes, 1, [
+                {
+                    "pid": os.getpid(),
+                    "role": "parent",
+                    "name": "python.exe",
+                    "rss_gib": round(rss_bytes / BYTES_PER_GIB, 4),
+                }
+            ]
+
+        def hooked_sample(rg_self: ResourceGuard, stage: str = "") -> Dict[str, Any]:
+            snap = orig_sample(rg_self, stage=stage)
+            if stage.startswith("before_atomic_commit_") and not in_final_sample.is_set():
+                # Signal background monitor thread to see 22.5 GiB and wait for real WARNING_THRESHOLD_HALT
+                # to acquire commit_stop_lock and set stop_evt while Worker is still inside final sample().
+                in_final_sample.set()
+                signaled = stop_evt.wait(timeout=3.0)
+                self.assertTrue(
+                    signaled,
+                    f"[{case_name}] Parent background monitor failed to signal stop_evt within timeout.",
+                )
+            return snap
+
+        def spying_replace(src: Any, dst: Any) -> None:
+            os_replace_called["count"] += 1
+            orig_replace(src, dst)
+
+        with mock.patch("gsr_audit_core.resource_guard.get_process_tree_rss_bytes", side_effect=fake_rss):
+            with mock.patch.object(ResourceGuard, "sample", new=hooked_sample):
+                with mock.patch("tools.build_is_parquet_cache.os.replace", side_effect=spying_replace):
+                    with self.assertRaises((ResourceWarningThresholdError, SharedStopRequestedError)) as ctx:
+                        build_all_is_parquet_cache(
+                            raw_m1_root=raw_m1,
+                            raw_ticks_root=raw_ticks,
+                            parquet_is_root=out_pq,
+                            symbols=symbols,
+                            data_types=("ticks",),
+                            max_workers=max_workers,
+                            warning_rss_gib=22.0,
+                            max_process_ram_gib=24.0,
+                            min_system_avail_ram_gib=0.0,
+                            poll_interval_sec=0.02,
+                            shared_stop_event=stop_evt,
+                            commit_stop_lock=commit_lock,
+                            _worker_started_dir=started_dir,
+                        )
+
+        official_parquets = list(out_pq.rglob("*.parquet"))
+        leftover_tmps = list(out_pq.rglob("*.tmp.*"))
+        evidence_files = list(out_pq.glob("fail_closed_ram_breach_*.json"))
+
+        self.assertEqual(os_replace_called["count"], 0, f"[{case_name}] os.replace must be 0")
+        self.assertEqual(official_parquets, [], f"[{case_name}] official parquets must be 0")
+        self.assertEqual(leftover_tmps, [], f"[{case_name}] leftover .tmp must be 0")
+        self.assertGreaterEqual(len(evidence_files), 1, f"[{case_name}] WARNING evidence JSON must exist")
+        self.assertTrue(stop_evt.is_set())
+
+        if len(symbols) >= 2:
+            self.assertTrue((started_dir / f"started_ticks_{symbols[0]}.flag").exists())
+            self.assertFalse(
+                (started_dir / f"started_ticks_{symbols[1]}.flag").exists(),
+                f"[{case_name}] Second job {symbols[1]} must never start after STOP.",
+            )
+
+        return {
+            "case": case_name,
+            "exception": type(ctx.exception).__name__,
+            "os_replace_count": os_replace_called["count"],
+            "official_parquets": len(official_parquets),
+            "leftover_tmps": len(leftover_tmps),
+            "evidence_files": len(evidence_files),
+        }
+
+    def test_11_cr01c_serial_champ_3_conditions_stop_blocks_os_replace(self) -> None:
+        """
+        Champ CR-01C-SERIAL 3-Condition Counterexample Test via build_all_is_parquet_cache():
+          (a) workers=1, len(jobs)=1
+          (b) workers=4, len(jobs)=1
+          (c) workers=1, len(jobs)=2 (also verifies Job 2 never starts)
+        """
+        self._run_cr01c_serial_case(case_name="w1_j1", max_workers=1, symbols=("SYM_A",))
+        self._run_cr01c_serial_case(case_name="w4_j1", max_workers=4, symbols=("SYM_A",))
+        self._run_cr01c_serial_case(case_name="w1_j2", max_workers=1, symbols=("SYM_A", "SYM_B"))
 
 
 def run_unit_tests() -> int:
