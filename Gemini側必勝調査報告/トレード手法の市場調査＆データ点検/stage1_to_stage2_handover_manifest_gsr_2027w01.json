@@ -1,0 +1,401 @@
+{
+  "schema_version": "gsr_stage1_dual_track_manifest_v1.3",
+  "case_id": "GSR-2027W01",
+  "tracks": [
+    "GSR-CROSSLL-001",
+    "GSR-FXVOL-001"
+  ],
+  "execution_status": "EXECUTED_LOCAL_M1_PRO",
+  "generated_utc": "2026-12-21T20:27:41Z",
+  "runtime_seconds": 466.18,
+  "environment": {
+    "python_version": "3.12.10",
+    "pandas_version": "3.1.2",
+    "numpy_version": "2.5.5",
+    "chunksize": 2000000,
+    "float_precision": "float64",
+    "downsampling_applied": false,
+    "timestamp_ms_method": "dt_series.dt.as_unit(\"ms\").astype(\"int64\")"
+  },
+  "governance": {
+    "is_period_utc": [
+      "2015-01-01T00:00:00Z",
+      "2021-12-31T23:59:59Z"
+    ],
+    "oos_locked": true,
+    "oos_physically_blocked": true,
+    "oos_rows_inspected": 0,
+    "audjpy_oos_status": "UNTOUCHED_100PCT",
+    "label_free_verified": true,
+    "stage2_eps_rule": {
+      "eps": 1e-09,
+      "wins_mask": "net_pips > EPS",
+      "draws_count": "np.sum(np.abs(net_pips) <= EPS)",
+      "mandatory": true
+    }
+  },
+  "upstream_sha256_verification": {
+    "MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md": {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md",
+      "expected_sha256": "0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9",
+      "actual_sha256": "0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9",
+      "status": "MATCH"
+    },
+    "GSR-2026W52_decision.md": {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\GSR-2026W52_decision.md",
+      "expected_sha256": "94fc63a979020d2c70d3208b07f0cca0c490fe42b0217075312c5b005b18f170",
+      "actual_sha256": "94fc63a979020d2c70d3208b07f0cca0c490fe42b0217075312c5b005b18f170",
+      "status": "MATCH"
+    },
+    "GSR-202612-W3-FRI_Stage3_to_Next_Monday_Stage1_Handover.md": {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\GSR-202612-W3-FRI_Stage3_to_Next_Monday_Stage1_Handover.md",
+      "expected_sha256": "06723f6801572a19d452631093b106f9ae6a0c357d290657242065d89b75c773",
+      "actual_sha256": "06723f6801572a19d452631093b106f9ae6a0c357d290657242065d89b75c773",
+      "status": "MATCH"
+    },
+    "INDEX.md": {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\INDEX.md",
+      "expected_sha256": "526e368a836ae179f6c87a33a1734e7eaba3ee91d988e5daef3ce743e0f9e974",
+      "actual_sha256": "526e368a836ae179f6c87a33a1734e7eaba3ee91d988e5daef3ce743e0f9e974",
+      "status": "MATCH"
+    }
+  },
+  "m1_audits": {
+    "AUDJPY": {
+      "file_name": "2026.10.16AUDJPY(3)-M1-No Session.csv",
+      "file_path": "C:\\GSR_EdgeDiscovery\\data\\raw_m1\\AUDJPY\\2026.10.16AUDJPY(3)-M1-No Session.csv",
+      "file_size_bytes": 243363064,
+      "format": "CSV",
+      "columns": [
+        "Date",
+        "Time",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume"
+      ],
+      "timestamp_format": "%Y.%m.%d %H:%M",
+      "sha256": "945f86d41648461feb7377775aed48dcb5faa3d5dc85053376f37ed07cea8691",
+      "is_rows_deduped": 2614638,
+      "is_duplicate_timestamps_dropped": 0,
+      "is_invalid_ts_dropped": 0,
+      "is_invalid_ohlc_dropped": 0,
+      "is_first_bar_utc": "2015-01-01T22:00:00+00:00",
+      "is_last_bar_utc": "2021-12-31T21:59:00+00:00",
+      "oos_physically_blocked": true,
+      "oos_barrier_triggered_early_stop": true,
+      "oos_rows_inspected": 0,
+      "source_tier": "LOCAL_SSD_CSV"
+    },
+    "USDJPY": {
+      "file_name": "2026.10.16USDJPY(3)-M1-No Session.csv",
+      "file_path": "C:\\GSR_EdgeDiscovery\\data\\raw_m1\\USDJPY\\2026.10.16USDJPY(3)-M1-No Session.csv",
+      "file_size_bytes": 258871846,
+      "format": "CSV",
+      "columns": [
+        "Date",
+        "Time",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume"
+      ],
+      "timestamp_format": "%Y.%m.%d %H:%M",
+      "sha256": "aa778785e1a0210a17b5a9c8198664cf34f698c139b02b92322118366e929c29",
+      "is_rows_deduped": 2608784,
+      "is_duplicate_timestamps_dropped": 0,
+      "is_invalid_ts_dropped": 0,
+      "is_invalid_ohlc_dropped": 0,
+      "is_first_bar_utc": "2015-01-01T22:00:00+00:00",
+      "is_last_bar_utc": "2021-12-31T21:59:00+00:00",
+      "oos_physically_blocked": true,
+      "oos_barrier_triggered_early_stop": true,
+      "oos_rows_inspected": 0,
+      "source_tier": "LOCAL_SSD_CSV"
+    },
+    "EURUSD": {
+      "file_name": "2026.10.16EURUSD(5)-M1-No Session.csv",
+      "file_path": "C:\\GSR_EdgeDiscovery\\data\\raw_m1\\EURUSD\\2026.10.16EURUSD(5)-M1-No Session.csv",
+      "file_size_bytes": 258932307,
+      "format": "CSV",
+      "columns": [
+        "Date",
+        "Time",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume"
+      ],
+      "timestamp_format": "%Y.%m.%d %H:%M",
+      "sha256": "029bc12ccd4b244173cd9ed294c7dc8ec9f9b61cfd4499544722179158433a4d",
+      "is_rows_deduped": 2610900,
+      "is_duplicate_timestamps_dropped": 0,
+      "is_invalid_ts_dropped": 0,
+      "is_invalid_ohlc_dropped": 0,
+      "is_first_bar_utc": "2015-01-01T22:00:00+00:00",
+      "is_last_bar_utc": "2021-12-31T21:59:00+00:00",
+      "oos_physically_blocked": true,
+      "oos_barrier_triggered_early_stop": true,
+      "oos_rows_inspected": 0,
+      "source_tier": "LOCAL_SSD_CSV"
+    }
+  },
+  "tick_audits": {
+    "AUDJPY": {
+      "total_is_ticks_evaluated": 199823466,
+      "seam_duplicate_ticks_removed": 131,
+      "oos_physically_blocked": true,
+      "oos_barrier_triggered_files": 1,
+      "oos_rows_inspected": 0,
+      "file_details": [
+        {
+          "file_name": "2026.10.15AUDJPY(2)-TICK-No Session.csv",
+          "file_size_bytes": 6343462217,
+          "columns": [
+            "DateTime",
+            "Bid",
+            "Ask",
+            "Volume"
+          ],
+          "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+          "is_ticks_read": 141877874,
+          "is_first_tick_utc": "2015-01-01T22:00:02.966000+00:00",
+          "is_last_tick_utc": "2019-12-31T21:59:46.986000+00:00",
+          "oos_barrier_triggered_early_stop": false,
+          "oos_rows_inspected": 0
+        },
+        {
+          "file_name": "2026.10.15AUDJPY-TICK-No Session.csv",
+          "file_size_bytes": 10216886080,
+          "columns": [
+            "DateTime",
+            "Bid",
+            "Ask",
+            "Volume"
+          ],
+          "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+          "is_ticks_read": 57945592,
+          "is_first_tick_utc": "2019-12-29T22:02:45.163000+00:00",
+          "is_last_tick_utc": "2021-12-31T21:59:56.124000+00:00",
+          "oos_barrier_triggered_early_stop": true,
+          "oos_rows_inspected": 0
+        }
+      ],
+      "source_tier": "LOCAL_SSD_CSV",
+      "elapsed_seconds": 164.16
+    },
+    "USDJPY": {
+      "total_is_ticks_evaluated": 159772340,
+      "seam_duplicate_ticks_removed": 50,
+      "oos_physically_blocked": true,
+      "oos_barrier_triggered_files": 1,
+      "oos_rows_inspected": 0,
+      "file_details": [
+        {
+          "file_name": "2026.12.14USDJPY(2)-TICK-No Session.csv",
+          "file_size_bytes": 5632313336,
+          "columns": [
+            "DateTime",
+            "Bid",
+            "Ask",
+            "Volume"
+          ],
+          "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+          "is_ticks_read": 120544977,
+          "is_first_tick_utc": "2015-01-01T22:00:03.297000+00:00",
+          "is_last_tick_utc": "2019-12-31T21:59:43.368000+00:00",
+          "oos_barrier_triggered_early_stop": false,
+          "oos_rows_inspected": 0
+        },
+        {
+          "file_name": "2026.10.15USDJPY-TICK-No Session.csv",
+          "file_size_bytes": 10011498745,
+          "columns": [
+            "DateTime",
+            "Bid",
+            "Ask",
+            "Volume"
+          ],
+          "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+          "is_ticks_read": 39227363,
+          "is_first_tick_utc": "2019-12-29T22:00:08.734000+00:00",
+          "is_last_tick_utc": "2021-12-31T21:59:56.151000+00:00",
+          "oos_barrier_triggered_early_stop": true,
+          "oos_rows_inspected": 0
+        }
+      ],
+      "source_tier": "LOCAL_SSD_CSV",
+      "elapsed_seconds": 130.91
+    },
+    "EURUSD": {
+      "total_is_ticks_evaluated": 195648875,
+      "seam_duplicate_ticks_removed": 0,
+      "oos_physically_blocked": true,
+      "oos_barrier_triggered_files": 1,
+      "oos_rows_inspected": 0,
+      "file_details": [
+        {
+          "file_name": "2026.10.15EURUSD(2)-TICK-No Session.csv",
+          "file_size_bytes": 6791303897,
+          "columns": [
+            "DateTime",
+            "Bid",
+            "Ask",
+            "Volume"
+          ],
+          "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+          "is_ticks_read": 145998651,
+          "is_first_tick_utc": "2015-01-01T22:00:01.413000+00:00",
+          "is_last_tick_utc": "2019-12-31T21:59:57.829000+00:00",
+          "oos_barrier_triggered_early_stop": false,
+          "oos_rows_inspected": 0
+        },
+        {
+          "file_name": "2026.10.15EURUSD(3)-TICK-No Session.csv",
+          "file_size_bytes": 7882359160,
+          "columns": [
+            "DateTime",
+            "Bid",
+            "Ask",
+            "Volume"
+          ],
+          "timestamp_format": "%Y%m%d %H:%M:%S.%f",
+          "is_ticks_read": 49650224,
+          "is_first_tick_utc": "2019-12-29T22:03:26.782000+00:00",
+          "is_last_tick_utc": "2021-12-31T21:59:56.170000+00:00",
+          "oos_barrier_triggered_early_stop": true,
+          "oos_rows_inspected": 0
+        }
+      ],
+      "source_tier": "LOCAL_SSD_CSV",
+      "elapsed_seconds": 159.09
+    }
+  },
+  "track_a_crossll001": {
+    "executed": true,
+    "candidate_id": "GSR-CROSSLL-001",
+    "ledger_file_name": "is_2015_2021_opportunity_ledger_gsr_crossll001_gsr_2027w01.csv",
+    "ledger_local_path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\is_2015_2021_opportunity_ledger_gsr_crossll001_gsr_2027w01.csv",
+    "ledger_size_bytes": 40551331,
+    "ledger_sha256": "d84d1869779e32fb9b815c86f8e5a33e1097b8ec55fad4f02ef2dc54b381c28c",
+    "columns": [
+      "case_id",
+      "candidate_id",
+      "symbol",
+      "bar_open_utc",
+      "signal_confirm_utc",
+      "signal_confirm_jst",
+      "year_utc",
+      "session_utc",
+      "direction",
+      "viewed_band_clean",
+      "has_t_plus_1_and_6_bars",
+      "usdjpy_z_60s",
+      "audjpy_z_60s",
+      "eurusd_z_60s",
+      "cross_lag_resid_z",
+      "lead_accel_15s_ratio",
+      "eurusd_confirm_sign",
+      "audjpy_spread_pips_now",
+      "audjpy_spread_pips_mean60s",
+      "audjpy_tick_count_60s",
+      "usdjpy_tick_count_60s",
+      "eurusd_tick_count_60s",
+      "audjpy_amihud_60s",
+      "audjpy_sigma_past_60m",
+      "usdjpy_sigma_past_60m",
+      "eurusd_sigma_past_60m"
+    ],
+    "profile": {
+      "evaluation_grid_m1_bars": 2614638,
+      "excluded_zero_tick_60s_audjpy": 185,
+      "excluded_zero_tick_60s_usdjpy": 8414,
+      "excluded_zero_tick_60s_eurusd": 6774,
+      "excluded_zero_tick_60s_any_of_3": 14296,
+      "valid_3ccy_synchronized_bars": 2600281,
+      "raw_prefilter_signals": 218902,
+      "excluded_cooldown_5m": 69493,
+      "accepted_is_candidates": 149409,
+      "has_t_plus_1_and_6_true_count": 148944,
+      "by_year_utc": {
+        "2015": 23833,
+        "2016": 18526,
+        "2017": 19593,
+        "2018": 20680,
+        "2019": 19839,
+        "2020": 23309,
+        "2021": 23629
+      },
+      "by_session_utc": {
+        "TOKYO_ASIA": 44493,
+        "LONDON_OPEN": 33104,
+        "LDN_NY_OVERLAP": 27563,
+        "NEW_YORK": 26803,
+        "SYDNEY_LATE_NY": 17446
+      },
+      "by_direction": {
+        "BUY": 75008,
+        "SELL": 74401
+      }
+    }
+  },
+  "track_b_fxvol001": {
+    "executed": true,
+    "candidate_id": "GSR-FXVOL-001",
+    "ledger_file_name": "is_2015_2021_opportunity_ledger_gsr_fxvol001_gsr_2027w01.csv",
+    "ledger_local_path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\is_2015_2021_opportunity_ledger_gsr_fxvol001_gsr_2027w01.csv",
+    "ledger_size_bytes": 2558403,
+    "ledger_sha256": "cf4977f654d8ea6d5745faca0668834ca48e51054977bf1ab8b50a2750cad4c7",
+    "columns": [
+      "case_id",
+      "candidate_id",
+      "symbol",
+      "m15_bar_open_utc",
+      "signal_confirm_utc",
+      "signal_confirm_jst",
+      "year_utc",
+      "session_utc",
+      "direction",
+      "viewed_band_clean",
+      "c_vol_prev",
+      "atr14_m15_pips",
+      "box_range_pips",
+      "breakout_margin_pips",
+      "breakout_atr_ratio",
+      "pre_signal_spread_pips",
+      "planned_sl_pips",
+      "planned_tp_pips",
+      "risk_budget_jpy"
+    ],
+    "total_is_candidates": 11495,
+    "by_symbol": {
+      "AUDJPY": {
+        "is_m15_bars_resampled": 174524,
+        "raw_breakouts_before_cooldown": 3644,
+        "excluded_cooldown_60m": 1162,
+        "accepted_is_candidates": 2482,
+        "viewed_band_clean_true_count": 2482,
+        "viewed_band_clean_false_count": 0
+      },
+      "EURUSD": {
+        "is_m15_bars_resampled": 174523,
+        "raw_breakouts_before_cooldown": 8662,
+        "excluded_cooldown_60m": 3136,
+        "accepted_is_candidates": 5526,
+        "viewed_band_clean_true_count": 5524,
+        "viewed_band_clean_false_count": 2
+      },
+      "USDJPY": {
+        "is_m15_bars_resampled": 174521,
+        "raw_breakouts_before_cooldown": 5174,
+        "excluded_cooldown_60m": 1687,
+        "accepted_is_candidates": 3487,
+        "viewed_band_clean_true_count": 3279,
+        "viewed_band_clean_false_count": 208
+      }
+    }
+  }
+}

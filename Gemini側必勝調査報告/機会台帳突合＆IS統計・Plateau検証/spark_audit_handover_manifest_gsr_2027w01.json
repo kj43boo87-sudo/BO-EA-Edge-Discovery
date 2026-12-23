@@ -1,0 +1,175 @@
+{
+  "schema_version": "gsr_stage2_to_spark_manifest_v1.2",
+  "case_id": "GSR-2027W01",
+  "stage": "STAGE2_IS_VERIFICATION_COMPLETE",
+  "execution_status": "EXECUTED_LOCAL_M1_PRO",
+  "generated_utc": "2026-12-23T08:50:42Z",
+  "runtime_seconds": 6.09,
+  "governance": {
+    "is_period_utc": [
+      "2015-01-01T00:00:00Z",
+      "2021-12-31T23:59:59Z"
+    ],
+    "oos_locked": true,
+    "oos_physically_blocked": true,
+    "oos_rows_inspected": 0,
+    "audjpy_oos_status": "UNTOUCHED_100PCT",
+    "eps": 1e-09,
+    "allow_nan": false
+  },
+  "script_sha256": "d2bec9f5b6c8336761911492ff92648fab8b15dc84d78408c2ca8b52c2c694db",
+  "input_sha256_verification": {
+    "stage1_manifest": {
+      "label": "stage1_manifest",
+      "path": "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\トレード手法の市場調査＆データ点検\\stage1_to_stage2_handover_manifest_gsr_2027w01.json",
+      "size_bytes": 13892,
+      "expected_sha256": "1e8fe4e357a8a83e94cc22d9aaba7aebc64e582cfc396236fc5958aae1e72cfd",
+      "actual_sha256": "1e8fe4e357a8a83e94cc22d9aaba7aebc64e582cfc396236fc5958aae1e72cfd",
+      "status": "MATCH"
+    },
+    "track_a_ledger": {
+      "label": "track_a_ledger",
+      "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\is_2015_2021_opportunity_ledger_gsr_crossll001_gsr_2027w01.csv",
+      "size_bytes": 40551331,
+      "expected_sha256": "d84d1869779e32fb9b815c86f8e5a33e1097b8ec55fad4f02ef2dc54b381c28c",
+      "actual_sha256": "d84d1869779e32fb9b815c86f8e5a33e1097b8ec55fad4f02ef2dc54b381c28c",
+      "status": "MATCH"
+    },
+    "track_b_ledger": {
+      "label": "track_b_ledger",
+      "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\is_2015_2021_opportunity_ledger_gsr_fxvol001_gsr_2027w01.csv",
+      "size_bytes": 2558403,
+      "expected_sha256": "cf4977f654d8ea6d5745faca0668834ca48e51054977bf1ab8b50a2750cad4c7",
+      "actual_sha256": "cf4977f654d8ea6d5745faca0668834ca48e51054977bf1ab8b50a2750cad4c7",
+      "status": "MATCH"
+    },
+    "m1_AUDJPY": {
+      "label": "m1_AUDJPY",
+      "path": "C:\\GSR_EdgeDiscovery\\data\\raw_m1\\AUDJPY\\2026.10.16AUDJPY(3)-M1-No Session.csv",
+      "size_bytes": 243363064,
+      "expected_sha256": "945f86d41648461feb7377775aed48dcb5faa3d5dc85053376f37ed07cea8691",
+      "actual_sha256": "945f86d41648461feb7377775aed48dcb5faa3d5dc85053376f37ed07cea8691",
+      "status": "MATCH"
+    },
+    "m1_USDJPY": {
+      "label": "m1_USDJPY",
+      "path": "C:\\GSR_EdgeDiscovery\\data\\raw_m1\\USDJPY\\2026.10.16USDJPY(3)-M1-No Session.csv",
+      "size_bytes": 258871846,
+      "expected_sha256": "aa778785e1a0210a17b5a9c8198664cf34f698c139b02b92322118366e929c29",
+      "actual_sha256": "aa778785e1a0210a17b5a9c8198664cf34f698c139b02b92322118366e929c29",
+      "status": "MATCH"
+    },
+    "m1_EURUSD": {
+      "label": "m1_EURUSD",
+      "path": "C:\\GSR_EdgeDiscovery\\data\\raw_m1\\EURUSD\\2026.10.16EURUSD(5)-M1-No Session.csv",
+      "size_bytes": 258932307,
+      "expected_sha256": "029bc12ccd4b244173cd9ed294c7dc8ec9f9b61cfd4499544722179158433a4d",
+      "actual_sha256": "029bc12ccd4b244173cd9ed294c7dc8ec9f9b61cfd4499544722179158433a4d",
+      "status": "MATCH"
+    },
+    "decision_w52": {
+      "label": "decision_w52",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\GSR-2026W52_decision.md",
+      "size_bytes": 6144,
+      "expected_sha256": "94fc63a979020d2c70d3208b07f0cca0c490fe42b0217075312c5b005b18f170",
+      "actual_sha256": "94fc63a979020d2c70d3208b07f0cca0c490fe42b0217075312c5b005b18f170",
+      "status": "MATCH"
+    },
+    "master_prompt_v12": {
+      "label": "master_prompt_v12",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md",
+      "size_bytes": 6107,
+      "expected_sha256": "0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9",
+      "actual_sha256": "0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9",
+      "status": "MATCH"
+    }
+  },
+  "output_artifacts_sha256": {
+    "stage2_track_a_plateau_gsr_2027w01.csv": {
+      "path": "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\機会台帳突合＆IS統計・Plateau検証\\stage2_track_a_plateau_gsr_2027w01.csv",
+      "size_bytes": 57812,
+      "sha256": "3d9157b7fc17ebbeccc3161080c5eabaa67448de29bae13f0e2955d792dad677"
+    },
+    "stage2_track_a_marginals_wf_gsr_2027w01.csv": {
+      "path": "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\機会台帳突合＆IS統計・Plateau検証\\stage2_track_a_marginals_wf_gsr_2027w01.csv",
+      "size_bytes": 14025,
+      "sha256": "6ae9309bce716461c65b4d4375403c7b04be1513ce703657c2a1503a656507e3"
+    },
+    "stage2_track_b_fx_summary_wf_gsr_2027w01.csv": {
+      "path": "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\機会台帳突合＆IS統計・Plateau検証\\stage2_track_b_fx_summary_wf_gsr_2027w01.csv",
+      "size_bytes": 15832,
+      "sha256": "db898d71645fb429a6dec3c73121d1e737522eca7a5274e591fd02767cb8cea9"
+    },
+    "stage2_track_b_fx_marginals_wf_gsr_2027w01.csv": {
+      "path": "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\機会台帳突合＆IS統計・Plateau検証\\stage2_track_b_fx_marginals_wf_gsr_2027w01.csv",
+      "size_bytes": 6814,
+      "sha256": "b76a71372415f95b4561b832499d4e84ad359b5ecc4e32fbc02fb8ed3e6cc159"
+    },
+    "GSR-2027W01_Stage2_DualTrack_Report.md": {
+      "path": "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\機会台帳突合＆IS統計・Plateau検証\\GSR-2027W01_Stage2_DualTrack_Report.md",
+      "size_bytes": 4908,
+      "sha256": "8340e15b13b222a42557d4d20e1d9564d2e71cdeb7cea8f85fda26f1ddc93425"
+    },
+    "stage2_results_summary_gsr_2027w01.json": {
+      "path": "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\機会台帳突合＆IS統計・Plateau検証\\stage2_results_summary_gsr_2027w01.json",
+      "size_bytes": 30175,
+      "sha256": "e4f3b505a911fd989417d50d5923abe340857ce50e89cc85873c85b68574ea06"
+    },
+    "HANDOVER_GSR_2027W01_STAGE2.md": {
+      "path": "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\機会台帳突合＆IS統計・Plateau検証\\HANDOVER_GSR_2027W01_STAGE2.md",
+      "size_bytes": 1306,
+      "sha256": "cee98a9ebb33f59b44aabb1079aea30e5d016980c17c031047f492ba50a84073"
+    }
+  },
+  "verdict": {
+    "track_a_status": "IS_FAIL_CANDIDATE_REJECT",
+    "track_b_status": "IS_FAIL_CANDIDATE_REJECT",
+    "track_a_plateau_clb_pos_all": 0,
+    "track_a_plateau_clb_pos_sign_plus1": 0
+  },
+  "track_a_headline_p01": {
+    "track": "Track_A_GSR-CROSSLL-001",
+    "group_type": "BASELINE_ALL",
+    "slice_label": "ALL",
+    "friction_level": "+0.1p",
+    "n": 148944,
+    "wins": 69413,
+    "losses_strict": 77068,
+    "draws_as_lose": 2463,
+    "win_rate": 0.4660342142013106,
+    "ev": -0.13783670372757548,
+    "se_hac": 0.002422012421723742,
+    "clb_97_5": -0.1425837994208744,
+    "lag": 20,
+    "mean_net_pips": -0.11511171984101547,
+    "total_pnl_jpy": -20529950.0,
+    "final_equity_jpy": -20479950.0,
+    "max_dd_jpy": 20531650.0,
+    "max_dd_pct": 41063.299999999996,
+    "dd_pass_25pct": false,
+    "profit_factor": 0.7418622926909004,
+    "clb_pass": false
+  },
+  "track_b_headline_spread_p01": {
+    "n": 10371,
+    "wins": 3118,
+    "draws_or_zero": 0,
+    "win_rate": 0.30064603220518754,
+    "mean_r": -0.26030765114268223,
+    "se_hac_r": 0.014332368820481453,
+    "clb_97_5_r": -0.2884018569343785,
+    "lag": 11,
+    "clb_pass": false,
+    "m1_total_pnl_jpy": -2699650.6500007575,
+    "m1_final_equity_jpy": -2649650.650000751,
+    "m1_max_dd_pct": 5413.087198557859,
+    "m1_dd_pass_25pct": false,
+    "m1_profit_factor": 0.6797292240590259,
+    "m2_fixed001_total_pnl_jpy": -124333.47212678622,
+    "m2_fixed001_max_dd_pct": 249.0183379889928,
+    "m2_capped003_total_pnl_jpy": -372253.6306661587,
+    "m2_capped003_max_dd_pct": 745.5614425385777,
+    "timeout_rate": 0.010992189759907435,
+    "sl_both_same_bar_count": 5
+  }
+}
