@@ -1,0 +1,410 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W02-S3-CLOSE",
+  "week_id": "GSR-2027W02",
+  "spark_audit_id": "GSR-202701-W1-SPARK",
+  "purpose": "Aegis (Spark) 監査 GSR-202701-W1-SPARK の透明性注記（Drive API 制約による .py / .json バイナリ SHA-256 未実測）を M1 Pro ローカル実機で100%充足し、改ざんゼロを証跡固定する。",
+  "generated_at_jst": "2026-12-26T15:38:28.025351+09:00",
+  "machine": "DESKTOP-0CRNJJ1 (Minisforum M1 Pro)",
+  "python_version": "3.12.10",
+  "oos_locked": true,
+  "oos_rows_inspected": 0,
+  "integration_branch": "gsr/2027w02-stage3-close",
+  "main_head_short": "2b7302a",
+  "all_contract_hashes_matched": true,
+  "counts": {
+    "contract_canonical_files": 23,
+    "contract_ssd_ledgers_verify_only": 2,
+    "frozen_core_files": 8,
+    "additional_w02_and_test_files": 18
+  },
+  "verified_canonical_files": [
+    {
+      "name": "MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md",
+      "size_bytes": 6107,
+      "expected_sha256": "0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9",
+      "actual_sha256": "0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "parquet_is_manifest.json",
+      "path": "C:\\GSR_EdgeDiscovery\\data\\parquet_is\\parquet_is_manifest.json",
+      "size_bytes": 63702,
+      "expected_sha256": "de7655d2f2db250f73d4176b7ec63a6d7e3f1349f5700715212cdb07672e09f7",
+      "actual_sha256": "de7655d2f2db250f73d4176b7ec63a6d7e3f1349f5700715212cdb07672e09f7",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "GSR-202701-W1-SPARK.md",
+      "path": "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\機会台帳突合＆IS統計・Plateau検証\\GSR-202701-W1-SPARK.md",
+      "size_bytes": 15254,
+      "expected_sha256": "6921fbfafb965c16e10a9a62a442aaefd992e546e1cce57600d4be315b33b21d",
+      "actual_sha256": "6921fbfafb965c16e10a9a62a442aaefd992e546e1cce57600d4be315b33b21d",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "stage1_profile_gsr_liqshift_001.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage1_profile_gsr_liqshift_001.py",
+      "size_bytes": 64611,
+      "expected_sha256": "7cde49522da952f99d0a85ee88c9758d52e44a898ea9bf0cf1500090c7dc261e",
+      "actual_sha256": "7cde49522da952f99d0a85ee88c9758d52e44a898ea9bf0cf1500090c7dc261e",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "stage1_to_stage2_handover_manifest_gsr_2027w02.json",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage1_to_stage2_handover_manifest_gsr_2027w02.json",
+      "size_bytes": 45827,
+      "expected_sha256": "273b9e4dd3bd3135f4a46fd5abb5f691fc3fa123ec67cf341a1809d7988e7924",
+      "actual_sha256": "273b9e4dd3bd3135f4a46fd5abb5f691fc3fa123ec67cf341a1809d7988e7924",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "stage2_evaluate_gsr_liqshift_001.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage2_evaluate_gsr_liqshift_001.py",
+      "size_bytes": 77450,
+      "expected_sha256": "2326d97c3badb0d92aebbe5726e50521af56e7fb4f506d81fb877dc5d15abaef",
+      "actual_sha256": "2326d97c3badb0d92aebbe5726e50521af56e7fb4f506d81fb877dc5d15abaef",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "stage2_results_summary_gsr_2027w02.json",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage2_results_summary_gsr_2027w02.json",
+      "size_bytes": 112127,
+      "expected_sha256": "bd7c64aa02bb179e45b9ae44c4b3b2906680661ab7f5f25957b8801a1de82875",
+      "actual_sha256": "bd7c64aa02bb179e45b9ae44c4b3b2906680661ab7f5f25957b8801a1de82875",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "spark_audit_handover_manifest_gsr_2027w02.json",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\spark_audit_handover_manifest_gsr_2027w02.json",
+      "size_bytes": 10156,
+      "expected_sha256": "61bc1fdc3ddfc0eeea3689ebe7f28ca5e0d06586ab35f5716c509a93cf2ee6b2",
+      "actual_sha256": "61bc1fdc3ddfc0eeea3689ebe7f28ca5e0d06586ab35f5716c509a93cf2ee6b2",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "GSR-2027W02_Stage2_LIQSHIFT001_Report.md",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\GSR-2027W02_Stage2_LIQSHIFT001_Report.md",
+      "size_bytes": 9108,
+      "expected_sha256": "c96963f24f9b97a29c166e07065c17ce68a162b92790a548140fd0662730b5d3",
+      "actual_sha256": "c96963f24f9b97a29c166e07065c17ce68a162b92790a548140fd0662730b5d3",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "stage2_192cell_plateau_gsr_2027w02.csv",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage2_192cell_plateau_gsr_2027w02.csv",
+      "size_bytes": 89353,
+      "expected_sha256": "6486d8507371719da30704d7f458afb2ce70f50edc7211a9dfd3f19cf3a01929",
+      "actual_sha256": "6486d8507371719da30704d7f458afb2ce70f50edc7211a9dfd3f19cf3a01929",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "stage2_disjoint_marginals_wf_gsr_2027w02.csv",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage2_disjoint_marginals_wf_gsr_2027w02.csv",
+      "size_bytes": 59939,
+      "expected_sha256": "a1613810389c7503283e64975f71187a1819a31e6b9de3c2752a96523a260944",
+      "actual_sha256": "a1613810389c7503283e64975f71187a1819a31e6b9de3c2752a96523a260944",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "stage2_friction_and_capital_gsr_2027w02.csv",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage2_friction_and_capital_gsr_2027w02.csv",
+      "size_bytes": 7613,
+      "expected_sha256": "52d283ee077ddfeeb7511c4cc995617b8a1d90ca27257d08b0c878e6c45f3db7",
+      "actual_sha256": "52d283ee077ddfeeb7511c4cc995617b8a1d90ca27257d08b0c878e6c45f3db7",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "diag_loss_forensics_summary_gsr_2027w02.json",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\diag_loss_forensics_summary_gsr_2027w02.json",
+      "size_bytes": 109174,
+      "expected_sha256": "1332a714291f6f20085e86e8f6d63cd7d37ef00ddee9894d3e1c241e0726faed",
+      "actual_sha256": "1332a714291f6f20085e86e8f6d63cd7d37ef00ddee9894d3e1c241e0726faed",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "stage1_profile_gsr_evtopen_001.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage1_profile_gsr_evtopen_001.py",
+      "size_bytes": 58697,
+      "expected_sha256": "2b28ceb95f164d1434ce75daa406798186c37951ac712642306460ccf2c882cc",
+      "actual_sha256": "2b28ceb95f164d1434ce75daa406798186c37951ac712642306460ccf2c882cc",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "stage1_to_stage2_handover_manifest_gsr_evtopen_001.json",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage1_to_stage2_handover_manifest_gsr_evtopen_001.json",
+      "size_bytes": 34009,
+      "expected_sha256": "9c8fa35fdee4015e0efd4a6f19d504d618b7278fed9e1160d292232945248479",
+      "actual_sha256": "9c8fa35fdee4015e0efd4a6f19d504d618b7278fed9e1160d292232945248479",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "GSR-2027W02_Stage1_EVTOPEN001_Profile_Report.md",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\GSR-2027W02_Stage1_EVTOPEN001_Profile_Report.md",
+      "size_bytes": 7609,
+      "expected_sha256": "9b18e739804a026c55543998f5ffe2215833d4f1d4ca7762c36c95d55a6c58db",
+      "actual_sha256": "9b18e739804a026c55543998f5ffe2215833d4f1d4ca7762c36c95d55a6c58db",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "stage2_evaluate_gsr_evtopen_001.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage2_evaluate_gsr_evtopen_001.py",
+      "size_bytes": 59182,
+      "expected_sha256": "aa72c6fee5e8836a99f6f52f8f362d6f0be993c8b06f788f9976abfbf8009cc0",
+      "actual_sha256": "aa72c6fee5e8836a99f6f52f8f362d6f0be993c8b06f788f9976abfbf8009cc0",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "stage2_results_summary_gsr_evtopen_001.json",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage2_results_summary_gsr_evtopen_001.json",
+      "size_bytes": 173552,
+      "expected_sha256": "bc335d474d5cd8311fe5f315efcaf8beaef602c8e1b8e968d20abf367d06f3ca",
+      "actual_sha256": "bc335d474d5cd8311fe5f315efcaf8beaef602c8e1b8e968d20abf367d06f3ca",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "spark_audit_handover_manifest_gsr_evtopen_001.json",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\spark_audit_handover_manifest_gsr_evtopen_001.json",
+      "size_bytes": 25525,
+      "expected_sha256": "e2292d27d5bda02fcb113be86ca192b688e790786c8f72db1bcf3c3e8e43f8ea",
+      "actual_sha256": "e2292d27d5bda02fcb113be86ca192b688e790786c8f72db1bcf3c3e8e43f8ea",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "GSR-2027W02_Stage2_EVTOPEN001_Report.md",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\GSR-2027W02_Stage2_EVTOPEN001_Report.md",
+      "size_bytes": 18340,
+      "expected_sha256": "d019fc5fb374873f72cdff77719acf41a08c291998fb29cf1c40045ccaadb457",
+      "actual_sha256": "d019fc5fb374873f72cdff77719acf41a08c291998fb29cf1c40045ccaadb457",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "stage2_evtopen001_matrix_and_capital_gsr_2027w02.csv",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage2_evtopen001_matrix_and_capital_gsr_2027w02.csv",
+      "size_bytes": 47208,
+      "expected_sha256": "f8f34ee5d717622d553d20872d7dd07c36e3a837596a5193c523d724ad5922ad",
+      "actual_sha256": "f8f34ee5d717622d553d20872d7dd07c36e3a837596a5193c523d724ad5922ad",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "stage2_evtopen001_9cell_and_marginals_gsr_2027w02.csv",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage2_evtopen001_9cell_and_marginals_gsr_2027w02.csv",
+      "size_bytes": 203898,
+      "expected_sha256": "33872a299fc012bae7c29f535fb3cd797a0a96de3f679923736c2df551ec71ac",
+      "actual_sha256": "33872a299fc012bae7c29f535fb3cd797a0a96de3f679923736c2df551ec71ac",
+      "matched": true,
+      "git_tracked": true
+    },
+    {
+      "name": "stage2_evtopen001_phase_and_streaks_dd_gsr_2027w02.csv",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage2_evtopen001_phase_and_streaks_dd_gsr_2027w02.csv",
+      "size_bytes": 349370,
+      "expected_sha256": "2270683a592e1e40a73b1686aa158f23cf85999d22fa9640f1e6f10bc243881e",
+      "actual_sha256": "2270683a592e1e40a73b1686aa158f23cf85999d22fa9640f1e6f10bc243881e",
+      "matched": true,
+      "git_tracked": true
+    }
+  ],
+  "verified_ssd_ledgers_git_excluded": [
+    {
+      "name": "is_2015_2021_opportunity_ledger_gsr_liqshift_001.parquet",
+      "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w02\\is_2015_2021_opportunity_ledger_gsr_liqshift_001.parquet",
+      "size_bytes": 7883292,
+      "expected_sha256": "eef628a56e5144378118e0e660c5c76f38331ae4c69173806416a3e8df150fcd",
+      "actual_sha256": "eef628a56e5144378118e0e660c5c76f38331ae4c69173806416a3e8df150fcd",
+      "matched": true,
+      "git_excluded_ssd_only": true
+    },
+    {
+      "name": "is_2015_2021_opportunity_ledger_gsr_evtopen_001.parquet",
+      "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w02\\is_2015_2021_opportunity_ledger_gsr_evtopen_001.parquet",
+      "size_bytes": 1471875,
+      "expected_sha256": "a188a7dd0fbbc1c6cbdc3a4f48cbb30bd6a4296f7e17159a5f8748c3e9073c1d",
+      "actual_sha256": "a188a7dd0fbbc1c6cbdc3a4f48cbb30bd6a4296f7e17159a5f8748c3e9073c1d",
+      "matched": true,
+      "git_excluded_ssd_only": true
+    }
+  ],
+  "frozen_gsr_audit_core_and_builder": [
+    {
+      "name": "gsr_audit_core/__init__.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\gsr_audit_core\\__init__.py",
+      "size_bytes": 3503,
+      "actual_sha256": "a3b2622e536c9d054252eda52a9b7c9f9d4783941646502e0a4fe2dbc8d49e45"
+    },
+    {
+      "name": "gsr_audit_core/capital_sim.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\gsr_audit_core\\capital_sim.py",
+      "size_bytes": 29398,
+      "actual_sha256": "ed3193294dcd168d1630a37d8ce37d336d8a948bb772dc027aae47ee1f201244"
+    },
+    {
+      "name": "gsr_audit_core/contracts.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\gsr_audit_core\\contracts.py",
+      "size_bytes": 5473,
+      "actual_sha256": "81525705c0ac8842b04dc18a8ae9258e9ed38c3c998c21e1d6d29a9601096bcf"
+    },
+    {
+      "name": "gsr_audit_core/integrity.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\gsr_audit_core\\integrity.py",
+      "size_bytes": 3881,
+      "actual_sha256": "f01dd6fcf7d286fe39e7d6455a5949cfecefdea75fe4d9f069de32b82ef706fa"
+    },
+    {
+      "name": "gsr_audit_core/resource_guard.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\gsr_audit_core\\resource_guard.py",
+      "size_bytes": 29642,
+      "actual_sha256": "edc2d88a97ff0850ff1657fd638acd16964572bada0604f6779c60d8413e602f"
+    },
+    {
+      "name": "gsr_audit_core/stats_engine.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\gsr_audit_core\\stats_engine.py",
+      "size_bytes": 14122,
+      "actual_sha256": "aca4ed3841df35bfb3167e1510e3574ece0f3f03dfd59e1dbf1aea1f5a8b6dbd"
+    },
+    {
+      "name": "gsr_audit_core/stress_tests.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\gsr_audit_core\\stress_tests.py",
+      "size_bytes": 11327,
+      "actual_sha256": "1800a2ca848f69d338cd65ade85b84fba0a9cffcb1d648b3a9104a68df7f6957"
+    },
+    {
+      "name": "tools/build_is_parquet_cache.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\tools\\build_is_parquet_cache.py",
+      "size_bytes": 95316,
+      "actual_sha256": "3ba151e4a68319c431616d5c4e93c28c3af4be79bb086ccbb6b31edb1b821e6e"
+    }
+  ],
+  "additional_w02_research_task_a_and_tests": [
+    {
+      "name": "research/gsr_2027w02/diag_loss_countermeasures_matrix_gsr_2027w02.csv",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\diag_loss_countermeasures_matrix_gsr_2027w02.csv",
+      "size_bytes": 22523,
+      "actual_sha256": "0eaaed7896f827b0d16e7bcab01ed2554dfb46c09d3b395260fa27922147d605"
+    },
+    {
+      "name": "research/gsr_2027w02/diag_loss_forensics_gsr_liqshift_001.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\diag_loss_forensics_gsr_liqshift_001.py",
+      "size_bytes": 65072,
+      "actual_sha256": "7ba88c9ff61007e281bcb9632c342d447eaf7b2e5c9c966a1f3882ae159f8d4e"
+    },
+    {
+      "name": "research/gsr_2027w02/diag_loss_taxonomy_and_timedecay_gsr_2027w02.csv",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\diag_loss_taxonomy_and_timedecay_gsr_2027w02.csv",
+      "size_bytes": 7046,
+      "actual_sha256": "afc6dfaf7718717f5a56a7e91c7d7d4f48f3c4a17d8661491fecff39ddeb0c59"
+    },
+    {
+      "name": "research/gsr_2027w02/GSR-202701-W1-SPARK.md",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\GSR-202701-W1-SPARK.md",
+      "size_bytes": 15254,
+      "actual_sha256": "6921fbfafb965c16e10a9a62a442aaefd992e546e1cce57600d4be315b33b21d"
+    },
+    {
+      "name": "research/gsr_2027w02/GSR-2027W02_Diag_Loss_Forensics_Report.md",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\GSR-2027W02_Diag_Loss_Forensics_Report.md",
+      "size_bytes": 17587,
+      "actual_sha256": "8053cdab519f3eb10dba42e46692c75760c396b7e12d0cf37ff156a69534ac92"
+    },
+    {
+      "name": "research/gsr_2027w02/GSR-2027W02_Stage1_Profile_Report.md",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\GSR-2027W02_Stage1_Profile_Report.md",
+      "size_bytes": 9183,
+      "actual_sha256": "c8a97356cc43e83d58d2b3787cb59102f130594980e7177250a48cd30d90182d"
+    },
+    {
+      "name": "research/gsr_2027w02/historical_ledger_exports/historical_detailed_stats_manifest_is.json",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\historical_ledger_exports\\historical_detailed_stats_manifest_is.json",
+      "size_bytes": 32932,
+      "actual_sha256": "0a91981e564dea2b29a73ca376b39e720e0d8489a5fbb7c29778b399eb1f2103"
+    },
+    {
+      "name": "research/gsr_2027w02/historical_ledger_exports/historical_drawdown_points_is.csv",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\historical_ledger_exports\\historical_drawdown_points_is.csv",
+      "size_bytes": 18864,
+      "actual_sha256": "3564cb8e8b279dcfdce5ca623a4ae86998ccfd4db8b3068a7fac87effc58818c"
+    },
+    {
+      "name": "research/gsr_2027w02/historical_ledger_exports/historical_monthly_winrates_is.csv",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\historical_ledger_exports\\historical_monthly_winrates_is.csv",
+      "size_bytes": 130500,
+      "actual_sha256": "5972876764bded4c78adaef0c6f3e7f3a7d9cda9d3c5efbd63b01596004ed8b0"
+    },
+    {
+      "name": "research/gsr_2027w02/historical_ledger_exports/historical_streak_histogram_is.csv",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\historical_ledger_exports\\historical_streak_histogram_is.csv",
+      "size_bytes": 41497,
+      "actual_sha256": "c5a3d5e0da5fc00f1929a5a694c1d740daa26cd6b36d65e106fa7ae6f1d2a74b"
+    },
+    {
+      "name": "tools/export_historical_detailed_stats_is.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\tools\\export_historical_detailed_stats_is.py",
+      "size_bytes": 47865,
+      "actual_sha256": "2bef6203e9398d05f067240518649f7c2b3744f812c3ca53fa2364be945a7176"
+    },
+    {
+      "name": "tests/test_diag_loss_forensics_gsr_liqshift_001.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\tests\\test_diag_loss_forensics_gsr_liqshift_001.py",
+      "size_bytes": 9255,
+      "actual_sha256": "4963ea5563749e5604f0fa5f1d2f5aeab3bf894697fc6ed6c56aa5655c8406c1"
+    },
+    {
+      "name": "tests/test_export_historical_detailed_stats_is.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\tests\\test_export_historical_detailed_stats_is.py",
+      "size_bytes": 6425,
+      "actual_sha256": "ac6096836cf010f6c3e3631bdb1a7c2065fe5a8215df608148ee171ed2b3f7a5"
+    },
+    {
+      "name": "tests/test_gsr_audit_core.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\tests\\test_gsr_audit_core.py",
+      "size_bytes": 37592,
+      "actual_sha256": "e1e2017546e503f74fe06ec87b50571582daf920fcef28c1fb5a6e75514576de"
+    },
+    {
+      "name": "tests/test_stage1_gsr_evtopen_001.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\tests\\test_stage1_gsr_evtopen_001.py",
+      "size_bytes": 10364,
+      "actual_sha256": "42bb6f73ac9352e74b71a1d1156a825be50c086ad4674517ac1674335ab44ab7"
+    },
+    {
+      "name": "tests/test_stage1_gsr_liqshift_001.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\tests\\test_stage1_gsr_liqshift_001.py",
+      "size_bytes": 14866,
+      "actual_sha256": "409e06f6bbedcfc0633a549c4440f9eb432719287348cfee6e11ff25bbc534ec"
+    },
+    {
+      "name": "tests/test_stage2_gsr_evtopen_001.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\tests\\test_stage2_gsr_evtopen_001.py",
+      "size_bytes": 8332,
+      "actual_sha256": "11731ec0f9d2573363de3f017399d13e4e6120fc96d2b82ae4302916201d8a9a"
+    },
+    {
+      "name": "tests/test_stage2_gsr_liqshift_001.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\tests\\test_stage2_gsr_liqshift_001.py",
+      "size_bytes": 15017,
+      "actual_sha256": "d1c271ebaee57c4bc0ae67bd0729cd7f49559ded967d721d6bd3c5f12d3f4dfc"
+    }
+  ]
+}
