@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W02-S2-LIQSHIFT-001",
+  "week_id": "GSR-2027W02",
+  "candidate_id": "GSR-LIQSHIFT-001",
+  "strategy_track": "BO_STANDARD",
+  "stage": "STAGE2_IS_STATISTICAL_AND_PLATEAU_EVALUATION",
+  "generated_at_jst": "2026-12-24T08:28:10.305705+09:00",
+  "oos_locked": true,
+  "oos_rows_inspected": 0,
+  "overall_provisional_verdict": "IS_FAIL_CANDIDATE_REJECT",
+  "per_symbol_verdicts": {
+    "AUDJPY": {
+      "tier": "PRIMARY",
+      "n_evaluated": 38133,
+      "gates": {
+        "gate2_hac_clb_p01_pass": false,
+        "gate3_disjoint_3d_plateau_pass": false,
+        "gate5_p02_wr_gt_be_pass": false,
+        "gate5_official_cap_p01_pass": false,
+        "gate5_official_cap_p02_pass": false,
+        "gate5_friction_and_capital_pass": false,
+        "all_gates_pass": false
+      },
+      "provisional_verdict": "IS_FAIL_CANDIDATE_REJECT",
+      "p01_wr": 0.500354024073637,
+      "p01_ev": -0.07434505546377151,
+      "p01_clb_975_t": -0.08357485814022766,
+      "p02_wr": 0.48178742821178505,
+      "p01_official_max_dd_pct": 98.80478087649402,
+      "p01_official_ruin_flag": true,
+      "plateau_clb_p01_cells_n_ge_30": 0,
+      "plateau_pseudo_warning": false
+    },
+    "EURUSD": {
+      "tier": "SECONDARY",
+      "n_evaluated": 36460,
+      "gates": {
+        "gate2_hac_clb_p01_pass": false,
+        "gate3_disjoint_3d_plateau_pass": false,
+        "gate5_p02_wr_gt_be_pass": false,
+        "gate5_official_cap_p01_pass": false,
+        "gate5_official_cap_p02_pass": false,
+        "gate5_friction_and_capital_pass": false,
+        "all_gates_pass": false
+      },
+      "provisional_verdict": "IS_FAIL_CANDIDATE_REJECT",
+      "p01_wr": 0.4861766319253977,
+      "p01_ev": -0.10057323093801424,
+      "p01_clb_975_t": -0.11006083192337913,
+      "p02_wr": 0.4609983543609435,
+      "p01_official_max_dd_pct": 99.90176817288801,
+      "p01_official_ruin_flag": true,
+      "plateau_clb_p01_cells_n_ge_30": 0,
+      "plateau_pseudo_warning": false
+    },
+    "USDJPY": {
+      "tier": "SECONDARY",
+      "n_evaluated": 42595,
+      "gates": {
+        "gate2_hac_clb_p01_pass": false,
+        "gate3_disjoint_3d_plateau_pass": false,
+        "gate5_p02_wr_gt_be_pass": false,
+        "gate5_official_cap_p01_pass": false,
+        "gate5_official_cap_p02_pass": false,
+        "gate5_friction_and_capital_pass": false,
+        "all_gates_pass": false
+      },
+      "provisional_verdict": "IS_FAIL_CANDIDATE_REJECT",
+      "p01_wr": 0.4896584106115741,
+      "p01_ev": -0.09413194036858785,
+      "p01_clb_975_t": -0.10300782381159176,
+      "p02_wr": 0.4681770160816997,
+      "p01_official_max_dd_pct": 98.8,
+      "p01_official_ruin_flag": true,
+      "plateau_clb_p01_cells_n_ge_30": 0,
+      "plateau_pseudo_warning": false
+    }
+  },
+  "gate1_inputs_verified": [
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\data\\parquet_is\\parquet_is_manifest.json",
+      "expected_sha256": "de7655d2f2db250f73d4176b7ec63a6d7e3f1349f5700715212cdb07672e09f7",
+      "actual_sha256": "de7655d2f2db250f73d4176b7ec63a6d7e3f1349f5700715212cdb07672e09f7",
+      "matched": true,
+      "name": "parquet_is_manifest.json",
+      "size_bytes": 63702
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage1_profile_gsr_liqshift_001.py",
+      "expected_sha256": "7cde49522da952f99d0a85ee88c9758d52e44a898ea9bf0cf1500090c7dc261e",
+      "actual_sha256": "7cde49522da952f99d0a85ee88c9758d52e44a898ea9bf0cf1500090c7dc261e",
+      "matched": true,
+      "name": "stage1_profile_gsr_liqshift_001.py",
+      "size_bytes": 64611
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage1_to_stage2_handover_manifest_gsr_2027w02.json",
+      "expected_sha256": "273b9e4dd3bd3135f4a46fd5abb5f691fc3fa123ec67cf341a1809d7988e7924",
+      "actual_sha256": "273b9e4dd3bd3135f4a46fd5abb5f691fc3fa123ec67cf341a1809d7988e7924",
+      "matched": true,
+      "name": "stage1_to_stage2_handover_manifest_gsr_2027w02.json",
+      "size_bytes": 45827
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\GSR-2027W02_Stage1_Profile_Report.md",
+      "expected_sha256": "c8a97356cc43e83d58d2b3787cb59102f130594980e7177250a48cd30d90182d",
+      "actual_sha256": "c8a97356cc43e83d58d2b3787cb59102f130594980e7177250a48cd30d90182d",
+      "matched": true,
+      "name": "GSR-2027W02_Stage1_Profile_Report.md",
+      "size_bytes": 9183
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w02\\is_2015_2021_opportunity_ledger_gsr_liqshift_001.parquet",
+      "expected_sha256": "eef628a56e5144378118e0e660c5c76f38331ae4c69173806416a3e8df150fcd",
+      "actual_sha256": "eef628a56e5144378118e0e660c5c76f38331ae4c69173806416a3e8df150fcd",
+      "matched": true,
+      "name": "is_2015_2021_opportunity_ledger_gsr_liqshift_001.parquet",
+      "size_bytes": 7883292
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w02\\is_2015_2021_opportunity_ledger_gsr_liqshift_001.csv",
+      "expected_sha256": "4f499751ce464438d9ba7b1b34e640532cffdf0a8c25c75c360ca1e5b24d0e49",
+      "actual_sha256": "4f499751ce464438d9ba7b1b34e640532cffdf0a8c25c75c360ca1e5b24d0e49",
+      "matched": true,
+      "name": "is_2015_2021_opportunity_ledger_gsr_liqshift_001.csv",
+      "size_bytes": 54858837
+    }
+  ],
+  "stage2_script": {
+    "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage2_evaluate_gsr_liqshift_001.py",
+    "sha256": "2326d97c3badb0d92aebbe5726e50521af56e7fb4f506d81fb877dc5d15abaef"
+  },
+  "gsr_audit_core_version": "1.0.0",
+  "imported_gsr_audit_core_apis": [
+    "gsr_audit_core.contracts.BREAKEVEN_WR",
+    "gsr_audit_core.contracts.DEFAULT_WORKERS",
+    "gsr_audit_core.contracts.EPS",
+    "gsr_audit_core.contracts.IS_START_MS",
+    "gsr_audit_core.contracts.MAX_PROCESS_TREE_RAM_GIB",
+    "gsr_audit_core.contracts.MIN_SYSTEM_AVAIL_RAM_GIB",
+    "gsr_audit_core.contracts.OOS_START_MS",
+    "gsr_audit_core.contracts.PAYOFF",
+    "gsr_audit_core.contracts.PAYOFF_LOSS",
+    "gsr_audit_core.contracts.PAYOFF_WIN",
+    "gsr_audit_core.contracts.PIP_SIZES",
+    "gsr_audit_core.contracts.WARNING_PROCESS_TREE_RAM_GIB",
+    "gsr_audit_core.contracts.assert_is_only",
+    "gsr_audit_core.contracts.validate_max_workers",
+    "gsr_audit_core.integrity.compute_sha256",
+    "gsr_audit_core.integrity.dumps_strict_json",
+    "gsr_audit_core.integrity.verify_sha256",
+    "gsr_audit_core.integrity.write_strict_json",
+    "gsr_audit_core.resource_guard.ResourceGuard",
+    "gsr_audit_core.resource_guard.ResourceLimitBreachError",
+    "gsr_audit_core.resource_guard.enforce_single_thread_env",
+    "gsr_audit_core.stats_engine.classify_bo_outcomes",
+    "gsr_audit_core.stats_engine.compute_bo_stats",
+    "gsr_audit_core.stats_engine.compute_disjoint_3d_marginals",
+    "gsr_audit_core.stats_engine.compute_hac_clb_975",
+    "gsr_audit_core.stats_engine.detect_pseudo_plateau_along_axis",
+    "gsr_audit_core.stats_engine.newey_west_hac_se",
+    "gsr_audit_core.stats_engine.select_nw_lag",
+    "gsr_audit_core.stress_tests.block_bootstrap_test",
+    "gsr_audit_core.stress_tests.friction_stress_test",
+    "gsr_audit_core.capital_sim.simulate_bo_standard",
+    "gsr_audit_core.capital_sim.validate_official_eligibility"
+  ],
+  "canonical_artifacts_repo": {
+    "stage2_results_summary_gsr_2027w02.json": {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage2_results_summary_gsr_2027w02.json",
+      "size_bytes": 112127,
+      "sha256": "bd7c64aa02bb179e45b9ae44c4b3b2906680661ab7f5f25957b8801a1de82875"
+    },
+    "GSR-2027W02_Stage2_LIQSHIFT001_Report.md": {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\GSR-2027W02_Stage2_LIQSHIFT001_Report.md",
+      "size_bytes": 9108,
+      "sha256": "c96963f24f9b97a29c166e07065c17ce68a162b92790a548140fd0662730b5d3"
+    },
+    "stage2_192cell_plateau_gsr_2027w02.csv": {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage2_192cell_plateau_gsr_2027w02.csv",
+      "size_bytes": 89353,
+      "rows": 192,
+      "sha256": "6486d8507371719da30704d7f458afb2ce70f50edc7211a9dfd3f19cf3a01929"
+    },
+    "stage2_disjoint_marginals_wf_gsr_2027w02.csv": {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage2_disjoint_marginals_wf_gsr_2027w02.csv",
+      "size_bytes": 59939,
+      "rows": 135,
+      "sha256": "a1613810389c7503283e64975f71187a1819a31e6b9de3c2752a96523a260944"
+    },
+    "stage2_friction_and_capital_gsr_2027w02.csv": {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w02\\stage2_friction_and_capital_gsr_2027w02.csv",
+      "size_bytes": 7613,
+      "rows": 15,
+      "sha256": "52d283ee077ddfeeb7511c4cc995617b8a1d90ca27257d08b0c878e6c45f3db7"
+    }
+  },
+  "resource_guard_telemetry": {
+    "label": "gsr_2027w02_stage2",
+    "memory_unit": "GiB (1024^3 bytes)",
+    "started_at_jst": "2026-12-24T08:22:44.991373+09:00",
+    "ended_at_jst": "2026-12-24T08:28:10.305705+09:00",
+    "elapsed_sec": 325.3145,
+    "sample_count": 2395,
+    "peak_process_tree_rss_gib": 0.9983,
+    "peak_process_count": 5,
+    "min_system_avail_ram_gib": 50.2159,
+    "peak_cpu_percent": 100.0,
+    "limits_gib": {
+      "warning_rss_gib": 22.0,
+      "max_process_tree_ram_gib": 24.0,
+      "min_system_avail_ram_gib": 10.0
+    },
+    "warning_triggered": false,
+    "new_work_halted": false,
+    "shared_stop_signaled": false,
+    "breached": false,
+    "breach_kind": null,
+    "breach_reason": null,
+    "breach_evidence_path": null,
+    "cpu_temperature": {
+      "available": false,
+      "max_temp_c": null,
+      "mean_temp_c": null,
+      "source": "unavailable_on_platform",
+      "note": "CPU temperature sensors are not exposed via psutil or non-admin WMI on Windows 11."
+    },
+    "forced_thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYARROW_NUM_THREADS": "1"
+    },
+    "wall_clock_total_sec": 325.3659
+  }
+}
