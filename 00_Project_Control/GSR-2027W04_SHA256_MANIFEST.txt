@@ -1,0 +1,40 @@
+# GSR-2027W04 Local Machine SHA-256 Verification Manifest (Spark Audit GSR-202701-W3-SPARK Transparency Compliance)
+# generated_at_jst: 2026-12-29T06:29:06.025176+09:00
+# order_id: GSR-2027W04-S3-CLOSE
+# oos_locked: true | oos_rows_inspected: 0 | all_contract_hashes_matched: true
+# format: <sha256>  <size_bytes>  <category>  <logical_path>
+
+## [1] Mandatory Canonical Files (15/15 EXACT MATCH)
+0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9  6107  CANONICAL_EXACT_MATCH  MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md
+de7655d2f2db250f73d4176b7ec63a6d7e3f1349f5700715212cdb07672e09f7  63702  CANONICAL_EXACT_MATCH  parquet_is_manifest.json
+496e264e09a54d5b119c2abca879b31861ba246bb82dee61a45687d66d2fbb64  15869  CANONICAL_EXACT_MATCH  GSR-202701-W3-SPARK.md
+ea083d98b7eafacb0d45ae307f07d64b282c88f04e5094a1492e1bffa37b7ed6  86405  CANONICAL_EXACT_MATCH  stage1_profile_gsr_fxreg_001.py
+e26889f0b04896c05cbb1a6c87e2c538112e774af9e33900799c739e6e553eeb  38284  CANONICAL_EXACT_MATCH  stage1_to_stage2_handover_manifest_gsr_fxreg_001.json
+28d48ba88042a73f8cf64f78346499a644d1f92f4fb40fd3a31b263b84049d30  13386  CANONICAL_EXACT_MATCH  GSR-2027W04_Stage1_FXREG001_Profile_Report.md
+24472b13bf4caf5204ba994f6049ccecafa5c7c542251b5f906780cc1ed1186b  111714  CANONICAL_EXACT_MATCH  stage2_evaluate_gsr_fxreg_001.py
+6f7b88c03f925280f1e0ca9743c4ad9d66d059e35bcc90847b3d4d438e654098  147085  CANONICAL_EXACT_MATCH  stage2_results_summary_gsr_fxreg_001.json
+e34a978506d32a9dbe2d487412e210a222aefdf197d1dae372a33ba07597e7ee  12269  CANONICAL_EXACT_MATCH  spark_audit_handover_manifest_gsr_fxreg_001.json
+f6b005d123db6be6e7b6b2268f45cdcc96cbfd5d67f497591810381ad5679051  14478  CANONICAL_EXACT_MATCH  GSR-2027W04_Stage2_FXREG001_Report.md
+a8851ee16a3fb9e96e21d01163af1a81c08b52a5f3155eff5eecf2d2efc83010  6641  CANONICAL_EXACT_MATCH  stage2_fxreg001_ablation_and_capital_gsr_2027w04.csv
+2d63d88022e3c35655bb19a6fa17ac1e7a7ae618e16d5302546f2a1e23f6961b  11012  CANONICAL_EXACT_MATCH  stage2_fxreg001_9cell_yearly_dow_gsr_2027w04.csv
+bce11e3a8c7b6286e28fcec980549a2fa5c07766093183821c71bd73fee49a8f  20492  CANONICAL_EXACT_MATCH  stage2_fxreg001_portfolio_and_streaks_dd_gsr_2027w04.csv
+8d49feffb8a547c210328c233d8ce5475321af02fb28ef6dd73ab476bbc77dfc  21078  CANONICAL_EXACT_MATCH  test_stage1_gsr_fxreg_001.py
+6600f0b233a29d71e6ef554bbc36099a17aca3f6a7c4ce0106274890bfdfecf3  12408  CANONICAL_EXACT_MATCH  test_stage2_gsr_fxreg_001.py
+
+## [2] Local SSD Ledgers & Outcomes (3/3 EXACT MATCH - VERIFY ONLY, GIT/DRIVE EXCLUDED)
+feb1572b07e894fb6528893c5d2965398742a4c678687a28a05ff56a8e0e6c79  480921  SSD_ONLY_EXACT_MATCH  is_2015_2021_opportunity_ledger_gsr_fxreg_001.parquet
+efb9b3d1d1c4bf1d6038205cd3a6713c7b0d94cf5774fc6c1cff9faf2e51450c  1611858  SSD_ONLY_EXACT_MATCH  is_2015_2021_opportunity_ledger_gsr_fxreg_001.csv
+0298221bf8ec6e919eb8a6bc45c99fc008e1d394e14e71ea2f1ef37df8f05f7b  364555  SSD_ONLY_EXACT_MATCH  is_2015_2021_stage2_trade_outcomes_gsr_fxreg_001.parquet
+
+## [3] Frozen gsr_audit_core v1.0.0 & Parquet Builder (8 files, 0-byte modified vs main fe0008d)
+a3b2622e536c9d054252eda52a9b7c9f9d4783941646502e0a4fe2dbc8d49e45  3503  FROZEN_CORE  gsr_audit_core/__init__.py
+ed3193294dcd168d1630a37d8ce37d336d8a948bb772dc027aae47ee1f201244  29398  FROZEN_CORE  gsr_audit_core/capital_sim.py
+81525705c0ac8842b04dc18a8ae9258e9ed38c3c998c21e1d6d29a9601096bcf  5473  FROZEN_CORE  gsr_audit_core/contracts.py
+f01dd6fcf7d286fe39e7d6455a5949cfecefdea75fe4d9f069de32b82ef706fa  3881  FROZEN_CORE  gsr_audit_core/integrity.py
+edc2d88a97ff0850ff1657fd638acd16964572bada0604f6779c60d8413e602f  29642  FROZEN_CORE  gsr_audit_core/resource_guard.py
+aca4ed3841df35bfb3167e1510e3574ece0f3f03dfd59e1dbf1aea1f5a8b6dbd  14122  FROZEN_CORE  gsr_audit_core/stats_engine.py
+1800a2ca848f69d338cd65ade85b84fba0a9cffcb1d648b3a9104a68df7f6957  11327  FROZEN_CORE  gsr_audit_core/stress_tests.py
+3ba151e4a68319c431616d5c4e93c28c3af4be79bb086ccbb6b31edb1b821e6e  95316  FROZEN_CORE  tools/build_is_parquet_cache.py
+
+## [4] Repo Copy of Aegis (Spark) Independent Audit Report
+496e264e09a54d5b119c2abca879b31861ba246bb82dee61a45687d66d2fbb64  15869  SPARK_AUDIT_REPO_COPY  research/gsr_2027w04/GSR-202701-W3-SPARK.md
