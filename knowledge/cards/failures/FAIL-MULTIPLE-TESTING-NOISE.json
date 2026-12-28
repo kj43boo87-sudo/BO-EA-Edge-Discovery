@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-MULTIPLE-TESTING-NOISE",
+  "immutable": true,
+  "supersedes": null,
+  "title": "多重検定ノイズ・局所スパイク錯覚 (Multiple-Testing Type-I Error & Concentration Illusion)",
+  "physical_mechanism_label_free": "Scanning dozens of symmetric event/pair/direction/cohort combinations (M=12 to M=24, or 216 grid cells) inevitably produces isolated apparent peaks driven by sampling variance or single-weekday/single-year concentration rather than persistent market structure.",
+  "applicability_scope": {
+    "payoff_structure": "Both BO_STANDARD and FX_EXPANSION multi-variant scans",
+    "timeframe": "All timeframes",
+    "execution_contract": "Simultaneous evaluation of M >= 12 hypothesis families without pre-committed single-mechanism focus",
+    "market_scope": "Multi-event and multi-symbol exploratory matrices"
+  },
+  "reopen_conditions": [
+    "Pre-register a single physically motivated mechanism with minimal degrees of freedom (M <= 2) before touching IS evaluation",
+    "Enforce Bonferroni adjustment, best-year-excluded stability, and weekday-concentration stress audits alongside tightened statistical hurdles"
+  ],
+  "linked_case_ids": [
+    "GSR-EVTOPEN-001",
+    "GSR-FXSES-001"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W02_decision.md",
+      "sha256": "91d4e1041d916ed4a0ca83e52df1bcd4390a906c76f8c959d4fd6d47836f5ede",
+      "note": "W02 72-series M=24 multiple-testing rejection on GSR-EVTOPEN-001"
+    },
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W03_decision.md",
+      "sha256": "7ca2108cc0012f6619f9d258c3c5b5a8441c9ff6029f043827bab70aa64b96c8",
+      "note": "W03 12-series M=12 rejection and Monday/2020 concentration audit on GSR-FXSES-001"
+    },
+    {
+      "evidence_type": "SPARK_AUDIT",
+      "repo_rel_path": "research/gsr_2027w03/GSR-202701-W2-SPARK.md",
+      "sha256": "958308ef7e4d4089e92bd3798ee34ffd336242cbf0fe430ef331f35a68153d9b",
+      "note": "Aegis independent audit prohibiting post-hoc filter rescue on 1D observations"
+    }
+  ]
+}

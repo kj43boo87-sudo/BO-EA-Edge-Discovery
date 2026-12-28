@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-CLIMAX-001",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2026W46",
+  "domain": "BO_STANDARD",
+  "status": "REJECTED_PERMANENT_FREEZE",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "EURUSD"
+    ],
+    "timeframe": "M1_M5",
+    "direction_mode": "REVERSION",
+    "mechanism_family": "BOLLINGER_CLIMAX_REVERSAL_5M_BO",
+    "mechanism_summary_label_free": "EURUSD M5 Bollinger Band climax stretch reversal entering at M1 Open[t+1] and expiring at strict 300-second M1 Open[t+6].",
+    "prohibited_rescues": [
+      "Isolating single narrow ATR/BBW/slope corner slice without adjacent cell continuity",
+      "Expanding to other symbols after primary EURUSD IS failure"
+    ],
+    "linked_failure_ids": [
+      "FAIL-BO5M-BE-WALL",
+      "FAIL-PSEUDO-PLATEAU-CUMULATIVE"
+    ],
+    "structural_coords": {
+      "payoff_type": "FIXED_BINARY_1P85",
+      "holding_horizon_min": 5,
+      "session_anchor": "ALL_SESSION",
+      "signal_family": "BOLLINGER_CLIMAX_REVERSION",
+      "regime_gates_count": 0
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "EURUSD IS 2015-2021 (n=734 valid 6-bar opportunities; 2022+ OOS 1,781,411 M1 rows blocked)",
+    "verdict_summary": "REJECTED at IS Gate 2/3/5; single isolated corner peak collapsed in adjacent disjoint slices.",
+    "key_metrics_note": "+0.1p WR 50.14% (EV -0.0725, CLB -0.1377, t=-2.183); +0.2p 48.23%, +0.3p 46.87%; 0/192 plateau cells CLB>0; isolated corner n=40 collapsed to 40-50% in neighbors.",
+    "spark_audit_id": "GSR-202611-W2-WED-SPARK",
+    "spark_audit_verdict": "FAIL"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2026W46_decision.md",
+      "sha256": "b45a61e2ad3654c98e611b5c77e178ad888b1120f54b5c744d8f6fa3d3cf4ea0",
+      "note": "W46 official decision record freezing GSR-CLIMAX-001"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-FXVOL-001",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2027W01",
+  "domain": "FX_EXPANSION",
+  "status": "REJECTED_PERMANENT_FREEZE",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "AUDJPY",
+      "EURUSD",
+      "USDJPY"
+    ],
+    "timeframe": "M15",
+    "direction_mode": "CONTINUATION",
+    "mechanism_family": "M15_PARKINSON_COMPRESSION_FX_FIXED_RR",
+    "mechanism_summary_label_free": "M15 Parkinson volatility compression breakout with tight 1.0*ATR14_M15 stop-loss and fixed 1:2.0 risk-reward target across 3 pairs.",
+    "prohibited_rescues": [
+      "Retuning M15 compression cutoff without introducing a structural SL floor guard",
+      "Selecting single session slices on compressed M15 SL geometry"
+    ],
+    "linked_failure_ids": [
+      "FAIL-COMPRESSION-SL-PARADOX"
+    ],
+    "structural_coords": {
+      "payoff_type": "FX_FIXED_RR_1_2",
+      "holding_horizon_min": 240,
+      "session_anchor": "ALL_SESSION",
+      "signal_family": "VOLATILITY_COMPRESSION_BREAKOUT",
+      "regime_gates_count": 1
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "AUDJPY / EURUSD / USDJPY IS 2015-2021 Track B (n=10,371 executed FX trades; OOS 100% locked)",
+    "verdict_summary": "REJECTED and permanently frozen; established the Compression-SL Paradox failure mechanism.",
+    "key_metrics_note": "spread+0.1p WR 30.065%, E[R] -0.26031 R, CLB -0.28840 R; all 7 years and all 5 sessions negative; harmonic mean SL shrunk to 4.017p causing -0.137R to -0.238R spread tax; even zero-cost E[R] was -0.098 R.",
+    "spark_audit_id": "GSR-202612-W4-THU-SPARK",
+    "spark_audit_verdict": "FAIL"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W01_decision.md",
+      "sha256": "aca631a84c9a761935c018f7585f930fac18f185b537de20106a1945939493c9",
+      "note": "2027W01 official decision record freezing Track B GSR-FXVOL-001"
+    }
+  ]
+}

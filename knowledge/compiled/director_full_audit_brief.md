@@ -1,0 +1,208 @@
+<!-- GENERATED_DO_NOT_EDIT | view=director_full_audit_brief.md | source_cards_sha256=3f57d3399f7a5f89a2c87aacfddff8ce29f4de11a37063ea6f5ae848b00cec9e -->
+# Master Director Full Audit Brief (Outcomes & Provenance)
+
+> **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
+> **source_cards_sha256**: `3f57d3399f7a5f89a2c87aacfddff8ce29f4de11a37063ea6f5ae848b00cec9e`
+> **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
+
+## 0. Portfolio Governance Overview
+
+- **Active Head Cases**: `17` | **Superseded Ancestors**: `2` | **Active Failure Cards**: `8`
+
+## 1. Active Case Audit Ledger
+
+| Case ID | Week | Domain | Status | OOS Status | Spark Audit | Verdict Summary |
+|---|---|---|---|---|---|---|
+| `BO-EUR-005` | `GSR-2026W46` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202611-W2-WED-SPARK` (`FAIL`) | Permanently rejected prior EURUSD 5m BO baseline; retained as anti-retest boundary reference alongside W46 audit. |
+| `GSR-CLIMAX-001` | `GSR-2026W46` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202611-W2-WED-SPARK` (`FAIL`) | REJECTED at IS Gate 2/3/5; single isolated corner peak collapsed in adjacent disjoint slices. |
+| `GSR-FAKEOUT-001` | `GSR-2026W46` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202611-W2-WED-SPARK` (`FAIL`) | REJECTED at IS Gate 2/3/5; Spark audit exposed cumulative-grid Pseudo-Plateau artifact. |
+| `GSR-PULLBACK-001` | `GSR-2026W46` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202611-W2-WED-SPARK` (`FAIL`) | REJECTED at IS Gate 2/3/5 with severe negative expectancy across all friction levels. |
+| `GSR-EXHAUST-001` | `GSR-2026W47` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202611-W3-WED-SPARK` (`FAIL`) | REJECTED and permanently frozen; negative ablation vs control and micro-friction collapse (TRAP-05). |
+| `GSR-SHOCKDECAY-001` | `GSR-2026W47` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202611-W3-WED-SPARK` (`FAIL`) | REJECTED and permanently frozen; negative ablation, micro-friction collapse (TRAP-05), and zero cross-pair grid repeatability. |
+| `GSR-NYCUT-001` | `GSR-2026W49` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202611-W5-WED-SPARK` (`FAIL`) | Immediately REJECTED and permanently frozen in W49; negative across all cohorts with TRAP-05 friction collapse. |
+| `GSR-TKYFIX-002` | `GSR-2026W49` | `BO_STANDARD` | `OOS_FAIL_PERMANENT_FREEZE` | `CONSUMED_VIEWED_EVAL_LOCKED` | `GSR-202611-W5-WED-SPARK` (`FAIL`) | OOS_FAIL and permanently frozen in W49; GSR_TKYFIX_002.mq4 cancelled; USDJPY 09:55 2022-2026 locked as VIEWED_EVAL. |
+| `GSR-LDNFIX-002` | `GSR-2026W51` | `BO_STANDARD` | `OOS_FAIL_PERMANENT_FREEZE` | `CONSUMED_VIEWED_EVAL_LOCKED` | `GSR-202612-W2-THU-SPARK` (`FAIL`) | OOS_FAIL and permanently frozen in W51 due to 4-fold structural non-stationarity; scheduled fixing 5m BO series terminated. |
+| `GSR-VOLBRK-001` | `GSR-2026W52` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202612-W3-THU-SPARK` (`FAIL`) | All 3 pairs REJECTED and permanently frozen; frictionless inverted contrarian rate also below BE, establishing EPS=1e-9 rule. |
+| `GSR-CROSSLL-001` | `GSR-2027W01` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202612-W4-THU-SPARK` (`FAIL`) | REJECTED and permanently frozen; pure random walk even before friction. |
+| `GSR-FXVOL-001` | `GSR-2027W01` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202612-W4-THU-SPARK` (`FAIL`) | REJECTED and permanently frozen; established the Compression-SL Paradox failure mechanism. |
+| `GSR-EVTOPEN-001` | `GSR-2027W02` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202701-W1-SPARK` (`FAIL`) | All 72 series REJECTED (0/72 pass) and permanently frozen; concluded the 5-minute BO track and triggered pivot to FX_EXPANSION. |
+| `GSR-LIQSHIFT-001` | `GSR-2027W02` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202701-W1-SPARK` (`FAIL`) | REJECTED and permanently frozen; 0/192 plateau cells, 100% ruin on all 3 pairs, and 36-rule forensics proved filter rescue impossible. |
+| `GSR-FXSES-001` | `GSR-2027W03` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202701-W2-SPARK` (`FAIL`) | All 12 series REJECTED (0/12 pass) and permanently frozen; proved SL floor compressed spread tax to 1.93%-4.42% R but unfiltered daily noise caused CLB<0 and EURUSD home-market ruin. |
+| `GSR-FXREG-001-AUDJPY` | `GSR-2027W04` | `FX_EXPANSION` | `CONDITIONAL_PASS_CANDIDATE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202701-W3-SPARK` (`PASS_CANDIDATE_FOR_AUDJPY_ONESHOT_OOS`) | CONDITIONAL_PASS_CANDIDATE under Owner Policy A; authorized for STRICT M=1 One-Shot OOS (2022-2026) in NEXT week GSR-2027W05 ONLY. |
+| `GSR-FXREG-001-USDJPY` | `GSR-2027W04` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202701-W3-SPARK` (`PASS_CANDIDATE_FOR_AUDJPY_ONESHOT_OOS`) | REJECTED and permanently frozen; common Yen-cross hypothesis disproven (Cochran Q=8.027, p=0.00461, I^2=87.5%). |
+
+## 2. Detailed Audit Outcomes & Primary SHA-256 Evidence
+
+### `BO-EUR-005` (GSR-2026W46 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: EURUSD IS 2015-2021 prior baseline archived in W46 decision record and permanent rejection log
+- **Verdict Summary**: Permanently rejected prior EURUSD 5m BO baseline; retained as anti-retest boundary reference alongside W46 audit.
+- **Key Metrics Note**: Archived pre-W46 rejection; W46 re-audit confirmed legacy EURUSD contrarian 5m BO structures fail under strict 300s Open[t+1]->Open[t+6] and +0.1p friction.
+- **Spark Independent Audit**: `GSR-202611-W2-WED-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-BO5M-BE-WALL`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W46_decision.md` (SHA-256: `b45a61e2ad3654c98e611b5c77e178ad888b1120f54b5c744d8f6fa3d3cf4ea0`) — W46 final decision referencing BO-EUR-005 permanent exclusion
+  - `[DIRECTOR_RULING]` `00_Project_Control/01_過去棄却ログ・失敗事例集.md` (SHA-256: `c79bafc3ba6b91a5fa24acbe50dc7fb711f4ba7f505ddd8c5c3b8a077e9a4ee4`) — Master permanent rejection log covering W46-W47 archive
+
+### `GSR-CLIMAX-001` (GSR-2026W46 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: EURUSD IS 2015-2021 (n=734 valid 6-bar opportunities; 2022+ OOS 1,781,411 M1 rows blocked)
+- **Verdict Summary**: REJECTED at IS Gate 2/3/5; single isolated corner peak collapsed in adjacent disjoint slices.
+- **Key Metrics Note**: +0.1p WR 50.14% (EV -0.0725, CLB -0.1377, t=-2.183); +0.2p 48.23%, +0.3p 46.87%; 0/192 plateau cells CLB>0; isolated corner n=40 collapsed to 40-50% in neighbors.
+- **Spark Independent Audit**: `GSR-202611-W2-WED-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-BO5M-BE-WALL, FAIL-PSEUDO-PLATEAU-CUMULATIVE`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W46_decision.md` (SHA-256: `b45a61e2ad3654c98e611b5c77e178ad888b1120f54b5c744d8f6fa3d3cf4ea0`) — W46 official decision record freezing GSR-CLIMAX-001
+
+### `GSR-FAKEOUT-001` (GSR-2026W46 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: EURUSD IS 2015-2021 (n=1,401 valid opportunities; 192-cell non-cumulative 3D marginal audit)
+- **Verdict Summary**: REJECTED at IS Gate 2/3/5; Spark audit exposed cumulative-grid Pseudo-Plateau artifact.
+- **Key Metrics Note**: +0.1p WR 48.82% (EV -0.0968, CLB -0.1460, t=-3.857); 0/192 cells CLB>0; non-cumulative decomposition proved apparent 9-cell zone came from one n=67 corner while all adjacent slices were 25.00%-48.21%.
+- **Spark Independent Audit**: `GSR-202611-W2-WED-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-BO5M-BE-WALL, FAIL-PSEUDO-PLATEAU-CUMULATIVE`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W46_decision.md` (SHA-256: `b45a61e2ad3654c98e611b5c77e178ad888b1120f54b5c744d8f6fa3d3cf4ea0`) — W46 official decision record documenting Pseudo-Plateau discovery and freeze
+
+### `GSR-PULLBACK-001` (GSR-2026W46 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: EURUSD IS 2015-2021 (n=4,597 valid 6-bar opportunities; 2022+ OOS blocked)
+- **Verdict Summary**: REJECTED at IS Gate 2/3/5 with severe negative expectancy across all friction levels.
+- **Key Metrics Note**: +0.1p WR 44.88% (EV -0.1698, CLB -0.1964, t=-12.506); +0.2p 43.48%, +0.3p 42.55%; 0/192 plateau cells CLB>0.
+- **Spark Independent Audit**: `GSR-202611-W2-WED-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-BO5M-BE-WALL`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W46_decision.md` (SHA-256: `b45a61e2ad3654c98e611b5c77e178ad888b1120f54b5c744d8f6fa3d3cf4ea0`) — W46 official decision record freezing GSR-PULLBACK-001
+
+### `GSR-EXHAUST-001` (GSR-2026W47 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: EURUSD (n=9,395) and USDJPY (n=10,263) IS 2015-2021 M1; 2022+ OOS locked
+- **Verdict Summary**: REJECTED and permanently frozen; negative ablation vs control and micro-friction collapse (TRAP-05).
+- **Key Metrics Note**: EURUSD +0.1p WR 49.88% (CLB -0.0960), USDJPY 49.29% (CLB -0.1060); reverse ablation -2.40%pt vs control; median favorable move 0.0-0.1p; 0/7 years positive.
+- **Spark Independent Audit**: `GSR-202611-W3-WED-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-BO5M-BE-WALL, FAIL-MICRO-FRICTION-COLLAPSE`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W47_decision.md` (SHA-256: `0e0ece1dee66e1869ad438760f1b7f24565282d21d5c2ed5a28d9500e129e78e`) — W47 official decision record freezing GSR-EXHAUST-001
+
+### `GSR-SHOCKDECAY-001` (GSR-2026W47 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: EURUSD (n=11,749) and USDJPY (n=11,964) IS 2015-2021 M1; 2022+ OOS locked
+- **Verdict Summary**: REJECTED and permanently frozen; negative ablation, micro-friction collapse (TRAP-05), and zero cross-pair grid repeatability.
+- **Key Metrics Note**: EURUSD +0.1p WR 51.03% (CLB -0.0727), USDJPY 51.14% (CLB -0.0704); reverse ablation -0.32%pt / -0.45%pt; median move 0.1p; 0/7 years positive.
+- **Spark Independent Audit**: `GSR-202611-W3-WED-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-BO5M-BE-WALL, FAIL-MICRO-FRICTION-COLLAPSE`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W47_decision.md` (SHA-256: `0e0ece1dee66e1869ad438760f1b7f24565282d21d5c2ed5a28d9500e129e78e`) — W47 official decision record freezing GSR-SHOCKDECAY-001
+
+### `GSR-NYCUT-001` (GSR-2026W49 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: EURUSD (n=392 PURE_STRONG / 1,048 ALL) and USDJPY (n=399 / 1,027) IS 2015-2021; OOS locked
+- **Verdict Summary**: Immediately REJECTED and permanently frozen in W49; negative across all cohorts with TRAP-05 friction collapse.
+- **Key Metrics Note**: EURUSD ALL +0.1p 50.86% / PURE_STRONG 48.21% (EV -0.1080, median 0.00p); USDJPY ALL 49.76% / PURE_STRONG 47.37% (EV -0.1237, median -0.20p); reverse ablation -5.27%pt/-5.28%pt.
+- **Spark Independent Audit**: `GSR-202611-W5-WED-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-BO5M-BE-WALL, FAIL-MICRO-FRICTION-COLLAPSE`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W49_decision.md` (SHA-256: `2063deb23cfb5740f87c2917db48dd6439415a559fea19b00942658be581ee5d`) — W49 official decision record permanently freezing GSR-NYCUT-001
+
+### `GSR-TKYFIX-002` (GSR-2026W49 / `OOS_FAIL_PERMANENT_FREEZE`)
+- **Supersedes**: `GSR-TKYFIX-001`
+- **Evaluated Scope**: USDJPY 09:55 JST IS 2015-2021 (W48 PASS_CANDIDATE n=360) -> W49 One-Shot OOS 2022-2026 (n=256)
+- **Verdict Summary**: OOS_FAIL and permanently frozen in W49; GSR_TKYFIX_002.mq4 cancelled; USDJPY 09:55 2022-2026 locked as VIEWED_EVAL.
+- **Key Metrics Note**: W48 IS +0.1p WR 60.56% (CLB +0.0222); W49 OOS (n=256) collapsed to +0.1p WR 55.08% (CLB -0.0976), +0.2p 53.13% (<BE), reverse ablation vs NONE (-4.50%pt), Max DD 34.82%-46.37%, ATR14 covariate shift 1.736x.
+- **Spark Independent Audit**: `GSR-202611-W5-WED-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-BO5M-BE-WALL, FAIL-FIXING-COVARIATE-SHIFT`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W48_decision.md` (SHA-256: `d88dfd8449e698ef11dfdd3c824a7f77e9470ea149a8747de21abd524eb592dd`) — W48 IS 5-gate pass and One-Shot OOS contract
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W49_decision.md` (SHA-256: `2063deb23cfb5740f87c2917db48dd6439415a559fea19b00942658be581ee5d`) — W49 One-Shot OOS FAIL ruling and permanent freeze
+
+### `GSR-LDNFIX-002` (GSR-2026W51 / `OOS_FAIL_PERMANENT_FREEZE`)
+- **Supersedes**: `GSR-LDNFIX-001`
+- **Evaluated Scope**: EURUSD/GBPUSD IS 2015-2021 (W50 ALL 5 GATES PASS) -> W51 One-Shot OOS 2022-2026 (Scheme 1 EURUSD n=728, Scheme 4 n=957 days)
+- **Verdict Summary**: OOS_FAIL and permanently frozen in W51 due to 4-fold structural non-stationarity; scheduled fixing 5m BO series terminated.
+- **Key Metrics Note**: W51 OOS Scheme 1 +0.1p WR 55.77% (CLB -0.0402), +0.2p 53.85% (<BE, -2,800 JPY), Max DD 29.62%/44.20% (>25%); 2024-2026 3 consecutive years <BE at +0.2p; BST fell 62.07%->53.38%; w_twap_5m_ratio sign-flipped; first 2m edge vanished.
+- **Spark Independent Audit**: `GSR-202612-W2-THU-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-BO5M-BE-WALL, FAIL-FIXING-COVARIATE-SHIFT`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W50_decision.md` (SHA-256: `58e08cf66dfaf86a6914c5b9f012924ff8c011e007c635b13f851064fa9860e4`) — W50 IS 5-gate pass and One-Shot OOS contract
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W51_decision.md` (SHA-256: `fdac9a42c769b6f3f5fbd1e457151e5de1c7ca3e2ac06f2a2187d93055b74551`) — W51 One-Shot OOS FAIL ruling, 4-fold non-stationarity diagnosis, and series termination
+
+### `GSR-VOLBRK-001` (GSR-2026W52 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: AUDJPY (26,345), EURUSD (34,055), USDJPY (33,577) IS 2015-2021 (total n=93,977); OOS 100% locked
+- **Verdict Summary**: All 3 pairs REJECTED and permanently frozen; frictionless inverted contrarian rate also below BE, establishing EPS=1e-9 rule.
+- **Key Metrics Note**: +0.1p WR 45.36% / 45.69% / 46.15% (CLB -0.172 / -0.165 / -0.156), 0/192 cells CLB>0, 0/7 years positive; zero-friction draw-adjusted inverted WR 51.64% / 50.25% / 50.22% (<54.0541%).
+- **Spark Independent Audit**: `GSR-202612-W3-THU-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-BO5M-BE-WALL, FAIL-MICRO-FRICTION-COLLAPSE`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W52_decision.md` (SHA-256: `94fc63a979020d2c70d3208b07f0cca0c490fe42b0217075312c5b005b18f170`) — W52 official decision record freezing GSR-VOLBRK-001 and establishing EPS=1e-9 rule
+
+### `GSR-CROSSLL-001` (GSR-2027W01 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: AUDJPY IS 2015-2021 Track A (n=148,944 full-tick synchronous events; AUDJPY 2022-2026 OOS 100% locked)
+- **Verdict Summary**: REJECTED and permanently frozen; pure random walk even before friction.
+- **Key Metrics Note**: +0.1p WR 46.603% (EV -0.13784, CLB -0.14258), 0/64 plateau cells CLB>0; inverted +0.0p WR 49.963% (pure coin toss); real half-spread WR 41.926%.
+- **Spark Independent Audit**: `GSR-202612-W4-THU-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-BO5M-BE-WALL`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W01_decision.md` (SHA-256: `aca631a84c9a761935c018f7585f930fac18f185b537de20106a1945939493c9`) — 2027W01 official decision record freezing Track A GSR-CROSSLL-001
+
+### `GSR-FXVOL-001` (GSR-2027W01 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: AUDJPY / EURUSD / USDJPY IS 2015-2021 Track B (n=10,371 executed FX trades; OOS 100% locked)
+- **Verdict Summary**: REJECTED and permanently frozen; established the Compression-SL Paradox failure mechanism.
+- **Key Metrics Note**: spread+0.1p WR 30.065%, E[R] -0.26031 R, CLB -0.28840 R; all 7 years and all 5 sessions negative; harmonic mean SL shrunk to 4.017p causing -0.137R to -0.238R spread tax; even zero-cost E[R] was -0.098 R.
+- **Spark Independent Audit**: `GSR-202612-W4-THU-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-COMPRESSION-SL-PARADOX`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W01_decision.md` (SHA-256: `aca631a84c9a761935c018f7585f930fac18f185b537de20106a1945939493c9`) — 2027W01 official decision record freezing Track B GSR-FXVOL-001
+
+### `GSR-EVTOPEN-001` (GSR-2027W02 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: 4 events x 3 pairs x 2 directions x 3 cohorts = 72 series IS 2015-2021 (n=21,570 / Non-Flat 21,340, M=24); OOS 100% locked
+- **Verdict Summary**: All 72 series REJECTED (0/72 pass) and permanently frozen; concluded the 5-minute BO track and triggered pivot to FX_EXPANSION.
+- **Key Metrics Note**: 0/72 passed; only positive +0.1p Top-1 (n=536, WR 55.78%) failed CLB (-0.0438), Bonf(24) (-0.0873, p=1.000), WF LATE (53.95%), and +0.2p (53.54%); 65/72 ruined under 50k JPY.
+- **Spark Independent Audit**: `GSR-202701-W1-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-BO5M-BE-WALL, FAIL-MULTIPLE-TESTING-NOISE`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W02_decision.md` (SHA-256: `91d4e1041d916ed4a0ca83e52df1bcd4390a906c76f8c959d4fd6d47836f5ede`) — 2027W02 official decision record freezing GSR-EVTOPEN-001
+  - `[SPARK_AUDIT]` `research/gsr_2027w02/GSR-202701-W1-SPARK.md` (SHA-256: `6921fbfafb965c16e10a9a62a442aaefd992e546e1cce57600d4be315b33b21d`) — Aegis independent audit confirming 0/72 FAIL
+  - `[IS_MEASURED_JSON]` `research/gsr_2027w02/stage2_results_summary_gsr_evtopen_001.json` (SHA-256: `bc335d474d5cd8311fe5f315efcaf8beaef602c8e1b8e968d20abf367d06f3ca`) — Measured IS Stage 2 results summary JSON for 72 series
+
+### `GSR-LIQSHIFT-001` (GSR-2027W02 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: AUDJPY (38,133), EURUSD (36,460), USDJPY (42,595) IS 2015-2021 (total n=117,188) + 36-rule forensics; OOS 100% locked
+- **Verdict Summary**: REJECTED and permanently frozen; 0/192 plateau cells, 100% ruin on all 3 pairs, and 36-rule forensics proved filter rescue impossible.
+- **Key Metrics Note**: +0.1p WR 50.04% / 48.62% / 48.97% (CLB -0.0836 to -0.1101); inverted +0.0p WR 45.84%-46.30%; 50k JPY capital ruin_flag=True on all 3 pairs; 36 countermeasures efficiency ratio 0.919-1.078.
+- **Spark Independent Audit**: `GSR-202701-W1-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-BO5M-BE-WALL, FAIL-MICRO-FRICTION-COLLAPSE`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W02_decision.md` (SHA-256: `91d4e1041d916ed4a0ca83e52df1bcd4390a906c76f8c959d4fd6d47836f5ede`) — 2027W02 official decision record freezing GSR-LIQSHIFT-001
+  - `[SPARK_AUDIT]` `research/gsr_2027w02/GSR-202701-W1-SPARK.md` (SHA-256: `6921fbfafb965c16e10a9a62a442aaefd992e546e1cce57600d4be315b33b21d`) — Aegis independent audit confirming FAIL and zero filter rescue
+  - `[IS_MEASURED_JSON]` `research/gsr_2027w02/stage2_results_summary_gsr_2027w02.json` (SHA-256: `bd7c64aa02bb179e45b9ae44c4b3b2906680661ab7f5f25957b8801a1de82875`) — Measured IS Stage 2 results summary JSON
+
+### `GSR-FXSES-001` (GSR-2027W03 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: 3 pairs x 2 directions x 2 exits = 12 series IS 2015-2021 (CORE n=3,695, 14,844 full-tick Bid/Ask scans, M=12); OOS 100% locked
+- **Verdict Summary**: All 12 series REJECTED (0/12 pass) and permanently frozen; proved SL floor compressed spread tax to 1.93%-4.42% R but unfiltered daily noise caused CLB<0 and EURUSD home-market ruin.
+- **Key Metrics Note**: Top USDJPY/CONT/A +0.0805 R had CLB -0.0150, Bonf(12) -0.0592, Mode1 DD 26.56%, and 65.7% Monday / 48.9% 2020 concentration; AUDJPY/CONT/B +0.0580 R (CLB -0.0193); EURUSD/CONT ruined (DD 99.64%) and poisoned 3-pair portfolio (DD 68%-75%).
+- **Spark Independent Audit**: `GSR-202701-W2-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-MULTIPLE-TESTING-NOISE, FAIL-EURUSD-HOME-ADVERSE-SELECTION`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W03_decision.md` (SHA-256: `7ca2108cc0012f6619f9d258c3c5b5a8441c9ff6029f043827bab70aa64b96c8`) — 2027W03 official decision record freezing GSR-FXSES-001
+  - `[SPARK_AUDIT]` `research/gsr_2027w03/GSR-202701-W2-SPARK.md` (SHA-256: `958308ef7e4d4089e92bd3798ee34ffd336242cbf0fe430ef331f35a68153d9b`) — Aegis independent audit confirming 0/12 FAIL and Monday/2020 concentration
+  - `[IS_MEASURED_JSON]` `research/gsr_2027w03/stage2_results_summary_gsr_fxses_001.json` (SHA-256: `337524aba2b20635f5b30ccf0063e5a7d549aca6c92ea4e629f0ae91cd817b88`) — Measured IS Stage 2 12-series full-tick results JSON
+
+### `GSR-FXREG-001-AUDJPY` (GSR-2027W04 / `CONDITIONAL_PASS_CANDIDATE`)
+- **Evaluated Scope**: AUDJPY PRIMARY_PASS IS 2015-2021 (n=220 out of BASE_CORE n=1,077, M=2 strengthened hurdle); AUDJPY 2022-2026 OOS still 100% UNTOUCHED
+- **Verdict Summary**: CONDITIONAL_PASS_CANDIDATE under Owner Policy A; authorized for STRICT M=1 One-Shot OOS (2022-2026) in NEXT week GSR-2027W05 ONLY.
+- **Key Metrics Note**: +0.1p E[R] +0.2463 R (+0.2p +0.2408 R, PF 1.629, WR 48.18%, CLB +0.0816 > +0.05R, Bonf(2) +0.0577, Boot CI +0.0885, 7/7 yrs positive, WF +0.2439/+0.2494, BestYrExcl +0.2001, Tue-Fri +0.2653, delta_er +0.2367 Welch t=+2.394 p1=0.0086, Mode1 DD 4.47%, Mode2-A DD 2.60%); Aegis resolved Gate 3 scope (all 4 internal 2x2 marginals positive).
+- **Spark Independent Audit**: `GSR-202701-W3-SPARK` -> `PASS_CANDIDATE_FOR_AUDJPY_ONESHOT_OOS`
+- **Linked Failure IDs**: `NONE`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W04_decision.md` (SHA-256: `ac22047bf10fdd03383f7e4bf49a18b69ba20db83e418b39ef92bcfba4453f7c`) — 2027W04 split decision approving AUDJPY Policy A W05 One-Shot OOS
+  - `[SPARK_AUDIT]` `research/gsr_2027w04/GSR-202701-W3-SPARK.md` (SHA-256: `496e264e09a54d5b119c2abca879b31861ba246bb82dee61a45687d66d2fbb64`) — Aegis independent audit issuing PASS_CANDIDATE_FOR_AUDJPY_ONESHOT_OOS
+  - `[IS_MEASURED_JSON]` `research/gsr_2027w04/stage2_results_summary_gsr_fxreg_001.json` (SHA-256: `6f7b88c03f925280f1e0ca9743c4ad9d66d059e35bcc90847b3d4d438e654098`) — Measured IS Stage 2 full-tick results JSON
+  - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W04_Stage3_to_W05_Stage1_Handover.md` (SHA-256: `0cea07675b0d167d3aa8e962108d6768d061a1f6807136a2562568972849abae`) — Immutable W05 M=1 One-Shot OOS handover contract
+
+### `GSR-FXREG-001-USDJPY` (GSR-2027W04 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: USDJPY PRIMARY_PASS IS 2015-2021 (n=187 out of BASE_CORE n=1,135, M=2 strengthened hurdle); OOS 100% locked
+- **Verdict Summary**: REJECTED and permanently frozen; common Yen-cross hypothesis disproven (Cochran Q=8.027, p=0.00461, I^2=87.5%).
+- **Key Metrics Note**: +0.1p E[R] -0.0955 R (PF 0.810, WR 33.69%, CLB -0.2671, Bonf(2) -0.2920, Boot CI -0.2590, 3/7 yrs positive, Tue-Fri -0.1722 R, Mode1 DD 26.48%); complement OUTSIDE (n=948) was +0.0791 R (delta_er -0.1745 R, Welch t=-1.689).
+- **Spark Independent Audit**: `GSR-202701-W3-SPARK` -> `PASS_CANDIDATE_FOR_AUDJPY_ONESHOT_OOS`
+- **Linked Failure IDs**: `FAIL-USDJPY-H4-OVEREXTENSION-REVERSION`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W04_decision.md` (SHA-256: `ac22047bf10fdd03383f7e4bf49a18b69ba20db83e418b39ef92bcfba4453f7c`) — 2027W04 split decision permanently freezing USDJPY leg
+  - `[SPARK_AUDIT]` `research/gsr_2027w04/GSR-202701-W3-SPARK.md` (SHA-256: `496e264e09a54d5b119c2abca879b31861ba246bb82dee61a45687d66d2fbb64`) — Aegis audit disproving common Yen-cross hypothesis via Cochran Q=8.027
+  - `[IS_MEASURED_JSON]` `research/gsr_2027w04/stage2_results_summary_gsr_fxreg_001.json` (SHA-256: `6f7b88c03f925280f1e0ca9743c4ad9d66d059e35bcc90847b3d4d438e654098`) — Measured IS Stage 2 full-tick results JSON
+
+## 3. Superseded Historical Case Cards (Append-Only Lineage)
+
+- `GSR-TKYFIX-001` (`GSR-2026W47` / `SUPERSEDED`): HOLD in W47 and superseded by GSR-TKYFIX-002 to remove OR-condition WEAK_SUB contamination (TRAP-06) and 64-cell over-partitioning (TRAP-07).
+- `GSR-LDNFIX-001` (`GSR-2026W49` / `SUPERSEDED`): HOLD in W49 and superseded by filterless baseline GSR-LDNFIX-002 because wick filter caused negative ablation on both pairs.

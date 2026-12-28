@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-COMPRESSION-SL-PARADOX",
+  "immutable": true,
+  "supersedes": null,
+  "title": "圧縮-SLパラドックス (Volatility Compression Stop-Loss Shrinkage Paradox)",
+  "physical_mechanism_label_free": "Selecting entries specifically when short-horizon volatility (M15 ATR) is compressed and simultaneously setting stop-loss proportional to that compressed ATR shrinks the stop-loss distance to ~3.7-5.0 pips. This magnifies spread-to-SL cost tax dramatically while exposing positions to routine microstructure stop-hunts.",
+  "applicability_scope": {
+    "payoff_structure": "FX stop-loss strategies with volatility-proportional SL and no absolute/spread floor",
+    "timeframe": "M15 or lower-timeframe compression breakout entries",
+    "execution_contract": "SL = 1.0 * ATR14_M15 without minimum pip floor or spread-multiple guard",
+    "market_scope": "AUDJPY, EURUSD, USDJPY spot FX"
+  },
+  "reopen_conditions": [
+    "Impose an explicit structural SL floor max(15p, 15*median_spread_60s, 1.0*ATR14_H1) to decouple stop distance from compressed M15 noise",
+    "Require volatility expansion (v_regime_h1 >= 1.0) rather than volatility compression at entry time"
+  ],
+  "linked_case_ids": [
+    "GSR-FXVOL-001"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W01_decision.md",
+      "sha256": "aca631a84c9a761935c018f7585f930fac18f185b537de20106a1945939493c9",
+      "note": "2027W01 Track B ruling establishing Compression-SL Paradox on GSR-FXVOL-001"
+    }
+  ]
+}

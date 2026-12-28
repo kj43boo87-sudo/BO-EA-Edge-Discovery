@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0",
+  "compiler_version": "1.0.0",
+  "deterministic_idempotent": true,
+  "oos_locked": true,
+  "oos_rows_inspected": 0,
+  "hierarchy_contract": "PRIMARY_CANONICAL > KNOWLEDGE_CARDS > COMPILED_VIEWS",
+  "source_cards_sha256": "3f57d3399f7a5f89a2c87aacfddff8ce29f4de11a37063ea6f5ae848b00cec9e",
+  "schema_hashes": {
+    "knowledge/schema/case_card.schema.json": "69b48c914379ff602d2df36fce41a7506de2e9d78458b77dd2bc1e03009634ba",
+    "knowledge/schema/failure_card.schema.json": "e2d15cefe5f977540c80bce279a4b1439da6f9cefdd663efe8142451cb91d492"
+  },
+  "counts": {
+    "total_case_cards": 19,
+    "active_case_cards": 17,
+    "superseded_case_cards": 2,
+    "total_failure_cards": 8,
+    "active_failure_cards": 8,
+    "superseded_failure_cards": 0,
+    "compiled_markdown_views": 4
+  },
+  "active_case_ids": [
+    "BO-EUR-005",
+    "GSR-CLIMAX-001",
+    "GSR-FAKEOUT-001",
+    "GSR-PULLBACK-001",
+    "GSR-EXHAUST-001",
+    "GSR-SHOCKDECAY-001",
+    "GSR-NYCUT-001",
+    "GSR-TKYFIX-002",
+    "GSR-LDNFIX-002",
+    "GSR-VOLBRK-001",
+    "GSR-CROSSLL-001",
+    "GSR-FXVOL-001",
+    "GSR-EVTOPEN-001",
+    "GSR-LIQSHIFT-001",
+    "GSR-FXSES-001",
+    "GSR-FXREG-001-AUDJPY",
+    "GSR-FXREG-001-USDJPY"
+  ],
+  "superseded_case_ids": [
+    "GSR-TKYFIX-001",
+    "GSR-LDNFIX-001"
+  ],
+  "active_failure_ids": [
+    "FAIL-BO5M-BE-WALL",
+    "FAIL-COMPRESSION-SL-PARADOX",
+    "FAIL-EURUSD-HOME-ADVERSE-SELECTION",
+    "FAIL-FIXING-COVARIATE-SHIFT",
+    "FAIL-MICRO-FRICTION-COLLAPSE",
+    "FAIL-MULTIPLE-TESTING-NOISE",
+    "FAIL-PSEUDO-PLATEAU-CUMULATIVE",
+    "FAIL-USDJPY-H4-OVEREXTENSION-REVERSION"
+  ],
+  "superseded_failure_ids": [],
+  "source_card_hashes": [
+    {
+      "repo_rel_path": "knowledge/cards/cases/BO-EUR-005.json",
+      "id": "BO-EUR-005",
+      "sha256": "bc0f233f63fbbc97618fa69716847b14eaa86f2e7b8169a51793106f825642b0"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-CLIMAX-001.json",
+      "id": "GSR-CLIMAX-001",
+      "sha256": "dd7c3533708facfc5e64266c60ee743f646c26db7aff289b90cebe7000e78229"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-CROSSLL-001.json",
+      "id": "GSR-CROSSLL-001",
+      "sha256": "eac6ebdd387e4722fc18ccb5f8cfb7a6cf6d8751a6428c48d8d5cce2ef9799af"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-EVTOPEN-001.json",
+      "id": "GSR-EVTOPEN-001",
+      "sha256": "e513d0bc5c088840687ed1678ea451deb120b086a0a2b35716ce6098b7e93e7a"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-EXHAUST-001.json",
+      "id": "GSR-EXHAUST-001",
+      "sha256": "170f53597494ce9386a58701e336e9cf3d953f18d25f0e8d79ca8167d8674eae"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-FAKEOUT-001.json",
+      "id": "GSR-FAKEOUT-001",
+      "sha256": "64bafc13480687f070fab421e2a676331bb5e99ca2fab42878063bda00f65b33"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-FXREG-001-AUDJPY.json",
+      "id": "GSR-FXREG-001-AUDJPY",
+      "sha256": "42b1fef9303452b480c687c9d1437a81617d81e41d41179385a7b1029831d8bd"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-FXREG-001-USDJPY.json",
+      "id": "GSR-FXREG-001-USDJPY",
+      "sha256": "7e717fba01d5ba3f12cb732124fdf12fb401109c1a98ab688940cfc3a1ebe375"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-FXSES-001.json",
+      "id": "GSR-FXSES-001",
+      "sha256": "e041a008b2c45e8cb1778a4f8557cbce13d1ab605d3d93ed4934b66316aab339"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-FXVOL-001.json",
+      "id": "GSR-FXVOL-001",
+      "sha256": "5f30783c7355adb3f0f98ab72b2108fab174d69ff6e14f68841597d1c63beec4"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-LDNFIX-001.json",
+      "id": "GSR-LDNFIX-001",
+      "sha256": "dff99dc0bed47f65590b2b214f3fba41e3b057d3ac46cc2d45098ff69c8dfed8"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-LDNFIX-002.json",
+      "id": "GSR-LDNFIX-002",
+      "sha256": "67dbf71cc02cb721a306f38219fb7d22127bad5beeeec5049c39f062428d9df7"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-LIQSHIFT-001.json",
+      "id": "GSR-LIQSHIFT-001",
+      "sha256": "b9c379bb332de95e92aea3c395ccbb45ffd258c9d42b7fa9846b2ad754a07b26"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-NYCUT-001.json",
+      "id": "GSR-NYCUT-001",
+      "sha256": "f65e257ec058e95a4296c1dda3f72b271737a25b27b474b908ef9d94a4b562b8"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-PULLBACK-001.json",
+      "id": "GSR-PULLBACK-001",
+      "sha256": "c1bd070cc217769eb83e7708d959e7879921646c9a3771c5b189d735d7d71943"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-SHOCKDECAY-001.json",
+      "id": "GSR-SHOCKDECAY-001",
+      "sha256": "4fc8e263ea8b4ee25b5c81e6c6afbe8b84a836a6a9fa5c3eba17a66473a9a89a"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-TKYFIX-001.json",
+      "id": "GSR-TKYFIX-001",
+      "sha256": "5c32b189ab7b7420d9f91cc7b96fe7ccbcec50989136621bacbd34e9c8629394"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-TKYFIX-002.json",
+      "id": "GSR-TKYFIX-002",
+      "sha256": "2bcc9055198f59abb1748a5efec0e397c7dc48deaa1f73f68185d972167e387d"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-VOLBRK-001.json",
+      "id": "GSR-VOLBRK-001",
+      "sha256": "9c93d76aa858e6eed1b03916ca51738c797802a83e02f16dbb9447f7f72e383a"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/failures/FAIL-BO5M-BE-WALL.json",
+      "id": "FAIL-BO5M-BE-WALL",
+      "sha256": "2d8488539d906042cf0e01766be49636cf31e6f1972de60f4b1cbd90fc1798f0"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/failures/FAIL-COMPRESSION-SL-PARADOX.json",
+      "id": "FAIL-COMPRESSION-SL-PARADOX",
+      "sha256": "861ce36126fd929461c158de35331fa58565df116be5ea100e2ba0bd5b8d60bd"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/failures/FAIL-EURUSD-HOME-ADVERSE-SELECTION.json",
+      "id": "FAIL-EURUSD-HOME-ADVERSE-SELECTION",
+      "sha256": "3fbcd18852c8807ee011f100f9696c277be1b10aa58e00cdf7f77f651a998015"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/failures/FAIL-FIXING-COVARIATE-SHIFT.json",
+      "id": "FAIL-FIXING-COVARIATE-SHIFT",
+      "sha256": "df3bab07959ce3cadeb5b66c42898da4aadeb881dc23f0203fdfd31b6914aad3"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/failures/FAIL-MICRO-FRICTION-COLLAPSE.json",
+      "id": "FAIL-MICRO-FRICTION-COLLAPSE",
+      "sha256": "e22ea73eae7f1510183edf6c674de181bdc34e1fc2015fcfedcafab1a47c3e78"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/failures/FAIL-MULTIPLE-TESTING-NOISE.json",
+      "id": "FAIL-MULTIPLE-TESTING-NOISE",
+      "sha256": "6e60d02cadcf5693331b52e3dd1ec2f7ee66dcea58d71edfc62d9433e054d8c4"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/failures/FAIL-PSEUDO-PLATEAU-CUMULATIVE.json",
+      "id": "FAIL-PSEUDO-PLATEAU-CUMULATIVE",
+      "sha256": "208ef3a3eb7f0210b1fd8eccf37641e7f1572b7bbeb0f5f167f029ac6b63d55a"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/failures/FAIL-USDJPY-H4-OVEREXTENSION-REVERSION.json",
+      "id": "FAIL-USDJPY-H4-OVEREXTENSION-REVERSION",
+      "sha256": "cdf4efd636cdbb3914bd8f27f61637b023640d43500c7704378da2f9fd43c25e"
+    }
+  ],
+  "compiled_views": [
+    {
+      "repo_rel_path": "knowledge/compiled/director_full_audit_brief.md",
+      "size_bytes": 24844,
+      "sha256": "fa182ef2306c074305c88e2fecbdd17ecb75408189875ce2a1d0de5fb1056664"
+    },
+    {
+      "repo_rel_path": "knowledge/compiled/explored_space_matrix.md",
+      "size_bytes": 4298,
+      "sha256": "47778ebdbe42239d8700143b11cb0cafed08b39fcc04718e1d16be399650dcaa"
+    },
+    {
+      "repo_rel_path": "knowledge/compiled/failure_dictionary.md",
+      "size_bytes": 17232,
+      "sha256": "5ef90dfac9f82681830ee070a6ce26ec1c395858cb9f67e5269e01bd896b1db4"
+    },
+    {
+      "repo_rel_path": "knowledge/compiled/stage1_label_free_brief.md",
+      "size_bytes": 26258,
+      "sha256": "d2308530aca399bfbfc6ff554d993ee723e2b3c6e1189df1d82ef61795848fe1"
+    }
+  ]
+}

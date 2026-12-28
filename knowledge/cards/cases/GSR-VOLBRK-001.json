@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-VOLBRK-001",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2026W52",
+  "domain": "BO_STANDARD",
+  "status": "REJECTED_PERMANENT_FREEZE",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "AUDJPY",
+      "EURUSD",
+      "USDJPY"
+    ],
+    "timeframe": "M1",
+    "direction_mode": "CONTINUATION",
+    "mechanism_family": "PARKINSON_COMPRESSION_BREAKOUT_5M_BO",
+    "mechanism_summary_label_free": "Non-scheduled M1 Parkinson volatility compression release breakout continuation structure evaluated across 3 pairs with 5-minute binary expiry.",
+    "prohibited_rescues": [
+      "Simple sign inversion into contrarian 5-minute binary breakout fading",
+      "Post-hoc selection of B4/S4 spread-deadzone buckets"
+    ],
+    "linked_failure_ids": [
+      "FAIL-BO5M-BE-WALL",
+      "FAIL-MICRO-FRICTION-COLLAPSE"
+    ],
+    "structural_coords": {
+      "payoff_type": "FIXED_BINARY_1P85",
+      "holding_horizon_min": 5,
+      "session_anchor": "ALL_SESSION",
+      "signal_family": "VOLATILITY_COMPRESSION_BREAKOUT",
+      "regime_gates_count": 1
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "AUDJPY (26,345), EURUSD (34,055), USDJPY (33,577) IS 2015-2021 (total n=93,977); OOS 100% locked",
+    "verdict_summary": "All 3 pairs REJECTED and permanently frozen; frictionless inverted contrarian rate also below BE, establishing EPS=1e-9 rule.",
+    "key_metrics_note": "+0.1p WR 45.36% / 45.69% / 46.15% (CLB -0.172 / -0.165 / -0.156), 0/192 cells CLB>0, 0/7 years positive; zero-friction draw-adjusted inverted WR 51.64% / 50.25% / 50.22% (<54.0541%).",
+    "spark_audit_id": "GSR-202612-W3-THU-SPARK",
+    "spark_audit_verdict": "FAIL"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2026W52_decision.md",
+      "sha256": "94fc63a979020d2c70d3208b07f0cca0c490fe42b0217075312c5b005b18f170",
+      "note": "W52 official decision record freezing GSR-VOLBRK-001 and establishing EPS=1e-9 rule"
+    }
+  ]
+}

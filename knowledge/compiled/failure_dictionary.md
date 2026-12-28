@@ -1,0 +1,147 @@
+<!-- GENERATED_DO_NOT_EDIT | view=failure_dictionary.md | source_cards_sha256=3f57d3399f7a5f89a2c87aacfddff8ce29f4de11a37063ea6f5ae848b00cec9e -->
+# Structural Failure Dictionary (Anti-False-Rejection Scoped Catalog)
+
+> **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
+> **source_cards_sha256**: `3f57d3399f7a5f89a2c87aacfddff8ce29f4de11a37063ea6f5ae848b00cec9e`
+> **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
+
+- **Active Structural Failure Cards**: `8` | **Superseded**: `0`
+
+| Failure ID | Title | Payoff Scope | Timeframe Scope | Linked Cases |
+|---|---|---|---|---|
+| `FAIL-BO5M-BE-WALL` | 5分BO 固定ペイオフ右裾切り捨て障壁 (Fixed-Payout 5m Binary Truncated Right Tail) | Fixed binary payout (~1.85x) with draw-as-loss settlement | M1 / TICK entries with fixed 5-minute (300s) expiry | `BO-EUR-005, GSR-CLIMAX-001, GSR-PULLBACK-001, GSR-FAKEOUT-001, GSR-EXHAUST-001, GSR-SHOCKDECAY-001, GSR-VOLBRK-001, GSR-CROSSLL-001, GSR-LIQSHIFT-001, GSR-EVTOPEN-001` |
+| `FAIL-COMPRESSION-SL-PARADOX` | 圧縮-SLパラドックス (Volatility Compression Stop-Loss Shrinkage Paradox) | FX stop-loss strategies with volatility-proportional SL and no absolute/spread floor | M15 or lower-timeframe compression breakout entries | `GSR-FXVOL-001` |
+| `FAIL-EURUSD-HOME-ADVERSE-SELECTION` | EURUSD ロンドン自国市場ストップ掃討・先着逆選択 (EURUSD Home-Market Liquidity Sweep & First-In Adverse Selection) | FX Asia-to-London breakout continuation with shared multi-pair portfolio risk cap | M30 London opening breakout window | `GSR-FXSES-001` |
+| `FAIL-FIXING-COVARIATE-SHIFT` | 定時フィキシング構造的非定常・共変量シフト崩壊 (Scheduled Fixing Regime & Covariate Shift) | Fixed 5-minute binary contrarian settlement around benchmark fixing timestamps | M1 pre-15m excursion triggers at fixed clock timestamps | `GSR-TKYFIX-002, GSR-LDNFIX-002` |
+| `FAIL-MICRO-FRICTION-COLLAPSE` | 微細値幅・スプレッド摩擦崩壊 (TRAP-05 Micro-Move Friction Collapse) | 5-minute binary options or ultra-tight stop FX strategies | M1 / sub-minute tick triggers with 5-minute horizon | `GSR-EXHAUST-001, GSR-SHOCKDECAY-001, GSR-NYCUT-001, GSR-VOLBRK-001, GSR-LIQSHIFT-001` |
+| `FAIL-MULTIPLE-TESTING-NOISE` | 多重検定ノイズ・局所スパイク錯覚 (Multiple-Testing Type-I Error & Concentration Illusion) | Both BO_STANDARD and FX_EXPANSION multi-variant scans | All timeframes | `GSR-EVTOPEN-001, GSR-FXSES-001` |
+| `FAIL-PSEUDO-PLATEAU-CUMULATIVE` | 累積不等号格子による擬似プラトー錯覚 (Cumulative-Grid Pseudo-Plateau Artifact) | Any BO or FX parameter-grid stability evaluation | All timeframes | `GSR-FAKEOUT-001, GSR-CLIMAX-001` |
+| `FAIL-USDJPY-H4-OVEREXTENSION-REVERSION` | USDJPY H4トレンド伸長×H1高ボラ時のロンドン追いかけ失速 (USDJPY Late-Stage Trend Overextension Trap) | FX continuation breakout with BE + ATR trailing stop | M30 London breakout gated by H4 30-bar OLS trend and H1 480-bar volatility expansion | `GSR-FXREG-001-USDJPY` |
+
+## `FAIL-BO5M-BE-WALL` — 5分BO 固定ペイオフ右裾切り捨て障壁 (Fixed-Payout 5m Binary Truncated Right Tail)
+
+- **Physical Mechanism (Label-Free)**: Fixed-payout 5-minute binary options truncate upside tail returns at a fixed cap while charging full downside loss on ties and micro-adverse moves. Over a 300-second horizon, baseline directional drift in FX spot markets is small relative to 5-minute noise dispersion plus execution friction, creating a severe structural hurdle.
+- **Applicability Scope**:
+  - `payoff_structure`: Fixed binary payout (~1.85x) with draw-as-loss settlement
+  - `timeframe`: M1 / TICK entries with fixed 5-minute (300s) expiry
+  - `execution_contract`: Open[t+1] entry to strict Open[t+6] settlement under +0.1p to +0.3p friction
+  - `market_scope`: Major FX spot pairs (EURUSD, USDJPY, AUDJPY, GBPUSD) across all-session and non-structural triggers
+- **Reopen Conditions (Legitimate Premise Changes)**:
+  - Switch payoff structure from truncated fixed binary payout to asymmetric FX stop/trailing payoff that captures right-tail excursions
+  - Extend holding horizon beyond 5-minute microstructure noise into multi-hour institutional session flows
+- **Linked Case IDs**: `BO-EUR-005, GSR-CLIMAX-001, GSR-PULLBACK-001, GSR-FAKEOUT-001, GSR-EXHAUST-001, GSR-SHOCKDECAY-001, GSR-VOLBRK-001, GSR-CROSSLL-001, GSR-LIQSHIFT-001, GSR-EVTOPEN-001`
+- **Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W02_decision.md` (SHA-256: `91d4e1041d916ed4a0ca83e52df1bcd4390a906c76f8c959d4fd6d47836f5ede`) — W02 final synthesis formally concluding the 5-minute BO structural ceiling
+  - `[DIRECTOR_RULING]` `00_Project_Control/01_過去棄却ログ・失敗事例集.md` (SHA-256: `c79bafc3ba6b91a5fa24acbe50dc7fb711f4ba7f505ddd8c5c3b8a077e9a4ee4`) — Consolidated W46-W02 permanent rejection archive
+
+## `FAIL-COMPRESSION-SL-PARADOX` — 圧縮-SLパラドックス (Volatility Compression Stop-Loss Shrinkage Paradox)
+
+- **Physical Mechanism (Label-Free)**: Selecting entries specifically when short-horizon volatility (M15 ATR) is compressed and simultaneously setting stop-loss proportional to that compressed ATR shrinks the stop-loss distance to ~3.7-5.0 pips. This magnifies spread-to-SL cost tax dramatically while exposing positions to routine microstructure stop-hunts.
+- **Applicability Scope**:
+  - `payoff_structure`: FX stop-loss strategies with volatility-proportional SL and no absolute/spread floor
+  - `timeframe`: M15 or lower-timeframe compression breakout entries
+  - `execution_contract`: SL = 1.0 * ATR14_M15 without minimum pip floor or spread-multiple guard
+  - `market_scope`: AUDJPY, EURUSD, USDJPY spot FX
+- **Reopen Conditions (Legitimate Premise Changes)**:
+  - Impose an explicit structural SL floor max(15p, 15*median_spread_60s, 1.0*ATR14_H1) to decouple stop distance from compressed M15 noise
+  - Require volatility expansion (v_regime_h1 >= 1.0) rather than volatility compression at entry time
+- **Linked Case IDs**: `GSR-FXVOL-001`
+- **Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W01_decision.md` (SHA-256: `aca631a84c9a761935c018f7585f930fac18f185b537de20106a1945939493c9`) — 2027W01 Track B ruling establishing Compression-SL Paradox on GSR-FXVOL-001
+
+## `FAIL-EURUSD-HOME-ADVERSE-SELECTION` — EURUSD ロンドン自国市場ストップ掃討・先着逆選択 (EURUSD Home-Market Liquidity Sweep & First-In Adverse Selection)
+
+- **Physical Mechanism (Label-Free)**: Because London is the primary domestic liquidity session for EUR, thin Asia-session ranges on EURUSD function as stop-sweep liquidity pools rather than sustained breakout anchors. Furthermore, EURUSD triggers earlier inside the London open window than Yen crosses, causing risk-capped multi-pair portfolios to allocate scarce risk budget preferentially to the structurally weaker pair.
+- **Applicability Scope**:
+  - `payoff_structure`: FX Asia-to-London breakout continuation with shared multi-pair portfolio risk cap
+  - `timeframe`: M30 London opening breakout window
+  - `execution_contract`: First-come risk-capped multi-pair portfolio including EURUSD alongside Yen crosses
+  - `market_scope`: EURUSD during Asia-to-London session transition
+- **Reopen Conditions (Legitimate Premise Changes)**:
+  - Exclude EURUSD from Asia-range London continuation portfolios and focus exclusively on pairs where Asia represents a domestic liquidity anchor
+  - Evaluate any future EURUSD session mechanism under a distinct economic anchor (e.g., non-Asia European/US macro flow) rather than Asia-range continuation
+- **Linked Case IDs**: `GSR-FXSES-001`
+- **Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W03_decision.md` (SHA-256: `7ca2108cc0012f6619f9d258c3c5b5a8441c9ff6029f043827bab70aa64b96c8`) — W03 ruling documenting EURUSD home-market liquidity sweep and FIRST2 adverse selection
+  - `[SPARK_AUDIT]` `research/gsr_2027w03/GSR-202701-W2-SPARK.md` (SHA-256: `958308ef7e4d4089e92bd3798ee34ffd336242cbf0fe430ef331f35a68153d9b`) — Aegis independent audit confirming EURUSD structural mismatch in W03
+
+## `FAIL-FIXING-COVARIATE-SHIFT` — 定時フィキシング構造的非定常・共変量シフト崩壊 (Scheduled Fixing Regime & Covariate Shift)
+
+- **Physical Mechanism (Label-Free)**: Scheduled benchmark fixing contrarian patterns (Tokyo 09:55 JST, London 16:00 WMR) depend on institutional execution conventions and macro volatility regimes. Post-2022 macro volatility expansion (~1.7x ATR shift), directional flow asymmetry, daylight-saving behavior shifts, and TWAP window execution changes invalidate static 2015-2021 fixing mean-reversion profiles.
+- **Applicability Scope**:
+  - `payoff_structure`: Fixed 5-minute binary contrarian settlement around benchmark fixing timestamps
+  - `timeframe`: M1 pre-15m excursion triggers at fixed clock timestamps
+  - `execution_contract`: Unfiltered or wick-filtered single-clock 300s settlement without adaptive macro volatility normalization
+  - `market_scope`: USDJPY 09:55 JST and EURUSD/GBPUSD 16:00 London fixing windows
+- **Reopen Conditions (Legitimate Premise Changes)**:
+  - Move away from static clock-fixing 5-minute contrarian bets into non-fixing session-transition breakout/trend mechanisms with volatility-adaptive sizing and stops
+  - Pre-register explicit IS-vs-OOS covariate-shift diagnostics (ATR, spread, intervention dates) before any fresh untouched OOS evaluation
+- **Linked Case IDs**: `GSR-TKYFIX-002, GSR-LDNFIX-002`
+- **Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W49_decision.md` (SHA-256: `2063deb23cfb5740f87c2917db48dd6439415a559fea19b00942658be581ee5d`) — W49 One-Shot OOS failure of GSR-TKYFIX-002 under 1.74x ATR covariate shift
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W51_decision.md` (SHA-256: `fdac9a42c769b6f3f5fbd1e457151e5de1c7ca3e2ac06f2a2187d93055b74551`) — W51 One-Shot OOS 4-fold non-stationarity collapse of GSR-LDNFIX-002
+
+## `FAIL-MICRO-FRICTION-COLLAPSE` — 微細値幅・スプレッド摩擦崩壊 (TRAP-05 Micro-Move Friction Collapse)
+
+- **Physical Mechanism (Label-Free)**: Short-horizon M1 reversal and micro-breakout setups exhibit tiny median price displacement (~0.0 to 0.2 pips over 5 minutes). Because bid-ask spread and slippage sit on the exact same order of magnitude as the signal displacement, the symmetric friction deadzone [-f, +f] absorbs almost the entire raw price movement.
+- **Applicability Scope**:
+  - `payoff_structure`: 5-minute binary options or ultra-tight stop FX strategies
+  - `timeframe`: M1 / sub-minute tick triggers with 5-minute horizon
+  - `execution_contract`: Realistic bid-ask spread plus +0.1p/+0.2p/+0.3p execution slippage with EPS=1e-9 tie boundary
+  - `market_scope`: FX spot pairs where typical 5-minute signal amplitude is below 0.5 pips
+- **Reopen Conditions (Legitimate Premise Changes)**:
+  - Target higher-timeframe session catalysts whose median price excursion exceeds realistic spread by at least an order of magnitude
+  - Enforce an explicit spread-proportional stop-loss floor (e.g., max(15p, 15*spread, 1.0*ATR14_H1)) to bound friction ratio
+- **Linked Case IDs**: `GSR-EXHAUST-001, GSR-SHOCKDECAY-001, GSR-NYCUT-001, GSR-VOLBRK-001, GSR-LIQSHIFT-001`
+- **Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W47_decision.md` (SHA-256: `0e0ece1dee66e1869ad438760f1b7f24565282d21d5c2ed5a28d9500e129e78e`) — W47 TRAP-05 friction collapse ruling on EXHAUST/SHOCKDECAY
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W52_decision.md` (SHA-256: `94fc63a979020d2c70d3208b07f0cca0c490fe42b0217075312c5b005b18f170`) — W52 deadzone illusion proof and EPS=1e-9 permanent rule
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W02_decision.md` (SHA-256: `91d4e1041d916ed4a0ca83e52df1bcd4390a906c76f8c959d4fd6d47836f5ede`) — W02 LIQSHIFT forensics proving zero-information micro filtering
+
+## `FAIL-MULTIPLE-TESTING-NOISE` — 多重検定ノイズ・局所スパイク錯覚 (Multiple-Testing Type-I Error & Concentration Illusion)
+
+- **Physical Mechanism (Label-Free)**: Scanning dozens of symmetric event/pair/direction/cohort combinations (M=12 to M=24, or 216 grid cells) inevitably produces isolated apparent peaks driven by sampling variance or single-weekday/single-year concentration rather than persistent market structure.
+- **Applicability Scope**:
+  - `payoff_structure`: Both BO_STANDARD and FX_EXPANSION multi-variant scans
+  - `timeframe`: All timeframes
+  - `execution_contract`: Simultaneous evaluation of M >= 12 hypothesis families without pre-committed single-mechanism focus
+  - `market_scope`: Multi-event and multi-symbol exploratory matrices
+- **Reopen Conditions (Legitimate Premise Changes)**:
+  - Pre-register a single physically motivated mechanism with minimal degrees of freedom (M <= 2) before touching IS evaluation
+  - Enforce Bonferroni adjustment, best-year-excluded stability, and weekday-concentration stress audits alongside tightened statistical hurdles
+- **Linked Case IDs**: `GSR-EVTOPEN-001, GSR-FXSES-001`
+- **Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W02_decision.md` (SHA-256: `91d4e1041d916ed4a0ca83e52df1bcd4390a906c76f8c959d4fd6d47836f5ede`) — W02 72-series M=24 multiple-testing rejection on GSR-EVTOPEN-001
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W03_decision.md` (SHA-256: `7ca2108cc0012f6619f9d258c3c5b5a8441c9ff6029f043827bab70aa64b96c8`) — W03 12-series M=12 rejection and Monday/2020 concentration audit on GSR-FXSES-001
+  - `[SPARK_AUDIT]` `research/gsr_2027w03/GSR-202701-W2-SPARK.md` (SHA-256: `958308ef7e4d4089e92bd3798ee34ffd336242cbf0fe430ef331f35a68153d9b`) — Aegis independent audit prohibiting post-hoc filter rescue on 1D observations
+
+## `FAIL-PSEUDO-PLATEAU-CUMULATIVE` — 累積不等号格子による擬似プラトー錯覚 (Cumulative-Grid Pseudo-Plateau Artifact)
+
+- **Physical Mechanism (Label-Free)**: Evaluating parameter grids with cumulative inequalities (<= or >=) reuses the exact same small-sample corner subset inside every enclosing cell, creating the illusion of a wide stable region even when all disjoint adjacent boundary slices have opposite behavior.
+- **Applicability Scope**:
+  - `payoff_structure`: Any BO or FX parameter-grid stability evaluation
+  - `timeframe`: All timeframes
+  - `execution_contract`: Multi-dimensional parameter grid evaluation in Stage 2
+  - `market_scope`: All markets and strategy families
+- **Reopen Conditions (Legitimate Premise Changes)**:
+  - Replace cumulative grids with strictly disjoint (non-overlapping) multi-dimensional bins and 1D marginal slices
+  - Verify stability strictly inside the active entry region (excluding rejected gate regions from active-plateau warnings)
+- **Linked Case IDs**: `GSR-FAKEOUT-001, GSR-CLIMAX-001`
+- **Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W46_decision.md` (SHA-256: `b45a61e2ad3654c98e611b5c77e178ad888b1120f54b5c744d8f6fa3d3cf4ea0`) — W46 Spark audit discovery of Pseudo-Plateau on GSR-FAKEOUT-001
+
+## `FAIL-USDJPY-H4-OVEREXTENSION-REVERSION` — USDJPY H4トレンド伸長×H1高ボラ時のロンドン追いかけ失速 (USDJPY Late-Stage Trend Overextension Trap)
+
+- **Physical Mechanism (Label-Free)**: Unlike risk-sensitive commodity cross AUDJPY, deep institutional and rate-differential flow in USDJPY causes London breakouts aligned with an already extended 30-bar H4 drift under elevated H1 volatility to suffer late-stage exhaustion and mean reversion. Applying identical H4xH1 regime gates across USDJPY and AUDJPY exhibits strong cross-pair structural heterogeneity, refuting a universal Yen-cross law.
+- **Applicability Scope**:
+  - `payoff_structure`: FX continuation breakout with BE + ATR trailing stop
+  - `timeframe`: M30 London breakout gated by H4 30-bar OLS trend and H1 480-bar volatility expansion
+  - `execution_contract`: Simultaneous Gate A (signed_z_trend_h4 > 0.0) and Gate B (v_regime_h1 >= 1.0) on USDJPY
+  - `market_scope`: USDJPY Asia-to-London continuation breakouts
+- **Reopen Conditions (Legitimate Premise Changes)**:
+  - Treat USDJPY and AUDJPY as distinct microstructural instruments rather than assuming a shared Yen-cross continuation law
+  - Require a fundamentally different, pre-registered USDJPY economic catalyst (not H4xH1 London continuation or inverted OUTSIDE rescue) before any future USDJPY research track
+- **Linked Case IDs**: `GSR-FXREG-001-USDJPY`
+- **Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W04_decision.md` (SHA-256: `ac22047bf10fdd03383f7e4bf49a18b69ba20db83e418b39ef92bcfba4453f7c`) — 2027W04 split decision permanently freezing USDJPY leg
+  - `[SPARK_AUDIT]` `research/gsr_2027w04/GSR-202701-W3-SPARK.md` (SHA-256: `496e264e09a54d5b119c2abca879b31861ba246bb82dee61a45687d66d2fbb64`) — Aegis independent audit refuting common Yen-cross hypothesis via heterogeneity test

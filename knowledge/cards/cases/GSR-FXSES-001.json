@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-FXSES-001",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2027W03",
+  "domain": "FX_EXPANSION",
+  "status": "REJECTED_PERMANENT_FREEZE",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "AUDJPY",
+      "EURUSD",
+      "USDJPY"
+    ],
+    "timeframe": "M30_TICK",
+    "direction_mode": "SYMMETRIC_BOTH",
+    "mechanism_family": "ASIA_RANGE_LONDON_M30_BREAKOUT_UNFILTERED_12SYS",
+    "mechanism_summary_label_free": "Unfiltered daily Asia 6h range M30 London breakout evaluated symmetrically across 3 pairs, continuation vs reversion, and 2 exits (Time-Stop vs BE+1.5*ATR14_H1 Trail) with SL floor guard max(15p, 15*spread, 1.0*ATR14_H1) <= 45p.",
+    "prohibited_rescues": [
+      "Post-hoc filtering on MID_60_90M time slice, Monday-only (dow=0), or ATR14_H1 bins observed in W03 1D diagnostics",
+      "Mixing EURUSD continuation into a multi-pair London breakout portfolio"
+    ],
+    "linked_failure_ids": [
+      "FAIL-MULTIPLE-TESTING-NOISE",
+      "FAIL-EURUSD-HOME-ADVERSE-SELECTION"
+    ],
+    "structural_coords": {
+      "payoff_type": "FX_ASYMMETRIC_TRAIL_OR_TIMESTOP",
+      "holding_horizon_min": 750,
+      "session_anchor": "ASIA_TO_LONDON_OPEN",
+      "signal_family": "SESSION_RANGE_BREAKOUT",
+      "regime_gates_count": 0
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "3 pairs x 2 directions x 2 exits = 12 series IS 2015-2021 (CORE n=3,695, 14,844 full-tick Bid/Ask scans, M=12); OOS 100% locked",
+    "verdict_summary": "All 12 series REJECTED (0/12 pass) and permanently frozen; proved SL floor compressed spread tax to 1.93%-4.42% R but unfiltered daily noise caused CLB<0 and EURUSD home-market ruin.",
+    "key_metrics_note": "Top USDJPY/CONT/A +0.0805 R had CLB -0.0150, Bonf(12) -0.0592, Mode1 DD 26.56%, and 65.7% Monday / 48.9% 2020 concentration; AUDJPY/CONT/B +0.0580 R (CLB -0.0193); EURUSD/CONT ruined (DD 99.64%) and poisoned 3-pair portfolio (DD 68%-75%).",
+    "spark_audit_id": "GSR-202701-W2-SPARK",
+    "spark_audit_verdict": "FAIL"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W03_decision.md",
+      "sha256": "7ca2108cc0012f6619f9d258c3c5b5a8441c9ff6029f043827bab70aa64b96c8",
+      "note": "2027W03 official decision record freezing GSR-FXSES-001"
+    },
+    {
+      "evidence_type": "SPARK_AUDIT",
+      "repo_rel_path": "research/gsr_2027w03/GSR-202701-W2-SPARK.md",
+      "sha256": "958308ef7e4d4089e92bd3798ee34ffd336242cbf0fe430ef331f35a68153d9b",
+      "note": "Aegis independent audit confirming 0/12 FAIL and Monday/2020 concentration"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w03/stage2_results_summary_gsr_fxses_001.json",
+      "sha256": "337524aba2b20635f5b30ccf0063e5a7d549aca6c92ea4e629f0ae91cd817b88",
+      "note": "Measured IS Stage 2 12-series full-tick results JSON"
+    }
+  ]
+}

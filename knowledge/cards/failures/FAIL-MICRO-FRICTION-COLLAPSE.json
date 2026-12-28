@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-MICRO-FRICTION-COLLAPSE",
+  "immutable": true,
+  "supersedes": null,
+  "title": "微細値幅・スプレッド摩擦崩壊 (TRAP-05 Micro-Move Friction Collapse)",
+  "physical_mechanism_label_free": "Short-horizon M1 reversal and micro-breakout setups exhibit tiny median price displacement (~0.0 to 0.2 pips over 5 minutes). Because bid-ask spread and slippage sit on the exact same order of magnitude as the signal displacement, the symmetric friction deadzone [-f, +f] absorbs almost the entire raw price movement.",
+  "applicability_scope": {
+    "payoff_structure": "5-minute binary options or ultra-tight stop FX strategies",
+    "timeframe": "M1 / sub-minute tick triggers with 5-minute horizon",
+    "execution_contract": "Realistic bid-ask spread plus +0.1p/+0.2p/+0.3p execution slippage with EPS=1e-9 tie boundary",
+    "market_scope": "FX spot pairs where typical 5-minute signal amplitude is below 0.5 pips"
+  },
+  "reopen_conditions": [
+    "Target higher-timeframe session catalysts whose median price excursion exceeds realistic spread by at least an order of magnitude",
+    "Enforce an explicit spread-proportional stop-loss floor (e.g., max(15p, 15*spread, 1.0*ATR14_H1)) to bound friction ratio"
+  ],
+  "linked_case_ids": [
+    "GSR-EXHAUST-001",
+    "GSR-SHOCKDECAY-001",
+    "GSR-NYCUT-001",
+    "GSR-VOLBRK-001",
+    "GSR-LIQSHIFT-001"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2026W47_decision.md",
+      "sha256": "0e0ece1dee66e1869ad438760f1b7f24565282d21d5c2ed5a28d9500e129e78e",
+      "note": "W47 TRAP-05 friction collapse ruling on EXHAUST/SHOCKDECAY"
+    },
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2026W52_decision.md",
+      "sha256": "94fc63a979020d2c70d3208b07f0cca0c490fe42b0217075312c5b005b18f170",
+      "note": "W52 deadzone illusion proof and EPS=1e-9 permanent rule"
+    },
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W02_decision.md",
+      "sha256": "91d4e1041d916ed4a0ca83e52df1bcd4390a906c76f8c959d4fd6d47836f5ede",
+      "note": "W02 LIQSHIFT forensics proving zero-information micro filtering"
+    }
+  ]
+}

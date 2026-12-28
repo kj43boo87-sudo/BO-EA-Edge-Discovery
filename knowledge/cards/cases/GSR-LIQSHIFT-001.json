@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-LIQSHIFT-001",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2027W02",
+  "domain": "BO_STANDARD",
+  "status": "REJECTED_PERMANENT_FREEZE",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "AUDJPY",
+      "EURUSD",
+      "USDJPY"
+    ],
+    "timeframe": "TICK_M1",
+    "direction_mode": "REVERSION",
+    "mechanism_family": "LIQUIDITY_REGIME_STOP_SWEEP_ABSORPTION_5M_BO",
+    "mechanism_summary_label_free": "Liquidity regime shift and stop-sweep absorption contrarian 5-minute binary trigger paired with 36-rule loss-forensics diagnostic audit.",
+    "prohibited_rescues": [
+      "Adding any of the 36 audited tick/H1/spread filters (efficiency ratio ~1.00, near-zero conditional mutual information)",
+      "Simple sign inversion into breakout continuation on 5-minute binary payoff"
+    ],
+    "linked_failure_ids": [
+      "FAIL-BO5M-BE-WALL",
+      "FAIL-MICRO-FRICTION-COLLAPSE"
+    ],
+    "structural_coords": {
+      "payoff_type": "FIXED_BINARY_1P85",
+      "holding_horizon_min": 5,
+      "session_anchor": "ALL_SESSION",
+      "signal_family": "STOP_SWEEP_ABSORPTION",
+      "regime_gates_count": 1
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "AUDJPY (38,133), EURUSD (36,460), USDJPY (42,595) IS 2015-2021 (total n=117,188) + 36-rule forensics; OOS 100% locked",
+    "verdict_summary": "REJECTED and permanently frozen; 0/192 plateau cells, 100% ruin on all 3 pairs, and 36-rule forensics proved filter rescue impossible.",
+    "key_metrics_note": "+0.1p WR 50.04% / 48.62% / 48.97% (CLB -0.0836 to -0.1101); inverted +0.0p WR 45.84%-46.30%; 50k JPY capital ruin_flag=True on all 3 pairs; 36 countermeasures efficiency ratio 0.919-1.078.",
+    "spark_audit_id": "GSR-202701-W1-SPARK",
+    "spark_audit_verdict": "FAIL"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W02_decision.md",
+      "sha256": "91d4e1041d916ed4a0ca83e52df1bcd4390a906c76f8c959d4fd6d47836f5ede",
+      "note": "2027W02 official decision record freezing GSR-LIQSHIFT-001"
+    },
+    {
+      "evidence_type": "SPARK_AUDIT",
+      "repo_rel_path": "research/gsr_2027w02/GSR-202701-W1-SPARK.md",
+      "sha256": "6921fbfafb965c16e10a9a62a442aaefd992e546e1cce57600d4be315b33b21d",
+      "note": "Aegis independent audit confirming FAIL and zero filter rescue"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w02/stage2_results_summary_gsr_2027w02.json",
+      "sha256": "bd7c64aa02bb179e45b9ae44c4b3b2906680661ab7f5f25957b8801a1de82875",
+      "note": "Measured IS Stage 2 results summary JSON"
+    }
+  ]
+}

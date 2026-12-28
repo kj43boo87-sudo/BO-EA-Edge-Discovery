@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-LDNFIX-002",
+  "immutable": true,
+  "supersedes": "GSR-LDNFIX-001",
+  "week_id": "GSR-2026W51",
+  "domain": "BO_STANDARD",
+  "status": "OOS_FAIL_PERMANENT_FREEZE",
+  "oos_status": "CONSUMED_VIEWED_EVAL_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "EURUSD",
+      "GBPUSD"
+    ],
+    "timeframe": "M1",
+    "direction_mode": "REVERSION",
+    "mechanism_family": "LONDON_FIX_1600_FILTERLESS_REVERSION_5M_BO",
+    "mechanism_summary_label_free": "EURUSD and GBPUSD London 16:00 filterless pre-15m excursion (>=1.5 ATR14) contrarian 5-minute binary contract; concluded the entire 3-event scheduled fixing 5-minute binary series.",
+    "prohibited_rescues": [
+      "Creating GSR-LDNFIX-003 by cherry-picking OOS Q4 w_twap_5m_ratio, GMT-only, 16:02 delayed entry, or month-end subsets",
+      "Re-opening scheduled fixing contrarian 5-minute binary series (Tokyo / NY / London all terminated)"
+    ],
+    "linked_failure_ids": [
+      "FAIL-BO5M-BE-WALL",
+      "FAIL-FIXING-COVARIATE-SHIFT"
+    ],
+    "structural_coords": {
+      "payoff_type": "FIXED_BINARY_1P85",
+      "holding_horizon_min": 5,
+      "session_anchor": "LONDON_FIX_1600_LDN",
+      "signal_family": "FIXING_PRE_EXCURSION_REVERSION",
+      "regime_gates_count": 0
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "EURUSD/GBPUSD IS 2015-2021 (W50 ALL 5 GATES PASS) -> W51 One-Shot OOS 2022-2026 (Scheme 1 EURUSD n=728, Scheme 4 n=957 days)",
+    "verdict_summary": "OOS_FAIL and permanently frozen in W51 due to 4-fold structural non-stationarity; scheduled fixing 5m BO series terminated.",
+    "key_metrics_note": "W51 OOS Scheme 1 +0.1p WR 55.77% (CLB -0.0402), +0.2p 53.85% (<BE, -2,800 JPY), Max DD 29.62%/44.20% (>25%); 2024-2026 3 consecutive years <BE at +0.2p; BST fell 62.07%->53.38%; w_twap_5m_ratio sign-flipped; first 2m edge vanished.",
+    "spark_audit_id": "GSR-202612-W2-THU-SPARK",
+    "spark_audit_verdict": "FAIL"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2026W50_decision.md",
+      "sha256": "58e08cf66dfaf86a6914c5b9f012924ff8c011e007c635b13f851064fa9860e4",
+      "note": "W50 IS 5-gate pass and One-Shot OOS contract"
+    },
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2026W51_decision.md",
+      "sha256": "fdac9a42c769b6f3f5fbd1e457151e5de1c7ca3e2ac06f2a2187d93055b74551",
+      "note": "W51 One-Shot OOS FAIL ruling, 4-fold non-stationarity diagnosis, and series termination"
+    }
+  ]
+}

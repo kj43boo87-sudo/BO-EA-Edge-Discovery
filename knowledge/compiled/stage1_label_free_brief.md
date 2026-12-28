@@ -1,0 +1,239 @@
+<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=3f57d3399f7a5f89a2c87aacfddff8ce29f4de11a37063ea6f5ae848b00cec9e -->
+# Stage 1 Label-Free Exploration Brief (Outcome-Quarantined View)
+
+> **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
+> **source_cards_sha256**: `3f57d3399f7a5f89a2c87aacfddff8ce29f4de11a37063ea6f5ae848b00cec9e`
+> **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
+
+## 0. Quarantine Contract
+
+- This view is compiled strictly from `label_free_space`, structural coordinates, governance status, OOS lock status, prohibited rescue boundaries, and label-free physical failure mechanisms.
+- Performance metrics and audit outcome blocks are physically excluded at compile time.
+- Active Head Case Cards: `17` (Superseded historical lineage nodes retained in manifest: `2`).
+- Active Structural Failure Cards: `8`.
+
+## 1. Active Explored Mechanism Registry (Label-Free)
+
+| Case ID | Week | Domain | Status | OOS Lock | Symbols | TF | Direction | Mechanism Family | Linked Failures |
+|---|---|---|---|---|---|---|---|---|---|
+| `BO-EUR-005` | `GSR-2026W46` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | EURUSD | `M1_M5` | `REVERSION` | `BO_5M_LEGACY_REVERSAL_BASELINE` | `FAIL-BO5M-BE-WALL` |
+| `GSR-CLIMAX-001` | `GSR-2026W46` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | EURUSD | `M1_M5` | `REVERSION` | `BOLLINGER_CLIMAX_REVERSAL_5M_BO` | `FAIL-BO5M-BE-WALL, FAIL-PSEUDO-PLATEAU-CUMULATIVE` |
+| `GSR-FAKEOUT-001` | `GSR-2026W46` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | EURUSD | `M1_M5` | `REVERSION` | `FAKEOUT_REENTRY_5M_BO` | `FAIL-BO5M-BE-WALL, FAIL-PSEUDO-PLATEAU-CUMULATIVE` |
+| `GSR-PULLBACK-001` | `GSR-2026W46` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | EURUSD | `M1_M5` | `CONTINUATION` | `M5_TREND_PULLBACK_5M_BO` | `FAIL-BO5M-BE-WALL` |
+| `GSR-EXHAUST-001` | `GSR-2026W47` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | EURUSD, USDJPY | `M1` | `REVERSION` | `M1_EXHAUSTION_REVERSAL_5M_BO` | `FAIL-BO5M-BE-WALL, FAIL-MICRO-FRICTION-COLLAPSE` |
+| `GSR-SHOCKDECAY-001` | `GSR-2026W47` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | EURUSD, USDJPY | `M1` | `REVERSION` | `M1_SHOCK_DECAY_REVERSAL_5M_BO` | `FAIL-BO5M-BE-WALL, FAIL-MICRO-FRICTION-COLLAPSE` |
+| `GSR-NYCUT-001` | `GSR-2026W49` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | EURUSD, USDJPY | `M1` | `REVERSION` | `NY_OPTION_CUT_1000_REVERSION_5M_BO` | `FAIL-BO5M-BE-WALL, FAIL-MICRO-FRICTION-COLLAPSE` |
+| `GSR-TKYFIX-002` | `GSR-2026W49` | `BO_STANDARD` | `OOS_FAIL_PERMANENT_FREEZE` | `CONSUMED_VIEWED_EVAL_LOCKED` | USDJPY | `M1` | `REVERSION` | `TOKYO_FIX_0955_PURE_WICK_REVERSION_5M_BO` | `FAIL-BO5M-BE-WALL, FAIL-FIXING-COVARIATE-SHIFT` |
+| `GSR-LDNFIX-002` | `GSR-2026W51` | `BO_STANDARD` | `OOS_FAIL_PERMANENT_FREEZE` | `CONSUMED_VIEWED_EVAL_LOCKED` | EURUSD, GBPUSD | `M1` | `REVERSION` | `LONDON_FIX_1600_FILTERLESS_REVERSION_5M_BO` | `FAIL-BO5M-BE-WALL, FAIL-FIXING-COVARIATE-SHIFT` |
+| `GSR-VOLBRK-001` | `GSR-2026W52` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `M1` | `CONTINUATION` | `PARKINSON_COMPRESSION_BREAKOUT_5M_BO` | `FAIL-BO5M-BE-WALL, FAIL-MICRO-FRICTION-COLLAPSE` |
+| `GSR-CROSSLL-001` | `GSR-2027W01` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY | `TICK_M1` | `REVERSION` | `CROSS_PAIR_LEAD_LAG_DIVERGENCE_5M_BO` | `FAIL-BO5M-BE-WALL` |
+| `GSR-FXVOL-001` | `GSR-2027W01` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `M15` | `CONTINUATION` | `M15_PARKINSON_COMPRESSION_FX_FIXED_RR` | `FAIL-COMPRESSION-SL-PARADOX` |
+| `GSR-EVTOPEN-001` | `GSR-2027W02` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `TICK_M1` | `SYMMETRIC_BOTH` | `UNEXPLORED_4_EVENT_OPEN_BOUNDARY_5M_BO` | `FAIL-BO5M-BE-WALL, FAIL-MULTIPLE-TESTING-NOISE` |
+| `GSR-LIQSHIFT-001` | `GSR-2027W02` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `TICK_M1` | `REVERSION` | `LIQUIDITY_REGIME_STOP_SWEEP_ABSORPTION_5M_BO` | `FAIL-BO5M-BE-WALL, FAIL-MICRO-FRICTION-COLLAPSE` |
+| `GSR-FXSES-001` | `GSR-2027W03` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `M30_TICK` | `SYMMETRIC_BOTH` | `ASIA_RANGE_LONDON_M30_BREAKOUT_UNFILTERED_12SYS` | `FAIL-MULTIPLE-TESTING-NOISE, FAIL-EURUSD-HOME-ADVERSE-SELECTION` |
+| `GSR-FXREG-001-AUDJPY` | `GSR-2027W04` | `FX_EXPANSION` | `CONDITIONAL_PASS_CANDIDATE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY | `M30_H1_H4_TICK` | `CONTINUATION` | `REGIME_ALIGNED_ASIA_LONDON_BREAKOUT_FX` | `NONE` |
+| `GSR-FXREG-001-USDJPY` | `GSR-2027W04` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | USDJPY | `M30_H1_H4_TICK` | `CONTINUATION` | `REGIME_ALIGNED_ASIA_LONDON_BREAKOUT_FX` | `FAIL-USDJPY-H4-OVEREXTENSION-REVERSION` |
+
+## 2. Prohibited Rescue & Structural Boundary Specifications
+
+### `BO-EUR-005` (GSR-2026W46 / `BO_STANDARD` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: Prior baseline EURUSD 5-minute binary mean-reversion structure evaluated before the W46 standardized M1 audit framework; archived as permanent non-retest reference.
+- **Structural Coords**: payoff=`FIXED_BINARY_1P85`, horizon=`5m`, anchor=`ALL_SESSION`, signal=`MEAN_REVERSION_OSCILLATOR`, regime_gates=`0`
+- **Prohibited Rescues**:
+  - Re-testing identical 5-minute EURUSD contrarian entry triggers under minor threshold tweaks
+  - Applying legacy 6-minute expiry (barsPassed > 5) mismatch logic
+
+### `GSR-CLIMAX-001` (GSR-2026W46 / `BO_STANDARD` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: EURUSD M5 Bollinger Band climax stretch reversal entering at M1 Open[t+1] and expiring at strict 300-second M1 Open[t+6].
+- **Structural Coords**: payoff=`FIXED_BINARY_1P85`, horizon=`5m`, anchor=`ALL_SESSION`, signal=`BOLLINGER_CLIMAX_REVERSION`, regime_gates=`0`
+- **Prohibited Rescues**:
+  - Isolating single narrow ATR/BBW/slope corner slice without adjacent cell continuity
+  - Expanding to other symbols after primary EURUSD IS failure
+
+### `GSR-FAKEOUT-001` (GSR-2026W46 / `BO_STANDARD` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: EURUSD M5 range breakout fakeout reentry contrarian trigger entering at M1 Open[t+1] with strict 5-minute expiry.
+- **Structural Coords**: payoff=`FIXED_BINARY_1P85`, horizon=`5m`, anchor=`ALL_SESSION`, signal=`FAKEOUT_REENTRY`, regime_gates=`0`
+- **Prohibited Rescues**:
+  - Using cumulative inequality grid thresholds to manufacture apparent multi-cell stability
+  - Cherry-picking the single n=67 ATR/BBW/slope corner cell
+
+### `GSR-PULLBACK-001` (GSR-2026W46 / `BO_STANDARD` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: EURUSD M5 directional trend pullback continuation entering at M1 Open[t+1] with fixed 5-minute expiry at Open[t+6].
+- **Structural Coords**: payoff=`FIXED_BINARY_1P85`, horizon=`5m`, anchor=`ALL_SESSION`, signal=`TREND_PULLBACK`, regime_gates=`0`
+- **Prohibited Rescues**:
+  - Post-hoc sign inversion into contrarian 5-minute binary entry
+  - Minor M5 trend slope or ATR threshold re-tuning
+
+### `GSR-EXHAUST-001` (GSR-2026W47 / `BO_STANDARD` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: M1 Bollinger +/-2.5 sigma touch followed by failed high/low continuation and body reversal for 5-minute binary expiry.
+- **Structural Coords**: payoff=`FIXED_BINARY_1P85`, horizon=`5m`, anchor=`ALL_SESSION`, signal=`EXHAUSTION_REVERSAL`, regime_gates=`0`
+- **Prohibited Rescues**:
+  - Tweaking M1 Bollinger sigma threshold or lookback length
+  - Isolating 2 local grid cells that lack L1 neighbor support
+
+### `GSR-SHOCKDECAY-001` (GSR-2026W47 / `BO_STANDARD` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: M1 large impulse candle (>=2.2 ATR) followed by range contraction decay entering contrarian 5-minute binary expiry.
+- **Structural Coords**: payoff=`FIXED_BINARY_1P85`, horizon=`5m`, anchor=`ALL_SESSION`, signal=`IMPULSE_SHOCK_DECAY`, regime_gates=`0`
+- **Prohibited Rescues**:
+  - Retuning M1 shock ATR multiplier or decay contraction ratio
+  - Transferring single-pair local grid coordinates across pairs
+
+### `GSR-NYCUT-001` (GSR-2026W49 / `BO_STANDARD` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: EURUSD and USDJPY NY 10:00 option-cut pre-15m excursion contrarian 5-minute binary structure evaluated strictly in IS.
+- **Structural Coords**: payoff=`FIXED_BINARY_1P85`, horizon=`5m`, anchor=`NY_CUT_1000_NY`, signal=`FIXING_PRE_EXCURSION_REVERSION`, regime_gates=`1`
+- **Prohibited Rescues**:
+  - Retuning NY-cut wick or pre-excursion thresholds
+  - Attempting sign inversion on 5-minute NY-cut binary structure
+
+### `GSR-TKYFIX-002` (GSR-2026W49 / `BO_STANDARD` / `OOS_FAIL_PERMANENT_FREEZE`)
+- **OOS Lock**: `CONSUMED_VIEWED_EVAL_LOCKED`
+- **Mechanism (Label-Free)**: USDJPY 09:55 JST Tokyo fixing pre-15m excursion (>=1.5 ATR14) plus 09:54 pure opposite wick rejection (wick_ratio >= 0.25) 5-minute binary contrarian contract; 2022-2026 window permanently consumed.
+- **Structural Coords**: payoff=`FIXED_BINARY_1P85`, horizon=`5m`, anchor=`TOKYO_FIX_0955_JST`, signal=`FIXING_WICK_REJECTION`, regime_gates=`1`
+- **Prohibited Rescues**:
+  - Post-hoc restriction to SELL-only after viewing 2022-2026 OOS
+  - Re-opening USDJPY 09:55 JST 2022-2026 window for parameter rescue or MQL4 deployment
+
+### `GSR-LDNFIX-002` (GSR-2026W51 / `BO_STANDARD` / `OOS_FAIL_PERMANENT_FREEZE`)
+- **OOS Lock**: `CONSUMED_VIEWED_EVAL_LOCKED`
+- **Mechanism (Label-Free)**: EURUSD and GBPUSD London 16:00 filterless pre-15m excursion (>=1.5 ATR14) contrarian 5-minute binary contract; concluded the entire 3-event scheduled fixing 5-minute binary series.
+- **Structural Coords**: payoff=`FIXED_BINARY_1P85`, horizon=`5m`, anchor=`LONDON_FIX_1600_LDN`, signal=`FIXING_PRE_EXCURSION_REVERSION`, regime_gates=`0`
+- **Prohibited Rescues**:
+  - Creating GSR-LDNFIX-003 by cherry-picking OOS Q4 w_twap_5m_ratio, GMT-only, 16:02 delayed entry, or month-end subsets
+  - Re-opening scheduled fixing contrarian 5-minute binary series (Tokyo / NY / London all terminated)
+
+### `GSR-VOLBRK-001` (GSR-2026W52 / `BO_STANDARD` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: Non-scheduled M1 Parkinson volatility compression release breakout continuation structure evaluated across 3 pairs with 5-minute binary expiry.
+- **Structural Coords**: payoff=`FIXED_BINARY_1P85`, horizon=`5m`, anchor=`ALL_SESSION`, signal=`VOLATILITY_COMPRESSION_BREAKOUT`, regime_gates=`1`
+- **Prohibited Rescues**:
+  - Simple sign inversion into contrarian 5-minute binary breakout fading
+  - Post-hoc selection of B4/S4 spread-deadzone buckets
+
+### `GSR-CROSSLL-001` (GSR-2027W01 / `BO_STANDARD` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: All-session 3-pair synchronous full-tick cross-currency lead-lag divergence trigger on AUDJPY with fixed 5-minute binary expiry.
+- **Structural Coords**: payoff=`FIXED_BINARY_1P85`, horizon=`5m`, anchor=`ALL_SESSION`, signal=`CROSS_CURRENCY_LEAD_LAG`, regime_gates=`0`
+- **Prohibited Rescues**:
+  - Simple sign inversion of cross-pair divergence direction
+  - Cherry-picking local 3D cells across 24-hour full-tick noise
+
+### `GSR-FXVOL-001` (GSR-2027W01 / `FX_EXPANSION` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: M15 Parkinson volatility compression breakout with tight 1.0*ATR14_M15 stop-loss and fixed 1:2.0 risk-reward target across 3 pairs.
+- **Structural Coords**: payoff=`FX_FIXED_RR_1_2`, horizon=`240m`, anchor=`ALL_SESSION`, signal=`VOLATILITY_COMPRESSION_BREAKOUT`, regime_gates=`1`
+- **Prohibited Rescues**:
+  - Retuning M15 compression cutoff without introducing a structural SL floor guard
+  - Selecting single session slices on compressed M15 SL geometry
+
+### `GSR-EVTOPEN-001` (GSR-2027W02 / `BO_STANDARD` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: Four institutional cash/fixing open boundaries (Tokyo Equity, EU Cash, ECB Ref Fix, NY Equity) evaluated symmetrically across 3 pairs, both directions, and 3 cohorts (72 series) on 5-minute binary expiry.
+- **Structural Coords**: payoff=`FIXED_BINARY_1P85`, horizon=`5m`, anchor=`MULTI_CASH_EVENT_OPENS`, signal=`EVENT_BOUNDARY_SHOCK`, regime_gates=`1`
+- **Prohibited Rescues**:
+  - Post-hoc extraction of the single M=24 Top-1 series (TOKYO_EQUITY_OPEN / EURUSD / REVERSION)
+  - Post-hoc extraction of 2 isolated 9-cell spikes that fail Bonferroni M=216 correction
+
+### `GSR-LIQSHIFT-001` (GSR-2027W02 / `BO_STANDARD` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: Liquidity regime shift and stop-sweep absorption contrarian 5-minute binary trigger paired with 36-rule loss-forensics diagnostic audit.
+- **Structural Coords**: payoff=`FIXED_BINARY_1P85`, horizon=`5m`, anchor=`ALL_SESSION`, signal=`STOP_SWEEP_ABSORPTION`, regime_gates=`1`
+- **Prohibited Rescues**:
+  - Adding any of the 36 audited tick/H1/spread filters (efficiency ratio ~1.00, near-zero conditional mutual information)
+  - Simple sign inversion into breakout continuation on 5-minute binary payoff
+
+### `GSR-FXSES-001` (GSR-2027W03 / `FX_EXPANSION` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: Unfiltered daily Asia 6h range M30 London breakout evaluated symmetrically across 3 pairs, continuation vs reversion, and 2 exits (Time-Stop vs BE+1.5*ATR14_H1 Trail) with SL floor guard max(15p, 15*spread, 1.0*ATR14_H1) <= 45p.
+- **Structural Coords**: payoff=`FX_ASYMMETRIC_TRAIL_OR_TIMESTOP`, horizon=`750m`, anchor=`ASIA_TO_LONDON_OPEN`, signal=`SESSION_RANGE_BREAKOUT`, regime_gates=`0`
+- **Prohibited Rescues**:
+  - Post-hoc filtering on MID_60_90M time slice, Monday-only (dow=0), or ATR14_H1 bins observed in W03 1D diagnostics
+  - Mixing EURUSD continuation into a multi-pair London breakout portfolio
+
+### `GSR-FXREG-001-AUDJPY` (GSR-2027W04 / `FX_EXPANSION` / `CONDITIONAL_PASS_CANDIDATE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: AUDJPY leg of cross-session regime-aligned Asia-to-London M30 continuation breakout gated by causal H4 30-bar OLS trend alignment (signed_z_trend_h4 > 0.0) and H1 480-bar median volatility expansion (v_regime_h1 >= 1.0) with SL floor max(15p, 15*spread, 1.0*ATR14_H1) <= 45p and EXIT_B_BE_TRAIL; authorized by Owner Policy A for strict M=1 One-Shot OOS in W05 only.
+- **Structural Coords**: payoff=`FX_BE_PLUS_ATR_TRAIL`, horizon=`750m`, anchor=`ASIA_TO_LONDON_OPEN`, signal=`MTF_REGIME_GATED_BREAKOUT`, regime_gates=`2`
+- **Prohibited Rescues**:
+  - Switching primary W05 OOS target from PRIMARY_PASS to SENS10 (signed_z_trend_h4 > 0.10)
+  - Restricting entries to Friday-only, SELL-only, excluding Tuesday, or excluding LATE_120_210M
+  - Modifying SL floor/cap, +1.0R BE trigger, 1.5*ATR14_H1 trail multiplier, or forced-close cutoff
+  - Early OOS opening before dedicated W05 Director Order
+
+### `GSR-FXREG-001-USDJPY` (GSR-2027W04 / `FX_EXPANSION` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: USDJPY leg of cross-session regime-aligned Asia-to-London M30 continuation breakout gated by causal H4 30-bar OLS trend alignment (signed_z_trend_h4 > 0.0) and H1 480-bar median volatility expansion (v_regime_h1 >= 1.0) with EXIT_B_BE_TRAIL.
+- **Structural Coords**: payoff=`FX_BE_PLUS_ATR_TRAIL`, horizon=`750m`, anchor=`ASIA_TO_LONDON_OPEN`, signal=`MTF_REGIME_GATED_BREAKOUT`, regime_gates=`2`
+- **Prohibited Rescues**:
+  - Inverting Gate A/B to rescue the OUTSIDE_PRIMARY_CORE complement on USDJPY
+  - Inverting entry direction into REVERSION on USDJPY London breakouts
+  - Pooling USDJPY with AUDJPY under a disproven common Yen-cross hypothesis
+
+## 3. Structural Failure Mechanisms & Legitimate Reopen Conditions (Label-Free)
+
+### `FAIL-BO5M-BE-WALL` — 5分BO 固定ペイオフ右裾切り捨て障壁 (Fixed-Payout 5m Binary Truncated Right Tail)
+- **Physical Mechanism (Label-Free)**: Fixed-payout 5-minute binary options truncate upside tail returns at a fixed cap while charging full downside loss on ties and micro-adverse moves. Over a 300-second horizon, baseline directional drift in FX spot markets is small relative to 5-minute noise dispersion plus execution friction, creating a severe structural hurdle.
+- **Applicability Scope**: payoff=`Fixed binary payout (~1.85x) with draw-as-loss settlement` | timeframe=`M1 / TICK entries with fixed 5-minute (300s) expiry` | execution=`Open[t+1] entry to strict Open[t+6] settlement under +0.1p to +0.3p friction` | market=`Major FX spot pairs (EURUSD, USDJPY, AUDJPY, GBPUSD) across all-session and non-structural triggers`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Switch payoff structure from truncated fixed binary payout to asymmetric FX stop/trailing payoff that captures right-tail excursions
+  - Extend holding horizon beyond 5-minute microstructure noise into multi-hour institutional session flows
+
+### `FAIL-COMPRESSION-SL-PARADOX` — 圧縮-SLパラドックス (Volatility Compression Stop-Loss Shrinkage Paradox)
+- **Physical Mechanism (Label-Free)**: Selecting entries specifically when short-horizon volatility (M15 ATR) is compressed and simultaneously setting stop-loss proportional to that compressed ATR shrinks the stop-loss distance to ~3.7-5.0 pips. This magnifies spread-to-SL cost tax dramatically while exposing positions to routine microstructure stop-hunts.
+- **Applicability Scope**: payoff=`FX stop-loss strategies with volatility-proportional SL and no absolute/spread floor` | timeframe=`M15 or lower-timeframe compression breakout entries` | execution=`SL = 1.0 * ATR14_M15 without minimum pip floor or spread-multiple guard` | market=`AUDJPY, EURUSD, USDJPY spot FX`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Impose an explicit structural SL floor max(15p, 15*median_spread_60s, 1.0*ATR14_H1) to decouple stop distance from compressed M15 noise
+  - Require volatility expansion (v_regime_h1 >= 1.0) rather than volatility compression at entry time
+
+### `FAIL-EURUSD-HOME-ADVERSE-SELECTION` — EURUSD ロンドン自国市場ストップ掃討・先着逆選択 (EURUSD Home-Market Liquidity Sweep & First-In Adverse Selection)
+- **Physical Mechanism (Label-Free)**: Because London is the primary domestic liquidity session for EUR, thin Asia-session ranges on EURUSD function as stop-sweep liquidity pools rather than sustained breakout anchors. Furthermore, EURUSD triggers earlier inside the London open window than Yen crosses, causing risk-capped multi-pair portfolios to allocate scarce risk budget preferentially to the structurally weaker pair.
+- **Applicability Scope**: payoff=`FX Asia-to-London breakout continuation with shared multi-pair portfolio risk cap` | timeframe=`M30 London opening breakout window` | execution=`First-come risk-capped multi-pair portfolio including EURUSD alongside Yen crosses` | market=`EURUSD during Asia-to-London session transition`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Exclude EURUSD from Asia-range London continuation portfolios and focus exclusively on pairs where Asia represents a domestic liquidity anchor
+  - Evaluate any future EURUSD session mechanism under a distinct economic anchor (e.g., non-Asia European/US macro flow) rather than Asia-range continuation
+
+### `FAIL-FIXING-COVARIATE-SHIFT` — 定時フィキシング構造的非定常・共変量シフト崩壊 (Scheduled Fixing Regime & Covariate Shift)
+- **Physical Mechanism (Label-Free)**: Scheduled benchmark fixing contrarian patterns (Tokyo 09:55 JST, London 16:00 WMR) depend on institutional execution conventions and macro volatility regimes. Post-2022 macro volatility expansion (~1.7x ATR shift), directional flow asymmetry, daylight-saving behavior shifts, and TWAP window execution changes invalidate static 2015-2021 fixing mean-reversion profiles.
+- **Applicability Scope**: payoff=`Fixed 5-minute binary contrarian settlement around benchmark fixing timestamps` | timeframe=`M1 pre-15m excursion triggers at fixed clock timestamps` | execution=`Unfiltered or wick-filtered single-clock 300s settlement without adaptive macro volatility normalization` | market=`USDJPY 09:55 JST and EURUSD/GBPUSD 16:00 London fixing windows`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Move away from static clock-fixing 5-minute contrarian bets into non-fixing session-transition breakout/trend mechanisms with volatility-adaptive sizing and stops
+  - Pre-register explicit IS-vs-OOS covariate-shift diagnostics (ATR, spread, intervention dates) before any fresh untouched OOS evaluation
+
+### `FAIL-MICRO-FRICTION-COLLAPSE` — 微細値幅・スプレッド摩擦崩壊 (TRAP-05 Micro-Move Friction Collapse)
+- **Physical Mechanism (Label-Free)**: Short-horizon M1 reversal and micro-breakout setups exhibit tiny median price displacement (~0.0 to 0.2 pips over 5 minutes). Because bid-ask spread and slippage sit on the exact same order of magnitude as the signal displacement, the symmetric friction deadzone [-f, +f] absorbs almost the entire raw price movement.
+- **Applicability Scope**: payoff=`5-minute binary options or ultra-tight stop FX strategies` | timeframe=`M1 / sub-minute tick triggers with 5-minute horizon` | execution=`Realistic bid-ask spread plus +0.1p/+0.2p/+0.3p execution slippage with EPS=1e-9 tie boundary` | market=`FX spot pairs where typical 5-minute signal amplitude is below 0.5 pips`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Target higher-timeframe session catalysts whose median price excursion exceeds realistic spread by at least an order of magnitude
+  - Enforce an explicit spread-proportional stop-loss floor (e.g., max(15p, 15*spread, 1.0*ATR14_H1)) to bound friction ratio
+
+### `FAIL-MULTIPLE-TESTING-NOISE` — 多重検定ノイズ・局所スパイク錯覚 (Multiple-Testing Type-I Error & Concentration Illusion)
+- **Physical Mechanism (Label-Free)**: Scanning dozens of symmetric event/pair/direction/cohort combinations (M=12 to M=24, or 216 grid cells) inevitably produces isolated apparent peaks driven by sampling variance or single-weekday/single-year concentration rather than persistent market structure.
+- **Applicability Scope**: payoff=`Both BO_STANDARD and FX_EXPANSION multi-variant scans` | timeframe=`All timeframes` | execution=`Simultaneous evaluation of M >= 12 hypothesis families without pre-committed single-mechanism focus` | market=`Multi-event and multi-symbol exploratory matrices`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Pre-register a single physically motivated mechanism with minimal degrees of freedom (M <= 2) before touching IS evaluation
+  - Enforce Bonferroni adjustment, best-year-excluded stability, and weekday-concentration stress audits alongside tightened statistical hurdles
+
+### `FAIL-PSEUDO-PLATEAU-CUMULATIVE` — 累積不等号格子による擬似プラトー錯覚 (Cumulative-Grid Pseudo-Plateau Artifact)
+- **Physical Mechanism (Label-Free)**: Evaluating parameter grids with cumulative inequalities (<= or >=) reuses the exact same small-sample corner subset inside every enclosing cell, creating the illusion of a wide stable region even when all disjoint adjacent boundary slices have opposite behavior.
+- **Applicability Scope**: payoff=`Any BO or FX parameter-grid stability evaluation` | timeframe=`All timeframes` | execution=`Multi-dimensional parameter grid evaluation in Stage 2` | market=`All markets and strategy families`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Replace cumulative grids with strictly disjoint (non-overlapping) multi-dimensional bins and 1D marginal slices
+  - Verify stability strictly inside the active entry region (excluding rejected gate regions from active-plateau warnings)
+
+### `FAIL-USDJPY-H4-OVEREXTENSION-REVERSION` — USDJPY H4トレンド伸長×H1高ボラ時のロンドン追いかけ失速 (USDJPY Late-Stage Trend Overextension Trap)
+- **Physical Mechanism (Label-Free)**: Unlike risk-sensitive commodity cross AUDJPY, deep institutional and rate-differential flow in USDJPY causes London breakouts aligned with an already extended 30-bar H4 drift under elevated H1 volatility to suffer late-stage exhaustion and mean reversion. Applying identical H4xH1 regime gates across USDJPY and AUDJPY exhibits strong cross-pair structural heterogeneity, refuting a universal Yen-cross law.
+- **Applicability Scope**: payoff=`FX continuation breakout with BE + ATR trailing stop` | timeframe=`M30 London breakout gated by H4 30-bar OLS trend and H1 480-bar volatility expansion` | execution=`Simultaneous Gate A (signed_z_trend_h4 > 0.0) and Gate B (v_regime_h1 >= 1.0) on USDJPY` | market=`USDJPY Asia-to-London continuation breakouts`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Treat USDJPY and AUDJPY as distinct microstructural instruments rather than assuming a shared Yen-cross continuation law
+  - Require a fundamentally different, pre-registered USDJPY economic catalyst (not H4xH1 London continuation or inverted OUTSIDE rescue) before any future USDJPY research track
+
+## 4. Superseded Case Lineage (Inactive Ancestors)
+
+- `GSR-TKYFIX-001` (`GSR-2026W47` / `SUPERSEDED` — superseded by active head node)
+- `GSR-LDNFIX-001` (`GSR-2026W49` / `SUPERSEDED` — superseded by active head node)

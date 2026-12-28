@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "knowledge/schema/failure_card.schema.json",
+  "title": "GSR Structural Failure Card Schema v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "failure_id",
+    "immutable",
+    "supersedes",
+    "title",
+    "physical_mechanism_label_free",
+    "applicability_scope",
+    "reopen_conditions",
+    "linked_case_ids",
+    "evidence_refs"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "failure_id": {
+      "type": "string",
+      "pattern": "^FAIL-[A-Z0-9-]+$"
+    },
+    "immutable": {
+      "const": true
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^FAIL-[A-Z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "physical_mechanism_label_free": {
+      "type": "string",
+      "minLength": 1
+    },
+    "applicability_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "payoff_structure",
+        "timeframe",
+        "execution_contract",
+        "market_scope"
+      ],
+      "properties": {
+        "payoff_structure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeframe": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution_contract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "market_scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "reopen_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "linked_case_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^(GSR|BO)-[A-Z0-9-]+(_V[0-9]+)?$"
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_type",
+          "repo_rel_path",
+          "sha256",
+          "note"
+        ],
+        "properties": {
+          "evidence_type": {
+            "type": "string",
+            "enum": [
+              "DIRECTOR_RULING",
+              "IS_MEASURED_JSON",
+              "SPARK_AUDIT",
+              "FROZEN_SPEC",
+              "HANDOVER_CONTRACT",
+              "SCOUT_HYPOTHESIS"
+            ]
+          },
+          "repo_rel_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

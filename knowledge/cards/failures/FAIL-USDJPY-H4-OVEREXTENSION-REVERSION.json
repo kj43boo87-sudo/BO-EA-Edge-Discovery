@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-USDJPY-H4-OVEREXTENSION-REVERSION",
+  "immutable": true,
+  "supersedes": null,
+  "title": "USDJPY H4トレンド伸長×H1高ボラ時のロンドン追いかけ失速 (USDJPY Late-Stage Trend Overextension Trap)",
+  "physical_mechanism_label_free": "Unlike risk-sensitive commodity cross AUDJPY, deep institutional and rate-differential flow in USDJPY causes London breakouts aligned with an already extended 30-bar H4 drift under elevated H1 volatility to suffer late-stage exhaustion and mean reversion. Applying identical H4xH1 regime gates across USDJPY and AUDJPY exhibits strong cross-pair structural heterogeneity, refuting a universal Yen-cross law.",
+  "applicability_scope": {
+    "payoff_structure": "FX continuation breakout with BE + ATR trailing stop",
+    "timeframe": "M30 London breakout gated by H4 30-bar OLS trend and H1 480-bar volatility expansion",
+    "execution_contract": "Simultaneous Gate A (signed_z_trend_h4 > 0.0) and Gate B (v_regime_h1 >= 1.0) on USDJPY",
+    "market_scope": "USDJPY Asia-to-London continuation breakouts"
+  },
+  "reopen_conditions": [
+    "Treat USDJPY and AUDJPY as distinct microstructural instruments rather than assuming a shared Yen-cross continuation law",
+    "Require a fundamentally different, pre-registered USDJPY economic catalyst (not H4xH1 London continuation or inverted OUTSIDE rescue) before any future USDJPY research track"
+  ],
+  "linked_case_ids": [
+    "GSR-FXREG-001-USDJPY"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W04_decision.md",
+      "sha256": "ac22047bf10fdd03383f7e4bf49a18b69ba20db83e418b39ef92bcfba4453f7c",
+      "note": "2027W04 split decision permanently freezing USDJPY leg"
+    },
+    {
+      "evidence_type": "SPARK_AUDIT",
+      "repo_rel_path": "research/gsr_2027w04/GSR-202701-W3-SPARK.md",
+      "sha256": "496e264e09a54d5b119c2abca879b31861ba246bb82dee61a45687d66d2fbb64",
+      "note": "Aegis independent audit refuting common Yen-cross hypothesis via heterogeneity test"
+    }
+  ]
+}

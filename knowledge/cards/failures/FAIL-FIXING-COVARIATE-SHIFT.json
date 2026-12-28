@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-FIXING-COVARIATE-SHIFT",
+  "immutable": true,
+  "supersedes": null,
+  "title": "定時フィキシング構造的非定常・共変量シフト崩壊 (Scheduled Fixing Regime & Covariate Shift)",
+  "physical_mechanism_label_free": "Scheduled benchmark fixing contrarian patterns (Tokyo 09:55 JST, London 16:00 WMR) depend on institutional execution conventions and macro volatility regimes. Post-2022 macro volatility expansion (~1.7x ATR shift), directional flow asymmetry, daylight-saving behavior shifts, and TWAP window execution changes invalidate static 2015-2021 fixing mean-reversion profiles.",
+  "applicability_scope": {
+    "payoff_structure": "Fixed 5-minute binary contrarian settlement around benchmark fixing timestamps",
+    "timeframe": "M1 pre-15m excursion triggers at fixed clock timestamps",
+    "execution_contract": "Unfiltered or wick-filtered single-clock 300s settlement without adaptive macro volatility normalization",
+    "market_scope": "USDJPY 09:55 JST and EURUSD/GBPUSD 16:00 London fixing windows"
+  },
+  "reopen_conditions": [
+    "Move away from static clock-fixing 5-minute contrarian bets into non-fixing session-transition breakout/trend mechanisms with volatility-adaptive sizing and stops",
+    "Pre-register explicit IS-vs-OOS covariate-shift diagnostics (ATR, spread, intervention dates) before any fresh untouched OOS evaluation"
+  ],
+  "linked_case_ids": [
+    "GSR-TKYFIX-002",
+    "GSR-LDNFIX-002"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2026W49_decision.md",
+      "sha256": "2063deb23cfb5740f87c2917db48dd6439415a559fea19b00942658be581ee5d",
+      "note": "W49 One-Shot OOS failure of GSR-TKYFIX-002 under 1.74x ATR covariate shift"
+    },
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2026W51_decision.md",
+      "sha256": "fdac9a42c769b6f3f5fbd1e457151e5de1c7ca3e2ac06f2a2187d93055b74551",
+      "note": "W51 One-Shot OOS 4-fold non-stationarity collapse of GSR-LDNFIX-002"
+    }
+  ]
+}

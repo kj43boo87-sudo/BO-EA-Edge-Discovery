@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "knowledge/schema/case_card.schema.json",
+  "title": "GSR Case Fact Card Schema v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "card_id",
+    "immutable",
+    "supersedes",
+    "week_id",
+    "domain",
+    "status",
+    "oos_status",
+    "label_free_space",
+    "director_audit_outcomes",
+    "evidence_refs"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "card_id": {
+      "type": "string",
+      "pattern": "^(GSR|BO)-[A-Z0-9-]+(_V[0-9]+)?$"
+    },
+    "immutable": {
+      "const": true
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(GSR|BO)-[A-Z0-9-]+(_V[0-9]+)?$"
+    },
+    "week_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "BO_STANDARD",
+        "FX_EXPANSION",
+        "INFRA"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "REJECTED_PERMANENT_FREEZE",
+        "CONDITIONAL_PASS_CANDIDATE",
+        "OOS_FAIL_PERMANENT_FREEZE",
+        "ADOPTED_GO_READY",
+        "SUPERSEDED"
+      ]
+    },
+    "oos_status": {
+      "type": "string",
+      "enum": [
+        "UNTOUCHED_100PCT_LOCKED",
+        "PARTIAL_VIEWED_LOCKED",
+        "CONSUMED_VIEWED_EVAL_LOCKED"
+      ]
+    },
+    "label_free_space": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "symbols",
+        "timeframe",
+        "direction_mode",
+        "mechanism_family",
+        "mechanism_summary_label_free",
+        "prohibited_rescues",
+        "linked_failure_ids",
+        "structural_coords"
+      ],
+      "properties": {
+        "symbols": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "timeframe": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction_mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_summary_label_free": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prohibited_rescues": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "linked_failure_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^FAIL-[A-Z0-9-]+$"
+          }
+        },
+        "structural_coords": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "payoff_type",
+            "holding_horizon_min",
+            "session_anchor",
+            "signal_family",
+            "regime_gates_count"
+          ],
+          "properties": {
+            "payoff_type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "holding_horizon_min": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "session_anchor": {
+              "type": "string",
+              "minLength": 1
+            },
+            "signal_family": {
+              "type": "string",
+              "minLength": 1
+            },
+            "regime_gates_count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "director_audit_outcomes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evaluated_scope",
+        "verdict_summary",
+        "key_metrics_note",
+        "spark_audit_id",
+        "spark_audit_verdict"
+      ],
+      "properties": {
+        "evaluated_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verdict_summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "key_metrics_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spark_audit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spark_audit_verdict": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_type",
+          "repo_rel_path",
+          "sha256",
+          "note"
+        ],
+        "properties": {
+          "evidence_type": {
+            "type": "string",
+            "enum": [
+              "DIRECTOR_RULING",
+              "IS_MEASURED_JSON",
+              "SPARK_AUDIT",
+              "FROZEN_SPEC",
+              "HANDOVER_CONTRACT",
+              "SCOUT_HYPOTHESIS"
+            ]
+          },
+          "repo_rel_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
