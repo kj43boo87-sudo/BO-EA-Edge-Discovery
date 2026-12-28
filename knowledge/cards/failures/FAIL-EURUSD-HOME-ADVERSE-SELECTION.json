@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-EURUSD-HOME-ADVERSE-SELECTION",
+  "immutable": true,
+  "supersedes": null,
+  "title": "EURUSD ロンドン自国市場ストップ掃討・先着逆選択 (EURUSD Home-Market Liquidity Sweep & First-In Adverse Selection)",
+  "physical_mechanism_label_free": "Because London is the primary domestic liquidity session for EUR, thin Asia-session ranges on EURUSD function as stop-sweep liquidity pools rather than sustained breakout anchors. Furthermore, EURUSD triggers earlier inside the London open window than Yen crosses, causing risk-capped multi-pair portfolios to allocate scarce risk budget preferentially to the structurally weaker pair.",
+  "applicability_scope": {
+    "payoff_structure": "FX Asia-to-London breakout continuation with shared multi-pair portfolio risk cap",
+    "timeframe": "M30 London opening breakout window",
+    "execution_contract": "First-come risk-capped multi-pair portfolio including EURUSD alongside Yen crosses",
+    "market_scope": "EURUSD during Asia-to-London session transition"
+  },
+  "reopen_conditions": [
+    "Exclude EURUSD from Asia-range London continuation portfolios and focus exclusively on pairs where Asia represents a domestic liquidity anchor",
+    "Evaluate any future EURUSD session mechanism under a distinct economic anchor (e.g., non-Asia European/US macro flow) rather than Asia-range continuation"
+  ],
+  "linked_case_ids": [
+    "GSR-FXSES-001"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W03_decision.md",
+      "sha256": "7ca2108cc0012f6619f9d258c3c5b5a8441c9ff6029f043827bab70aa64b96c8",
+      "note": "W03 ruling documenting EURUSD home-market liquidity sweep and FIRST2 adverse selection"
+    },
+    {
+      "evidence_type": "SPARK_AUDIT",
+      "repo_rel_path": "research/gsr_2027w03/GSR-202701-W2-SPARK.md",
+      "sha256": "958308ef7e4d4089e92bd3798ee34ffd336242cbf0fe430ef331f35a68153d9b",
+      "note": "Aegis independent audit confirming EURUSD structural mismatch in W03"
+    }
+  ]
+}

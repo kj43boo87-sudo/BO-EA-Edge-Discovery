@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-TKYFIX-001",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2026W47",
+  "domain": "BO_STANDARD",
+  "status": "SUPERSEDED",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "USDJPY"
+    ],
+    "timeframe": "M1",
+    "direction_mode": "REVERSION",
+    "mechanism_family": "TOKYO_FIX_0955_OR_WICK_REVERSION_5M_BO",
+    "mechanism_summary_label_free": "Initial USDJPY 09:55 JST Tokyo fixing pre-15m excursion contrarian 5-minute binary structure combining stall-or-wick OR trigger; superseded by pure wick specification GSR-TKYFIX-002.",
+    "prohibited_rescues": [
+      "Re-introducing WEAK_SUB (wick_ratio < 0.25) OR-condition contamination (TRAP-06)",
+      "Applying 64-cell over-partitioned 3D grids to daily fixing events (TRAP-07)"
+    ],
+    "linked_failure_ids": [
+      "FAIL-BO5M-BE-WALL"
+    ],
+    "structural_coords": {
+      "payoff_type": "FIXED_BINARY_1P85",
+      "holding_horizon_min": 5,
+      "session_anchor": "TOKYO_FIX_0955_JST",
+      "signal_family": "FIXING_PRE_EXCURSION_REVERSION",
+      "regime_gates_count": 1
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "USDJPY IS 2015-2021 09:55 JST (n=561 candidate including n=207 WEAK_SUB contamination; OOS locked)",
+    "verdict_summary": "HOLD in W47 and superseded by GSR-TKYFIX-002 to remove OR-condition WEAK_SUB contamination (TRAP-06) and 64-cell over-partitioning (TRAP-07).",
+    "key_metrics_note": "W47 IS candidate +0.1p WR 57.40% (CLB -0.0190) diluted by WEAK_SUB 50.72% vs pure wick subset 61.19%; inherited into GSR-TKYFIX-002.",
+    "spark_audit_id": "GSR-202611-W3-WED-SPARK",
+    "spark_audit_verdict": "HOLD"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2026W47_decision.md",
+      "sha256": "0e0ece1dee66e1869ad438760f1b7f24565282d21d5c2ed5a28d9500e129e78e",
+      "note": "W47 official decision record putting GSR-TKYFIX-001 on HOLD and creating GSR-TKYFIX-002"
+    }
+  ]
+}

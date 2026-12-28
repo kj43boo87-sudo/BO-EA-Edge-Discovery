@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-PULLBACK-001",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2026W46",
+  "domain": "BO_STANDARD",
+  "status": "REJECTED_PERMANENT_FREEZE",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "EURUSD"
+    ],
+    "timeframe": "M1_M5",
+    "direction_mode": "CONTINUATION",
+    "mechanism_family": "M5_TREND_PULLBACK_5M_BO",
+    "mechanism_summary_label_free": "EURUSD M5 directional trend pullback continuation entering at M1 Open[t+1] with fixed 5-minute expiry at Open[t+6].",
+    "prohibited_rescues": [
+      "Post-hoc sign inversion into contrarian 5-minute binary entry",
+      "Minor M5 trend slope or ATR threshold re-tuning"
+    ],
+    "linked_failure_ids": [
+      "FAIL-BO5M-BE-WALL"
+    ],
+    "structural_coords": {
+      "payoff_type": "FIXED_BINARY_1P85",
+      "holding_horizon_min": 5,
+      "session_anchor": "ALL_SESSION",
+      "signal_family": "TREND_PULLBACK",
+      "regime_gates_count": 0
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "EURUSD IS 2015-2021 (n=4,597 valid 6-bar opportunities; 2022+ OOS blocked)",
+    "verdict_summary": "REJECTED at IS Gate 2/3/5 with severe negative expectancy across all friction levels.",
+    "key_metrics_note": "+0.1p WR 44.88% (EV -0.1698, CLB -0.1964, t=-12.506); +0.2p 43.48%, +0.3p 42.55%; 0/192 plateau cells CLB>0.",
+    "spark_audit_id": "GSR-202611-W2-WED-SPARK",
+    "spark_audit_verdict": "FAIL"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2026W46_decision.md",
+      "sha256": "b45a61e2ad3654c98e611b5c77e178ad888b1120f54b5c744d8f6fa3d3cf4ea0",
+      "note": "W46 official decision record freezing GSR-PULLBACK-001"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-PSEUDO-PLATEAU-CUMULATIVE",
+  "immutable": true,
+  "supersedes": null,
+  "title": "累積不等号格子による擬似プラトー錯覚 (Cumulative-Grid Pseudo-Plateau Artifact)",
+  "physical_mechanism_label_free": "Evaluating parameter grids with cumulative inequalities (<= or >=) reuses the exact same small-sample corner subset inside every enclosing cell, creating the illusion of a wide stable region even when all disjoint adjacent boundary slices have opposite behavior.",
+  "applicability_scope": {
+    "payoff_structure": "Any BO or FX parameter-grid stability evaluation",
+    "timeframe": "All timeframes",
+    "execution_contract": "Multi-dimensional parameter grid evaluation in Stage 2",
+    "market_scope": "All markets and strategy families"
+  },
+  "reopen_conditions": [
+    "Replace cumulative grids with strictly disjoint (non-overlapping) multi-dimensional bins and 1D marginal slices",
+    "Verify stability strictly inside the active entry region (excluding rejected gate regions from active-plateau warnings)"
+  ],
+  "linked_case_ids": [
+    "GSR-FAKEOUT-001",
+    "GSR-CLIMAX-001"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2026W46_decision.md",
+      "sha256": "b45a61e2ad3654c98e611b5c77e178ad888b1120f54b5c744d8f6fa3d3cf4ea0",
+      "note": "W46 Spark audit discovery of Pseudo-Plateau on GSR-FAKEOUT-001"
+    }
+  ]
+}

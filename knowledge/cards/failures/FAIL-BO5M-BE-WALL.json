@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-BO5M-BE-WALL",
+  "immutable": true,
+  "supersedes": null,
+  "title": "5分BO 固定ペイオフ右裾切り捨て障壁 (Fixed-Payout 5m Binary Truncated Right Tail)",
+  "physical_mechanism_label_free": "Fixed-payout 5-minute binary options truncate upside tail returns at a fixed cap while charging full downside loss on ties and micro-adverse moves. Over a 300-second horizon, baseline directional drift in FX spot markets is small relative to 5-minute noise dispersion plus execution friction, creating a severe structural hurdle.",
+  "applicability_scope": {
+    "payoff_structure": "Fixed binary payout (~1.85x) with draw-as-loss settlement",
+    "timeframe": "M1 / TICK entries with fixed 5-minute (300s) expiry",
+    "execution_contract": "Open[t+1] entry to strict Open[t+6] settlement under +0.1p to +0.3p friction",
+    "market_scope": "Major FX spot pairs (EURUSD, USDJPY, AUDJPY, GBPUSD) across all-session and non-structural triggers"
+  },
+  "reopen_conditions": [
+    "Switch payoff structure from truncated fixed binary payout to asymmetric FX stop/trailing payoff that captures right-tail excursions",
+    "Extend holding horizon beyond 5-minute microstructure noise into multi-hour institutional session flows"
+  ],
+  "linked_case_ids": [
+    "BO-EUR-005",
+    "GSR-CLIMAX-001",
+    "GSR-PULLBACK-001",
+    "GSR-FAKEOUT-001",
+    "GSR-EXHAUST-001",
+    "GSR-SHOCKDECAY-001",
+    "GSR-VOLBRK-001",
+    "GSR-CROSSLL-001",
+    "GSR-LIQSHIFT-001",
+    "GSR-EVTOPEN-001"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W02_decision.md",
+      "sha256": "91d4e1041d916ed4a0ca83e52df1bcd4390a906c76f8c959d4fd6d47836f5ede",
+      "note": "W02 final synthesis formally concluding the 5-minute BO structural ceiling"
+    },
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/01_過去棄却ログ・失敗事例集.md",
+      "sha256": "c79bafc3ba6b91a5fa24acbe50dc7fb711f4ba7f505ddd8c5c3b8a077e9a4ee4",
+      "note": "Consolidated W46-W02 permanent rejection archive"
+    }
+  ]
+}

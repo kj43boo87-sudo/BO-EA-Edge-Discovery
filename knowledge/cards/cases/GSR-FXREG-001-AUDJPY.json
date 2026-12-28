@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-FXREG-001-AUDJPY",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2027W04",
+  "domain": "FX_EXPANSION",
+  "status": "CONDITIONAL_PASS_CANDIDATE",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "AUDJPY"
+    ],
+    "timeframe": "M30_H1_H4_TICK",
+    "direction_mode": "CONTINUATION",
+    "mechanism_family": "REGIME_ALIGNED_ASIA_LONDON_BREAKOUT_FX",
+    "mechanism_summary_label_free": "AUDJPY leg of cross-session regime-aligned Asia-to-London M30 continuation breakout gated by causal H4 30-bar OLS trend alignment (signed_z_trend_h4 > 0.0) and H1 480-bar median volatility expansion (v_regime_h1 >= 1.0) with SL floor max(15p, 15*spread, 1.0*ATR14_H1) <= 45p and EXIT_B_BE_TRAIL; authorized by Owner Policy A for strict M=1 One-Shot OOS in W05 only.",
+    "prohibited_rescues": [
+      "Switching primary W05 OOS target from PRIMARY_PASS to SENS10 (signed_z_trend_h4 > 0.10)",
+      "Restricting entries to Friday-only, SELL-only, excluding Tuesday, or excluding LATE_120_210M",
+      "Modifying SL floor/cap, +1.0R BE trigger, 1.5*ATR14_H1 trail multiplier, or forced-close cutoff",
+      "Early OOS opening before dedicated W05 Director Order"
+    ],
+    "linked_failure_ids": [],
+    "structural_coords": {
+      "payoff_type": "FX_BE_PLUS_ATR_TRAIL",
+      "holding_horizon_min": 750,
+      "session_anchor": "ASIA_TO_LONDON_OPEN",
+      "signal_family": "MTF_REGIME_GATED_BREAKOUT",
+      "regime_gates_count": 2
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "AUDJPY PRIMARY_PASS IS 2015-2021 (n=220 out of BASE_CORE n=1,077, M=2 strengthened hurdle); AUDJPY 2022-2026 OOS still 100% UNTOUCHED",
+    "verdict_summary": "CONDITIONAL_PASS_CANDIDATE under Owner Policy A; authorized for STRICT M=1 One-Shot OOS (2022-2026) in NEXT week GSR-2027W05 ONLY.",
+    "key_metrics_note": "+0.1p E[R] +0.2463 R (+0.2p +0.2408 R, PF 1.629, WR 48.18%, CLB +0.0816 > +0.05R, Bonf(2) +0.0577, Boot CI +0.0885, 7/7 yrs positive, WF +0.2439/+0.2494, BestYrExcl +0.2001, Tue-Fri +0.2653, delta_er +0.2367 Welch t=+2.394 p1=0.0086, Mode1 DD 4.47%, Mode2-A DD 2.60%); Aegis resolved Gate 3 scope (all 4 internal 2x2 marginals positive).",
+    "spark_audit_id": "GSR-202701-W3-SPARK",
+    "spark_audit_verdict": "PASS_CANDIDATE_FOR_AUDJPY_ONESHOT_OOS"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W04_decision.md",
+      "sha256": "ac22047bf10fdd03383f7e4bf49a18b69ba20db83e418b39ef92bcfba4453f7c",
+      "note": "2027W04 split decision approving AUDJPY Policy A W05 One-Shot OOS"
+    },
+    {
+      "evidence_type": "SPARK_AUDIT",
+      "repo_rel_path": "research/gsr_2027w04/GSR-202701-W3-SPARK.md",
+      "sha256": "496e264e09a54d5b119c2abca879b31861ba246bb82dee61a45687d66d2fbb64",
+      "note": "Aegis independent audit issuing PASS_CANDIDATE_FOR_AUDJPY_ONESHOT_OOS"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w04/stage2_results_summary_gsr_fxreg_001.json",
+      "sha256": "6f7b88c03f925280f1e0ca9743c4ad9d66d059e35bcc90847b3d4d438e654098",
+      "note": "Measured IS Stage 2 full-tick results JSON"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W04_Stage3_to_W05_Stage1_Handover.md",
+      "sha256": "0cea07675b0d167d3aa8e962108d6768d061a1f6807136a2562568972849abae",
+      "note": "Immutable W05 M=1 One-Shot OOS handover contract"
+    }
+  ]
+}

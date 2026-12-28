@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-EVTOPEN-001",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2027W02",
+  "domain": "BO_STANDARD",
+  "status": "REJECTED_PERMANENT_FREEZE",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "AUDJPY",
+      "EURUSD",
+      "USDJPY"
+    ],
+    "timeframe": "TICK_M1",
+    "direction_mode": "SYMMETRIC_BOTH",
+    "mechanism_family": "UNEXPLORED_4_EVENT_OPEN_BOUNDARY_5M_BO",
+    "mechanism_summary_label_free": "Four institutional cash/fixing open boundaries (Tokyo Equity, EU Cash, ECB Ref Fix, NY Equity) evaluated symmetrically across 3 pairs, both directions, and 3 cohorts (72 series) on 5-minute binary expiry.",
+    "prohibited_rescues": [
+      "Post-hoc extraction of the single M=24 Top-1 series (TOKYO_EQUITY_OPEN / EURUSD / REVERSION)",
+      "Post-hoc extraction of 2 isolated 9-cell spikes that fail Bonferroni M=216 correction"
+    ],
+    "linked_failure_ids": [
+      "FAIL-BO5M-BE-WALL",
+      "FAIL-MULTIPLE-TESTING-NOISE"
+    ],
+    "structural_coords": {
+      "payoff_type": "FIXED_BINARY_1P85",
+      "holding_horizon_min": 5,
+      "session_anchor": "MULTI_CASH_EVENT_OPENS",
+      "signal_family": "EVENT_BOUNDARY_SHOCK",
+      "regime_gates_count": 1
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "4 events x 3 pairs x 2 directions x 3 cohorts = 72 series IS 2015-2021 (n=21,570 / Non-Flat 21,340, M=24); OOS 100% locked",
+    "verdict_summary": "All 72 series REJECTED (0/72 pass) and permanently frozen; concluded the 5-minute BO track and triggered pivot to FX_EXPANSION.",
+    "key_metrics_note": "0/72 passed; only positive +0.1p Top-1 (n=536, WR 55.78%) failed CLB (-0.0438), Bonf(24) (-0.0873, p=1.000), WF LATE (53.95%), and +0.2p (53.54%); 65/72 ruined under 50k JPY.",
+    "spark_audit_id": "GSR-202701-W1-SPARK",
+    "spark_audit_verdict": "FAIL"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W02_decision.md",
+      "sha256": "91d4e1041d916ed4a0ca83e52df1bcd4390a906c76f8c959d4fd6d47836f5ede",
+      "note": "2027W02 official decision record freezing GSR-EVTOPEN-001"
+    },
+    {
+      "evidence_type": "SPARK_AUDIT",
+      "repo_rel_path": "research/gsr_2027w02/GSR-202701-W1-SPARK.md",
+      "sha256": "6921fbfafb965c16e10a9a62a442aaefd992e546e1cce57600d4be315b33b21d",
+      "note": "Aegis independent audit confirming 0/72 FAIL"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w02/stage2_results_summary_gsr_evtopen_001.json",
+      "sha256": "bc335d474d5cd8311fe5f315efcaf8beaef602c8e1b8e968d20abf367d06f3ca",
+      "note": "Measured IS Stage 2 results summary JSON for 72 series"
+    }
+  ]
+}
