@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W05-S2-FXREG001-AUDJPY-OOS",
+  "week_id": "GSR-2027W05",
+  "candidate_id": "GSR-FXREG-001",
+  "symbol": "AUDJPY",
+  "m": 1,
+  "official_series": "AUDJPY / PRIMARY_PASS (n=130) / CONTINUATION / EXIT_B_BE_TRAIL",
+  "official_verdict": "OOS_FAIL_PERMANENT_FREEZE",
+  "verdict_breakdown": {
+    "criterion_1_primary_s01_er_gt_0": false,
+    "criterion_2_primary_s01_clb_gt_0": false,
+    "criterion_3_stress_s02_er_gt_0": false,
+    "criterion_4_capital_safety_50k_25x": true,
+    "criterion_4_breakdown": {
+      "mode1_dd_le_25_and_no_ruin": true,
+      "mode2a_net_profit_gt_0_dd_le_25_and_no_ruin": true
+    },
+    "criteria_passed_count": 1,
+    "criteria_total_count": 4,
+    "all_criteria_passed": false,
+    "official_verdict": "OOS_FAIL_PERMANENT_FREEZE"
+  },
+  "w04_2021_execution_parity": {
+    "passed": true,
+    "base_core_n": 154,
+    "expected_base_core_er_s01": 0.160423,
+    "actual_base_core_er_s01": 0.160423,
+    "base_core_abs_diff": 3.146154664290801e-07,
+    "primary_n": 28,
+    "expected_primary_er_s01": 0.198942,
+    "actual_primary_er_s01": 0.198942,
+    "primary_abs_diff": 2.3412226535235447e-07,
+    "tolerance_abs": 1e-05,
+    "ticks_scanned_2021": 25745135
+  },
+  "primary_s01_headline": {
+    "n": 130,
+    "wr": 0.34615384615384615,
+    "pf": 0.9018577053895745,
+    "er_s01": -0.048399764929751864,
+    "clb_975_t": -0.2424302130552814,
+    "er_s02": -0.0533297230949663,
+    "mode1_final_jpy": 46854.01527956614,
+    "mode1_max_dd_pct": 18.150692158367,
+    "mode2a_final_jpy": 50153.0,
+    "mode2a_net_profit_jpy": 153.0,
+    "mode2a_max_dd_pct": 6.6327,
+    "bayes_flat_t_prob_gt_0": 0.311238,
+    "bayes_norm_prior_prob_gt_0": 0.314085
+  },
+  "deliverable_hashes": {
+    "stage2_oos_results_summary_gsr_fxreg_001_audjpy.json": {
+      "size_bytes": 69499,
+      "sha256": "675d3515ef4195fe999a580b86fef165ddc5dcd99cd65ddb7967db058a8f9801"
+    },
+    "GSR-2027W05_Stage2_OOS_AUDJPY_Report.md": {
+      "size_bytes": 11654,
+      "sha256": "ecd643f5e9041a93e3cc92fcc91d665c2423bdd9def87e5e8d371412d3058e4a"
+    },
+    "stage2_oos_ablation_and_capital_gsr_2027w05.csv": {
+      "size_bytes": 3639,
+      "sha256": "f02a67bc826f16b571539e8c81ddb834ed543b759ceb975648f9dbcd9a5e975a"
+    },
+    "stage2_oos_9cell_yearly_dow_gsr_2027w05.csv": {
+      "size_bytes": 3316,
+      "sha256": "6d16e2b663559e8ef3f7d1423332e7c9a40cc1b0af9b6194fe09b8b50e23bb09"
+    },
+    "stage2_oos_monthly_streaks_dd_gsr_2027w05.csv": {
+      "size_bytes": 5628,
+      "sha256": "a6b5cd57b8fb0243ca2032e7bbb6712a0670188e69bbd8213b3044a809ba435a"
+    }
+  },
+  "local_ssd_trade_outcomes_sha256": "1f7015d4749d20addb4914f51e3e14c7223e4ed7403e98fd3909f43032f60b77"
+}
