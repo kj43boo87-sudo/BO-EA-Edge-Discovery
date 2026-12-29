@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W06-S2-FXSWG-001",
+  "week_id": "GSR-2027W06",
+  "candidate_id": "GSR-FXSWG-001",
+  "strategy_track": "FX_EXPANSION_FRONTIER_A_MULTIDAY_SWING",
+  "generated_at_jst": "2026-12-29T12:39:01.308912+09:00",
+  "oos_locked": true,
+  "oos_rows_inspected": 0,
+  "max_tick_ts_ms": 1640987996170,
+  "official_m2_summary": {
+    "m": 2,
+    "official_contract": "3-Pair Live-Slot-Release (1 pos/symbol) x EXIT_A_TIMESTOP [Track A & Track B]",
+    "passing_series_count": 0,
+    "passing_tracks": [],
+    "overall_provisional_verdict": "IS_FAIL_CANDIDATE_REJECT"
+  },
+  "official_m2_series_snapshot": {
+    "TRACK_A": {
+      "n": 211,
+      "s00_raw_er": 0.08000303976180032,
+      "s01_noswap_er": 0.07804468810799255,
+      "s01_base_er": 0.046062715057935945,
+      "s01_base_clb_975_t": -0.27800325327727093,
+      "s01_base_clb_bonf2": -0.325062050157645,
+      "s02_stress_er": 0.012122390354071616,
+      "cochran_q_i2": {
+        "k_symbols": 3,
+        "df": 2,
+        "pooled_fe_mean_r": -0.01794194642246409,
+        "cochran_q": 2.8382652330413856,
+        "p_value": 0.24192376659557102,
+        "i2_pct": 29.534422057628838,
+        "heterogeneous_p_lt_005": false
+      },
+      "gap_and_swap_audit": {
+        "n": 211,
+        "crossed_weekend_trades": 113,
+        "crossed_weekend_rate_pct": 53.55,
+        "gap_through_sl_count": 157,
+        "gap_through_sl_rate_pct": 74.41,
+        "weekend_gap_exit_count": 3,
+        "holiday_fc_fallback_count": 0,
+        "max_single_trade_realized_loss_r_s01_base": -1.578872,
+        "max_single_trade_realized_loss_r_s00_raw": -1.526053,
+        "mean_gap_slippage_r_all_trades": 0.009814,
+        "mean_gap_slippage_pips_gap_trades": 0.8183,
+        "max_gap_slippage_pips": 36.85,
+        "realized_swap_days_quantiles": {
+          "n": 211,
+          "p05": 0.0,
+          "p25": 1.0,
+          "p50": 3.0,
+          "p75": 14.0,
+          "p95": 14.0,
+          "max": 14.0,
+          "mean": 5.6493
+        },
+        "realized_holding_days_quantiles": {
+          "n": 211,
+          "p05": 0.4236,
+          "p25": 1.1007,
+          "p50": 4.1189,
+          "p75": 13.9999,
+          "p95": 14.0,
+          "max": 14.0,
+          "mean": 6.0201
+        },
+        "exit_reason_counts": {
+          "SL": 157,
+          "TIME_STOP": 54
+        }
+      },
+      "verdict_evaluation": {
+        "criterion_1_s01_base_stat": false,
+        "criterion_1_breakdown": {
+          "er_gt_0": true,
+          "clb_975_t_gt_0": false,
+          "bonf2_gt_0": false
+        },
+        "criterion_2_s02_stress_er_gt_0": true,
+        "criterion_3_robustness": false,
+        "criterion_3_breakdown": {
+          "wf_early_gt_0": true,
+          "wf_late_gt_0": false,
+          "best_year_excl_gt_0": false,
+          "pos_symbols_ge_2": false,
+          "positive_symbols_count": 1
+        },
+        "criterion_4_capital_50k_25x": false,
+        "criterion_4_breakdown": {
+          "mode1_dd_le_25_no_ruin": false,
+          "mode2a_net_profit_gt_0": true,
+          "mode2a_dd_le_25_no_ruin": false,
+          "mode2a_min_mmr_ge_100": true
+        },
+        "criteria_passed_count": 1,
+        "criteria_total_count": 4,
+        "all_criteria_passed": false,
+        "official_verdict": "IS_FAIL_CANDIDATE_REJECT"
+      }
+    },
+    "TRACK_B": {
+      "n": 209,
+      "s00_raw_er": -0.046461725108092676,
+      "s01_noswap_er": -0.048338483072196015,
+      "s01_base_er": -0.082473071689728,
+      "s01_base_clb_975_t": -0.33934677776553146,
+      "s01_base_clb_bonf2": -0.3766523679342264,
+      "s02_stress_er": -0.11848441827136343,
+      "cochran_q_i2": {
+        "k_symbols": 3,
+        "df": 2,
+        "pooled_fe_mean_r": -0.07846358219650737,
+        "cochran_q": 2.813995552008473,
+        "p_value": 0.24487735735274063,
+        "i2_pct": 28.926682255325115,
+        "heterogeneous_p_lt_005": false
+      },
+      "gap_and_swap_audit": {
+        "n": 209,
+        "crossed_weekend_trades": 115,
+        "crossed_weekend_rate_pct": 55.02,
+        "gap_through_sl_count": 146,
+        "gap_through_sl_rate_pct": 69.86,
+        "weekend_gap_exit_count": 0,
+        "holiday_fc_fallback_count": 0,
+        "max_single_trade_realized_loss_r_s01_base": -1.112117,
+        "max_single_trade_realized_loss_r_s00_raw": -1.100118,
+        "mean_gap_slippage_r_all_trades": 0.003111,
+        "mean_gap_slippage_pips_gap_trades": 0.2359,
+        "max_gap_slippage_pips": 4.25,
+        "realized_swap_days_quantiles": {
+          "n": 209,
+          "p05": 0.0,
+          "p25": 1.0,
+          "p50": 4.0,
+          "p75": 14.0,
+          "p95": 14.0,
+          "max": 14.0,
+          "mean": 6.0718
+        },
+        "realized_holding_days_quantiles": {
+          "n": 209,
+          "p05": 0.388,
+          "p25": 1.0144,
+          "p50": 4.4801,
+          "p75": 14.0,
+          "p95": 14.0,
+          "max": 14.0001,
+          "mean": 6.3814
+        },
+        "exit_reason_counts": {
+          "SL": 146,
+          "TIME_STOP": 63
+        }
+      },
+      "verdict_evaluation": {
+        "criterion_1_s01_base_stat": false,
+        "criterion_1_breakdown": {
+          "er_gt_0": false,
+          "clb_975_t_gt_0": false,
+          "bonf2_gt_0": false
+        },
+        "criterion_2_s02_stress_er_gt_0": false,
+        "criterion_3_robustness": false,
+        "criterion_3_breakdown": {
+          "wf_early_gt_0": false,
+          "wf_late_gt_0": false,
+          "best_year_excl_gt_0": false,
+          "pos_symbols_ge_2": true,
+          "positive_symbols_count": 2
+        },
+        "criterion_4_capital_50k_25x": false,
+        "criterion_4_breakdown": {
+          "mode1_dd_le_25_no_ruin": false,
+          "mode2a_net_profit_gt_0": false,
+          "mode2a_dd_le_25_no_ruin": false,
+          "mode2a_min_mmr_ge_100": true
+        },
+        "criteria_passed_count": 0,
+        "criteria_total_count": 4,
+        "all_criteria_passed": false,
+        "official_verdict": "IS_FAIL_CANDIDATE_REJECT"
+      }
+    }
+  },
+  "deliverable_hashes": {
+    "stage2_results_summary_gsr_fxswg_001.json": {
+      "size_bytes": 195327,
+      "sha256": "1f865a873ce158a31a3616a12358d8940b7fb4c1cd2603684d1400bdb715fb12"
+    },
+    "GSR-2027W06_Stage2_FXSWG001_Report.md": {
+      "size_bytes": 14108,
+      "sha256": "b9e21f594428c442c862224cf18e36bd817f97169405c15d176b0a7c450d6a32"
+    },
+    "stage2_fxswg001_summary_and_swap_stress_gsr_2027w06.csv": {
+      "size_bytes": 7741,
+      "sha256": "5fdacc18846f7b0022fd96fd6b9dba185580d55305fc0467e9012688b2e01730"
+    },
+    "stage2_fxswg001_9cell_yearly_symbol_gsr_2027w06.csv": {
+      "size_bytes": 13390,
+      "sha256": "a72119b136fbd4860c4fb44ccc6a75a3477c718c2c9163d7b11488403449142c"
+    },
+    "stage2_fxswg001_portfolio_streaks_dd_gsr_2027w06.csv": {
+      "size_bytes": 2514,
+      "sha256": "06eb755a46e405c31a96966143e12c00ac2a05928526d5e3de8708a6aedf2243"
+    }
+  },
+  "local_ssd_trade_outcomes_sha256": "01ae5ca65e8fcf5bc6436a18df21be80520014bd9a575f7fee67e6d346ec7838"
+}
