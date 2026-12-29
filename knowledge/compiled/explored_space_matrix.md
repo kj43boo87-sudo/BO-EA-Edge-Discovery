@@ -1,8 +1,8 @@
-<!-- GENERATED_DO_NOT_EDIT | view=explored_space_matrix.md | source_cards_sha256=3f7da5138278dc6d61caa3e200f5511ae02af79a5fc83a1a86b3342915025bee -->
+<!-- GENERATED_DO_NOT_EDIT | view=explored_space_matrix.md | source_cards_sha256=6f8b9c866d48bf974efdaf99a9f6170d5c142978a1c5dc74a13c3148a234810b -->
 # Explored Research Space Matrix (Structural Coordinates)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `3f7da5138278dc6d61caa3e200f5511ae02af79a5fc83a1a86b3342915025bee`
+> **source_cards_sha256**: `6f8b9c866d48bf974efdaf99a9f6170d5c142978a1c5dc74a13c3148a234810b`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
 | Case ID | Week | Domain | Status | Payoff | Horizon (min) | Session Anchor | Signal Family | Regime Gates | Symbols | OOS Lock |
@@ -25,3 +25,4 @@
 | `GSR-FXREG-001-USDJPY` | `GSR-2027W04` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `FX_BE_PLUS_ATR_TRAIL` | 750 | `ASIA_TO_LONDON_OPEN` | `MTF_REGIME_GATED_BREAKOUT` | 2 | USDJPY | `UNTOUCHED_100PCT_LOCKED` |
 | `GSR-FXREG-001-AUDJPY_V2` | `GSR-2027W05` | `FX_EXPANSION` | `OOS_FAIL_PERMANENT_FREEZE` | `FX_BE_PLUS_ATR_TRAIL` | 750 | `ASIA_TO_LONDON_OPEN` | `MTF_REGIME_GATED_BREAKOUT` | 2 | AUDJPY | `CONSUMED_VIEWED_EVAL_LOCKED` |
 | `GSR-FXSWG-001` | `GSR-2027W06` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `FX_MULTIDAY_SL_TIMESTOP_OR_BE_TRAIL` | 14400 | `NY_CLOSE_D1_TO_0200_UTC` | `D1_TSMOM_BREAKOUT_AND_PULLBACK` | 2 | AUDJPY, EURUSD, USDJPY | `UNTOUCHED_100PCT_LOCKED` |
+| `GSR-FXCS-001` | `GSR-2027W07` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `FX_2LEG_MARKET_NEUTRAL_SL_TIMESTOP_OR_TP15R_BE` | 7200 | `NY_CLOSE_D1_TO_0200_UTC` | `4CCY_CROSS_SECTIONAL_MOMENTUM_AND_REVERSION` | 2 | AUDJPY, EURUSD, USDJPY | `UNTOUCHED_100PCT_LOCKED` |

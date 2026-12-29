@@ -1,11 +1,11 @@
-<!-- GENERATED_DO_NOT_EDIT | view=failure_dictionary.md | source_cards_sha256=3f7da5138278dc6d61caa3e200f5511ae02af79a5fc83a1a86b3342915025bee -->
+<!-- GENERATED_DO_NOT_EDIT | view=failure_dictionary.md | source_cards_sha256=6f8b9c866d48bf974efdaf99a9f6170d5c142978a1c5dc74a13c3148a234810b -->
 # Structural Failure Dictionary (Anti-False-Rejection Scoped Catalog)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `3f7da5138278dc6d61caa3e200f5511ae02af79a5fc83a1a86b3342915025bee`
+> **source_cards_sha256**: `6f8b9c866d48bf974efdaf99a9f6170d5c142978a1c5dc74a13c3148a234810b`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
-- **Active Structural Failure Cards**: `10` | **Superseded**: `0`
+- **Active Structural Failure Cards**: `11` | **Superseded**: `0`
 
 | Failure ID | Title | Payoff Scope | Timeframe Scope | Linked Cases |
 |---|---|---|---|---|
@@ -17,6 +17,7 @@
 | `FAIL-MICRO-FRICTION-COLLAPSE` | 微細値幅・スプレッド摩擦崩壊 (TRAP-05 Micro-Move Friction Collapse) | 5-minute binary options or ultra-tight stop FX strategies | M1 / sub-minute tick triggers with 5-minute horizon | `GSR-EXHAUST-001, GSR-SHOCKDECAY-001, GSR-NYCUT-001, GSR-VOLBRK-001, GSR-LIQSHIFT-001` |
 | `FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG` | 単一通貨D1マルチデイTSMOM高分散・負スワップ税・伸長失速崩壊 (Single-Pair Multi-Day D1 TSMOM Dispersion, Negative Swap Drag & Extended-Trend Decay) | Single-pair directional FX multi-day swing with volatility-floored stop-loss max(30p, 20*spread, 0.75*ATR14_D1) <= 80p and 10-trading-day time-stop or BE-plus-ATR trail under 50,000 JPY 25x capital cap | NY-Close 17:00 America/New_York 5-day D1 bars entering 02:00 UTC next weekday with 10-weekday holding horizon | `GSR-FXSWG-001` |
 | `FAIL-MULTIPLE-TESTING-NOISE` | 多重検定ノイズ・局所スパイク錯覚 (Multiple-Testing Type-I Error & Concentration Illusion) | Both BO_STANDARD and FX_EXPANSION multi-variant scans | All timeframes | `GSR-EVTOPEN-001, GSR-FXSES-001` |
+| `FAIL-PRICE-ONLY-FX-CROSS-SECTIONAL-ZERO-ALPHA` | 価格オンリー主要3通貨FXクロスセクショナル・ゼロアルファ崩壊 (Price-Only Major 3-Pair FX Cross-Sectional Zero-Alpha Exhaustion) | 2-leg market-neutral cross-sectional FX spreads (SYN_AUDUSD, SYN_EURJPY) with synthetic volatility stop max(50bp, 1.25*sigma_20d) <= 150bp and 5-weekday time-stop or BE-plus-1.5R take-profit under 50,000 JPY domestic 25x capital cap | NY-Close 17:00 America/New_York 5-day strictly synchronized common D1 bars entering 02:00 UTC next weekday with 5-weekday holding horizon | `GSR-FXCS-001` |
 | `FAIL-PSEUDO-PLATEAU-CUMULATIVE` | 累積不等号格子による擬似プラトー錯覚 (Cumulative-Grid Pseudo-Plateau Artifact) | Any BO or FX parameter-grid stability evaluation | All timeframes | `GSR-FAKEOUT-001, GSR-CLIMAX-001` |
 | `FAIL-USDJPY-H4-OVEREXTENSION-REVERSION` | USDJPY H4トレンド伸長×H1高ボラ時のロンドン追いかけ失速 (USDJPY Late-Stage Trend Overextension Trap) | FX continuation breakout with BE + ATR trailing stop | M30 London breakout gated by H4 30-bar OLS trend and H1 480-bar volatility expansion | `GSR-FXREG-001-USDJPY` |
 
@@ -150,6 +151,23 @@
   - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W02_decision.md` (SHA-256: `91d4e1041d916ed4a0ca83e52df1bcd4390a906c76f8c959d4fd6d47836f5ede`) — W02 72-series M=24 multiple-testing rejection on GSR-EVTOPEN-001
   - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W03_decision.md` (SHA-256: `7ca2108cc0012f6619f9d258c3c5b5a8441c9ff6029f043827bab70aa64b96c8`) — W03 12-series M=12 rejection and Monday/2020 concentration audit on GSR-FXSES-001
   - `[SPARK_AUDIT]` `research/gsr_2027w03/GSR-202701-W2-SPARK.md` (SHA-256: `958308ef7e4d4089e92bd3798ee34ffd336242cbf0fe430ef331f35a68153d9b`) — Aegis independent audit prohibiting post-hoc filter rescue on 1D observations
+
+## `FAIL-PRICE-ONLY-FX-CROSS-SECTIONAL-ZERO-ALPHA` — 価格オンリー主要3通貨FXクロスセクショナル・ゼロアルファ崩壊 (Price-Only Major 3-Pair FX Cross-Sectional Zero-Alpha Exhaustion)
+
+- **Physical Mechanism (Label-Free)**: Even after mathematically cancelling 43.8% to 53.2% of common USD and JPY macro variance via synchronized 2-leg market-neutral spreads (SYN_AUDUSD and SYN_EURJPY), halving multi-day holding swap accrual to 7 swap-day equivalents over 5 weekdays, compressing 2-leg combined bid-ask friction to 1.22% to 1.26% of stop distance, and maintaining ample domestic 25x margin coverage with 0.98 return correlation between equal-notional and discrete 0.01-lot implementations, pure price-only major G10 FX spot feeds (AUDJPY, EURUSD, USDJPY) exhibit zero standalone directional predictability before friction across both 20-day cross-sectional momentum and 5-day short-term relative reversion. Outcomes fail homogeneously across both synthetic spreads (zero cross-spread heterogeneity) and across all 36 discretized regime cells, while still bearing multi-day weekend reopen gap-through-stop tail exposure. Together with W46-W06 across all 5 price-only domains (22 strategies and 11 failures), this establishes exhaustion of standalone price-only alpha in the 3-pair major FX universe without external macroeconomic information or non-FX structural risk premia.
+- **Applicability Scope**:
+  - `payoff_structure`: 2-leg market-neutral cross-sectional FX spreads (SYN_AUDUSD, SYN_EURJPY) with synthetic volatility stop max(50bp, 1.25*sigma_20d) <= 150bp and 5-weekday time-stop or BE-plus-1.5R take-profit under 50,000 JPY domestic 25x capital cap
+  - `timeframe`: NY-Close 17:00 America/New_York 5-day strictly synchronized common D1 bars entering 02:00 UTC next weekday with 5-weekday holding horizon
+  - `execution_contract`: Strict causal 2-leg synchronized Bid/Ask tick MTM with honest gap-through-SL fills, conservative negative-swap stress (-0.3p to -0.6p per realized swap-day equivalent), and 1-spread live-slot-release portfolio
+  - `market_scope`: Price-only OHLC and tick data on major G10 FX spot pairs (AUDJPY, EURUSD, USDJPY) with zero external macroeconomic, interest-rate differential, carry-direction, or cross-asset risk-off inputs
+- **Reopen Conditions (Legitimate Premise Changes)**:
+  - Phase 2 integration of genuine external macroeconomic, central-bank interest-rate differential / positive-swap carry alignment, and cross-asset risk-off (FRED short/2Y yields, CBOE VIX, S&P500) with strict publication-lag causality on IS 2015-2021
+  - Phase 3 deployment of the validated audit factory (gsr_audit_core + KC01 + physical IS/OOS separation) to non-FX asset classes with structural risk premia (Gold XAUUSD, equity indices US500/JP225, equities, or crypto)
+- **Linked Case IDs**: `GSR-FXCS-001`
+- **Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W07_decision.md` (SHA-256: `d96ce87a3a42b399b3a78c922535ad86441acc8496fb7797ce3e56fc74d89cde`) — 2027W07 Director final ruling documenting zero-alpha exhaustion across price-only 3-pair FX and formal graduation
+  - `[IS_MEASURED_JSON]` `research/gsr_2027w07/stage2_results_summary_gsr_fxcs_001.json` (SHA-256: `9529784f121db6754737c956f8c710629221f43ac7625fb43ca31a4ff1b5e028`) — Measured Stage 2 IS 2015-2021 full-tick 2-leg summary showing negative gross Mid across all 4 series, I^2=0%, and 0/36 positive-CLB 9-cells
+  - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W07_Stage3_to_W08_Stage1_Handover.md` (SHA-256: `9a5f8c22d2ef732321d96572768f6aa8c6f28934b9dba06f93736f58b4d784cb`) — W07 to W08 Phase 2 FRED Macro/Carry handover and Phase 3 non-FX factory rollout roadmap
 
 ## `FAIL-PSEUDO-PLATEAU-CUMULATIVE` — 累積不等号格子による擬似プラトー錯覚 (Cumulative-Grid Pseudo-Plateau Artifact)
 

@@ -1,16 +1,16 @@
-<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=3f7da5138278dc6d61caa3e200f5511ae02af79a5fc83a1a86b3342915025bee -->
+<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=6f8b9c866d48bf974efdaf99a9f6170d5c142978a1c5dc74a13c3148a234810b -->
 # Stage 1 Label-Free Exploration Brief (Outcome-Quarantined View)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `3f7da5138278dc6d61caa3e200f5511ae02af79a5fc83a1a86b3342915025bee`
+> **source_cards_sha256**: `6f8b9c866d48bf974efdaf99a9f6170d5c142978a1c5dc74a13c3148a234810b`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
 ## 0. Quarantine Contract
 
 - This view is compiled strictly from `label_free_space`, structural coordinates, governance status, OOS lock status, prohibited rescue boundaries, and label-free physical failure mechanisms.
 - Performance metrics and audit outcome blocks are physically excluded at compile time.
-- Active Head Case Cards: `18` (Superseded historical lineage nodes retained in manifest: `3`).
-- Active Structural Failure Cards: `10`.
+- Active Head Case Cards: `19` (Superseded historical lineage nodes retained in manifest: `3`).
+- Active Structural Failure Cards: `11`.
 
 ## 1. Active Explored Mechanism Registry (Label-Free)
 
@@ -34,6 +34,7 @@
 | `GSR-FXREG-001-USDJPY` | `GSR-2027W04` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | USDJPY | `M30_H1_H4_TICK` | `CONTINUATION` | `REGIME_ALIGNED_ASIA_LONDON_BREAKOUT_FX` | `FAIL-USDJPY-H4-OVEREXTENSION-REVERSION` |
 | `GSR-FXREG-001-AUDJPY_V2` | `GSR-2027W05` | `FX_EXPANSION` | `OOS_FAIL_PERMANENT_FREEZE` | `CONSUMED_VIEWED_EVAL_LOCKED` | AUDJPY | `M30_H1_H4_TICK` | `CONTINUATION` | `REGIME_ALIGNED_ASIA_LONDON_BREAKOUT_FX` | `FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT, FAIL-USDJPY-H4-OVEREXTENSION-REVERSION` |
 | `GSR-FXSWG-001` | `GSR-2027W06` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `D1_NY_CLOSE_TICK` | `CONTINUATION_AND_PULLBACK_M2` | `MULTIDAY_D1_TSMOM_BREAKOUT_AND_PULLBACK_FX` | `FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG` |
+| `GSR-FXCS-001` | `GSR-2027W07` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `D1_NY_CLOSE_2LEG_SYNC_TICK` | `CROSS_SECTIONAL_MOMENTUM_AND_REVERSION_M2` | `MULTIDAY_D1_4CCY_ORTHOGONAL_2LEG_MARKET_NEUTRAL_SPREAD_FX` | `FAIL-PRICE-ONLY-FX-CROSS-SECTIONAL-ZERO-ALPHA` |
 
 ## 2. Prohibited Rescue & Structural Boundary Specifications
 
@@ -190,6 +191,17 @@
   - Applying simple sign inversion into contrarian multi-day fade entries
   - Retuning SL floor, Donchian lookback, z-score thresholds, or trailing stop multiplier
 
+### `GSR-FXCS-001` (GSR-2027W07 / `FX_EXPANSION` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: Final price-only FX milestone (Frontier B) built on strictly synchronized 3-pair NY-Close 17:00 America/New_York 5-day completed D1 bars (zero forward-fill) with closed-form 4-currency orthogonal factor decomposition (AUD/EUR/USD/JPY, zero-sum) mapped to two executable 2-leg market-neutral spreads (SYN_AUDUSD cancelling JPY variance via AUDJPY - USDJPY, and SYN_EURJPY cancelling USD variance via EURUSD + USDJPY), entering at 02:00 UTC next weekday with 5-weekday maximum horizon, synthetic stop max(50bp, 1.25*sigma_20d) <= 150bp, and 1-spread live-slot-release portfolio evaluating zero-base M=2 hypotheses (Track A: 20-day cross-sectional relative momentum vs Track B: 5-day cross-sectional short-term reversion) under primary time-stop exit and secondary breakeven-plus-take-profit diagnostic.
+- **Structural Coords**: payoff=`FX_2LEG_MARKET_NEUTRAL_SL_TIMESTOP_OR_TP15R_BE`, horizon=`7200m`, anchor=`NY_CLOSE_D1_TO_0200_UTC`, signal=`4CCY_CROSS_SECTIONAL_MOMENTUM_AND_REVERSION`, regime_gates=`2`
+- **Prohibited Rescues**:
+  - Isolating SYN_EURJPY alone after observing lower realized drag compared with SYN_AUDUSD
+  - Selecting Track B late-period window (2019-2021) or year 2020 alone post-hoc
+  - Applying simple sign inversion on either 2-leg spread track
+  - Cherry-picking any single cell from the 9-cell (|z_signal| x v_regime_spread) grid
+  - Launching any further price-only 3-pair major FX (AUDJPY/EURUSD/USDJPY) derivatives or parameter retunes after formal graduation of the price-only 3-pair FX domain
+
 ## 3. Structural Failure Mechanisms & Legitimate Reopen Conditions (Label-Free)
 
 ### `FAIL-BO5M-BE-WALL` — 5分BO 固定ペイオフ右裾切り捨て障壁 (Fixed-Payout 5m Binary Truncated Right Tail)
@@ -249,6 +261,13 @@
 - **Reopen Conditions (Required Premise Shifts)**:
   - Pre-register a single physically motivated mechanism with minimal degrees of freedom (M <= 2) before touching IS evaluation
   - Enforce Bonferroni adjustment, best-year-excluded stability, and weekday-concentration stress audits alongside tightened statistical hurdles
+
+### `FAIL-PRICE-ONLY-FX-CROSS-SECTIONAL-ZERO-ALPHA` — 価格オンリー主要3通貨FXクロスセクショナル・ゼロアルファ崩壊 (Price-Only Major 3-Pair FX Cross-Sectional Zero-Alpha Exhaustion)
+- **Physical Mechanism (Label-Free)**: Even after mathematically cancelling 43.8% to 53.2% of common USD and JPY macro variance via synchronized 2-leg market-neutral spreads (SYN_AUDUSD and SYN_EURJPY), halving multi-day holding swap accrual to 7 swap-day equivalents over 5 weekdays, compressing 2-leg combined bid-ask friction to 1.22% to 1.26% of stop distance, and maintaining ample domestic 25x margin coverage with 0.98 return correlation between equal-notional and discrete 0.01-lot implementations, pure price-only major G10 FX spot feeds (AUDJPY, EURUSD, USDJPY) exhibit zero standalone directional predictability before friction across both 20-day cross-sectional momentum and 5-day short-term relative reversion. Outcomes fail homogeneously across both synthetic spreads (zero cross-spread heterogeneity) and across all 36 discretized regime cells, while still bearing multi-day weekend reopen gap-through-stop tail exposure. Together with W46-W06 across all 5 price-only domains (22 strategies and 11 failures), this establishes exhaustion of standalone price-only alpha in the 3-pair major FX universe without external macroeconomic information or non-FX structural risk premia.
+- **Applicability Scope**: payoff=`2-leg market-neutral cross-sectional FX spreads (SYN_AUDUSD, SYN_EURJPY) with synthetic volatility stop max(50bp, 1.25*sigma_20d) <= 150bp and 5-weekday time-stop or BE-plus-1.5R take-profit under 50,000 JPY domestic 25x capital cap` | timeframe=`NY-Close 17:00 America/New_York 5-day strictly synchronized common D1 bars entering 02:00 UTC next weekday with 5-weekday holding horizon` | execution=`Strict causal 2-leg synchronized Bid/Ask tick MTM with honest gap-through-SL fills, conservative negative-swap stress (-0.3p to -0.6p per realized swap-day equivalent), and 1-spread live-slot-release portfolio` | market=`Price-only OHLC and tick data on major G10 FX spot pairs (AUDJPY, EURUSD, USDJPY) with zero external macroeconomic, interest-rate differential, carry-direction, or cross-asset risk-off inputs`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Phase 2 integration of genuine external macroeconomic, central-bank interest-rate differential / positive-swap carry alignment, and cross-asset risk-off (FRED short/2Y yields, CBOE VIX, S&P500) with strict publication-lag causality on IS 2015-2021
+  - Phase 3 deployment of the validated audit factory (gsr_audit_core + KC01 + physical IS/OOS separation) to non-FX asset classes with structural risk premia (Gold XAUUSD, equity indices US500/JP225, equities, or crypto)
 
 ### `FAIL-PSEUDO-PLATEAU-CUMULATIVE` — 累積不等号格子による擬似プラトー錯覚 (Cumulative-Grid Pseudo-Plateau Artifact)
 - **Physical Mechanism (Label-Free)**: Evaluating parameter grids with cumulative inequalities (<= or >=) reuses the exact same small-sample corner subset inside every enclosing cell, creating the illusion of a wide stable region even when all disjoint adjacent boundary slices have opposite behavior.

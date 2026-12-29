@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W07-S2-FXCS-001",
+  "week_id": "GSR-2027W07",
+  "candidate_id": "GSR-FXCS-001",
+  "generated_at_jst": "2026-12-29 15:49:31 JST",
+  "oos_locked": true,
+  "oos_rows_inspected": 0,
+  "overall_provisional_verdict": "IS_FAIL_CANDIDATE_REJECT",
+  "official_m2_passed_count": 0,
+  "w08_graduation_gate_status": "TRIGGER_W08_GRADUATION_TO_PHASE2_OR_PHASE3",
+  "official_m2_metrics": {
+    "TRACK_A__EXIT_A_TIMESTOP": {
+      "n": 284,
+      "s01_base_er": -0.1011706177330994,
+      "s01_base_clb_975_t": -0.2622401146228342,
+      "s01_base_bonf2": -0.28556199268658433,
+      "s02_stress_er": -0.12242940524274896,
+      "mode1_max_dd_pct": 37.27856844545355,
+      "mode2a_net_profit_jpy": -23923.31,
+      "mode2a_min_mmr_pct": 258.57,
+      "verdict": "IS_FAIL_CANDIDATE_REJECT"
+    },
+    "TRACK_B__EXIT_A_TIMESTOP": {
+      "n": 311,
+      "s01_base_er": -0.06480803492277264,
+      "s01_base_clb_975_t": -0.21449221302911803,
+      "s01_base_bonf2": -0.23614985577080816,
+      "s02_stress_er": -0.08580365018430222,
+      "mode1_max_dd_pct": 35.902344788446975,
+      "mode2a_net_profit_jpy": -12825.62,
+      "mode2a_min_mmr_pct": 221.74,
+      "verdict": "IS_FAIL_CANDIDATE_REJECT"
+    }
+  },
+  "deliverables_sha256": {
+    "stage2_results_summary_gsr_fxcs_001.json": {
+      "size_bytes": 182428,
+      "sha256": "9529784f121db6754737c956f8c710629221f43ac7625fb43ca31a4ff1b5e028"
+    },
+    "GSR-2027W07_Stage2_FXCS001_Report.md": {
+      "size_bytes": 15182,
+      "sha256": "d92b94ac58b76721bacf400e18314ff8f3c7c6067fb3f193c3f994022cb97c33"
+    },
+    "stage2_fxcs001_summary_and_swap_stress_gsr_2027w07.csv": {
+      "size_bytes": 5269,
+      "sha256": "576476995e69055238aa4455b884e869c5feb6ba04160956d2917e232f323085"
+    },
+    "stage2_fxcs001_9cell_yearly_spread_gsr_2027w07.csv": {
+      "size_bytes": 10851,
+      "sha256": "ced863cbd1e43f4a5b4ad7c022c9136ce04ee902d8b0927b49edf1242cbefb0b"
+    },
+    "stage2_fxcs001_portfolio_streaks_dd_gsr_2027w07.csv": {
+      "size_bytes": 1337,
+      "sha256": "05cc8942c2a7bfd03e4bc7bcbbfdde8de9813942d3a2b4758f3dfb25f0bdfd48"
+    }
+  },
+  "local_ssd_outcomes_sha256": {
+    "is_2015_2021_stage2_trade_outcomes_gsr_fxcs_001.parquet": {
+      "size_bytes": 953655,
+      "sha256": "8e883db1002cad72e2c05c41f1bf69e644a75c5bfc3c86cba8c52bbc845e90d8"
+    }
+  }
+}

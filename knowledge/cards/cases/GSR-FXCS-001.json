@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-FXCS-001",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2027W07",
+  "domain": "FX_EXPANSION",
+  "status": "REJECTED_PERMANENT_FREEZE",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "AUDJPY",
+      "EURUSD",
+      "USDJPY"
+    ],
+    "timeframe": "D1_NY_CLOSE_2LEG_SYNC_TICK",
+    "direction_mode": "CROSS_SECTIONAL_MOMENTUM_AND_REVERSION_M2",
+    "mechanism_family": "MULTIDAY_D1_4CCY_ORTHOGONAL_2LEG_MARKET_NEUTRAL_SPREAD_FX",
+    "mechanism_summary_label_free": "Final price-only FX milestone (Frontier B) built on strictly synchronized 3-pair NY-Close 17:00 America/New_York 5-day completed D1 bars (zero forward-fill) with closed-form 4-currency orthogonal factor decomposition (AUD/EUR/USD/JPY, zero-sum) mapped to two executable 2-leg market-neutral spreads (SYN_AUDUSD cancelling JPY variance via AUDJPY - USDJPY, and SYN_EURJPY cancelling USD variance via EURUSD + USDJPY), entering at 02:00 UTC next weekday with 5-weekday maximum horizon, synthetic stop max(50bp, 1.25*sigma_20d) <= 150bp, and 1-spread live-slot-release portfolio evaluating zero-base M=2 hypotheses (Track A: 20-day cross-sectional relative momentum vs Track B: 5-day cross-sectional short-term reversion) under primary time-stop exit and secondary breakeven-plus-take-profit diagnostic.",
+    "prohibited_rescues": [
+      "Isolating SYN_EURJPY alone after observing lower realized drag compared with SYN_AUDUSD",
+      "Selecting Track B late-period window (2019-2021) or year 2020 alone post-hoc",
+      "Applying simple sign inversion on either 2-leg spread track",
+      "Cherry-picking any single cell from the 9-cell (|z_signal| x v_regime_spread) grid",
+      "Launching any further price-only 3-pair major FX (AUDJPY/EURUSD/USDJPY) derivatives or parameter retunes after formal graduation of the price-only 3-pair FX domain"
+    ],
+    "linked_failure_ids": [
+      "FAIL-PRICE-ONLY-FX-CROSS-SECTIONAL-ZERO-ALPHA"
+    ],
+    "structural_coords": {
+      "payoff_type": "FX_2LEG_MARKET_NEUTRAL_SL_TIMESTOP_OR_TP15R_BE",
+      "holding_horizon_min": 7200,
+      "session_anchor": "NY_CLOSE_D1_TO_0200_UTC",
+      "signal_family": "4CCY_CROSS_SECTIONAL_MOMENTUM_AND_REVERSION",
+      "regime_gates_count": 2
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "IS 2015-2021 only (3-pair strict intersection 1,816 common D1 / 1,744 baseline, 554,954,088 full-tick Bid/Ask scans, 4,695 trade outcome rows, 0 OOS rows touched); 1-Spread Live-Slot-Release Track A EXIT_A n=284, Track B EXIT_A n=311, EXIT_B diagnostic n=442/396",
+    "verdict_summary": "REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed [0/4 each], 0/2 EXIT_B diagnostic passed, gross Mid negative across all 4 series; zero OOS touched; Spark audit waived under owner-approved IS-reject fast-close with Master Director 100% independent Python reconciliation; Price-Only 3-Pair FX formally graduated after 22 cases / 11 failures across all 5 price-only domains).",
+    "key_metrics_note": "Stage 1 proved 53.21% JPY variance cancellation (SYN_AUDUSD VRR=0.4679) and 43.81% USD variance cancellation (SYN_EURJPY VRR=0.5619) with 2-leg spread tax 1.22-1.26%R <= 3.0%R, but Stage 2 failed 0/2 official M=2: Track A EXIT_A (n=284): gross Mid -0.0612R, s01_noswap -0.0831R, s01_base -0.1012R (WR 34.5%, PF 0.843, CLB -0.2622, Bonf(2) -0.2856, s02_stress -0.1224R, WF -0.1078/-0.0927, pos spreads 0/2, Cochran Q=0.684 I2=0.0%, Mode 1 DD 37.28%, Mode 2-A -23,923 JPY / DD 51.45% / minMMR 258.6%, tilt corr r=0.9807, max single loss -3.4134R); Track B EXIT_A (n=311): gross Mid -0.0256R, s01_noswap -0.0469R, s01_base -0.0648R (WR 35.7%, PF 0.896, CLB -0.2145, Bonf(2) -0.2361, s02_stress -0.0858R, WF -0.1425/+0.0448, pos spreads 0/2, Cochran Q=0.649 I2=0.0%, Mode 1 DD 35.90%, Mode 2-A -12,826 JPY / DD 57.51% / minMMR 221.7%, tilt corr r=0.9795, max single loss -1.8947R); EXIT_B also 0/2 FAIL (Track A -0.0596R, Track B -0.1125R); 0/36 positive-CLB 9-cells; reverse refutation Track A +0.0148R / Track B -0.0656R.",
+    "spark_audit_id": "WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY",
+    "spark_audit_verdict": "WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W07_decision.md",
+      "sha256": "d96ce87a3a42b399b3a78c922535ad86441acc8496fb7797ce3e56fc74d89cde",
+      "note": "2027W07 Director final ruling permanently freezing GSR-FXCS-001 and formally graduating price-only 3-pair FX"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w07/stage2_results_summary_gsr_fxcs_001.json",
+      "sha256": "9529784f121db6754737c956f8c710629221f43ac7625fb43ca31a4ff1b5e028",
+      "note": "Measured Stage 2 IS 2015-2021 2-leg synchronized full-tick Bid/Ask evaluation summary JSON"
+    },
+    {
+      "evidence_type": "FROZEN_SPEC",
+      "repo_rel_path": "research/gsr_2027w07/GSR-2027W07_Stage2_FXCS001_Report.md",
+      "sha256": "d92b94ac58b76721bacf400e18314ff8f3c7c6067fb3f193c3f994022cb97c33",
+      "note": "Stage 2 IS full-tick 2-leg audit report documenting M=2 0/2 rejection, tilt reconciliation, and W08 graduation gate"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W07_Stage3_to_W08_Stage1_Handover.md",
+      "sha256": "9a5f8c22d2ef732321d96572768f6aa8c6f28934b9dba06f93736f58b4d784cb",
+      "note": "W07 to W08 Phase 2 FRED Macro/Carry handover and exhaustive Phase 2 -> Phase 3 sequential roadmap"
+    }
+  ]
+}
