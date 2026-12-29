@@ -1,11 +1,11 @@
-<!-- GENERATED_DO_NOT_EDIT | view=failure_dictionary.md | source_cards_sha256=3f57d3399f7a5f89a2c87aacfddff8ce29f4de11a37063ea6f5ae848b00cec9e -->
+<!-- GENERATED_DO_NOT_EDIT | view=failure_dictionary.md | source_cards_sha256=57e41b4061cf7f879d7a3b37d6f7214d42b714a92b9ec6835e7a08cc8649cf95 -->
 # Structural Failure Dictionary (Anti-False-Rejection Scoped Catalog)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `3f57d3399f7a5f89a2c87aacfddff8ce29f4de11a37063ea6f5ae848b00cec9e`
+> **source_cards_sha256**: `57e41b4061cf7f879d7a3b37d6f7214d42b714a92b9ec6835e7a08cc8649cf95`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
-- **Active Structural Failure Cards**: `8` | **Superseded**: `0`
+- **Active Structural Failure Cards**: `9` | **Superseded**: `0`
 
 | Failure ID | Title | Payoff Scope | Timeframe Scope | Linked Cases |
 |---|---|---|---|---|
@@ -13,6 +13,7 @@
 | `FAIL-COMPRESSION-SL-PARADOX` | 圧縮-SLパラドックス (Volatility Compression Stop-Loss Shrinkage Paradox) | FX stop-loss strategies with volatility-proportional SL and no absolute/spread floor | M15 or lower-timeframe compression breakout entries | `GSR-FXVOL-001` |
 | `FAIL-EURUSD-HOME-ADVERSE-SELECTION` | EURUSD ロンドン自国市場ストップ掃討・先着逆選択 (EURUSD Home-Market Liquidity Sweep & First-In Adverse Selection) | FX Asia-to-London breakout continuation with shared multi-pair portfolio risk cap | M30 London opening breakout window | `GSR-FXSES-001` |
 | `FAIL-FIXING-COVARIATE-SHIFT` | 定時フィキシング構造的非定常・共変量シフト崩壊 (Scheduled Fixing Regime & Covariate Shift) | Fixed 5-minute binary contrarian settlement around benchmark fixing timestamps | M1 pre-15m excursion triggers at fixed clock timestamps | `GSR-TKYFIX-002, GSR-LDNFIX-002` |
+| `FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT` | 既閲覧ISレジーム過適合×ロンドンM30順張り行き過ぎ崩壊 (London M30 Breakout IS-Regime Overfit & Overextension Collapse) | Intraday FX continuation breakout with BE + ATR trailing stop and same-day 20:30 UTC forced close | M30 London breakout gated by H4 30-bar OLS trend and H1 480-bar volatility ratio | `GSR-FXREG-001-AUDJPY_V2, GSR-FXREG-001-USDJPY, GSR-FXSES-001` |
 | `FAIL-MICRO-FRICTION-COLLAPSE` | 微細値幅・スプレッド摩擦崩壊 (TRAP-05 Micro-Move Friction Collapse) | 5-minute binary options or ultra-tight stop FX strategies | M1 / sub-minute tick triggers with 5-minute horizon | `GSR-EXHAUST-001, GSR-SHOCKDECAY-001, GSR-NYCUT-001, GSR-VOLBRK-001, GSR-LIQSHIFT-001` |
 | `FAIL-MULTIPLE-TESTING-NOISE` | 多重検定ノイズ・局所スパイク錯覚 (Multiple-Testing Type-I Error & Concentration Illusion) | Both BO_STANDARD and FX_EXPANSION multi-variant scans | All timeframes | `GSR-EVTOPEN-001, GSR-FXSES-001` |
 | `FAIL-PSEUDO-PLATEAU-CUMULATIVE` | 累積不等号格子による擬似プラトー錯覚 (Cumulative-Grid Pseudo-Plateau Artifact) | Any BO or FX parameter-grid stability evaluation | All timeframes | `GSR-FAKEOUT-001, GSR-CLIMAX-001` |
@@ -32,7 +33,6 @@
 - **Linked Case IDs**: `BO-EUR-005, GSR-CLIMAX-001, GSR-PULLBACK-001, GSR-FAKEOUT-001, GSR-EXHAUST-001, GSR-SHOCKDECAY-001, GSR-VOLBRK-001, GSR-CROSSLL-001, GSR-LIQSHIFT-001, GSR-EVTOPEN-001`
 - **Primary Evidence Refs**:
   - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W02_decision.md` (SHA-256: `91d4e1041d916ed4a0ca83e52df1bcd4390a906c76f8c959d4fd6d47836f5ede`) — W02 final synthesis formally concluding the 5-minute BO structural ceiling
-  - `[DIRECTOR_RULING]` `00_Project_Control/01_過去棄却ログ・失敗事例集.md` (SHA-256: `c79bafc3ba6b91a5fa24acbe50dc7fb711f4ba7f505ddd8c5c3b8a077e9a4ee4`) — Consolidated W46-W02 permanent rejection archive
 
 ## `FAIL-COMPRESSION-SL-PARADOX` — 圧縮-SLパラドックス (Volatility Compression Stop-Loss Shrinkage Paradox)
 
@@ -80,6 +80,23 @@
 - **Primary Evidence Refs**:
   - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W49_decision.md` (SHA-256: `2063deb23cfb5740f87c2917db48dd6439415a559fea19b00942658be581ee5d`) — W49 One-Shot OOS failure of GSR-TKYFIX-002 under 1.74x ATR covariate shift
   - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W51_decision.md` (SHA-256: `fdac9a42c769b6f3f5fbd1e457151e5de1c7ca3e2ac06f2a2187d93055b74551`) — W51 One-Shot OOS 4-fold non-stationarity collapse of GSR-LDNFIX-002
+
+## `FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT` — 既閲覧ISレジーム過適合×ロンドンM30順張り行き過ぎ崩壊 (London M30 Breakout IS-Regime Overfit & Overextension Collapse)
+
+- **Physical Mechanism (Label-Free)**: Designing multi-timeframe breakout gates (causal H4 30-bar drift alignment and H1 480-bar volatility expansion) on a previously inspected low-rate historical regime (2015 to 2021) and retaining a single surviving currency pair induces structural selection bias. When transitioning into a high-volatility, shifting interest-rate differential macro regime, intraday London M30 breakouts following already-extended H4 drift suffer late-stage exhaustion and mean reversion rather than persistent session continuation, collapsing both upper-tail trend bands and full-cohort drift under fixed same-day forced close.
+- **Applicability Scope**:
+  - `payoff_structure`: Intraday FX continuation breakout with BE + ATR trailing stop and same-day 20:30 UTC forced close
+  - `timeframe`: M30 London breakout gated by H4 30-bar OLS trend and H1 480-bar volatility ratio
+  - `execution_contract`: Strict Bid/Ask sequential tick execution on single-pair Asia-to-London range breakouts
+  - `market_scope`: Yen-cross and major FX intraday London open breakouts (AUDJPY, USDJPY, EURUSD)
+- **Reopen Conditions (Legitimate Premise Changes)**:
+  - Abandon single-session intraday M30 breakout structures and shift to multi-day H4/D1 economic risk premium horizons (carry-aligned trend or volatility-targeted rebalancing) free from same-day 20:30 UTC forced-close truncation
+  - Shift from single-pair chart pattern selection to cross-sectional multi-pair relative strength or spread-divergence structures that structurally neutralize one-way macro rate-regime shifts
+  - Enforce zero-base pre-registration (M=1..2) on a completely uninspected structural family rather than second-generation filtering on a previously observed historical regime
+- **Linked Case IDs**: `GSR-FXREG-001-AUDJPY_V2, GSR-FXREG-001-USDJPY, GSR-FXSES-001`
+- **Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W05_decision.md` (SHA-256: `41115737d419acfd56d35543b217c1daecaa13b4e1979ec0a8a271f451396c9d`) — 2027W05 Director ruling permanently freezing GSR-FXREG-001 AUDJPY and retiring London M30 breakout domain
+  - `[SPARK_AUDIT]` `research/gsr_2027w05/GSR-202701-W4-SPARK.md` (SHA-256: `d703c580075eef6e98762d135d25b0690f223a5568d450fe72420637e6ba3d3b`) — Aegis independent audit diagnosing IS-regime overfit and upper-tail SENS10 collapse
 
 ## `FAIL-MICRO-FRICTION-COLLAPSE` — 微細値幅・スプレッド摩擦崩壊 (TRAP-05 Micro-Move Friction Collapse)
 

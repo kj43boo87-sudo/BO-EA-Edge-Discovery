@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W05-S3-CLOSE",
+  "week_id": "GSR-2027W05",
+  "candidate_id": "GSR-FXREG-001",
+  "spark_audit_id": "GSR-202701-W4-SPARK",
+  "spark_audit_verdict": "FAIL",
+  "final_director_ruling": "OOS_FAIL_PERMANENT_FREEZE",
+  "purpose": "Aegis (Spark) 監査 GSR-202701-W4-SPARK の透明性注記（Drive API 制約による .json / .md / バイナリ SHA-256 未実測）を M1 Pro ローカル実機で100%充足し、全確定資産・KC01実運用更新・SSD専用OOS4成果物・凍結コア0バイト不変を証跡固定する。",
+  "generated_at_jst": "2026-12-29T09:08:32.965225+09:00",
+  "machine": "DESKTOP-0CRNJJ1 (Minisforum M1 Pro)",
+  "python_version": "3.12.10",
+  "oos_locked": true,
+  "oos_outcomes_locked": true,
+  "oos_one_shot_scope": "AUDJPY_2022_2026_CONSUMED_VIEWED_EVAL_LOCKED__USDJPY_EURUSD_UNTOUCHED_LOCKED",
+  "integration_branch": "gsr/2027w05-stage3-close",
+  "main_head_short": "be538ef",
+  "all_contract_hashes_matched": true,
+  "counts": {
+    "gate1_canonical_verified": 14,
+    "local_ssd_oos_verify_only": 4,
+    "stage3_docs_and_tests": 8,
+    "kc01_new_cards_and_compiled": 9,
+    "frozen_core_files": 8,
+    "handover_5copy_byte_identical": 5
+  },
+  "verified_gate1_canonical_files": [
+    {
+      "name": "GSR-202701-W4-SPARK.md (Drive S2 canonical Aegis audit report)",
+      "path": "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\機会台帳突合＆IS統計・Plateau検証\\GSR-202701-W4-SPARK.md",
+      "size_bytes": 12946,
+      "expected_sha256": "d703c580075eef6e98762d135d25b0690f223a5568d450fe72420637e6ba3d3b",
+      "actual_sha256": "d703c580075eef6e98762d135d25b0690f223a5568d450fe72420637e6ba3d3b",
+      "matched": true
+    },
+    {
+      "name": "GSR-2027W04_decision.md",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\GSR-2027W04_decision.md",
+      "size_bytes": 16931,
+      "expected_sha256": "ac22047bf10fdd03383f7e4bf49a18b69ba20db83e418b39ef92bcfba4453f7c",
+      "actual_sha256": "ac22047bf10fdd03383f7e4bf49a18b69ba20db83e418b39ef92bcfba4453f7c",
+      "matched": true
+    },
+    {
+      "name": "01_過去棄却ログ・失敗事例集.md",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\01_過去棄却ログ・失敗事例集.md",
+      "size_bytes": 5993,
+      "expected_sha256": "c79bafc3ba6b91a5fa24acbe50dc7fb711f4ba7f505ddd8c5c3b8a077e9a4ee4",
+      "actual_sha256": "c79bafc3ba6b91a5fa24acbe50dc7fb711f4ba7f505ddd8c5c3b8a077e9a4ee4",
+      "matched": true
+    },
+    {
+      "name": "INDEX.md",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\INDEX.md",
+      "size_bytes": 21738,
+      "expected_sha256": "383212454aecc97f38bdb4d1627b232029129b0acc529930540ab4b57af27ef1",
+      "actual_sha256": "383212454aecc97f38bdb4d1627b232029129b0acc529930540ab4b57af27ef1",
+      "matched": true
+    },
+    {
+      "name": "stage1_profile_oos_gsr_fxreg_001_audjpy.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w05\\stage1_profile_oos_gsr_fxreg_001_audjpy.py",
+      "size_bytes": 104894,
+      "expected_sha256": "8a5ef6a9e7d972d2aaff2525baa87f536ec9a4f2b18064dda9eaad5a2ad4f041",
+      "actual_sha256": "8a5ef6a9e7d972d2aaff2525baa87f536ec9a4f2b18064dda9eaad5a2ad4f041",
+      "matched": true
+    },
+    {
+      "name": "stage1_oos_to_stage2_handover_manifest_gsr_fxreg_001_audjpy.json",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w05\\stage1_oos_to_stage2_handover_manifest_gsr_fxreg_001_audjpy.json",
+      "size_bytes": 40224,
+      "expected_sha256": "18d17af73eaf2c3dbc0ab1422de831a2e5e4d676f82b414039fbc1ec5c773d15",
+      "actual_sha256": "18d17af73eaf2c3dbc0ab1422de831a2e5e4d676f82b414039fbc1ec5c773d15",
+      "matched": true
+    },
+    {
+      "name": "GSR-2027W05_Stage1_OOS_AUDJPY_Profile_Report.md",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w05\\GSR-2027W05_Stage1_OOS_AUDJPY_Profile_Report.md",
+      "size_bytes": 12386,
+      "expected_sha256": "34435bb2e9f037085615a9eb9a6e71ad64d9a4dd20c69018fbe512b77120db3f",
+      "actual_sha256": "34435bb2e9f037085615a9eb9a6e71ad64d9a4dd20c69018fbe512b77120db3f",
+      "matched": true
+    },
+    {
+      "name": "stage2_evaluate_oos_gsr_fxreg_001_audjpy.py",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w05\\stage2_evaluate_oos_gsr_fxreg_001_audjpy.py",
+      "size_bytes": 72612,
+      "expected_sha256": "da9c00a7043a0e5080e41f492196a521a58118183128663dcb4142bda37e9ed5",
+      "actual_sha256": "da9c00a7043a0e5080e41f492196a521a58118183128663dcb4142bda37e9ed5",
+      "matched": true
+    },
+    {
+      "name": "stage2_oos_results_summary_gsr_fxreg_001_audjpy.json",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w05\\stage2_oos_results_summary_gsr_fxreg_001_audjpy.json",
+      "size_bytes": 69499,
+      "expected_sha256": "675d3515ef4195fe999a580b86fef165ddc5dcd99cd65ddb7967db058a8f9801",
+      "actual_sha256": "675d3515ef4195fe999a580b86fef165ddc5dcd99cd65ddb7967db058a8f9801",
+      "matched": true
+    },
+    {
+      "name": "spark_audit_handover_manifest_gsr_fxreg_001_audjpy_oos.json",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w05\\spark_audit_handover_manifest_gsr_fxreg_001_audjpy_oos.json",
+      "size_bytes": 2724,
+      "expected_sha256": "520faa8ed8e8d7edabb75236003ef2e29c0262a8d2104bc89321d8ce17609a2f",
+      "actual_sha256": "520faa8ed8e8d7edabb75236003ef2e29c0262a8d2104bc89321d8ce17609a2f",
+      "matched": true
+    },
+    {
+      "name": "GSR-2027W05_Stage2_OOS_AUDJPY_Report.md",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w05\\GSR-2027W05_Stage2_OOS_AUDJPY_Report.md",
+      "size_bytes": 11654,
+      "expected_sha256": "ecd643f5e9041a93e3cc92fcc91d665c2423bdd9def87e5e8d371412d3058e4a",
+      "actual_sha256": "ecd643f5e9041a93e3cc92fcc91d665c2423bdd9def87e5e8d371412d3058e4a",
+      "matched": true
+    },
+    {
+      "name": "stage2_oos_ablation_and_capital_gsr_2027w05.csv",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w05\\stage2_oos_ablation_and_capital_gsr_2027w05.csv",
+      "size_bytes": 3639,
+      "expected_sha256": "f02a67bc826f16b571539e8c81ddb834ed543b759ceb975648f9dbcd9a5e975a",
+      "actual_sha256": "f02a67bc826f16b571539e8c81ddb834ed543b759ceb975648f9dbcd9a5e975a",
+      "matched": true
+    },
+    {
+      "name": "stage2_oos_9cell_yearly_dow_gsr_2027w05.csv",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w05\\stage2_oos_9cell_yearly_dow_gsr_2027w05.csv",
+      "size_bytes": 3316,
+      "expected_sha256": "6d16e2b663559e8ef3f7d1423332e7c9a40cc1b0af9b6194fe09b8b50e23bb09",
+      "actual_sha256": "6d16e2b663559e8ef3f7d1423332e7c9a40cc1b0af9b6194fe09b8b50e23bb09",
+      "matched": true
+    },
+    {
+      "name": "stage2_oos_monthly_streaks_dd_gsr_2027w05.csv",
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w05\\stage2_oos_monthly_streaks_dd_gsr_2027w05.csv",
+      "size_bytes": 5628,
+      "expected_sha256": "a6b5cd57b8fb0243ca2032e7bbb6712a0670188e69bbd8213b3044a809ba435a",
+      "actual_sha256": "a6b5cd57b8fb0243ca2032e7bbb6712a0670188e69bbd8213b3044a809ba435a",
+      "matched": true
+    }
+  ],
+  "verified_local_ssd_oos_files_never_git_or_drive": [
+    {
+      "name": "oos_audjpy_parquet_manifest.json",
+      "path": "C:\\GSR_EdgeDiscovery\\data\\oos_oneshot_audjpy_w05\\parquet_oos\\oos_audjpy_parquet_manifest.json",
+      "size_bytes": 6795,
+      "expected_sha256": "06c05d4fb3608e157cc587d7b242feb5dd9dd658a6d1b57139509f69901a6876",
+      "actual_sha256": "06c05d4fb3608e157cc587d7b242feb5dd9dd658a6d1b57139509f69901a6876",
+      "matched": true,
+      "git_tracked": false,
+      "drive_synced": false
+    },
+    {
+      "name": "oos_2022_2026_opportunity_ledger_gsr_fxreg_001_audjpy.parquet",
+      "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w05\\oos_2022_2026_opportunity_ledger_gsr_fxreg_001_audjpy.parquet",
+      "size_bytes": 169645,
+      "expected_sha256": "389ce965b15fe992dd7e4c453170e11f95e7ee868a48e6b39a924eb943b7676f",
+      "actual_sha256": "389ce965b15fe992dd7e4c453170e11f95e7ee868a48e6b39a924eb943b7676f",
+      "matched": true,
+      "git_tracked": false,
+      "drive_synced": false
+    },
+    {
+      "name": "oos_2022_2026_opportunity_ledger_gsr_fxreg_001_audjpy.csv",
+      "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w05\\oos_2022_2026_opportunity_ledger_gsr_fxreg_001_audjpy.csv",
+      "size_bytes": 547783,
+      "expected_sha256": "98bd8496877376829ecedb81216440ed50e04059c950e17617ade55224052309",
+      "actual_sha256": "98bd8496877376829ecedb81216440ed50e04059c950e17617ade55224052309",
+      "matched": true,
+      "git_tracked": false,
+      "drive_synced": false
+    },
+    {
+      "name": "oos_2022_2026_stage2_trade_outcomes_gsr_fxreg_001_audjpy.parquet",
+      "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w05\\oos_2022_2026_stage2_trade_outcomes_gsr_fxreg_001_audjpy.parquet",
+      "size_bytes": 135851,
+      "expected_sha256": "1f7015d4749d20addb4914f51e3e14c7223e4ed7403e98fd3909f43032f60b77",
+      "actual_sha256": "1f7015d4749d20addb4914f51e3e14c7223e4ed7403e98fd3909f43032f60b77",
+      "matched": true,
+      "git_tracked": false,
+      "drive_synced": false
+    }
+  ],
+  "stage3_canonical_docs_and_tests": [
+    {
+      "repo_rel_path": "00_Project_Control/GSR-2027W05_decision.md",
+      "size_bytes": 14322,
+      "sha256": "41115737d419acfd56d35543b217c1daecaa13b4e1979ec0a8a271f451396c9d"
+    },
+    {
+      "repo_rel_path": "00_Project_Control/GSR-2027W05_Executive_Audit_and_Weekly_Summary_2026-12-29.md",
+      "size_bytes": 9374,
+      "sha256": "992acbe7eb5a7060d16eb272014eb4f175495fe63406a2f168e3118a0d8761cf"
+    },
+    {
+      "repo_rel_path": "00_Project_Control/GSR-2027W05_Stage3_to_W06_Stage1_Handover.md",
+      "size_bytes": 8203,
+      "sha256": "2e15434b78ff2a0cfb390df600a7c5f9e0c838be6a1efe10e3230ee389a0b5e2"
+    },
+    {
+      "repo_rel_path": "00_Project_Control/01_過去棄却ログ・失敗事例集.md",
+      "size_bytes": 7313,
+      "sha256": "19e76ce5614f39248d8456412f04b84f234a8f86d9fd4cadc39495c3deffc009"
+    },
+    {
+      "repo_rel_path": "research/gsr_2027w05/GSR-202701-W4-SPARK.md",
+      "size_bytes": 12946,
+      "sha256": "d703c580075eef6e98762d135d25b0690f223a5568d450fe72420637e6ba3d3b"
+    },
+    {
+      "repo_rel_path": "tests/test_stage1_oos_gsr_fxreg_001_audjpy.py",
+      "size_bytes": 11773,
+      "sha256": "2d2c94492d75aa389a5d4eeb034c31dea177ec9d414a4a3042179a9a82bfa0c5"
+    },
+    {
+      "repo_rel_path": "tests/test_stage2_oos_gsr_fxreg_001_audjpy.py",
+      "size_bytes": 9963,
+      "sha256": "46ee596b76cd5c5257639149ef62fa40a85efa625545e1aced1284a1aa88d909"
+    },
+    {
+      "repo_rel_path": "tests/test_knowledge_compiler.py",
+      "size_bytes": 17084,
+      "sha256": "dac17f459bd15c520824b89a9cd044bc731ef1320b8df0c3ad7da16f7f9b57c5"
+    }
+  ],
+  "kc01_option_a_owner_exception": {
+    "approved_by": "Owner (explicit approval 2026-12-29 09:06 JST)",
+    "scope": "Removed mutable rolling-log evidence_refs[1] (00_Project_Control/01_過去棄却ログ・失敗事例集.md) ONLY from BO-EUR-005.json and FAIL-BO5M-BE-WALL.json; both cards retain immutable weekly decision evidence_refs[0]. All other 25 existing KC01 cards and tools/knowledge_compiler/* remain 0-byte untouched.",
+    "modified_cards": [
+      "knowledge/cards/cases/BO-EUR-005.json",
+      "knowledge/cards/failures/FAIL-BO5M-BE-WALL.json"
+    ]
+  },
+  "kc01_live_update_artifacts": [
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-FXREG-001-AUDJPY_V2.json",
+      "size_bytes": 4481,
+      "sha256": "0a250194aee9cac78b194679613372b8bbd0cac294cfeeb915ceb1f1375d30d1"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/failures/FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT.json",
+      "size_bytes": 2815,
+      "sha256": "55868b5ba9056b56bd7605791309d52595684f2c55a71375115301013128e53a"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/BO-EUR-005.json",
+      "size_bytes": 2002,
+      "sha256": "81ce15a04a1ee5c467a140b6b09996e948063dc9fcf5dec1030cffc183f0dc5c"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/failures/FAIL-BO5M-BE-WALL.json",
+      "size_bytes": 1864,
+      "sha256": "ef760e0dd45ce709364a4582f4fd95c9d404ccc260b2cb42927340d4e2fcac0f"
+    },
+    {
+      "repo_rel_path": "knowledge/compiled/stage1_label_free_brief.md",
+      "size_bytes": 28732,
+      "sha256": "97af34c6390e1e242a6fa3f92524e44c5618a4e4bb27cb8cf5c1a81dc1dbaa48"
+    },
+    {
+      "repo_rel_path": "knowledge/compiled/director_full_audit_brief.md",
+      "size_bytes": 25442,
+      "sha256": "0677a391addcc69becfd620573dc1d2f4112fb5df088202cfd2bca02ad7ae39f"
+    },
+    {
+      "repo_rel_path": "knowledge/compiled/explored_space_matrix.md",
+      "size_bytes": 4304,
+      "sha256": "e450d0522d1ed9f90b15578ff7dc428db6327debef43398a78e1e07840c1d324"
+    },
+    {
+      "repo_rel_path": "knowledge/compiled/failure_dictionary.md",
+      "size_bytes": 20008,
+      "sha256": "a702736f12787ec4b6e41aab330a28456a9f9f9217f4312d1a2820a66fcb4c7f"
+    },
+    {
+      "repo_rel_path": "knowledge/compiled/knowledge_compile_manifest.json",
+      "size_bytes": 8551,
+      "sha256": "e47294e75236a0fa1a2d661ba13f4fb69f8322c2fbe001c8328c8050298290ca"
+    }
+  ],
+  "frozen_core_files_zero_diff": [
+    {
+      "repo_rel_path": "gsr_audit_core/__init__.py",
+      "size_bytes": 3503,
+      "sha256": "a3b2622e536c9d054252eda52a9b7c9f9d4783941646502e0a4fe2dbc8d49e45",
+      "diff_vs_main_bytes": 0
+    },
+    {
+      "repo_rel_path": "gsr_audit_core/contracts.py",
+      "size_bytes": 5473,
+      "sha256": "81525705c0ac8842b04dc18a8ae9258e9ed38c3c998c21e1d6d29a9601096bcf",
+      "diff_vs_main_bytes": 0
+    },
+    {
+      "repo_rel_path": "gsr_audit_core/stats_engine.py",
+      "size_bytes": 14122,
+      "sha256": "aca4ed3841df35bfb3167e1510e3574ece0f3f03dfd59e1dbf1aea1f5a8b6dbd",
+      "diff_vs_main_bytes": 0
+    },
+    {
+      "repo_rel_path": "gsr_audit_core/stress_tests.py",
+      "size_bytes": 11327,
+      "sha256": "1800a2ca848f69d338cd65ade85b84fba0a9cffcb1d648b3a9104a68df7f6957",
+      "diff_vs_main_bytes": 0
+    },
+    {
+      "repo_rel_path": "gsr_audit_core/capital_sim.py",
+      "size_bytes": 29398,
+      "sha256": "ed3193294dcd168d1630a37d8ce37d336d8a948bb772dc027aae47ee1f201244",
+      "diff_vs_main_bytes": 0
+    },
+    {
+      "repo_rel_path": "gsr_audit_core/integrity.py",
+      "size_bytes": 3881,
+      "sha256": "f01dd6fcf7d286fe39e7d6455a5949cfecefdea75fe4d9f069de32b82ef706fa",
+      "diff_vs_main_bytes": 0
+    },
+    {
+      "repo_rel_path": "gsr_audit_core/resource_guard.py",
+      "size_bytes": 29642,
+      "sha256": "edc2d88a97ff0850ff1657fd638acd16964572bada0604f6779c60d8413e602f",
+      "diff_vs_main_bytes": 0
+    },
+    {
+      "repo_rel_path": "tools/build_is_parquet_cache.py",
+      "size_bytes": 95316,
+      "sha256": "3ba151e4a68319c431616d5c4e93c28c3af4be79bb086ccbb6b31edb1b821e6e",
+      "diff_vs_main_bytes": 0
+    }
+  ],
+  "handover_5copy_verification": {
+    "filename": "GSR-2027W05_Stage3_to_W06_Stage1_Handover.md",
+    "sha256": "2e15434b78ff2a0cfb390df600a7c5f9e0c838be6a1efe10e3230ee389a0b5e2",
+    "copies": [
+      "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\GSR-2027W05_Stage3_to_W06_Stage1_Handover.md",
+      "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\Gemini側必勝調査報告\\執行監査・週次総括・Git資産整理\\GSR-2027W05_Stage3_to_W06_Stage1_Handover.md",
+      "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\Gemini側必勝調査報告\\トレード手法の市場調査＆データ点検\\GSR-2027W05_Stage3_to_W06_Stage1_Handover.md",
+      "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\執行監査・週次総括・Git資産整理\\GSR-2027W05_Stage3_to_W06_Stage1_Handover.md",
+      "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery\\Gemini側必勝調査報告\\トレード手法の市場調査＆データ点検\\GSR-2027W05_Stage3_to_W06_Stage1_Handover.md"
+    ],
+    "all_5_byte_identical": true
+  }
+}

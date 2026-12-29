@@ -1,13 +1,13 @@
-<!-- GENERATED_DO_NOT_EDIT | view=director_full_audit_brief.md | source_cards_sha256=3f57d3399f7a5f89a2c87aacfddff8ce29f4de11a37063ea6f5ae848b00cec9e -->
+<!-- GENERATED_DO_NOT_EDIT | view=director_full_audit_brief.md | source_cards_sha256=57e41b4061cf7f879d7a3b37d6f7214d42b714a92b9ec6835e7a08cc8649cf95 -->
 # Master Director Full Audit Brief (Outcomes & Provenance)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `3f57d3399f7a5f89a2c87aacfddff8ce29f4de11a37063ea6f5ae848b00cec9e`
+> **source_cards_sha256**: `57e41b4061cf7f879d7a3b37d6f7214d42b714a92b9ec6835e7a08cc8649cf95`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
 ## 0. Portfolio Governance Overview
 
-- **Active Head Cases**: `17` | **Superseded Ancestors**: `2` | **Active Failure Cards**: `8`
+- **Active Head Cases**: `17` | **Superseded Ancestors**: `3` | **Active Failure Cards**: `9`
 
 ## 1. Active Case Audit Ledger
 
@@ -28,8 +28,8 @@
 | `GSR-EVTOPEN-001` | `GSR-2027W02` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202701-W1-SPARK` (`FAIL`) | All 72 series REJECTED (0/72 pass) and permanently frozen; concluded the 5-minute BO track and triggered pivot to FX_EXPANSION. |
 | `GSR-LIQSHIFT-001` | `GSR-2027W02` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202701-W1-SPARK` (`FAIL`) | REJECTED and permanently frozen; 0/192 plateau cells, 100% ruin on all 3 pairs, and 36-rule forensics proved filter rescue impossible. |
 | `GSR-FXSES-001` | `GSR-2027W03` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202701-W2-SPARK` (`FAIL`) | All 12 series REJECTED (0/12 pass) and permanently frozen; proved SL floor compressed spread tax to 1.93%-4.42% R but unfiltered daily noise caused CLB<0 and EURUSD home-market ruin. |
-| `GSR-FXREG-001-AUDJPY` | `GSR-2027W04` | `FX_EXPANSION` | `CONDITIONAL_PASS_CANDIDATE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202701-W3-SPARK` (`PASS_CANDIDATE_FOR_AUDJPY_ONESHOT_OOS`) | CONDITIONAL_PASS_CANDIDATE under Owner Policy A; authorized for STRICT M=1 One-Shot OOS (2022-2026) in NEXT week GSR-2027W05 ONLY. |
 | `GSR-FXREG-001-USDJPY` | `GSR-2027W04` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202701-W3-SPARK` (`PASS_CANDIDATE_FOR_AUDJPY_ONESHOT_OOS`) | REJECTED and permanently frozen; common Yen-cross hypothesis disproven (Cochran Q=8.027, p=0.00461, I^2=87.5%). |
+| `GSR-FXREG-001-AUDJPY_V2` | `GSR-2027W05` | `FX_EXPANSION` | `OOS_FAIL_PERMANENT_FREEZE` | `CONSUMED_VIEWED_EVAL_LOCKED` | `GSR-202701-W4-SPARK` (`FAIL`) | OOS_FAIL_PERMANENT_FREEZE (1/4 pre-registered criteria passed; Aegis independent audit GSR-202701-W4-SPARK confirmed FAIL and ruled out false rejection). AUDJPY 2022-2026 London M30 band irreversibly moved to CONSUMED_VIEWED_EVAL_LOCKED. |
 
 ## 2. Detailed Audit Outcomes & Primary SHA-256 Evidence
 
@@ -41,7 +41,6 @@
 - **Linked Failure IDs**: `FAIL-BO5M-BE-WALL`
 - **Verified Primary Evidence Refs**:
   - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W46_decision.md` (SHA-256: `b45a61e2ad3654c98e611b5c77e178ad888b1120f54b5c744d8f6fa3d3cf4ea0`) — W46 final decision referencing BO-EUR-005 permanent exclusion
-  - `[DIRECTOR_RULING]` `00_Project_Control/01_過去棄却ログ・失敗事例集.md` (SHA-256: `c79bafc3ba6b91a5fa24acbe50dc7fb711f4ba7f505ddd8c5c3b8a077e9a4ee4`) — Master permanent rejection log covering W46-W47 archive
 
 ### `GSR-CLIMAX-001` (GSR-2026W46 / `REJECTED_PERMANENT_FREEZE`)
 - **Evaluated Scope**: EURUSD IS 2015-2021 (n=734 valid 6-bar opportunities; 2022+ OOS 1,781,411 M1 rows blocked)
@@ -179,18 +178,6 @@
   - `[SPARK_AUDIT]` `research/gsr_2027w03/GSR-202701-W2-SPARK.md` (SHA-256: `958308ef7e4d4089e92bd3798ee34ffd336242cbf0fe430ef331f35a68153d9b`) — Aegis independent audit confirming 0/12 FAIL and Monday/2020 concentration
   - `[IS_MEASURED_JSON]` `research/gsr_2027w03/stage2_results_summary_gsr_fxses_001.json` (SHA-256: `337524aba2b20635f5b30ccf0063e5a7d549aca6c92ea4e629f0ae91cd817b88`) — Measured IS Stage 2 12-series full-tick results JSON
 
-### `GSR-FXREG-001-AUDJPY` (GSR-2027W04 / `CONDITIONAL_PASS_CANDIDATE`)
-- **Evaluated Scope**: AUDJPY PRIMARY_PASS IS 2015-2021 (n=220 out of BASE_CORE n=1,077, M=2 strengthened hurdle); AUDJPY 2022-2026 OOS still 100% UNTOUCHED
-- **Verdict Summary**: CONDITIONAL_PASS_CANDIDATE under Owner Policy A; authorized for STRICT M=1 One-Shot OOS (2022-2026) in NEXT week GSR-2027W05 ONLY.
-- **Key Metrics Note**: +0.1p E[R] +0.2463 R (+0.2p +0.2408 R, PF 1.629, WR 48.18%, CLB +0.0816 > +0.05R, Bonf(2) +0.0577, Boot CI +0.0885, 7/7 yrs positive, WF +0.2439/+0.2494, BestYrExcl +0.2001, Tue-Fri +0.2653, delta_er +0.2367 Welch t=+2.394 p1=0.0086, Mode1 DD 4.47%, Mode2-A DD 2.60%); Aegis resolved Gate 3 scope (all 4 internal 2x2 marginals positive).
-- **Spark Independent Audit**: `GSR-202701-W3-SPARK` -> `PASS_CANDIDATE_FOR_AUDJPY_ONESHOT_OOS`
-- **Linked Failure IDs**: `NONE`
-- **Verified Primary Evidence Refs**:
-  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W04_decision.md` (SHA-256: `ac22047bf10fdd03383f7e4bf49a18b69ba20db83e418b39ef92bcfba4453f7c`) — 2027W04 split decision approving AUDJPY Policy A W05 One-Shot OOS
-  - `[SPARK_AUDIT]` `research/gsr_2027w04/GSR-202701-W3-SPARK.md` (SHA-256: `496e264e09a54d5b119c2abca879b31861ba246bb82dee61a45687d66d2fbb64`) — Aegis independent audit issuing PASS_CANDIDATE_FOR_AUDJPY_ONESHOT_OOS
-  - `[IS_MEASURED_JSON]` `research/gsr_2027w04/stage2_results_summary_gsr_fxreg_001.json` (SHA-256: `6f7b88c03f925280f1e0ca9743c4ad9d66d059e35bcc90847b3d4d438e654098`) — Measured IS Stage 2 full-tick results JSON
-  - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W04_Stage3_to_W05_Stage1_Handover.md` (SHA-256: `0cea07675b0d167d3aa8e962108d6768d061a1f6807136a2562568972849abae`) — Immutable W05 M=1 One-Shot OOS handover contract
-
 ### `GSR-FXREG-001-USDJPY` (GSR-2027W04 / `REJECTED_PERMANENT_FREEZE`)
 - **Evaluated Scope**: USDJPY PRIMARY_PASS IS 2015-2021 (n=187 out of BASE_CORE n=1,135, M=2 strengthened hurdle); OOS 100% locked
 - **Verdict Summary**: REJECTED and permanently frozen; common Yen-cross hypothesis disproven (Cochran Q=8.027, p=0.00461, I^2=87.5%).
@@ -202,7 +189,21 @@
   - `[SPARK_AUDIT]` `research/gsr_2027w04/GSR-202701-W3-SPARK.md` (SHA-256: `496e264e09a54d5b119c2abca879b31861ba246bb82dee61a45687d66d2fbb64`) — Aegis audit disproving common Yen-cross hypothesis via Cochran Q=8.027
   - `[IS_MEASURED_JSON]` `research/gsr_2027w04/stage2_results_summary_gsr_fxreg_001.json` (SHA-256: `6f7b88c03f925280f1e0ca9743c4ad9d66d059e35bcc90847b3d4d438e654098`) — Measured IS Stage 2 full-tick results JSON
 
+### `GSR-FXREG-001-AUDJPY_V2` (GSR-2027W05 / `OOS_FAIL_PERMANENT_FREEZE`)
+- **Supersedes**: `GSR-FXREG-001-AUDJPY`
+- **Evaluated Scope**: AUDJPY PRIMARY_PASS strict M=1 One-Shot OOS (2022-01-03 to 2026-10-15 UTC, n=130 out of BASE_CORE n=734, total 1,486 full-tick Bid/Ask scans across 172,426,814 ticks; USDJPY & EURUSD OOS untouched)
+- **Verdict Summary**: OOS_FAIL_PERMANENT_FREEZE (1/4 pre-registered criteria passed; Aegis independent audit GSR-202701-W4-SPARK confirmed FAIL and ruled out false rejection). AUDJPY 2022-2026 London M30 band irreversibly moved to CONSUMED_VIEWED_EVAL_LOCKED.
+- **Key Metrics Note**: +0.1p E[R]=-0.0484 R, WR=34.62%, PF=0.902, CLB_97.5%(t)=-0.2424 R (t=-0.4935, p1=0.6888), +0.2p E[R]=-0.0533 R, gross mid +0.0080 R, spread tax 0.0514 R, IS-to-OOS decay +119.65% (z=-2.287, p=0.0222), Mode 1 46,854 JPY (Max DD 18.15%, unrecovered since 2023-03-24, Boot MDD p95 31.88%), Mode 2-A 50,153 JPY (+153 JPY, DD 6.63%), Mode 2-B 45,819 JPY (-4,181 JPY, DD 16.82%), SENS10 -0.1782 R (PF 0.676, CLB -0.4801), BASE_CORE -0.0703 R, OUTSIDE -0.0751 R (Welch delta +0.0267 R p1=0.4166), EXIT_A PRIMARY -0.0730 R, 1/5 positive years (2022 only), BOJ shock matches 0.
+- **Spark Independent Audit**: `GSR-202701-W4-SPARK` -> `FAIL`
+- **Linked Failure IDs**: `FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT, FAIL-USDJPY-H4-OVEREXTENSION-REVERSION`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W05_decision.md` (SHA-256: `41115737d419acfd56d35543b217c1daecaa13b4e1979ec0a8a271f451396c9d`) — 2027W05 Director final ruling permanently freezing GSR-FXREG-001 AUDJPY
+  - `[IS_MEASURED_JSON]` `research/gsr_2027w05/stage2_oos_results_summary_gsr_fxreg_001_audjpy.json` (SHA-256: `675d3515ef4195fe999a580b86fef165ddc5dcd99cd65ddb7967db058a8f9801`) — Measured Stage 2 strict M=1 One-Shot OOS full-tick Bid/Ask results JSON
+  - `[SPARK_AUDIT]` `research/gsr_2027w05/GSR-202701-W4-SPARK.md` (SHA-256: `d703c580075eef6e98762d135d25b0690f223a5568d450fe72420637e6ba3d3b`) — Aegis independent audit confirming FAIL and zero false rejection
+  - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W05_Stage3_to_W06_Stage1_Handover.md` (SHA-256: `2e15434b78ff2a0cfb390df600a7c5f9e0c838be6a1efe10e3230ee389a0b5e2`) — W05 to W06 paradigm-shift handover and OOS consumption ledger
+
 ## 3. Superseded Historical Case Cards (Append-Only Lineage)
 
 - `GSR-TKYFIX-001` (`GSR-2026W47` / `SUPERSEDED`): HOLD in W47 and superseded by GSR-TKYFIX-002 to remove OR-condition WEAK_SUB contamination (TRAP-06) and 64-cell over-partitioning (TRAP-07).
 - `GSR-LDNFIX-001` (`GSR-2026W49` / `SUPERSEDED`): HOLD in W49 and superseded by filterless baseline GSR-LDNFIX-002 because wick filter caused negative ablation on both pairs.
+- `GSR-FXREG-001-AUDJPY` (`GSR-2027W04` / `CONDITIONAL_PASS_CANDIDATE`): CONDITIONAL_PASS_CANDIDATE under Owner Policy A; authorized for STRICT M=1 One-Shot OOS (2022-2026) in NEXT week GSR-2027W05 ONLY.

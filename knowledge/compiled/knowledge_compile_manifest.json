@@ -5,17 +5,17 @@
   "oos_locked": true,
   "oos_rows_inspected": 0,
   "hierarchy_contract": "PRIMARY_CANONICAL > KNOWLEDGE_CARDS > COMPILED_VIEWS",
-  "source_cards_sha256": "3f57d3399f7a5f89a2c87aacfddff8ce29f4de11a37063ea6f5ae848b00cec9e",
+  "source_cards_sha256": "57e41b4061cf7f879d7a3b37d6f7214d42b714a92b9ec6835e7a08cc8649cf95",
   "schema_hashes": {
     "knowledge/schema/case_card.schema.json": "69b48c914379ff602d2df36fce41a7506de2e9d78458b77dd2bc1e03009634ba",
     "knowledge/schema/failure_card.schema.json": "e2d15cefe5f977540c80bce279a4b1439da6f9cefdd663efe8142451cb91d492"
   },
   "counts": {
-    "total_case_cards": 19,
+    "total_case_cards": 20,
     "active_case_cards": 17,
-    "superseded_case_cards": 2,
-    "total_failure_cards": 8,
-    "active_failure_cards": 8,
+    "superseded_case_cards": 3,
+    "total_failure_cards": 9,
+    "active_failure_cards": 9,
     "superseded_failure_cards": 0,
     "compiled_markdown_views": 4
   },
@@ -35,18 +35,20 @@
     "GSR-EVTOPEN-001",
     "GSR-LIQSHIFT-001",
     "GSR-FXSES-001",
-    "GSR-FXREG-001-AUDJPY",
-    "GSR-FXREG-001-USDJPY"
+    "GSR-FXREG-001-USDJPY",
+    "GSR-FXREG-001-AUDJPY_V2"
   ],
   "superseded_case_ids": [
     "GSR-TKYFIX-001",
-    "GSR-LDNFIX-001"
+    "GSR-LDNFIX-001",
+    "GSR-FXREG-001-AUDJPY"
   ],
   "active_failure_ids": [
     "FAIL-BO5M-BE-WALL",
     "FAIL-COMPRESSION-SL-PARADOX",
     "FAIL-EURUSD-HOME-ADVERSE-SELECTION",
     "FAIL-FIXING-COVARIATE-SHIFT",
+    "FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT",
     "FAIL-MICRO-FRICTION-COLLAPSE",
     "FAIL-MULTIPLE-TESTING-NOISE",
     "FAIL-PSEUDO-PLATEAU-CUMULATIVE",
@@ -57,7 +59,7 @@
     {
       "repo_rel_path": "knowledge/cards/cases/BO-EUR-005.json",
       "id": "BO-EUR-005",
-      "sha256": "bc0f233f63fbbc97618fa69716847b14eaa86f2e7b8169a51793106f825642b0"
+      "sha256": "81ce15a04a1ee5c467a140b6b09996e948063dc9fcf5dec1030cffc183f0dc5c"
     },
     {
       "repo_rel_path": "knowledge/cards/cases/GSR-CLIMAX-001.json",
@@ -88,6 +90,11 @@
       "repo_rel_path": "knowledge/cards/cases/GSR-FXREG-001-AUDJPY.json",
       "id": "GSR-FXREG-001-AUDJPY",
       "sha256": "42b1fef9303452b480c687c9d1437a81617d81e41d41179385a7b1029831d8bd"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-FXREG-001-AUDJPY_V2.json",
+      "id": "GSR-FXREG-001-AUDJPY_V2",
+      "sha256": "0a250194aee9cac78b194679613372b8bbd0cac294cfeeb915ceb1f1375d30d1"
     },
     {
       "repo_rel_path": "knowledge/cards/cases/GSR-FXREG-001-USDJPY.json",
@@ -152,7 +159,7 @@
     {
       "repo_rel_path": "knowledge/cards/failures/FAIL-BO5M-BE-WALL.json",
       "id": "FAIL-BO5M-BE-WALL",
-      "sha256": "2d8488539d906042cf0e01766be49636cf31e6f1972de60f4b1cbd90fc1798f0"
+      "sha256": "ef760e0dd45ce709364a4582f4fd95c9d404ccc260b2cb42927340d4e2fcac0f"
     },
     {
       "repo_rel_path": "knowledge/cards/failures/FAIL-COMPRESSION-SL-PARADOX.json",
@@ -168,6 +175,11 @@
       "repo_rel_path": "knowledge/cards/failures/FAIL-FIXING-COVARIATE-SHIFT.json",
       "id": "FAIL-FIXING-COVARIATE-SHIFT",
       "sha256": "df3bab07959ce3cadeb5b66c42898da4aadeb881dc23f0203fdfd31b6914aad3"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/failures/FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT.json",
+      "id": "FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT",
+      "sha256": "55868b5ba9056b56bd7605791309d52595684f2c55a71375115301013128e53a"
     },
     {
       "repo_rel_path": "knowledge/cards/failures/FAIL-MICRO-FRICTION-COLLAPSE.json",
@@ -193,23 +205,23 @@
   "compiled_views": [
     {
       "repo_rel_path": "knowledge/compiled/director_full_audit_brief.md",
-      "size_bytes": 24844,
-      "sha256": "fa182ef2306c074305c88e2fecbdd17ecb75408189875ce2a1d0de5fb1056664"
+      "size_bytes": 25442,
+      "sha256": "0677a391addcc69becfd620573dc1d2f4112fb5df088202cfd2bca02ad7ae39f"
     },
     {
       "repo_rel_path": "knowledge/compiled/explored_space_matrix.md",
-      "size_bytes": 4298,
-      "sha256": "47778ebdbe42239d8700143b11cb0cafed08b39fcc04718e1d16be399650dcaa"
+      "size_bytes": 4304,
+      "sha256": "e450d0522d1ed9f90b15578ff7dc428db6327debef43398a78e1e07840c1d324"
     },
     {
       "repo_rel_path": "knowledge/compiled/failure_dictionary.md",
-      "size_bytes": 17232,
-      "sha256": "5ef90dfac9f82681830ee070a6ce26ec1c395858cb9f67e5269e01bd896b1db4"
+      "size_bytes": 20008,
+      "sha256": "a702736f12787ec4b6e41aab330a28456a9f9f9217f4312d1a2820a66fcb4c7f"
     },
     {
       "repo_rel_path": "knowledge/compiled/stage1_label_free_brief.md",
-      "size_bytes": 26258,
-      "sha256": "d2308530aca399bfbfc6ff554d993ee723e2b3c6e1189df1d82ef61795848fe1"
+      "size_bytes": 28732,
+      "sha256": "97af34c6390e1e242a6fa3f92524e44c5618a4e4bb27cb8cf5c1a81dc1dbaa48"
     }
   ]
 }

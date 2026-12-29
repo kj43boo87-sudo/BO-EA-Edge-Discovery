@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-FXREG-001-AUDJPY_V2",
+  "immutable": true,
+  "supersedes": "GSR-FXREG-001-AUDJPY",
+  "week_id": "GSR-2027W05",
+  "domain": "FX_EXPANSION",
+  "status": "OOS_FAIL_PERMANENT_FREEZE",
+  "oos_status": "CONSUMED_VIEWED_EVAL_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "AUDJPY"
+    ],
+    "timeframe": "M30_H1_H4_TICK",
+    "direction_mode": "CONTINUATION",
+    "mechanism_family": "REGIME_ALIGNED_ASIA_LONDON_BREAKOUT_FX",
+    "mechanism_summary_label_free": "Final post-evaluation lineage record of AUDJPY cross-session Asia-to-London M30 continuation breakout gated by causal H4 30-bar OLS trend alignment (signed_z_trend_h4 > 0.0) and H1 480-bar median volatility ratio (v_regime_h1 >= 1.0) with SL floor max(15p, 15*spread, 1.0*ATR14_H1) <= 45p and EXIT_B_BE_TRAIL; evaluated once under strict single-series One-Shot contract and permanently retired with the AUDJPY 2022 to 2026 London M30 breakout band irreversibly locked as consumed.",
+    "prohibited_rescues": [
+      "Isolating Friday-only entries (day_of_week == 4) after observing evaluation outcomes",
+      "Restricting entries to MID_60_90M time window after observing evaluation outcomes",
+      "Restricting Gate A to intermediate band signed_z_trend_h4 in (0.00, 0.10] after upper-tail collapse",
+      "Claiming viability based on fixed 0.01 lot domestic sizing (Mode 2-A) despite negative risk-normalized expectancy",
+      "Retuning SL bounds, BE trigger, ATR trail multiplier, forced-close cutoff, or gate thresholds",
+      "Reusing the AUDJPY 2022 to 2026 London M30 Asia-range breakout window as an untouched evaluation band"
+    ],
+    "linked_failure_ids": [
+      "FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT",
+      "FAIL-USDJPY-H4-OVEREXTENSION-REVERSION"
+    ],
+    "structural_coords": {
+      "payoff_type": "FX_BE_PLUS_ATR_TRAIL",
+      "holding_horizon_min": 750,
+      "session_anchor": "ASIA_TO_LONDON_OPEN",
+      "signal_family": "MTF_REGIME_GATED_BREAKOUT",
+      "regime_gates_count": 2
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "AUDJPY PRIMARY_PASS strict M=1 One-Shot OOS (2022-01-03 to 2026-10-15 UTC, n=130 out of BASE_CORE n=734, total 1,486 full-tick Bid/Ask scans across 172,426,814 ticks; USDJPY & EURUSD OOS untouched)",
+    "verdict_summary": "OOS_FAIL_PERMANENT_FREEZE (1/4 pre-registered criteria passed; Aegis independent audit GSR-202701-W4-SPARK confirmed FAIL and ruled out false rejection). AUDJPY 2022-2026 London M30 band irreversibly moved to CONSUMED_VIEWED_EVAL_LOCKED.",
+    "key_metrics_note": "+0.1p E[R]=-0.0484 R, WR=34.62%, PF=0.902, CLB_97.5%(t)=-0.2424 R (t=-0.4935, p1=0.6888), +0.2p E[R]=-0.0533 R, gross mid +0.0080 R, spread tax 0.0514 R, IS-to-OOS decay +119.65% (z=-2.287, p=0.0222), Mode 1 46,854 JPY (Max DD 18.15%, unrecovered since 2023-03-24, Boot MDD p95 31.88%), Mode 2-A 50,153 JPY (+153 JPY, DD 6.63%), Mode 2-B 45,819 JPY (-4,181 JPY, DD 16.82%), SENS10 -0.1782 R (PF 0.676, CLB -0.4801), BASE_CORE -0.0703 R, OUTSIDE -0.0751 R (Welch delta +0.0267 R p1=0.4166), EXIT_A PRIMARY -0.0730 R, 1/5 positive years (2022 only), BOJ shock matches 0.",
+    "spark_audit_id": "GSR-202701-W4-SPARK",
+    "spark_audit_verdict": "FAIL"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W05_decision.md",
+      "sha256": "41115737d419acfd56d35543b217c1daecaa13b4e1979ec0a8a271f451396c9d",
+      "note": "2027W05 Director final ruling permanently freezing GSR-FXREG-001 AUDJPY"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w05/stage2_oos_results_summary_gsr_fxreg_001_audjpy.json",
+      "sha256": "675d3515ef4195fe999a580b86fef165ddc5dcd99cd65ddb7967db058a8f9801",
+      "note": "Measured Stage 2 strict M=1 One-Shot OOS full-tick Bid/Ask results JSON"
+    },
+    {
+      "evidence_type": "SPARK_AUDIT",
+      "repo_rel_path": "research/gsr_2027w05/GSR-202701-W4-SPARK.md",
+      "sha256": "d703c580075eef6e98762d135d25b0690f223a5568d450fe72420637e6ba3d3b",
+      "note": "Aegis independent audit confirming FAIL and zero false rejection"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W05_Stage3_to_W06_Stage1_Handover.md",
+      "sha256": "2e15434b78ff2a0cfb390df600a7c5f9e0c838be6a1efe10e3230ee389a0b5e2",
+      "note": "W05 to W06 paradigm-shift handover and OOS consumption ledger"
+    }
+  ]
+}
