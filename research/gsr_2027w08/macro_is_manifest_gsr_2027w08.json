@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W08-S1-FXCARRY-001",
+  "week_id": "GSR-2027W08",
+  "candidate_id": "GSR-FXCARRY-001",
+  "script": "research/gsr_2027w08/fetch_is_macro_gsr_2027w08.py",
+  "script_version": "1.0.0",
+  "generated_at_jst": "2026-12-29 17:09:58 JST",
+  "is_window_contract": {
+    "warmup_start_date": "2014-07-01",
+    "is_start_date": "2015-01-01",
+    "is_end_date": "2021-12-31",
+    "oos_start_date_blocked": "2022-01-01",
+    "oos_start_ms": 1640995200000,
+    "oos_macro_rows_saved": 0,
+    "oos_macro_rows_discarded_ge_2022_total": 5566,
+    "max_available_at_ts_ms_all_series": 1640988000000,
+    "all_6_series_daily_no_monthly_fallback": true,
+    "eurusd_rate_verified_daily": true,
+    "synthetic_fallback_used": false
+  },
+  "source_selection_notes": {
+    "fred_sp500_license_cap_finding": "Live probe on 2026-12-29 confirmed FRED SP500 enforces a rolling 10-year S&P Dow Jones license cutoff starting 2016-12-29 (missing all of 2015-2016 IS). Yahoo Finance v8 ^GSPC provides full uninterrupted 2014-07-01..2021-12-31 daily S&P 500 closes.",
+    "primary_sovereign_daily_2y_alignment": "All 4 FX currencies (USD, JPY, AUD, EUR) use matched daily 2-year sovereign benchmark yields directly from official primary government/central-bank publishers (US Treasury, MOF Japan, RBA Table F2, Deutsche Bundesbank), eliminating maturity mismatch and eliminating monthly fallback lags.",
+    "vix_primary_publisher": "CBOE VIX_History.csv is the primary official source republished by FRED VIXCLS.",
+    "no_cross_country_ffill_in_cache": "Each series retains ONLY its genuine market observation dates; causal per-series backward merge_asof with <= 5 weekday staleness cap is enforced in Stage 1."
+  },
+  "local_ssd_unified_parquet_never_git_or_drive": {
+    "path": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w08\\is_2014h2_2021_macro_long_gsr_2027w08.parquet",
+    "size_bytes": 83731,
+    "sha256": "da6ebe42012eb0a6c64b2ac070f53f551bdc15ef1a30a476df4ef78064827e05",
+    "row_count": 11280
+  },
+  "series": {
+    "r_usd_2y_pct": {
+      "series_key": "us_2y_treasury",
+      "provider": "US Department of the Treasury (Primary Official Source of FRED DGS2)",
+      "source_urls": [
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2014/all?type=daily_treasury_yield_curve&field_tdr_date_value=2014&page&_format=csv",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2015/all?type=daily_treasury_yield_curve&field_tdr_date_value=2015&page&_format=csv",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2016/all?type=daily_treasury_yield_curve&field_tdr_date_value=2016&page&_format=csv",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2017/all?type=daily_treasury_yield_curve&field_tdr_date_value=2017&page&_format=csv",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2018/all?type=daily_treasury_yield_curve&field_tdr_date_value=2018&page&_format=csv",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2019/all?type=daily_treasury_yield_curve&field_tdr_date_value=2019&page&_format=csv",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2020/all?type=daily_treasury_yield_curve&field_tdr_date_value=2020&page&_format=csv",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page&_format=csv"
+      ],
+      "http_status": {
+        "2014": 200,
+        "2015": 200,
+        "2016": 200,
+        "2017": 200,
+        "2018": 200,
+        "2019": 200,
+        "2020": 200,
+        "2021": 200
+      },
+      "observation_frequency": "daily",
+      "unit": "percent_per_annum",
+      "publication_lag_rule": "obs_date D -> available_at_utc = D 22:00:00Z (strictly < next weekday 02:00:00Z entry)",
+      "local_ssd_csv_path": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w08\\us_2y_treasury_is.csv",
+      "local_ssd_csv_bytes": 95651,
+      "local_ssd_csv_sha256": "8419fb5413c8d0f93c4984c240e68b3b2fa0556bc2acf074e34502210335126c",
+      "stats": {
+        "raw_rows_scanned": 2002,
+        "pre_warmup_rows_discarded": 124,
+        "oos_rows_discarded_ge_2022": 0,
+        "oos_macro_rows_saved": 0,
+        "missing_or_blank_in_window": 0,
+        "duplicate_dates_overwritten": 0,
+        "is_total_rows_saved": 1878,
+        "warmup_2014h2_rows": 126,
+        "is_2015_2021_rows": 1752,
+        "first_obs_date": "2014-07-01",
+        "last_obs_date": "2021-12-31",
+        "max_available_at_ts_ms": 1640988000000,
+        "value_min": 0.09,
+        "value_p50": 0.82,
+        "value_max": 2.98
+      }
+    },
+    "r_jpy_2y_pct": {
+      "series_key": "jp_2y_jgb",
+      "provider": "Ministry of Finance Japan (Official Historical JGB Interest Rate 2Y)",
+      "source_urls": [
+        "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv"
+      ],
+      "http_status": 200,
+      "observation_frequency": "daily",
+      "unit": "percent_per_annum",
+      "publication_lag_rule": "obs_date D -> available_at_utc = D 22:00:00Z (strictly < next weekday 02:00:00Z entry)",
+      "local_ssd_csv_path": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w08\\jp_2y_jgb_is.csv",
+      "local_ssd_csv_bytes": 96711,
+      "local_ssd_csv_sha256": "7127bcf7982b07d426a6d24bc077537396868109e7501eafc5109daad1f25f62",
+      "stats": {
+        "raw_rows_scanned": 13349,
+        "pre_warmup_rows_discarded": 10317,
+        "oos_rows_discarded_ge_2022": 1198,
+        "oos_macro_rows_saved": 0,
+        "missing_or_blank_in_window": 0,
+        "duplicate_dates_overwritten": 0,
+        "is_total_rows_saved": 1834,
+        "warmup_2014h2_rows": 124,
+        "is_2015_2021_rows": 1710,
+        "first_obs_date": "2014-07-01",
+        "last_obs_date": "2021-12-30",
+        "max_available_at_ts_ms": 1640901600000,
+        "value_min": -0.372,
+        "value_p50": -0.136,
+        "value_max": 0.081
+      }
+    },
+    "r_aud_2y_pct": {
+      "series_key": "au_2y_ags",
+      "provider": "Reserve Bank of Australia Table F2 (Series FCMYGBAG2D: 2Y Australian Government Bond)",
+      "source_urls": [
+        "https://www.rba.gov.au/statistics/tables/csv/f2-data.csv"
+      ],
+      "http_status": 200,
+      "observation_frequency": "daily",
+      "unit": "percent_per_annum",
+      "publication_lag_rule": "obs_date D -> available_at_utc = D 22:00:00Z (strictly < next weekday 02:00:00Z entry)",
+      "local_ssd_csv_path": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w08\\au_2y_ags_is.csv",
+      "local_ssd_csv_bytes": 98009,
+      "local_ssd_csv_sha256": "3b2bff8fad3b558476a988ebceaeef69891d20a582d90a9a6ed4d7e5b7914c48",
+      "stats": {
+        "raw_rows_scanned": 3446,
+        "pre_warmup_rows_discarded": 282,
+        "oos_rows_discarded_ge_2022": 1260,
+        "oos_macro_rows_saved": 0,
+        "missing_or_blank_in_window": 16,
+        "duplicate_dates_overwritten": 0,
+        "is_total_rows_saved": 1888,
+        "warmup_2014h2_rows": 126,
+        "is_2015_2021_rows": 1762,
+        "first_obs_date": "2014-07-01",
+        "last_obs_date": "2021-12-31",
+        "max_available_at_ts_ms": 1640988000000,
+        "value_min": -0.001,
+        "value_p50": 1.741,
+        "value_max": 2.765
+      }
+    },
+    "r_eur_2y_pct": {
+      "series_key": "eu_2y_bund",
+      "provider": "Deutsche Bundesbank (BBSIS.D.I.ZST.ZI.EUR.S1311.B.A604.R02XX.R.A.A._Z._Z.A: 2.0Y German Bund Svensson)",
+      "source_urls": [
+        "https://api.statistiken.bundesbank.de/rest/download/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R02XX.R.A.A._Z._Z.A?format=csv&lang=en"
+      ],
+      "http_status": 200,
+      "observation_frequency": "daily",
+      "unit": "percent_per_annum",
+      "publication_lag_rule": "obs_date D -> available_at_utc = D 22:00:00Z (strictly < next weekday 02:00:00Z entry)",
+      "local_ssd_csv_path": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w08\\eu_2y_bund_is.csv",
+      "local_ssd_csv_bytes": 98541,
+      "local_ssd_csv_sha256": "027cce6953cadb16430cd8bf290cd28c4a539f3197cea93500d47e142bc39ef5",
+      "stats": {
+        "raw_rows_scanned": 10742,
+        "pre_warmup_rows_discarded": 6178,
+        "oos_rows_discarded_ge_2022": 1823,
+        "oos_macro_rows_saved": 0,
+        "missing_or_blank_in_window": 843,
+        "duplicate_dates_overwritten": 0,
+        "is_total_rows_saved": 1898,
+        "warmup_2014h2_rows": 127,
+        "is_2015_2021_rows": 1771,
+        "first_obs_date": "2014-07-01",
+        "last_obs_date": "2021-12-30",
+        "max_available_at_ts_ms": 1640901600000,
+        "value_min": -1.02,
+        "value_p50": -0.65,
+        "value_max": 0.0
+      }
+    },
+    "vix_close": {
+      "series_key": "cboe_vix",
+      "provider": "CBOE Global Indices (Primary Official Publisher of VIX / FRED VIXCLS)",
+      "source_urls": [
+        "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+      ],
+      "http_status": 200,
+      "observation_frequency": "daily",
+      "unit": "index_points",
+      "publication_lag_rule": "obs_date D -> available_at_utc = D 22:00:00Z (strictly < next weekday 02:00:00Z entry)",
+      "local_ssd_csv_path": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w08\\cboe_vix_is.csv",
+      "local_ssd_csv_bytes": 98141,
+      "local_ssd_csv_sha256": "49955118cd353d06f9d099e14e49070497865122fcda3eec176e458797254d1e",
+      "stats": {
+        "raw_rows_scanned": 9346,
+        "pre_warmup_rows_discarded": 6170,
+        "oos_rows_discarded_ge_2022": 1285,
+        "oos_macro_rows_saved": 0,
+        "missing_or_blank_in_window": 0,
+        "duplicate_dates_overwritten": 0,
+        "is_total_rows_saved": 1891,
+        "warmup_2014h2_rows": 128,
+        "is_2015_2021_rows": 1763,
+        "first_obs_date": "2014-07-01",
+        "last_obs_date": "2021-12-31",
+        "max_available_at_ts_ms": 1640988000000,
+        "value_min": 9.14,
+        "value_p50": 15.57,
+        "value_max": 82.69
+      }
+    },
+    "sp500_close": {
+      "series_key": "sp500_close",
+      "provider": "Yahoo Finance v8 Chart API (^GSPC S&P 500 Index Daily Close; FRED SP500 capped at 10y rolling window >= 2016-12-29)",
+      "source_urls": [
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1404172800&period2=1640995200&interval=1d"
+      ],
+      "http_status": 200,
+      "observation_frequency": "daily",
+      "unit": "index_points",
+      "publication_lag_rule": "obs_date D (America/New_York trading day) -> available_at_utc = D 22:00:00Z (strictly < next weekday 02:00:00Z entry)",
+      "local_ssd_csv_path": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w08\\sp500_close_is.csv",
+      "local_ssd_csv_bytes": 118923,
+      "local_ssd_csv_sha256": "c92e6343a5c3a1fcb3047abf8d02bbecfcb50a4ddddab07d9c576cc0ce5a89fe",
+      "stats": {
+        "raw_rows_scanned": 1891,
+        "pre_warmup_rows_discarded": 0,
+        "oos_rows_discarded_ge_2022": 0,
+        "oos_macro_rows_saved": 0,
+        "missing_or_blank_in_window": 0,
+        "duplicate_dates_overwritten": 0,
+        "is_total_rows_saved": 1891,
+        "warmup_2014h2_rows": 128,
+        "is_2015_2021_rows": 1763,
+        "first_obs_date": "2014-07-01",
+        "last_obs_date": "2021-12-31",
+        "max_available_at_ts_ms": 1640988000000,
+        "value_min": 1829.0799560546875,
+        "value_p50": 2656.300048828125,
+        "value_max": 4793.06005859375
+      }
+    }
+  }
+}
