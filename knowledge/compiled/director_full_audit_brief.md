@@ -1,13 +1,13 @@
-<!-- GENERATED_DO_NOT_EDIT | view=director_full_audit_brief.md | source_cards_sha256=3f7da5138278dc6d61caa3e200f5511ae02af79a5fc83a1a86b3342915025bee -->
+<!-- GENERATED_DO_NOT_EDIT | view=director_full_audit_brief.md | source_cards_sha256=6f8b9c866d48bf974efdaf99a9f6170d5c142978a1c5dc74a13c3148a234810b -->
 # Master Director Full Audit Brief (Outcomes & Provenance)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `3f7da5138278dc6d61caa3e200f5511ae02af79a5fc83a1a86b3342915025bee`
+> **source_cards_sha256**: `6f8b9c866d48bf974efdaf99a9f6170d5c142978a1c5dc74a13c3148a234810b`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
 ## 0. Portfolio Governance Overview
 
-- **Active Head Cases**: `18` | **Superseded Ancestors**: `3` | **Active Failure Cards**: `10`
+- **Active Head Cases**: `19` | **Superseded Ancestors**: `3` | **Active Failure Cards**: `11`
 
 ## 1. Active Case Audit Ledger
 
@@ -31,6 +31,7 @@
 | `GSR-FXREG-001-USDJPY` | `GSR-2027W04` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202701-W3-SPARK` (`PASS_CANDIDATE_FOR_AUDJPY_ONESHOT_OOS`) | REJECTED and permanently frozen; common Yen-cross hypothesis disproven (Cochran Q=8.027, p=0.00461, I^2=87.5%). |
 | `GSR-FXREG-001-AUDJPY_V2` | `GSR-2027W05` | `FX_EXPANSION` | `OOS_FAIL_PERMANENT_FREEZE` | `CONSUMED_VIEWED_EVAL_LOCKED` | `GSR-202701-W4-SPARK` (`FAIL`) | OOS_FAIL_PERMANENT_FREEZE (1/4 pre-registered criteria passed; Aegis independent audit GSR-202701-W4-SPARK confirmed FAIL and ruled out false rejection). AUDJPY 2022-2026 London M30 band irreversibly moved to CONSUMED_VIEWED_EVAL_LOCKED. |
 | `GSR-FXSWG-001` | `GSR-2027W06` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY` (`WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED`) | REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed, 0/2 EXIT_B diagnostic passed; zero OOS touched; Spark audit waived under owner-approved IS-reject fast-close with Master Director 100% independent Python reconciliation). |
+| `GSR-FXCS-001` | `GSR-2027W07` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY` (`WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED`) | REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed [0/4 each], 0/2 EXIT_B diagnostic passed, gross Mid negative across all 4 series; zero OOS touched; Spark audit waived under owner-approved IS-reject fast-close with Master Director 100% independent Python reconciliation; Price-Only 3-Pair FX formally graduated after 22 cases / 11 failures across all 5 price-only domains). |
 
 ## 2. Detailed Audit Outcomes & Primary SHA-256 Evidence
 
@@ -214,6 +215,18 @@
   - `[IS_MEASURED_JSON]` `research/gsr_2027w06/stage2_results_summary_gsr_fxswg_001.json` (SHA-256: `1f865a873ce158a31a3616a12358d8940b7fb4c1cd2603684d1400bdb715fb12`) — Measured Stage 2 IS 2015-2021 full-tick Bid/Ask evaluation summary JSON
   - `[FROZEN_SPEC]` `research/gsr_2027w06/GSR-2027W06_Stage2_FXSWG001_Report.md` (SHA-256: `b9e21f594428c442c862224cf18e36bd817f97169405c15d176b0a7c450d6a32`) — Stage 2 IS full-tick Bid/Ask audit report documenting M=2 0/2 rejection and diagnostics
   - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W06_Stage3_to_W07_Stage1_Handover.md` (SHA-256: `74c5bd3d3c761e3e0e8ce48f4154ec2021f4cd06c19653fa08e577c8d5a73cb5`) — W06 to W07 Frontier B final price-only FX handover and W08 graduation pivot gate
+
+### `GSR-FXCS-001` (GSR-2027W07 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: IS 2015-2021 only (3-pair strict intersection 1,816 common D1 / 1,744 baseline, 554,954,088 full-tick Bid/Ask scans, 4,695 trade outcome rows, 0 OOS rows touched); 1-Spread Live-Slot-Release Track A EXIT_A n=284, Track B EXIT_A n=311, EXIT_B diagnostic n=442/396
+- **Verdict Summary**: REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed [0/4 each], 0/2 EXIT_B diagnostic passed, gross Mid negative across all 4 series; zero OOS touched; Spark audit waived under owner-approved IS-reject fast-close with Master Director 100% independent Python reconciliation; Price-Only 3-Pair FX formally graduated after 22 cases / 11 failures across all 5 price-only domains).
+- **Key Metrics Note**: Stage 1 proved 53.21% JPY variance cancellation (SYN_AUDUSD VRR=0.4679) and 43.81% USD variance cancellation (SYN_EURJPY VRR=0.5619) with 2-leg spread tax 1.22-1.26%R <= 3.0%R, but Stage 2 failed 0/2 official M=2: Track A EXIT_A (n=284): gross Mid -0.0612R, s01_noswap -0.0831R, s01_base -0.1012R (WR 34.5%, PF 0.843, CLB -0.2622, Bonf(2) -0.2856, s02_stress -0.1224R, WF -0.1078/-0.0927, pos spreads 0/2, Cochran Q=0.684 I2=0.0%, Mode 1 DD 37.28%, Mode 2-A -23,923 JPY / DD 51.45% / minMMR 258.6%, tilt corr r=0.9807, max single loss -3.4134R); Track B EXIT_A (n=311): gross Mid -0.0256R, s01_noswap -0.0469R, s01_base -0.0648R (WR 35.7%, PF 0.896, CLB -0.2145, Bonf(2) -0.2361, s02_stress -0.0858R, WF -0.1425/+0.0448, pos spreads 0/2, Cochran Q=0.649 I2=0.0%, Mode 1 DD 35.90%, Mode 2-A -12,826 JPY / DD 57.51% / minMMR 221.7%, tilt corr r=0.9795, max single loss -1.8947R); EXIT_B also 0/2 FAIL (Track A -0.0596R, Track B -0.1125R); 0/36 positive-CLB 9-cells; reverse refutation Track A +0.0148R / Track B -0.0656R.
+- **Spark Independent Audit**: `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY` -> `WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED`
+- **Linked Failure IDs**: `FAIL-PRICE-ONLY-FX-CROSS-SECTIONAL-ZERO-ALPHA`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W07_decision.md` (SHA-256: `d96ce87a3a42b399b3a78c922535ad86441acc8496fb7797ce3e56fc74d89cde`) — 2027W07 Director final ruling permanently freezing GSR-FXCS-001 and formally graduating price-only 3-pair FX
+  - `[IS_MEASURED_JSON]` `research/gsr_2027w07/stage2_results_summary_gsr_fxcs_001.json` (SHA-256: `9529784f121db6754737c956f8c710629221f43ac7625fb43ca31a4ff1b5e028`) — Measured Stage 2 IS 2015-2021 2-leg synchronized full-tick Bid/Ask evaluation summary JSON
+  - `[FROZEN_SPEC]` `research/gsr_2027w07/GSR-2027W07_Stage2_FXCS001_Report.md` (SHA-256: `d92b94ac58b76721bacf400e18314ff8f3c7c6067fb3f193c3f994022cb97c33`) — Stage 2 IS full-tick 2-leg audit report documenting M=2 0/2 rejection, tilt reconciliation, and W08 graduation gate
+  - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W07_Stage3_to_W08_Stage1_Handover.md` (SHA-256: `9a5f8c22d2ef732321d96572768f6aa8c6f28934b9dba06f93736f58b4d784cb`) — W07 to W08 Phase 2 FRED Macro/Carry handover and exhaustive Phase 2 -> Phase 3 sequential roadmap
 
 ## 3. Superseded Historical Case Cards (Append-Only Lineage)
 

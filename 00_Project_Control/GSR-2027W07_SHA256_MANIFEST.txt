@@ -1,0 +1,54 @@
+# GSR-2027W07_SHA256_MANIFEST.txt — Local M1 Pro Verified SHA-256 Audit Log
+# order_id: GSR-2027W07-S3-CLOSE | spark_audit: WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY | ruling: REJECTED / IS_FAIL_PERMANENT_FREEZE | graduation: GRADUATED_FROM_PRICE_ONLY_FX_PIVOT_TO_PHASE2_THEN_PHASE3
+# generated_at_jst: 2026-12-29T16:29:44.464994+09:00 | main_head_short: 6a71147 | branch: gsr/2027w07-stage3-close
+
+[1] GATE1_CANONICAL_FILES (14/14 VERIFIED AT GATE 1)
+0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9       6107  MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md
+3057a5c52e2b8e9d7fab42d4d85d51f66f1c0272faa8bb7808d77c1e8a11b02e      14103  GSR-2027W06_decision.md
+3f30017cb9ae888f251936594994c426d05579e8717ecde440c5364dfa99d302      10718  01_過去棄却ログ・失敗事例集.md (W06 baseline before W07 update)
+34629acbd9a823e583669eb03deffc324726a74d57b9540a7b2a04100585a9ad      34223  INDEX.md (W06 baseline before W07 update)
+89f83f6d847147106ccd623fa80c49dbb1e07dfd26047bdcef4cde2bf0ebeebd     135636  stage1_profile_gsr_fxcs_001.py
+a124cf4980f4faecdfc3cc847eb9a2a3e42a35f9eff39b04602575d661406d8e      45393  stage1_to_stage2_handover_manifest_gsr_fxcs_001.json
+4cfe6b3714b09692292a662285357dfd4546411788225f6f2a365ef862df1b27      18519  GSR-2027W07_Stage1_FXCS001_Profile_Report.md
+9ae2fc32eea25ca96efb1d4b9e0fa68f10534b5c7172eb9f24efb945526db096     125782  stage2_evaluate_gsr_fxcs_001.py
+9529784f121db6754737c956f8c710629221f43ac7625fb43ca31a4ff1b5e028     182428  stage2_results_summary_gsr_fxcs_001.json
+c211eea7a3706a74f300841894584a39ebf2d23159cba7b96b248e37eb479cce       2365  spark_audit_handover_manifest_gsr_fxcs_001.json
+d92b94ac58b76721bacf400e18314ff8f3c7c6067fb3f193c3f994022cb97c33      15182  GSR-2027W07_Stage2_FXCS001_Report.md
+576476995e69055238aa4455b884e869c5feb6ba04160956d2917e232f323085       5269  stage2_fxcs001_summary_and_swap_stress_gsr_2027w07.csv
+ced863cbd1e43f4a5b4ad7c022c9136ce04ee902d8b0927b49edf1242cbefb0b      10851  stage2_fxcs001_9cell_yearly_spread_gsr_2027w07.csv
+05cc8942c2a7bfd03e4bc7bcbbfdde8de9813942d3a2b4758f3dfb25f0bdfd48       1337  stage2_fxcs001_portfolio_streaks_dd_gsr_2027w07.csv
+
+[2] LOCAL_SSD_IS_ARTIFACTS (3/3 VERIFY_ONLY — NEVER GIT OR DRIVE)
+be38cc7c81b386b300aeeae991017f4f1ae9d90b70800020b5e7e4e1d48c5e0d    1448231  is_2015_2021_opportunity_ledger_gsr_fxcs_001.parquet
+e7585584a6baf1e2cb3d6539661959ab96fd8fec9b0b6fa54e408a9bdc4d32e2    3947565  is_2015_2021_opportunity_ledger_gsr_fxcs_001.csv
+8e883db1002cad72e2c05c41f1bf69e644a75c5bfc3c86cba8c52bbc845e90d8     953655  is_2015_2021_stage2_trade_outcomes_gsr_fxcs_001.parquet
+
+[3] STAGE3_CANONICAL_DOCS_AND_TESTS
+d96ce87a3a42b399b3a78c922535ad86441acc8496fb7797ce3e56fc74d89cde      16360  00_Project_Control/GSR-2027W07_decision.md
+b8dbb62a4f628f5f5ec3ac9316a17ec130a0c897a6e495b363a6ad82d3b0991c       8318  00_Project_Control/GSR-2027W07_Executive_Audit_and_Weekly_Summary_2026-12-29.md
+9a5f8c22d2ef732321d96572768f6aa8c6f28934b9dba06f93736f58b4d784cb      11418  00_Project_Control/GSR-2027W07_Stage3_to_W08_Stage1_Handover.md
+852ce162a784ea6237df9133073a67f5d607a3291b160cab0a616fc5ab8690c9      10718  00_Project_Control/01_過去棄却ログ・失敗事例集.md
+27032ea84fef3c4b35b9296e66b449bace584d5e9f0fe3e44abca38d1b67f13b      27349  tests/test_stage1_gsr_fxcs_001.py
+5dfea0201ff9d6f8b8f006593b3259ae0d5b3df6638b1d7a3d1543804b87a956      22053  tests/test_stage2_gsr_fxcs_001.py
+
+[4] KC01_APPEND_ONLY_UPDATE (2 NEW CARDS + 5 COMPILED VIEWS | EXISTING 31 CARDS 0-BYTE UNCHANGED | 5/5 LINT PASS)
+3ff6c2268854fb61f5006ac374348fc40dda60b7db4c98e7b545da4956a06e98       5624  knowledge/cards/cases/GSR-FXCS-001.json
+47f6f3c8b05e18479296cc29e3f2ab9701d6624b331ffc2ee0a4fcb13e3d0dc6       4039  knowledge/cards/failures/FAIL-PRICE-ONLY-FX-CROSS-SECTIONAL-ZERO-ALPHA.json
+3ee0fb3a735d4431665195bb1482c04aae8c6ea934f1f436f122d5279d779426      38011  knowledge/compiled/stage1_label_free_brief.md
+8c14f39338d2b97c13ee5f36e09567011721e5355662f11258ff98a7162f943c      32257  knowledge/compiled/director_full_audit_brief.md
+1c12b2f1f42687b9c5a0b81e37ef98bffa435e4c3948f3e3fd3b104343aad339       4828  knowledge/compiled/explored_space_matrix.md
+7549ce5ff6db554a5096ee2556b52390876125de2532be39f88461d66e240564      28579  knowledge/compiled/failure_dictionary.md
+82840ed3ae32e6b0760b1f9c2ee288a0216f5137d2e4031891d19d9fd5909335       9642  knowledge/compiled/knowledge_compile_manifest.json
+
+[5] FROZEN_CORE_ZERO_DIFF (8/8 ZERO BYTES MODIFIED VS MAIN)
+a3b2622e536c9d054252eda52a9b7c9f9d4783941646502e0a4fe2dbc8d49e45       3503  gsr_audit_core/__init__.py
+81525705c0ac8842b04dc18a8ae9258e9ed38c3c998c21e1d6d29a9601096bcf       5473  gsr_audit_core/contracts.py
+aca4ed3841df35bfb3167e1510e3574ece0f3f03dfd59e1dbf1aea1f5a8b6dbd      14122  gsr_audit_core/stats_engine.py
+1800a2ca848f69d338cd65ade85b84fba0a9cffcb1d648b3a9104a68df7f6957      11327  gsr_audit_core/stress_tests.py
+ed3193294dcd168d1630a37d8ce37d336d8a948bb772dc027aae47ee1f201244      29398  gsr_audit_core/capital_sim.py
+f01dd6fcf7d286fe39e7d6455a5949cfecefdea75fe4d9f069de32b82ef706fa       3881  gsr_audit_core/integrity.py
+edc2d88a97ff0850ff1657fd638acd16964572bada0604f6779c60d8413e602f      29642  gsr_audit_core/resource_guard.py
+3ba151e4a68319c431616d5c4e93c28c3af4be79bb086ccbb6b31edb1b821e6e      95316  tools/build_is_parquet_cache.py
+
+[6] HANDOVER_5COPY_SINGLE_SHA256: 9a5f8c22d2ef732321d96572768f6aa8c6f28934b9dba06f93736f58b4d784cb  GSR-2027W07_Stage3_to_W08_Stage1_Handover.md (5/5 BYTE_IDENTICAL)
+[7] MANIFEST_JSON_SELF_HASH: 143e8784e93b8585cb076a32e01880574540254fcedc77b99ab99a7b3906dc88  GSR-2027W07_SHA256_MANIFEST.json

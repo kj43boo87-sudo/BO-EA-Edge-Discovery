@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-PRICE-ONLY-FX-CROSS-SECTIONAL-ZERO-ALPHA",
+  "immutable": true,
+  "supersedes": null,
+  "title": "価格オンリー主要3通貨FXクロスセクショナル・ゼロアルファ崩壊 (Price-Only Major 3-Pair FX Cross-Sectional Zero-Alpha Exhaustion)",
+  "physical_mechanism_label_free": "Even after mathematically cancelling 43.8% to 53.2% of common USD and JPY macro variance via synchronized 2-leg market-neutral spreads (SYN_AUDUSD and SYN_EURJPY), halving multi-day holding swap accrual to 7 swap-day equivalents over 5 weekdays, compressing 2-leg combined bid-ask friction to 1.22% to 1.26% of stop distance, and maintaining ample domestic 25x margin coverage with 0.98 return correlation between equal-notional and discrete 0.01-lot implementations, pure price-only major G10 FX spot feeds (AUDJPY, EURUSD, USDJPY) exhibit zero standalone directional predictability before friction across both 20-day cross-sectional momentum and 5-day short-term relative reversion. Outcomes fail homogeneously across both synthetic spreads (zero cross-spread heterogeneity) and across all 36 discretized regime cells, while still bearing multi-day weekend reopen gap-through-stop tail exposure. Together with W46-W06 across all 5 price-only domains (22 strategies and 11 failures), this establishes exhaustion of standalone price-only alpha in the 3-pair major FX universe without external macroeconomic information or non-FX structural risk premia.",
+  "applicability_scope": {
+    "payoff_structure": "2-leg market-neutral cross-sectional FX spreads (SYN_AUDUSD, SYN_EURJPY) with synthetic volatility stop max(50bp, 1.25*sigma_20d) <= 150bp and 5-weekday time-stop or BE-plus-1.5R take-profit under 50,000 JPY domestic 25x capital cap",
+    "timeframe": "NY-Close 17:00 America/New_York 5-day strictly synchronized common D1 bars entering 02:00 UTC next weekday with 5-weekday holding horizon",
+    "execution_contract": "Strict causal 2-leg synchronized Bid/Ask tick MTM with honest gap-through-SL fills, conservative negative-swap stress (-0.3p to -0.6p per realized swap-day equivalent), and 1-spread live-slot-release portfolio",
+    "market_scope": "Price-only OHLC and tick data on major G10 FX spot pairs (AUDJPY, EURUSD, USDJPY) with zero external macroeconomic, interest-rate differential, carry-direction, or cross-asset risk-off inputs"
+  },
+  "reopen_conditions": [
+    "Phase 2 integration of genuine external macroeconomic, central-bank interest-rate differential / positive-swap carry alignment, and cross-asset risk-off (FRED short/2Y yields, CBOE VIX, S&P500) with strict publication-lag causality on IS 2015-2021",
+    "Phase 3 deployment of the validated audit factory (gsr_audit_core + KC01 + physical IS/OOS separation) to non-FX asset classes with structural risk premia (Gold XAUUSD, equity indices US500/JP225, equities, or crypto)"
+  ],
+  "linked_case_ids": [
+    "GSR-FXCS-001"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W07_decision.md",
+      "sha256": "d96ce87a3a42b399b3a78c922535ad86441acc8496fb7797ce3e56fc74d89cde",
+      "note": "2027W07 Director final ruling documenting zero-alpha exhaustion across price-only 3-pair FX and formal graduation"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w07/stage2_results_summary_gsr_fxcs_001.json",
+      "sha256": "9529784f121db6754737c956f8c710629221f43ac7625fb43ca31a4ff1b5e028",
+      "note": "Measured Stage 2 IS 2015-2021 full-tick 2-leg summary showing negative gross Mid across all 4 series, I^2=0%, and 0/36 positive-CLB 9-cells"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W07_Stage3_to_W08_Stage1_Handover.md",
+      "sha256": "9a5f8c22d2ef732321d96572768f6aa8c6f28934b9dba06f93736f58b4d784cb",
+      "note": "W07 to W08 Phase 2 FRED Macro/Carry handover and Phase 3 non-FX factory rollout roadmap"
+    }
+  ]
+}
