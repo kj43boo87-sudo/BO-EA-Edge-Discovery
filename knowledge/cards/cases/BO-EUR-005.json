@@ -43,12 +43,6 @@
       "repo_rel_path": "00_Project_Control/GSR-2026W46_decision.md",
       "sha256": "b45a61e2ad3654c98e611b5c77e178ad888b1120f54b5c744d8f6fa3d3cf4ea0",
       "note": "W46 final decision referencing BO-EUR-005 permanent exclusion"
-    },
-    {
-      "evidence_type": "DIRECTOR_RULING",
-      "repo_rel_path": "00_Project_Control/01_過去棄却ログ・失敗事例集.md",
-      "sha256": "c79bafc3ba6b91a5fa24acbe50dc7fb711f4ba7f505ddd8c5c3b8a077e9a4ee4",
-      "note": "Master permanent rejection log covering W46-W47 archive"
     }
   ]
 }

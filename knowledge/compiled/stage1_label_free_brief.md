@@ -1,16 +1,16 @@
-<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=3f57d3399f7a5f89a2c87aacfddff8ce29f4de11a37063ea6f5ae848b00cec9e -->
+<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=57e41b4061cf7f879d7a3b37d6f7214d42b714a92b9ec6835e7a08cc8649cf95 -->
 # Stage 1 Label-Free Exploration Brief (Outcome-Quarantined View)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `3f57d3399f7a5f89a2c87aacfddff8ce29f4de11a37063ea6f5ae848b00cec9e`
+> **source_cards_sha256**: `57e41b4061cf7f879d7a3b37d6f7214d42b714a92b9ec6835e7a08cc8649cf95`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
 ## 0. Quarantine Contract
 
 - This view is compiled strictly from `label_free_space`, structural coordinates, governance status, OOS lock status, prohibited rescue boundaries, and label-free physical failure mechanisms.
 - Performance metrics and audit outcome blocks are physically excluded at compile time.
-- Active Head Case Cards: `17` (Superseded historical lineage nodes retained in manifest: `2`).
-- Active Structural Failure Cards: `8`.
+- Active Head Case Cards: `17` (Superseded historical lineage nodes retained in manifest: `3`).
+- Active Structural Failure Cards: `9`.
 
 ## 1. Active Explored Mechanism Registry (Label-Free)
 
@@ -31,8 +31,8 @@
 | `GSR-EVTOPEN-001` | `GSR-2027W02` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `TICK_M1` | `SYMMETRIC_BOTH` | `UNEXPLORED_4_EVENT_OPEN_BOUNDARY_5M_BO` | `FAIL-BO5M-BE-WALL, FAIL-MULTIPLE-TESTING-NOISE` |
 | `GSR-LIQSHIFT-001` | `GSR-2027W02` | `BO_STANDARD` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `TICK_M1` | `REVERSION` | `LIQUIDITY_REGIME_STOP_SWEEP_ABSORPTION_5M_BO` | `FAIL-BO5M-BE-WALL, FAIL-MICRO-FRICTION-COLLAPSE` |
 | `GSR-FXSES-001` | `GSR-2027W03` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `M30_TICK` | `SYMMETRIC_BOTH` | `ASIA_RANGE_LONDON_M30_BREAKOUT_UNFILTERED_12SYS` | `FAIL-MULTIPLE-TESTING-NOISE, FAIL-EURUSD-HOME-ADVERSE-SELECTION` |
-| `GSR-FXREG-001-AUDJPY` | `GSR-2027W04` | `FX_EXPANSION` | `CONDITIONAL_PASS_CANDIDATE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY | `M30_H1_H4_TICK` | `CONTINUATION` | `REGIME_ALIGNED_ASIA_LONDON_BREAKOUT_FX` | `NONE` |
 | `GSR-FXREG-001-USDJPY` | `GSR-2027W04` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | USDJPY | `M30_H1_H4_TICK` | `CONTINUATION` | `REGIME_ALIGNED_ASIA_LONDON_BREAKOUT_FX` | `FAIL-USDJPY-H4-OVEREXTENSION-REVERSION` |
+| `GSR-FXREG-001-AUDJPY_V2` | `GSR-2027W05` | `FX_EXPANSION` | `OOS_FAIL_PERMANENT_FREEZE` | `CONSUMED_VIEWED_EVAL_LOCKED` | AUDJPY | `M30_H1_H4_TICK` | `CONTINUATION` | `REGIME_ALIGNED_ASIA_LONDON_BREAKOUT_FX` | `FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT, FAIL-USDJPY-H4-OVEREXTENSION-REVERSION` |
 
 ## 2. Prohibited Rescue & Structural Boundary Specifications
 
@@ -156,16 +156,6 @@
   - Post-hoc filtering on MID_60_90M time slice, Monday-only (dow=0), or ATR14_H1 bins observed in W03 1D diagnostics
   - Mixing EURUSD continuation into a multi-pair London breakout portfolio
 
-### `GSR-FXREG-001-AUDJPY` (GSR-2027W04 / `FX_EXPANSION` / `CONDITIONAL_PASS_CANDIDATE`)
-- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
-- **Mechanism (Label-Free)**: AUDJPY leg of cross-session regime-aligned Asia-to-London M30 continuation breakout gated by causal H4 30-bar OLS trend alignment (signed_z_trend_h4 > 0.0) and H1 480-bar median volatility expansion (v_regime_h1 >= 1.0) with SL floor max(15p, 15*spread, 1.0*ATR14_H1) <= 45p and EXIT_B_BE_TRAIL; authorized by Owner Policy A for strict M=1 One-Shot OOS in W05 only.
-- **Structural Coords**: payoff=`FX_BE_PLUS_ATR_TRAIL`, horizon=`750m`, anchor=`ASIA_TO_LONDON_OPEN`, signal=`MTF_REGIME_GATED_BREAKOUT`, regime_gates=`2`
-- **Prohibited Rescues**:
-  - Switching primary W05 OOS target from PRIMARY_PASS to SENS10 (signed_z_trend_h4 > 0.10)
-  - Restricting entries to Friday-only, SELL-only, excluding Tuesday, or excluding LATE_120_210M
-  - Modifying SL floor/cap, +1.0R BE trigger, 1.5*ATR14_H1 trail multiplier, or forced-close cutoff
-  - Early OOS opening before dedicated W05 Director Order
-
 ### `GSR-FXREG-001-USDJPY` (GSR-2027W04 / `FX_EXPANSION` / `REJECTED_PERMANENT_FREEZE`)
 - **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
 - **Mechanism (Label-Free)**: USDJPY leg of cross-session regime-aligned Asia-to-London M30 continuation breakout gated by causal H4 30-bar OLS trend alignment (signed_z_trend_h4 > 0.0) and H1 480-bar median volatility expansion (v_regime_h1 >= 1.0) with EXIT_B_BE_TRAIL.
@@ -174,6 +164,18 @@
   - Inverting Gate A/B to rescue the OUTSIDE_PRIMARY_CORE complement on USDJPY
   - Inverting entry direction into REVERSION on USDJPY London breakouts
   - Pooling USDJPY with AUDJPY under a disproven common Yen-cross hypothesis
+
+### `GSR-FXREG-001-AUDJPY_V2` (GSR-2027W05 / `FX_EXPANSION` / `OOS_FAIL_PERMANENT_FREEZE`)
+- **OOS Lock**: `CONSUMED_VIEWED_EVAL_LOCKED`
+- **Mechanism (Label-Free)**: Final post-evaluation lineage record of AUDJPY cross-session Asia-to-London M30 continuation breakout gated by causal H4 30-bar OLS trend alignment (signed_z_trend_h4 > 0.0) and H1 480-bar median volatility ratio (v_regime_h1 >= 1.0) with SL floor max(15p, 15*spread, 1.0*ATR14_H1) <= 45p and EXIT_B_BE_TRAIL; evaluated once under strict single-series One-Shot contract and permanently retired with the AUDJPY 2022 to 2026 London M30 breakout band irreversibly locked as consumed.
+- **Structural Coords**: payoff=`FX_BE_PLUS_ATR_TRAIL`, horizon=`750m`, anchor=`ASIA_TO_LONDON_OPEN`, signal=`MTF_REGIME_GATED_BREAKOUT`, regime_gates=`2`
+- **Prohibited Rescues**:
+  - Isolating Friday-only entries (day_of_week == 4) after observing evaluation outcomes
+  - Restricting entries to MID_60_90M time window after observing evaluation outcomes
+  - Restricting Gate A to intermediate band signed_z_trend_h4 in (0.00, 0.10] after upper-tail collapse
+  - Claiming viability based on fixed 0.01 lot domestic sizing (Mode 2-A) despite negative risk-normalized expectancy
+  - Retuning SL bounds, BE trigger, ATR trail multiplier, forced-close cutoff, or gate thresholds
+  - Reusing the AUDJPY 2022 to 2026 London M30 Asia-range breakout window as an untouched evaluation band
 
 ## 3. Structural Failure Mechanisms & Legitimate Reopen Conditions (Label-Free)
 
@@ -204,6 +206,14 @@
 - **Reopen Conditions (Required Premise Shifts)**:
   - Move away from static clock-fixing 5-minute contrarian bets into non-fixing session-transition breakout/trend mechanisms with volatility-adaptive sizing and stops
   - Pre-register explicit IS-vs-OOS covariate-shift diagnostics (ATR, spread, intervention dates) before any fresh untouched OOS evaluation
+
+### `FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT` — 既閲覧ISレジーム過適合×ロンドンM30順張り行き過ぎ崩壊 (London M30 Breakout IS-Regime Overfit & Overextension Collapse)
+- **Physical Mechanism (Label-Free)**: Designing multi-timeframe breakout gates (causal H4 30-bar drift alignment and H1 480-bar volatility expansion) on a previously inspected low-rate historical regime (2015 to 2021) and retaining a single surviving currency pair induces structural selection bias. When transitioning into a high-volatility, shifting interest-rate differential macro regime, intraday London M30 breakouts following already-extended H4 drift suffer late-stage exhaustion and mean reversion rather than persistent session continuation, collapsing both upper-tail trend bands and full-cohort drift under fixed same-day forced close.
+- **Applicability Scope**: payoff=`Intraday FX continuation breakout with BE + ATR trailing stop and same-day 20:30 UTC forced close` | timeframe=`M30 London breakout gated by H4 30-bar OLS trend and H1 480-bar volatility ratio` | execution=`Strict Bid/Ask sequential tick execution on single-pair Asia-to-London range breakouts` | market=`Yen-cross and major FX intraday London open breakouts (AUDJPY, USDJPY, EURUSD)`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Abandon single-session intraday M30 breakout structures and shift to multi-day H4/D1 economic risk premium horizons (carry-aligned trend or volatility-targeted rebalancing) free from same-day 20:30 UTC forced-close truncation
+  - Shift from single-pair chart pattern selection to cross-sectional multi-pair relative strength or spread-divergence structures that structurally neutralize one-way macro rate-regime shifts
+  - Enforce zero-base pre-registration (M=1..2) on a completely uninspected structural family rather than second-generation filtering on a previously observed historical regime
 
 ### `FAIL-MICRO-FRICTION-COLLAPSE` — 微細値幅・スプレッド摩擦崩壊 (TRAP-05 Micro-Move Friction Collapse)
 - **Physical Mechanism (Label-Free)**: Short-horizon M1 reversal and micro-breakout setups exhibit tiny median price displacement (~0.0 to 0.2 pips over 5 minutes). Because bid-ask spread and slippage sit on the exact same order of magnitude as the signal displacement, the symmetric friction deadzone [-f, +f] absorbs almost the entire raw price movement.
@@ -237,3 +247,4 @@
 
 - `GSR-TKYFIX-001` (`GSR-2026W47` / `SUPERSEDED` — superseded by active head node)
 - `GSR-LDNFIX-001` (`GSR-2026W49` / `SUPERSEDED` — superseded by active head node)
+- `GSR-FXREG-001-AUDJPY` (`GSR-2027W04` / `CONDITIONAL_PASS_CANDIDATE` — superseded by active head node)

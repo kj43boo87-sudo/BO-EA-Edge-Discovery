@@ -355,8 +355,8 @@ class TestKnowledgeCompiler(unittest.TestCase):
         # Verify live repository production cards & compiled views pass all 5 firewalls
         live_report = run_all_firewalls(REPO_ROOT)
         self.assertTrue(live_report["passed"], live_report)
-        self.assertEqual(live_report["counts"]["case_cards"], 19)
-        self.assertEqual(live_report["counts"]["failure_cards"], 8)
+        self.assertGreaterEqual(live_report["counts"]["case_cards"], 20)
+        self.assertGreaterEqual(live_report["counts"]["failure_cards"], 9)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT",
+  "immutable": true,
+  "supersedes": null,
+  "title": "既閲覧ISレジーム過適合×ロンドンM30順張り行き過ぎ崩壊 (London M30 Breakout IS-Regime Overfit & Overextension Collapse)",
+  "physical_mechanism_label_free": "Designing multi-timeframe breakout gates (causal H4 30-bar drift alignment and H1 480-bar volatility expansion) on a previously inspected low-rate historical regime (2015 to 2021) and retaining a single surviving currency pair induces structural selection bias. When transitioning into a high-volatility, shifting interest-rate differential macro regime, intraday London M30 breakouts following already-extended H4 drift suffer late-stage exhaustion and mean reversion rather than persistent session continuation, collapsing both upper-tail trend bands and full-cohort drift under fixed same-day forced close.",
+  "applicability_scope": {
+    "payoff_structure": "Intraday FX continuation breakout with BE + ATR trailing stop and same-day 20:30 UTC forced close",
+    "timeframe": "M30 London breakout gated by H4 30-bar OLS trend and H1 480-bar volatility ratio",
+    "execution_contract": "Strict Bid/Ask sequential tick execution on single-pair Asia-to-London range breakouts",
+    "market_scope": "Yen-cross and major FX intraday London open breakouts (AUDJPY, USDJPY, EURUSD)"
+  },
+  "reopen_conditions": [
+    "Abandon single-session intraday M30 breakout structures and shift to multi-day H4/D1 economic risk premium horizons (carry-aligned trend or volatility-targeted rebalancing) free from same-day 20:30 UTC forced-close truncation",
+    "Shift from single-pair chart pattern selection to cross-sectional multi-pair relative strength or spread-divergence structures that structurally neutralize one-way macro rate-regime shifts",
+    "Enforce zero-base pre-registration (M=1..2) on a completely uninspected structural family rather than second-generation filtering on a previously observed historical regime"
+  ],
+  "linked_case_ids": [
+    "GSR-FXREG-001-AUDJPY_V2",
+    "GSR-FXREG-001-USDJPY",
+    "GSR-FXSES-001"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W05_decision.md",
+      "sha256": "41115737d419acfd56d35543b217c1daecaa13b4e1979ec0a8a271f451396c9d",
+      "note": "2027W05 Director ruling permanently freezing GSR-FXREG-001 AUDJPY and retiring London M30 breakout domain"
+    },
+    {
+      "evidence_type": "SPARK_AUDIT",
+      "repo_rel_path": "research/gsr_2027w05/GSR-202701-W4-SPARK.md",
+      "sha256": "d703c580075eef6e98762d135d25b0690f223a5568d450fe72420637e6ba3d3b",
+      "note": "Aegis independent audit diagnosing IS-regime overfit and upper-tail SENS10 collapse"
+    }
+  ]
+}
