@@ -1,16 +1,16 @@
-<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=57e41b4061cf7f879d7a3b37d6f7214d42b714a92b9ec6835e7a08cc8649cf95 -->
+<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=3f7da5138278dc6d61caa3e200f5511ae02af79a5fc83a1a86b3342915025bee -->
 # Stage 1 Label-Free Exploration Brief (Outcome-Quarantined View)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `57e41b4061cf7f879d7a3b37d6f7214d42b714a92b9ec6835e7a08cc8649cf95`
+> **source_cards_sha256**: `3f7da5138278dc6d61caa3e200f5511ae02af79a5fc83a1a86b3342915025bee`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
 ## 0. Quarantine Contract
 
 - This view is compiled strictly from `label_free_space`, structural coordinates, governance status, OOS lock status, prohibited rescue boundaries, and label-free physical failure mechanisms.
 - Performance metrics and audit outcome blocks are physically excluded at compile time.
-- Active Head Case Cards: `17` (Superseded historical lineage nodes retained in manifest: `3`).
-- Active Structural Failure Cards: `9`.
+- Active Head Case Cards: `18` (Superseded historical lineage nodes retained in manifest: `3`).
+- Active Structural Failure Cards: `10`.
 
 ## 1. Active Explored Mechanism Registry (Label-Free)
 
@@ -33,6 +33,7 @@
 | `GSR-FXSES-001` | `GSR-2027W03` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `M30_TICK` | `SYMMETRIC_BOTH` | `ASIA_RANGE_LONDON_M30_BREAKOUT_UNFILTERED_12SYS` | `FAIL-MULTIPLE-TESTING-NOISE, FAIL-EURUSD-HOME-ADVERSE-SELECTION` |
 | `GSR-FXREG-001-USDJPY` | `GSR-2027W04` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | USDJPY | `M30_H1_H4_TICK` | `CONTINUATION` | `REGIME_ALIGNED_ASIA_LONDON_BREAKOUT_FX` | `FAIL-USDJPY-H4-OVEREXTENSION-REVERSION` |
 | `GSR-FXREG-001-AUDJPY_V2` | `GSR-2027W05` | `FX_EXPANSION` | `OOS_FAIL_PERMANENT_FREEZE` | `CONSUMED_VIEWED_EVAL_LOCKED` | AUDJPY | `M30_H1_H4_TICK` | `CONTINUATION` | `REGIME_ALIGNED_ASIA_LONDON_BREAKOUT_FX` | `FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT, FAIL-USDJPY-H4-OVEREXTENSION-REVERSION` |
+| `GSR-FXSWG-001` | `GSR-2027W06` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `D1_NY_CLOSE_TICK` | `CONTINUATION_AND_PULLBACK_M2` | `MULTIDAY_D1_TSMOM_BREAKOUT_AND_PULLBACK_FX` | `FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG` |
 
 ## 2. Prohibited Rescue & Structural Boundary Specifications
 
@@ -177,6 +178,18 @@
   - Retuning SL bounds, BE trigger, ATR trail multiplier, forced-close cutoff, or gate thresholds
   - Reusing the AUDJPY 2022 to 2026 London M30 Asia-range breakout window as an untouched evaluation band
 
+### `GSR-FXSWG-001` (GSR-2027W06 / `FX_EXPANSION` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: Zero-base Frontier A multi-day swing structure constructed from NY-Close 17:00 America/New_York 5-day completed D1 bars entering at 02:00 UTC next weekday with 10-trading-day maximum horizon and volatility-floored stop max(30p, 20*spread, 0.75*ATR14_D1) <= 80p across 3 major FX pairs under a 1-position-per-symbol live-slot-release portfolio, evaluating M=2 pre-registered hypotheses (Track A: D1 time-series momentum 10-day Donchian breakout continuation vs Track B: D1 macro-trend 5-day pullback resumption) under primary time-stop exit and secondary breakeven-plus-trailing diagnostic.
+- **Structural Coords**: payoff=`FX_MULTIDAY_SL_TIMESTOP_OR_BE_TRAIL`, horizon=`14400m`, anchor=`NY_CLOSE_D1_TO_0200_UTC`, signal=`D1_TSMOM_BREAKOUT_AND_PULLBACK`, regime_gates=`2`
+- **Prohibited Rescues**:
+  - Isolating single-pair AUDJPY entries after observing cross-pair dispersion
+  - Restricting entries to low-momentum band abs(z_mom_60d) < 0.50 after observing upper-tail decay
+  - Cherry-picking the tiny n=9 regime cell [0.50, 1.00) x [1.15, inf) flagged by pseudo-plateau warning
+  - Isolating NY winter EST-only or SELL-only directional subsets post-hoc
+  - Applying simple sign inversion into contrarian multi-day fade entries
+  - Retuning SL floor, Donchian lookback, z-score thresholds, or trailing stop multiplier
+
 ## 3. Structural Failure Mechanisms & Legitimate Reopen Conditions (Label-Free)
 
 ### `FAIL-BO5M-BE-WALL` — 5分BO 固定ペイオフ右裾切り捨て障壁 (Fixed-Payout 5m Binary Truncated Right Tail)
@@ -221,6 +234,14 @@
 - **Reopen Conditions (Required Premise Shifts)**:
   - Target higher-timeframe session catalysts whose median price excursion exceeds realistic spread by at least an order of magnitude
   - Enforce an explicit spread-proportional stop-loss floor (e.g., max(15p, 15*spread, 1.0*ATR14_H1)) to bound friction ratio
+
+### `FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG` — 単一通貨D1マルチデイTSMOM高分散・負スワップ税・伸長失速崩壊 (Single-Pair Multi-Day D1 TSMOM Dispersion, Negative Swap Drag & Extended-Trend Decay)
+- **Physical Mechanism (Label-Free)**: Even after compressing microstructure bid-ask spread friction to <= 1.17% of stop distance via NY-Close 5-day D1 bars and 02:00 UTC next-weekday entry, single-pair directional time-series momentum (both 10-day breakout continuation and 5-day pullback resumption) breaks down on major FX spot pairs due to three coupled mechanisms: (1) low hit frequency (~25% to 27%) combined with large single-pair macro regime dispersion produces elevated standard error (~0.16) and prolonged losing sequences (up to 23 consecutive losses) that breach tight 50,000 JPY domestic 25x drawdown caps; (2) realized multi-day rollover accrual across ~5.6 to 6.1 swap-day equivalents (including Wednesday triple-swap crossings) under conservative negative-carry stress introduces a persistent ~0.032 to 0.034 stop-unit holding-cost floor replacing spread friction; and (3) extended 60-day trend regimes (|z_mom_60d| >= 1.00) exhibit late-stage exhaustion and reversal across both breakout and pullback tracks alongside weekend reopen gap-through-stop tail risk.
+- **Applicability Scope**: payoff=`Single-pair directional FX multi-day swing with volatility-floored stop-loss max(30p, 20*spread, 0.75*ATR14_D1) <= 80p and 10-trading-day time-stop or BE-plus-ATR trail under 50,000 JPY 25x capital cap` | timeframe=`NY-Close 17:00 America/New_York 5-day D1 bars entering 02:00 UTC next weekday with 10-weekday holding horizon` | execution=`Strict Bid/Ask sequential tick execution with honest gap-through-SL fills and conservative negative-swap penalty (-0.3p to -0.6p per realized swap-day equivalent) on 3-pair 1-position-per-symbol live-slot-release portfolio` | market=`Major G10 FX spot pairs (AUDJPY, EURUSD, USDJPY) evaluated strictly on price-only OHLC and tick feeds without external interest-rate carry or macro factor inputs`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Shift from single-pair absolute directional bets to cross-sectional multi-pair relative strength and factor-neutral long-short baskets (Frontier B) that structurally cancel common JPY/USD macro variance
+  - Integrate genuine external macro and interest-rate differential data (e.g., central-bank rate spreads and verified positive-carry swap alignment) rather than price-only negative-swap single-pair signals
+  - Deploy the validated multi-day audit pipeline to non-FX asset classes with established structural risk premia (equity indices, gold, equities, or digital assets)
 
 ### `FAIL-MULTIPLE-TESTING-NOISE` — 多重検定ノイズ・局所スパイク錯覚 (Multiple-Testing Type-I Error & Concentration Illusion)
 - **Physical Mechanism (Label-Free)**: Scanning dozens of symmetric event/pair/direction/cohort combinations (M=12 to M=24, or 216 grid cells) inevitably produces isolated apparent peaks driven by sampling variance or single-weekday/single-year concentration rather than persistent market structure.

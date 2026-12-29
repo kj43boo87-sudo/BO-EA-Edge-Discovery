@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-FXSWG-001",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2027W06",
+  "domain": "FX_EXPANSION",
+  "status": "REJECTED_PERMANENT_FREEZE",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "AUDJPY",
+      "EURUSD",
+      "USDJPY"
+    ],
+    "timeframe": "D1_NY_CLOSE_TICK",
+    "direction_mode": "CONTINUATION_AND_PULLBACK_M2",
+    "mechanism_family": "MULTIDAY_D1_TSMOM_BREAKOUT_AND_PULLBACK_FX",
+    "mechanism_summary_label_free": "Zero-base Frontier A multi-day swing structure constructed from NY-Close 17:00 America/New_York 5-day completed D1 bars entering at 02:00 UTC next weekday with 10-trading-day maximum horizon and volatility-floored stop max(30p, 20*spread, 0.75*ATR14_D1) <= 80p across 3 major FX pairs under a 1-position-per-symbol live-slot-release portfolio, evaluating M=2 pre-registered hypotheses (Track A: D1 time-series momentum 10-day Donchian breakout continuation vs Track B: D1 macro-trend 5-day pullback resumption) under primary time-stop exit and secondary breakeven-plus-trailing diagnostic.",
+    "prohibited_rescues": [
+      "Isolating single-pair AUDJPY entries after observing cross-pair dispersion",
+      "Restricting entries to low-momentum band abs(z_mom_60d) < 0.50 after observing upper-tail decay",
+      "Cherry-picking the tiny n=9 regime cell [0.50, 1.00) x [1.15, inf) flagged by pseudo-plateau warning",
+      "Isolating NY winter EST-only or SELL-only directional subsets post-hoc",
+      "Applying simple sign inversion into contrarian multi-day fade entries",
+      "Retuning SL floor, Donchian lookback, z-score thresholds, or trailing stop multiplier"
+    ],
+    "linked_failure_ids": [
+      "FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG"
+    ],
+    "structural_coords": {
+      "payoff_type": "FX_MULTIDAY_SL_TIMESTOP_OR_BE_TRAIL",
+      "holding_horizon_min": 14400,
+      "session_anchor": "NY_CLOSE_D1_TO_0200_UTC",
+      "signal_family": "D1_TSMOM_BREAKOUT_AND_PULLBACK",
+      "regime_gates_count": 2
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "IS 2015-2021 only (3-pair AUDJPY/EURUSD/USDJPY, 5,217 D1 baseline, 554,954,088 full-tick Bid/Ask scans, 0 OOS rows touched); Live-Slot-Release 1-pos/symbol portfolio Track A EXIT_A n=211, Track B EXIT_A n=209, EXIT_B diagnostic n=242/220",
+    "verdict_summary": "REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed, 0/2 EXIT_B diagnostic passed; zero OOS touched; Spark audit waived under owner-approved IS-reject fast-close with Master Director 100% independent Python reconciliation).",
+    "key_metrics_note": "Spread tax compressed to 0.56-1.17%R (<=2.0%R PASS), but Track A EXIT_A (n=211): s01_base +0.0461 R (WR 24.64%, PF 1.060, CLB_97.5%(t) -0.2780 R, Bonf(2) -0.3251 R, s02_stress +0.0121 R, WF Early +0.2267 / Late -0.1398, best-year-excl -0.0305, pos pairs 1/3 [AUDJPY +0.4171 only], Cochran Q=2.838 I2=29.5%, Mode 1 DD 27.85% / max loss streak 23, Mode 2-A 56,485 JPY / DD 26.42% / minMMR 366.3%, Boot MDD p95 56.0%, 3 weekend gap-through-SL max -1.5789R, swap drag +0.0320R over 5.65d); Track B EXIT_A (n=209): s01_base -0.0825 R (CLB -0.3393, Bonf(2) -0.3767, s02_stress -0.1185, Mode 1 DD 37.91%, Mode 2-A 39,420 JPY / DD 40.45%, swap drag +0.0341R over 6.07d); EXIT_B also 0/2 FAIL (Track A +0.0264R DD 25.67%/30.44%, Track B -0.0988R DD 36.81%/43.02%); reverse refutation Track A +0.0985R (CLB -0.1348) / Track B -0.1189R.",
+    "spark_audit_id": "WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY",
+    "spark_audit_verdict": "WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W06_decision.md",
+      "sha256": "3057a5c52e2b8e9d7fab42d4d85d51f66f1c0272faa8bb7808d77c1e8a11b02e",
+      "note": "2027W06 Director final ruling permanently freezing GSR-FXSWG-001 under owner fast-close"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w06/stage2_results_summary_gsr_fxswg_001.json",
+      "sha256": "1f865a873ce158a31a3616a12358d8940b7fb4c1cd2603684d1400bdb715fb12",
+      "note": "Measured Stage 2 IS 2015-2021 full-tick Bid/Ask evaluation summary JSON"
+    },
+    {
+      "evidence_type": "FROZEN_SPEC",
+      "repo_rel_path": "research/gsr_2027w06/GSR-2027W06_Stage2_FXSWG001_Report.md",
+      "sha256": "b9e21f594428c442c862224cf18e36bd817f97169405c15d176b0a7c450d6a32",
+      "note": "Stage 2 IS full-tick Bid/Ask audit report documenting M=2 0/2 rejection and diagnostics"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W06_Stage3_to_W07_Stage1_Handover.md",
+      "sha256": "74c5bd3d3c761e3e0e8ce48f4154ec2021f4cd06c19653fa08e577c8d5a73cb5",
+      "note": "W06 to W07 Frontier B final price-only FX handover and W08 graduation pivot gate"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG",
+  "immutable": true,
+  "supersedes": null,
+  "title": "単一通貨D1マルチデイTSMOM高分散・負スワップ税・伸長失速崩壊 (Single-Pair Multi-Day D1 TSMOM Dispersion, Negative Swap Drag & Extended-Trend Decay)",
+  "physical_mechanism_label_free": "Even after compressing microstructure bid-ask spread friction to <= 1.17% of stop distance via NY-Close 5-day D1 bars and 02:00 UTC next-weekday entry, single-pair directional time-series momentum (both 10-day breakout continuation and 5-day pullback resumption) breaks down on major FX spot pairs due to three coupled mechanisms: (1) low hit frequency (~25% to 27%) combined with large single-pair macro regime dispersion produces elevated standard error (~0.16) and prolonged losing sequences (up to 23 consecutive losses) that breach tight 50,000 JPY domestic 25x drawdown caps; (2) realized multi-day rollover accrual across ~5.6 to 6.1 swap-day equivalents (including Wednesday triple-swap crossings) under conservative negative-carry stress introduces a persistent ~0.032 to 0.034 stop-unit holding-cost floor replacing spread friction; and (3) extended 60-day trend regimes (|z_mom_60d| >= 1.00) exhibit late-stage exhaustion and reversal across both breakout and pullback tracks alongside weekend reopen gap-through-stop tail risk.",
+  "applicability_scope": {
+    "payoff_structure": "Single-pair directional FX multi-day swing with volatility-floored stop-loss max(30p, 20*spread, 0.75*ATR14_D1) <= 80p and 10-trading-day time-stop or BE-plus-ATR trail under 50,000 JPY 25x capital cap",
+    "timeframe": "NY-Close 17:00 America/New_York 5-day D1 bars entering 02:00 UTC next weekday with 10-weekday holding horizon",
+    "execution_contract": "Strict Bid/Ask sequential tick execution with honest gap-through-SL fills and conservative negative-swap penalty (-0.3p to -0.6p per realized swap-day equivalent) on 3-pair 1-position-per-symbol live-slot-release portfolio",
+    "market_scope": "Major G10 FX spot pairs (AUDJPY, EURUSD, USDJPY) evaluated strictly on price-only OHLC and tick feeds without external interest-rate carry or macro factor inputs"
+  },
+  "reopen_conditions": [
+    "Shift from single-pair absolute directional bets to cross-sectional multi-pair relative strength and factor-neutral long-short baskets (Frontier B) that structurally cancel common JPY/USD macro variance",
+    "Integrate genuine external macro and interest-rate differential data (e.g., central-bank rate spreads and verified positive-carry swap alignment) rather than price-only negative-swap single-pair signals",
+    "Deploy the validated multi-day audit pipeline to non-FX asset classes with established structural risk premia (equity indices, gold, equities, or digital assets)"
+  ],
+  "linked_case_ids": [
+    "GSR-FXSWG-001"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W06_decision.md",
+      "sha256": "3057a5c52e2b8e9d7fab42d4d85d51f66f1c0272faa8bb7808d77c1e8a11b02e",
+      "note": "2027W06 Director final ruling diagnosing single-pair multi-day TSMOM dispersion, swap drag, and extended-trend decay"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w06/stage2_results_summary_gsr_fxswg_001.json",
+      "sha256": "1f865a873ce158a31a3616a12358d8940b7fb4c1cd2603684d1400bdb715fb12",
+      "note": "Measured Stage 2 IS 2015-2021 full-tick Bid/Ask summary documenting swap drag, losing streaks, weekend gap-through-SL, and |z_mom_60d|>=1.00 collapse"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W06_Stage3_to_W07_Stage1_Handover.md",
+      "sha256": "74c5bd3d3c761e3e0e8ce48f4154ec2021f4cd06c19653fa08e577c8d5a73cb5",
+      "note": "W06 to W07 Frontier B handover and explicit W08 graduation/pivot gate"
+    }
+  ]
+}
