@@ -1,11 +1,11 @@
-<!-- GENERATED_DO_NOT_EDIT | view=failure_dictionary.md | source_cards_sha256=57e41b4061cf7f879d7a3b37d6f7214d42b714a92b9ec6835e7a08cc8649cf95 -->
+<!-- GENERATED_DO_NOT_EDIT | view=failure_dictionary.md | source_cards_sha256=3f7da5138278dc6d61caa3e200f5511ae02af79a5fc83a1a86b3342915025bee -->
 # Structural Failure Dictionary (Anti-False-Rejection Scoped Catalog)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `57e41b4061cf7f879d7a3b37d6f7214d42b714a92b9ec6835e7a08cc8649cf95`
+> **source_cards_sha256**: `3f7da5138278dc6d61caa3e200f5511ae02af79a5fc83a1a86b3342915025bee`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
-- **Active Structural Failure Cards**: `9` | **Superseded**: `0`
+- **Active Structural Failure Cards**: `10` | **Superseded**: `0`
 
 | Failure ID | Title | Payoff Scope | Timeframe Scope | Linked Cases |
 |---|---|---|---|---|
@@ -15,6 +15,7 @@
 | `FAIL-FIXING-COVARIATE-SHIFT` | 定時フィキシング構造的非定常・共変量シフト崩壊 (Scheduled Fixing Regime & Covariate Shift) | Fixed 5-minute binary contrarian settlement around benchmark fixing timestamps | M1 pre-15m excursion triggers at fixed clock timestamps | `GSR-TKYFIX-002, GSR-LDNFIX-002` |
 | `FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT` | 既閲覧ISレジーム過適合×ロンドンM30順張り行き過ぎ崩壊 (London M30 Breakout IS-Regime Overfit & Overextension Collapse) | Intraday FX continuation breakout with BE + ATR trailing stop and same-day 20:30 UTC forced close | M30 London breakout gated by H4 30-bar OLS trend and H1 480-bar volatility ratio | `GSR-FXREG-001-AUDJPY_V2, GSR-FXREG-001-USDJPY, GSR-FXSES-001` |
 | `FAIL-MICRO-FRICTION-COLLAPSE` | 微細値幅・スプレッド摩擦崩壊 (TRAP-05 Micro-Move Friction Collapse) | 5-minute binary options or ultra-tight stop FX strategies | M1 / sub-minute tick triggers with 5-minute horizon | `GSR-EXHAUST-001, GSR-SHOCKDECAY-001, GSR-NYCUT-001, GSR-VOLBRK-001, GSR-LIQSHIFT-001` |
+| `FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG` | 単一通貨D1マルチデイTSMOM高分散・負スワップ税・伸長失速崩壊 (Single-Pair Multi-Day D1 TSMOM Dispersion, Negative Swap Drag & Extended-Trend Decay) | Single-pair directional FX multi-day swing with volatility-floored stop-loss max(30p, 20*spread, 0.75*ATR14_D1) <= 80p and 10-trading-day time-stop or BE-plus-ATR trail under 50,000 JPY 25x capital cap | NY-Close 17:00 America/New_York 5-day D1 bars entering 02:00 UTC next weekday with 10-weekday holding horizon | `GSR-FXSWG-001` |
 | `FAIL-MULTIPLE-TESTING-NOISE` | 多重検定ノイズ・局所スパイク錯覚 (Multiple-Testing Type-I Error & Concentration Illusion) | Both BO_STANDARD and FX_EXPANSION multi-variant scans | All timeframes | `GSR-EVTOPEN-001, GSR-FXSES-001` |
 | `FAIL-PSEUDO-PLATEAU-CUMULATIVE` | 累積不等号格子による擬似プラトー錯覚 (Cumulative-Grid Pseudo-Plateau Artifact) | Any BO or FX parameter-grid stability evaluation | All timeframes | `GSR-FAKEOUT-001, GSR-CLIMAX-001` |
 | `FAIL-USDJPY-H4-OVEREXTENSION-REVERSION` | USDJPY H4トレンド伸長×H1高ボラ時のロンドン追いかけ失速 (USDJPY Late-Stage Trend Overextension Trap) | FX continuation breakout with BE + ATR trailing stop | M30 London breakout gated by H4 30-bar OLS trend and H1 480-bar volatility expansion | `GSR-FXREG-001-USDJPY` |
@@ -114,6 +115,24 @@
   - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W47_decision.md` (SHA-256: `0e0ece1dee66e1869ad438760f1b7f24565282d21d5c2ed5a28d9500e129e78e`) — W47 TRAP-05 friction collapse ruling on EXHAUST/SHOCKDECAY
   - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W52_decision.md` (SHA-256: `94fc63a979020d2c70d3208b07f0cca0c490fe42b0217075312c5b005b18f170`) — W52 deadzone illusion proof and EPS=1e-9 permanent rule
   - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W02_decision.md` (SHA-256: `91d4e1041d916ed4a0ca83e52df1bcd4390a906c76f8c959d4fd6d47836f5ede`) — W02 LIQSHIFT forensics proving zero-information micro filtering
+
+## `FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG` — 単一通貨D1マルチデイTSMOM高分散・負スワップ税・伸長失速崩壊 (Single-Pair Multi-Day D1 TSMOM Dispersion, Negative Swap Drag & Extended-Trend Decay)
+
+- **Physical Mechanism (Label-Free)**: Even after compressing microstructure bid-ask spread friction to <= 1.17% of stop distance via NY-Close 5-day D1 bars and 02:00 UTC next-weekday entry, single-pair directional time-series momentum (both 10-day breakout continuation and 5-day pullback resumption) breaks down on major FX spot pairs due to three coupled mechanisms: (1) low hit frequency (~25% to 27%) combined with large single-pair macro regime dispersion produces elevated standard error (~0.16) and prolonged losing sequences (up to 23 consecutive losses) that breach tight 50,000 JPY domestic 25x drawdown caps; (2) realized multi-day rollover accrual across ~5.6 to 6.1 swap-day equivalents (including Wednesday triple-swap crossings) under conservative negative-carry stress introduces a persistent ~0.032 to 0.034 stop-unit holding-cost floor replacing spread friction; and (3) extended 60-day trend regimes (|z_mom_60d| >= 1.00) exhibit late-stage exhaustion and reversal across both breakout and pullback tracks alongside weekend reopen gap-through-stop tail risk.
+- **Applicability Scope**:
+  - `payoff_structure`: Single-pair directional FX multi-day swing with volatility-floored stop-loss max(30p, 20*spread, 0.75*ATR14_D1) <= 80p and 10-trading-day time-stop or BE-plus-ATR trail under 50,000 JPY 25x capital cap
+  - `timeframe`: NY-Close 17:00 America/New_York 5-day D1 bars entering 02:00 UTC next weekday with 10-weekday holding horizon
+  - `execution_contract`: Strict Bid/Ask sequential tick execution with honest gap-through-SL fills and conservative negative-swap penalty (-0.3p to -0.6p per realized swap-day equivalent) on 3-pair 1-position-per-symbol live-slot-release portfolio
+  - `market_scope`: Major G10 FX spot pairs (AUDJPY, EURUSD, USDJPY) evaluated strictly on price-only OHLC and tick feeds without external interest-rate carry or macro factor inputs
+- **Reopen Conditions (Legitimate Premise Changes)**:
+  - Shift from single-pair absolute directional bets to cross-sectional multi-pair relative strength and factor-neutral long-short baskets (Frontier B) that structurally cancel common JPY/USD macro variance
+  - Integrate genuine external macro and interest-rate differential data (e.g., central-bank rate spreads and verified positive-carry swap alignment) rather than price-only negative-swap single-pair signals
+  - Deploy the validated multi-day audit pipeline to non-FX asset classes with established structural risk premia (equity indices, gold, equities, or digital assets)
+- **Linked Case IDs**: `GSR-FXSWG-001`
+- **Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W06_decision.md` (SHA-256: `3057a5c52e2b8e9d7fab42d4d85d51f66f1c0272faa8bb7808d77c1e8a11b02e`) — 2027W06 Director final ruling diagnosing single-pair multi-day TSMOM dispersion, swap drag, and extended-trend decay
+  - `[IS_MEASURED_JSON]` `research/gsr_2027w06/stage2_results_summary_gsr_fxswg_001.json` (SHA-256: `1f865a873ce158a31a3616a12358d8940b7fb4c1cd2603684d1400bdb715fb12`) — Measured Stage 2 IS 2015-2021 full-tick Bid/Ask summary documenting swap drag, losing streaks, weekend gap-through-SL, and |z_mom_60d|>=1.00 collapse
+  - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W06_Stage3_to_W07_Stage1_Handover.md` (SHA-256: `74c5bd3d3c761e3e0e8ce48f4154ec2021f4cd06c19653fa08e577c8d5a73cb5`) — W06 to W07 Frontier B handover and explicit W08 graduation/pivot gate
 
 ## `FAIL-MULTIPLE-TESTING-NOISE` — 多重検定ノイズ・局所スパイク錯覚 (Multiple-Testing Type-I Error & Concentration Illusion)
 

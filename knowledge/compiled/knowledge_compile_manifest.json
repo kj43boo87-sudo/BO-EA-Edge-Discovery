@@ -5,17 +5,17 @@
   "oos_locked": true,
   "oos_rows_inspected": 0,
   "hierarchy_contract": "PRIMARY_CANONICAL > KNOWLEDGE_CARDS > COMPILED_VIEWS",
-  "source_cards_sha256": "57e41b4061cf7f879d7a3b37d6f7214d42b714a92b9ec6835e7a08cc8649cf95",
+  "source_cards_sha256": "3f7da5138278dc6d61caa3e200f5511ae02af79a5fc83a1a86b3342915025bee",
   "schema_hashes": {
     "knowledge/schema/case_card.schema.json": "69b48c914379ff602d2df36fce41a7506de2e9d78458b77dd2bc1e03009634ba",
     "knowledge/schema/failure_card.schema.json": "e2d15cefe5f977540c80bce279a4b1439da6f9cefdd663efe8142451cb91d492"
   },
   "counts": {
-    "total_case_cards": 20,
-    "active_case_cards": 17,
+    "total_case_cards": 21,
+    "active_case_cards": 18,
     "superseded_case_cards": 3,
-    "total_failure_cards": 9,
-    "active_failure_cards": 9,
+    "total_failure_cards": 10,
+    "active_failure_cards": 10,
     "superseded_failure_cards": 0,
     "compiled_markdown_views": 4
   },
@@ -36,7 +36,8 @@
     "GSR-LIQSHIFT-001",
     "GSR-FXSES-001",
     "GSR-FXREG-001-USDJPY",
-    "GSR-FXREG-001-AUDJPY_V2"
+    "GSR-FXREG-001-AUDJPY_V2",
+    "GSR-FXSWG-001"
   ],
   "superseded_case_ids": [
     "GSR-TKYFIX-001",
@@ -50,6 +51,7 @@
     "FAIL-FIXING-COVARIATE-SHIFT",
     "FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT",
     "FAIL-MICRO-FRICTION-COLLAPSE",
+    "FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG",
     "FAIL-MULTIPLE-TESTING-NOISE",
     "FAIL-PSEUDO-PLATEAU-CUMULATIVE",
     "FAIL-USDJPY-H4-OVEREXTENSION-REVERSION"
@@ -105,6 +107,11 @@
       "repo_rel_path": "knowledge/cards/cases/GSR-FXSES-001.json",
       "id": "GSR-FXSES-001",
       "sha256": "e041a008b2c45e8cb1778a4f8557cbce13d1ab605d3d93ed4934b66316aab339"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-FXSWG-001.json",
+      "id": "GSR-FXSWG-001",
+      "sha256": "daccb12b6bce7698b9b249272c407eef658ab7624f95a406b40ffc469eb4bc23"
     },
     {
       "repo_rel_path": "knowledge/cards/cases/GSR-FXVOL-001.json",
@@ -187,6 +194,11 @@
       "sha256": "e22ea73eae7f1510183edf6c674de181bdc34e1fc2015fcfedcafab1a47c3e78"
     },
     {
+      "repo_rel_path": "knowledge/cards/failures/FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG.json",
+      "id": "FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG",
+      "sha256": "f2376c530358ebbab4cb5ce8278f7bbf17097f26a6426024f15a765d68769fc3"
+    },
+    {
       "repo_rel_path": "knowledge/cards/failures/FAIL-MULTIPLE-TESTING-NOISE.json",
       "id": "FAIL-MULTIPLE-TESTING-NOISE",
       "sha256": "6e60d02cadcf5693331b52e3dd1ec2f7ee66dcea58d71edfc62d9433e054d8c4"
@@ -205,23 +217,23 @@
   "compiled_views": [
     {
       "repo_rel_path": "knowledge/compiled/director_full_audit_brief.md",
-      "size_bytes": 25442,
-      "sha256": "0677a391addcc69becfd620573dc1d2f4112fb5df088202cfd2bca02ad7ae39f"
+      "size_bytes": 28554,
+      "sha256": "e005760bbcb09936a39b817ee2166dec5ba4cca2fb3a313c769ac28898cb130a"
     },
     {
       "repo_rel_path": "knowledge/compiled/explored_space_matrix.md",
-      "size_bytes": 4304,
-      "sha256": "e450d0522d1ed9f90b15578ff7dc428db6327debef43398a78e1e07840c1d324"
+      "size_bytes": 4555,
+      "sha256": "c84d89307194b64c9fe37e51d14f212f31c1dcc55c85c3835ea724fb0d4684dc"
     },
     {
       "repo_rel_path": "knowledge/compiled/failure_dictionary.md",
-      "size_bytes": 20008,
-      "sha256": "a702736f12787ec4b6e41aab330a28456a9f9f9217f4312d1a2820a66fcb4c7f"
+      "size_bytes": 24254,
+      "sha256": "492ffca0ce2a1bfa741325bbab2008043485f9bdc0044349a34464bad86b4476"
     },
     {
       "repo_rel_path": "knowledge/compiled/stage1_label_free_brief.md",
-      "size_bytes": 28732,
-      "sha256": "97af34c6390e1e242a6fa3f92524e44c5618a4e4bb27cb8cf5c1a81dc1dbaa48"
+      "size_bytes": 33234,
+      "sha256": "89fce2e7b4e07546d7ccc005b6d014f089ef2036d9433c9f053ffcb62630583c"
     }
   ]
 }

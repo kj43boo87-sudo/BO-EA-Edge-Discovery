@@ -1,13 +1,13 @@
-<!-- GENERATED_DO_NOT_EDIT | view=director_full_audit_brief.md | source_cards_sha256=57e41b4061cf7f879d7a3b37d6f7214d42b714a92b9ec6835e7a08cc8649cf95 -->
+<!-- GENERATED_DO_NOT_EDIT | view=director_full_audit_brief.md | source_cards_sha256=3f7da5138278dc6d61caa3e200f5511ae02af79a5fc83a1a86b3342915025bee -->
 # Master Director Full Audit Brief (Outcomes & Provenance)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `57e41b4061cf7f879d7a3b37d6f7214d42b714a92b9ec6835e7a08cc8649cf95`
+> **source_cards_sha256**: `3f7da5138278dc6d61caa3e200f5511ae02af79a5fc83a1a86b3342915025bee`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
 ## 0. Portfolio Governance Overview
 
-- **Active Head Cases**: `17` | **Superseded Ancestors**: `3` | **Active Failure Cards**: `9`
+- **Active Head Cases**: `18` | **Superseded Ancestors**: `3` | **Active Failure Cards**: `10`
 
 ## 1. Active Case Audit Ledger
 
@@ -30,6 +30,7 @@
 | `GSR-FXSES-001` | `GSR-2027W03` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202701-W2-SPARK` (`FAIL`) | All 12 series REJECTED (0/12 pass) and permanently frozen; proved SL floor compressed spread tax to 1.93%-4.42% R but unfiltered daily noise caused CLB<0 and EURUSD home-market ruin. |
 | `GSR-FXREG-001-USDJPY` | `GSR-2027W04` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `GSR-202701-W3-SPARK` (`PASS_CANDIDATE_FOR_AUDJPY_ONESHOT_OOS`) | REJECTED and permanently frozen; common Yen-cross hypothesis disproven (Cochran Q=8.027, p=0.00461, I^2=87.5%). |
 | `GSR-FXREG-001-AUDJPY_V2` | `GSR-2027W05` | `FX_EXPANSION` | `OOS_FAIL_PERMANENT_FREEZE` | `CONSUMED_VIEWED_EVAL_LOCKED` | `GSR-202701-W4-SPARK` (`FAIL`) | OOS_FAIL_PERMANENT_FREEZE (1/4 pre-registered criteria passed; Aegis independent audit GSR-202701-W4-SPARK confirmed FAIL and ruled out false rejection). AUDJPY 2022-2026 London M30 band irreversibly moved to CONSUMED_VIEWED_EVAL_LOCKED. |
+| `GSR-FXSWG-001` | `GSR-2027W06` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY` (`WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED`) | REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed, 0/2 EXIT_B diagnostic passed; zero OOS touched; Spark audit waived under owner-approved IS-reject fast-close with Master Director 100% independent Python reconciliation). |
 
 ## 2. Detailed Audit Outcomes & Primary SHA-256 Evidence
 
@@ -201,6 +202,18 @@
   - `[IS_MEASURED_JSON]` `research/gsr_2027w05/stage2_oos_results_summary_gsr_fxreg_001_audjpy.json` (SHA-256: `675d3515ef4195fe999a580b86fef165ddc5dcd99cd65ddb7967db058a8f9801`) — Measured Stage 2 strict M=1 One-Shot OOS full-tick Bid/Ask results JSON
   - `[SPARK_AUDIT]` `research/gsr_2027w05/GSR-202701-W4-SPARK.md` (SHA-256: `d703c580075eef6e98762d135d25b0690f223a5568d450fe72420637e6ba3d3b`) — Aegis independent audit confirming FAIL and zero false rejection
   - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W05_Stage3_to_W06_Stage1_Handover.md` (SHA-256: `2e15434b78ff2a0cfb390df600a7c5f9e0c838be6a1efe10e3230ee389a0b5e2`) — W05 to W06 paradigm-shift handover and OOS consumption ledger
+
+### `GSR-FXSWG-001` (GSR-2027W06 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: IS 2015-2021 only (3-pair AUDJPY/EURUSD/USDJPY, 5,217 D1 baseline, 554,954,088 full-tick Bid/Ask scans, 0 OOS rows touched); Live-Slot-Release 1-pos/symbol portfolio Track A EXIT_A n=211, Track B EXIT_A n=209, EXIT_B diagnostic n=242/220
+- **Verdict Summary**: REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed, 0/2 EXIT_B diagnostic passed; zero OOS touched; Spark audit waived under owner-approved IS-reject fast-close with Master Director 100% independent Python reconciliation).
+- **Key Metrics Note**: Spread tax compressed to 0.56-1.17%R (<=2.0%R PASS), but Track A EXIT_A (n=211): s01_base +0.0461 R (WR 24.64%, PF 1.060, CLB_97.5%(t) -0.2780 R, Bonf(2) -0.3251 R, s02_stress +0.0121 R, WF Early +0.2267 / Late -0.1398, best-year-excl -0.0305, pos pairs 1/3 [AUDJPY +0.4171 only], Cochran Q=2.838 I2=29.5%, Mode 1 DD 27.85% / max loss streak 23, Mode 2-A 56,485 JPY / DD 26.42% / minMMR 366.3%, Boot MDD p95 56.0%, 3 weekend gap-through-SL max -1.5789R, swap drag +0.0320R over 5.65d); Track B EXIT_A (n=209): s01_base -0.0825 R (CLB -0.3393, Bonf(2) -0.3767, s02_stress -0.1185, Mode 1 DD 37.91%, Mode 2-A 39,420 JPY / DD 40.45%, swap drag +0.0341R over 6.07d); EXIT_B also 0/2 FAIL (Track A +0.0264R DD 25.67%/30.44%, Track B -0.0988R DD 36.81%/43.02%); reverse refutation Track A +0.0985R (CLB -0.1348) / Track B -0.1189R.
+- **Spark Independent Audit**: `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY` -> `WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED`
+- **Linked Failure IDs**: `FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W06_decision.md` (SHA-256: `3057a5c52e2b8e9d7fab42d4d85d51f66f1c0272faa8bb7808d77c1e8a11b02e`) — 2027W06 Director final ruling permanently freezing GSR-FXSWG-001 under owner fast-close
+  - `[IS_MEASURED_JSON]` `research/gsr_2027w06/stage2_results_summary_gsr_fxswg_001.json` (SHA-256: `1f865a873ce158a31a3616a12358d8940b7fb4c1cd2603684d1400bdb715fb12`) — Measured Stage 2 IS 2015-2021 full-tick Bid/Ask evaluation summary JSON
+  - `[FROZEN_SPEC]` `research/gsr_2027w06/GSR-2027W06_Stage2_FXSWG001_Report.md` (SHA-256: `b9e21f594428c442c862224cf18e36bd817f97169405c15d176b0a7c450d6a32`) — Stage 2 IS full-tick Bid/Ask audit report documenting M=2 0/2 rejection and diagnostics
+  - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W06_Stage3_to_W07_Stage1_Handover.md` (SHA-256: `74c5bd3d3c761e3e0e8ce48f4154ec2021f4cd06c19653fa08e577c8d5a73cb5`) — W06 to W07 Frontier B final price-only FX handover and W08 graduation pivot gate
 
 ## 3. Superseded Historical Case Cards (Append-Only Lineage)
 

@@ -1,0 +1,3445 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W06-S1-FXSWG-001",
+  "week_id": "GSR-2027W06",
+  "candidate_id": "GSR-FXSWG-001",
+  "strategy_track": "FX_EXPANSION_FRONTIER_A_MULTIDAY_SWING",
+  "stage": "STAGE1_PURE_LABEL_FREE_MULTIDAY_SWING_PROFILING",
+  "script_version": "1.0.0",
+  "generated_at_jst": "2026-12-29T12:03:36.001443+09:00",
+  "machine": "DESKTOP-0CRNJJ1",
+  "python_version": "3.12.10",
+  "gsr_audit_core_version": "1.0.0",
+  "oos_locked": true,
+  "oos_physically_blocked": true,
+  "oos_rows_inspected": 0,
+  "oos_start_ms": 1640995200000,
+  "is_horizon_cap_utc": "2021-12-31T20:30:00Z",
+  "is_horizon_cap_ms": 1640982600000,
+  "config": {
+    "symbols": [
+      "AUDJPY",
+      "EURUSD",
+      "USDJPY"
+    ],
+    "pip_sizes": {
+      "AUDJPY": 0.01,
+      "EURUSD": 0.0001,
+      "USDJPY": 0.01
+    },
+    "years_is_only": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "max_workers": 4,
+    "bonferroni_m_stage2": 2,
+    "d1_ny_close_tz": "America/New_York",
+    "d1_ny_close_hour": 17,
+    "min_m1_bars_per_d1": 600,
+    "entry_utc_hhmm": "02:00Z",
+    "holding_weekdays": 10,
+    "sl_formula": "max(30.0, 20.0 * median_spread_60s_pips, 0.75 * atr14_d1_pips)",
+    "core_sl_max_pips": 80.0,
+    "spread_tax_target_p50_pct": 2.0,
+    "grid_9cell_axis1_abs_z_mom_60d": [
+      "[0.00, 0.50)",
+      "[0.50, 1.00)",
+      "[1.00, inf)"
+    ],
+    "grid_9cell_axis2_v_regime_d1": [
+      "(0.00, 0.90)",
+      "[0.90, 1.15)",
+      "[1.15, inf)"
+    ]
+  },
+  "gate1_input_sha256_verification": [
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md",
+      "expected_sha256": "0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9",
+      "actual_sha256": "0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9",
+      "matched": true,
+      "name": "MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md",
+      "size_bytes": 6107
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\GSR-2027W05_Stage3_to_W06_Stage1_Handover.md",
+      "expected_sha256": "2e15434b78ff2a0cfb390df600a7c5f9e0c838be6a1efe10e3230ee389a0b5e2",
+      "actual_sha256": "2e15434b78ff2a0cfb390df600a7c5f9e0c838be6a1efe10e3230ee389a0b5e2",
+      "matched": true,
+      "name": "GSR-2027W05_Stage3_to_W06_Stage1_Handover.md",
+      "size_bytes": 8203
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\knowledge\\compiled\\stage1_label_free_brief.md",
+      "expected_sha256": "97af34c6390e1e242a6fa3f92524e44c5618a4e4bb27cb8cf5c1a81dc1dbaa48",
+      "actual_sha256": "97af34c6390e1e242a6fa3f92524e44c5618a4e4bb27cb8cf5c1a81dc1dbaa48",
+      "matched": true,
+      "name": "stage1_label_free_brief.md (KC01 latest compiled Label-Free brief: 20 cases / 9 failures)",
+      "size_bytes": 28732
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\knowledge\\compiled\\explored_space_matrix.md",
+      "expected_sha256": "e450d0522d1ed9f90b15578ff7dc428db6327debef43398a78e1e07840c1d324",
+      "actual_sha256": "e450d0522d1ed9f90b15578ff7dc428db6327debef43398a78e1e07840c1d324",
+      "matched": true,
+      "name": "explored_space_matrix.md (KC01 latest explored space matrix)",
+      "size_bytes": 4304
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\data\\parquet_is\\parquet_is_manifest.json",
+      "expected_sha256": "de7655d2f2db250f73d4176b7ec63a6d7e3f1349f5700715212cdb07672e09f7",
+      "actual_sha256": "de7655d2f2db250f73d4176b7ec63a6d7e3f1349f5700715212cdb07672e09f7",
+      "matched": true,
+      "name": "parquet_is_manifest.json (v1.3 frozen)",
+      "size_bytes": 63702
+    }
+  ],
+  "label_free_audit": {
+    "strict_label_free": true,
+    "forbidden_columns_checked_count": 22,
+    "forbidden_columns_present": [],
+    "ledger_columns": [
+      "week_id",
+      "candidate_id",
+      "strategy_track",
+      "symbol",
+      "signal_d1_date",
+      "entry_date",
+      "forced_close_date",
+      "year_utc",
+      "signal_day_of_week",
+      "entry_day_of_week",
+      "is_ny_dst",
+      "d1_start_ts_ms",
+      "d1_close_ts_ms",
+      "d1_close_ts_utc",
+      "entry_ts_ms",
+      "entry_ts_utc",
+      "forced_close_ts_ms",
+      "forced_close_ts_utc",
+      "d1_m1_bars",
+      "d1_open",
+      "d1_high",
+      "d1_low",
+      "d1_close",
+      "d1_range_pips",
+      "log_ret_1d",
+      "sigma_20d",
+      "sigma_60d",
+      "z_mom_20d",
+      "z_mom_60d",
+      "abs_z_mom_60d",
+      "z_ret_5d",
+      "z_ret_5d_prev1",
+      "d1_body_dir",
+      "d1_body_to_range",
+      "atr14_d1_pips",
+      "atr14_d1_prior_bars_used",
+      "med_60d_atr14_d1_pips",
+      "v_regime_d1",
+      "donchian_10d_high_prev",
+      "donchian_10d_low_prev",
+      "donchian_20d_pos_prev",
+      "tick_count_60s",
+      "median_spread_60s_pips",
+      "pre_signal_spread_pips",
+      "planned_sl_pips",
+      "sl_binding_component",
+      "sl_cohort",
+      "is_core_sl_le_80p",
+      "spread_to_sl_ratio",
+      "pre_signal_spread_to_sl_ratio",
+      "track_a_signal",
+      "track_a_dir",
+      "track_a_side",
+      "track_a_core_pass",
+      "track_a_nonoverlap_10d",
+      "track_b_signal",
+      "track_b_dir",
+      "track_b_side",
+      "track_b_core_pass",
+      "track_b_nonoverlap_10d",
+      "both_tracks_signal",
+      "scheduled_rollover_crossings",
+      "scheduled_normal_rollover_crossings",
+      "scheduled_wed_triple_swap_crossings",
+      "scheduled_swap_day_equivalents",
+      "scheduled_weekend_crossings",
+      "entry_m1_exists",
+      "forced_close_m1_window_exists",
+      "holding_m1_coverage_ratio",
+      "axis1_abs_z_mom_60d_bin",
+      "axis2_v_regime_d1_bin",
+      "grid_9cell_id"
+    ]
+  },
+  "totals": {
+    "total_ny_weekday_dates": 5464,
+    "total_valid_d1_bars": 5448,
+    "total_d1_baseline": 5217,
+    "total_track_a_all": 489,
+    "total_track_a_core": 417,
+    "total_track_a_nonoverlap_10d": 181,
+    "total_track_b_all": 355,
+    "total_track_b_core": 292,
+    "total_track_b_nonoverlap_10d": 155,
+    "total_both_tracks_overlap": 1,
+    "total_ticks_scanned": 554954088
+  },
+  "by_symbol": {
+    "AUDJPY": {
+      "symbol": "AUDJPY",
+      "pip_size": 0.01,
+      "is_max_m1_ts_ms": 1640987940000,
+      "oos_verified_lt_2022": true,
+      "d1_resampling_quality": {
+        "total_m1_bars": 2614638,
+        "weekend_m1_bars_dropped": 0,
+        "total_ny_weekday_dates": 1821,
+        "excl_d1_insufficient_m1_bars_lt_600": 5,
+        "excl_d1_non_positive_range": 0,
+        "valid_d1_bars_count": 1816,
+        "d1_m1_bars_quantiles": {
+          "finite": 1816,
+          "missing": 0,
+          "p05": 1432.0,
+          "p25": 1438.0,
+          "p50": 1440.0,
+          "p75": 1440.0,
+          "p95": 1440.0,
+          "max": 1440.0
+        },
+        "ny_dst_bars_count": 1190,
+        "ny_std_bars_count": 626
+      },
+      "population_flow": {
+        "total_ny_weekday_dates": 1821,
+        "valid_d1_bars_count": 1816,
+        "excluded_total": 82,
+        "excluded_breakdown": {
+          "d1_insufficient_m1_bars_lt_600": 5,
+          "d1_non_positive_range": 0,
+          "d1_feature_warmup": 60,
+          "is_end_horizon_truncated": 11,
+          "missing_pre_entry_60s_ticks": 6
+        },
+        "final_d1_baseline_accepted": 1739,
+        "conservation_verified": true,
+        "track_a_signals_all": 168,
+        "track_a_core_sl_le_80p": 139,
+        "track_a_nonoverlap_10d": 58,
+        "track_b_signals_all": 116,
+        "track_b_core_sl_le_80p": 94,
+        "track_b_nonoverlap_10d": 46,
+        "both_tracks_same_day_overlap": 0
+      },
+      "continuity_and_rollover": {
+        "entry_m1_exists_true": 1739,
+        "entry_m1_exists_rate_pct": 100.0,
+        "forced_close_m1_window_exists_true": 1734,
+        "forced_close_m1_window_exists_rate_pct": 99.7125,
+        "both_entry_and_fc_exists": 1734,
+        "both_entry_and_fc_rate_pct": 99.7125,
+        "holding_m1_coverage_quantiles": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.994028,
+          "p25": 0.9975,
+          "p50": 0.999236,
+          "p75": 0.999861,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "rollover_and_swap_schedule": {
+          "scheduled_rollover_crossings_min": 10,
+          "scheduled_rollover_crossings_max": 10,
+          "scheduled_wed_triple_swap_min": 2,
+          "scheduled_wed_triple_swap_max": 2,
+          "scheduled_swap_day_equivalents_min": 14,
+          "scheduled_swap_day_equivalents_max": 14,
+          "scheduled_weekend_crossings_min": 2,
+          "scheduled_weekend_crossings_max": 2
+        }
+      },
+      "cohorts": {
+        "ALL_D1_BASELINE": {
+          "n": 1739,
+          "pass_rate_vs_d1_baseline_pct": 100.0,
+          "avg_trades_per_year": 248.43,
+          "theoretical_se_125": 0.029975,
+          "implied_er_for_clb_plus005": 0.1088,
+          "buy_n": 0,
+          "sell_n": 0,
+          "buy_rate_pct": 0.0,
+          "sell_rate_pct": 0.0,
+          "yearly_counts": {
+            "2015": 198,
+            "2016": 259,
+            "2017": 258,
+            "2018": 258,
+            "2019": 258,
+            "2020": 259,
+            "2021": 249
+          },
+          "min_year_n": 198,
+          "max_year_n": 259,
+          "entry_dow_counts": {
+            "0": 345,
+            "1": 348,
+            "2": 348,
+            "3": 349,
+            "4": 349
+          },
+          "sl_and_spread_tax": {
+            "n": 1739,
+            "core_sl_le_80p_n": 1428,
+            "excess_sl_gt_80p_n": 311,
+            "excess_sl_gt_80p_rate_pct": 17.8838,
+            "sl_binding_counts": {
+              "FLOOR_30P": 2,
+              "SPREAD_20X": 6,
+              "ATR14_D1_075X": 1731
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.115,
+              "SPREAD_20X": 0.345,
+              "ATR14_D1_075X": 99.54
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 1739,
+              "missing": 0,
+              "p05": 39.882857,
+              "p25": 49.947321,
+              "p50": 59.169643,
+              "p75": 70.936607,
+              "p95": 115.185,
+              "max": 204.4125
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 1739,
+              "missing": 0,
+              "p05": 0.4,
+              "p25": 0.5,
+              "p50": 0.7,
+              "p75": 1.0,
+              "p95": 1.455,
+              "max": 8.55
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 1739,
+              "missing": 0,
+              "p05": 0.00689,
+              "p25": 0.009184,
+              "p50": 0.011517,
+              "p75": 0.014798,
+              "p95": 0.020098,
+              "max": 0.05
+            },
+            "spread_to_sl_ratio_p50_pct": 1.1517,
+            "spread_to_sl_ratio_p95_pct": 2.0098,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 1739,
+            "min_cell_n": 75,
+            "median_cell_n": 161.0,
+            "max_cell_n": 323,
+            "cells_n_eq_0": 0,
+            "cells_n_lt_30": 0,
+            "cells_n_ge_100": 8,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 230,
+              "[0.00, 0.50)|[0.90, 1.15)": 294,
+              "[0.00, 0.50)|[1.15, inf)": 122,
+              "[0.50, 1.00)|(0.00, 0.90)": 137,
+              "[0.50, 1.00)|[0.90, 1.15)": 323,
+              "[0.50, 1.00)|[1.15, inf)": 75,
+              "[1.00, inf)|(0.00, 0.90)": 130,
+              "[1.00, inf)|[0.90, 1.15)": 267,
+              "[1.00, inf)|[1.15, inf)": 161
+            }
+          }
+        },
+        "CORE_D1_BASELINE": {
+          "n": 1428,
+          "pass_rate_vs_d1_baseline_pct": 82.1162,
+          "avg_trades_per_year": 204.0,
+          "theoretical_se_125": 0.033079,
+          "implied_er_for_clb_plus005": 0.1148,
+          "buy_n": 0,
+          "sell_n": 0,
+          "buy_rate_pct": 0.0,
+          "sell_rate_pct": 0.0,
+          "yearly_counts": {
+            "2015": 113,
+            "2016": 116,
+            "2017": 257,
+            "2018": 250,
+            "2019": 241,
+            "2020": 205,
+            "2021": 246
+          },
+          "min_year_n": 113,
+          "max_year_n": 257,
+          "entry_dow_counts": {
+            "0": 283,
+            "1": 287,
+            "2": 285,
+            "3": 288,
+            "4": 285
+          },
+          "sl_and_spread_tax": {
+            "n": 1428,
+            "core_sl_le_80p_n": 1428,
+            "excess_sl_gt_80p_n": 0,
+            "excess_sl_gt_80p_rate_pct": 0.0,
+            "sl_binding_counts": {
+              "FLOOR_30P": 2,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 1426
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.1401,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 99.8599
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 1428,
+              "missing": 0,
+              "p05": 39.027054,
+              "p25": 47.647768,
+              "p50": 56.180357,
+              "p75": 63.429911,
+              "p95": 73.517679,
+              "max": 79.757143
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 1428,
+              "missing": 0,
+              "p05": 0.4,
+              "p25": 0.5,
+              "p50": 0.6,
+              "p75": 0.9,
+              "p95": 1.25,
+              "max": 3.2
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 1428,
+              "missing": 0,
+              "p05": 0.007117,
+              "p25": 0.009263,
+              "p50": 0.011657,
+              "p75": 0.015192,
+              "p95": 0.020219,
+              "max": 0.043649
+            },
+            "spread_to_sl_ratio_p50_pct": 1.1657,
+            "spread_to_sl_ratio_p95_pct": 2.0219,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 1428,
+            "min_cell_n": 34,
+            "median_cell_n": 131.0,
+            "max_cell_n": 288,
+            "cells_n_eq_0": 0,
+            "cells_n_lt_30": 0,
+            "cells_n_ge_100": 6,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 200,
+              "[0.00, 0.50)|[0.90, 1.15)": 250,
+              "[0.00, 0.50)|[1.15, inf)": 83,
+              "[0.50, 1.00)|(0.00, 0.90)": 131,
+              "[0.50, 1.00)|[0.90, 1.15)": 288,
+              "[0.50, 1.00)|[1.15, inf)": 34,
+              "[1.00, inf)|(0.00, 0.90)": 129,
+              "[1.00, inf)|[0.90, 1.15)": 243,
+              "[1.00, inf)|[1.15, inf)": 70
+            }
+          }
+        },
+        "TRACK_A_ALL": {
+          "n": 168,
+          "pass_rate_vs_d1_baseline_pct": 9.6607,
+          "avg_trades_per_year": 24.0,
+          "theoretical_se_125": 0.09644,
+          "implied_er_for_clb_plus005": 0.239,
+          "buy_n": 85,
+          "sell_n": 83,
+          "buy_rate_pct": 50.5952,
+          "sell_rate_pct": 49.4048,
+          "yearly_counts": {
+            "2015": 16,
+            "2016": 27,
+            "2017": 24,
+            "2018": 28,
+            "2019": 20,
+            "2020": 27,
+            "2021": 26
+          },
+          "min_year_n": 16,
+          "max_year_n": 28,
+          "entry_dow_counts": {
+            "0": 43,
+            "1": 28,
+            "2": 26,
+            "3": 34,
+            "4": 37
+          },
+          "sl_and_spread_tax": {
+            "n": 168,
+            "core_sl_le_80p_n": 139,
+            "excess_sl_gt_80p_n": 29,
+            "excess_sl_gt_80p_rate_pct": 17.2619,
+            "sl_binding_counts": {
+              "FLOOR_30P": 0,
+              "SPREAD_20X": 1,
+              "ATR14_D1_075X": 167
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.0,
+              "SPREAD_20X": 0.5952,
+              "ATR14_D1_075X": 99.4048
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 168,
+              "missing": 0,
+              "p05": 38.663839,
+              "p25": 47.108036,
+              "p50": 60.235714,
+              "p75": 71.545982,
+              "p95": 108.133929,
+              "max": 169.703571
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 168,
+              "missing": 0,
+              "p05": 0.4,
+              "p25": 0.5,
+              "p50": 0.7,
+              "p75": 1.0,
+              "p95": 1.465,
+              "max": 4.9
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 168,
+              "missing": 0,
+              "p05": 0.006572,
+              "p25": 0.008982,
+              "p50": 0.011514,
+              "p75": 0.016414,
+              "p95": 0.021044,
+              "max": 0.05
+            },
+            "spread_to_sl_ratio_p50_pct": 1.1514,
+            "spread_to_sl_ratio_p95_pct": 2.1044,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 168,
+            "min_cell_n": 7,
+            "median_cell_n": 17.0,
+            "max_cell_n": 39,
+            "cells_n_eq_0": 0,
+            "cells_n_lt_30": 7,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 17,
+              "[0.00, 0.50)|[0.90, 1.15)": 21,
+              "[0.00, 0.50)|[1.15, inf)": 7,
+              "[0.50, 1.00)|(0.00, 0.90)": 12,
+              "[0.50, 1.00)|[0.90, 1.15)": 31,
+              "[0.50, 1.00)|[1.15, inf)": 9,
+              "[1.00, inf)|(0.00, 0.90)": 14,
+              "[1.00, inf)|[0.90, 1.15)": 39,
+              "[1.00, inf)|[1.15, inf)": 18
+            }
+          }
+        },
+        "TRACK_A_CORE": {
+          "n": 139,
+          "pass_rate_vs_d1_baseline_pct": 7.9931,
+          "avg_trades_per_year": 19.86,
+          "theoretical_se_125": 0.106024,
+          "implied_er_for_clb_plus005": 0.2578,
+          "buy_n": 75,
+          "sell_n": 64,
+          "buy_rate_pct": 53.9568,
+          "sell_rate_pct": 46.0432,
+          "yearly_counts": {
+            "2015": 10,
+            "2016": 11,
+            "2017": 24,
+            "2018": 27,
+            "2019": 19,
+            "2020": 22,
+            "2021": 26
+          },
+          "min_year_n": 10,
+          "max_year_n": 27,
+          "entry_dow_counts": {
+            "0": 36,
+            "1": 24,
+            "2": 22,
+            "3": 28,
+            "4": 29
+          },
+          "sl_and_spread_tax": {
+            "n": 139,
+            "core_sl_le_80p_n": 139,
+            "excess_sl_gt_80p_n": 0,
+            "excess_sl_gt_80p_rate_pct": 0.0,
+            "sl_binding_counts": {
+              "FLOOR_30P": 0,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 139
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.0,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 100.0
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 139,
+              "missing": 0,
+              "p05": 38.054464,
+              "p25": 46.130357,
+              "p50": 56.276786,
+              "p75": 64.0125,
+              "p95": 73.935536,
+              "max": 79.757143
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 139,
+              "missing": 0,
+              "p05": 0.4,
+              "p25": 0.5,
+              "p50": 0.6,
+              "p75": 0.8,
+              "p95": 1.3,
+              "max": 1.5
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 139,
+              "missing": 0,
+              "p05": 0.006896,
+              "p25": 0.008993,
+              "p50": 0.011495,
+              "p75": 0.016144,
+              "p95": 0.021192,
+              "max": 0.027716
+            },
+            "spread_to_sl_ratio_p50_pct": 1.1495,
+            "spread_to_sl_ratio_p95_pct": 2.1192,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 139,
+            "min_cell_n": 6,
+            "median_cell_n": 14.0,
+            "max_cell_n": 34,
+            "cells_n_eq_0": 0,
+            "cells_n_lt_30": 8,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 14,
+              "[0.00, 0.50)|[0.90, 1.15)": 17,
+              "[0.00, 0.50)|[1.15, inf)": 6,
+              "[0.50, 1.00)|(0.00, 0.90)": 12,
+              "[0.50, 1.00)|[0.90, 1.15)": 28,
+              "[0.50, 1.00)|[1.15, inf)": 7,
+              "[1.00, inf)|(0.00, 0.90)": 14,
+              "[1.00, inf)|[0.90, 1.15)": 34,
+              "[1.00, inf)|[1.15, inf)": 7
+            }
+          }
+        },
+        "TRACK_A_NONOVERLAP_10D": {
+          "n": 58,
+          "pass_rate_vs_d1_baseline_pct": 3.3353,
+          "avg_trades_per_year": 8.29,
+          "theoretical_se_125": 0.164133,
+          "implied_er_for_clb_plus005": 0.3717,
+          "buy_n": 31,
+          "sell_n": 27,
+          "buy_rate_pct": 53.4483,
+          "sell_rate_pct": 46.5517,
+          "yearly_counts": {
+            "2015": 5,
+            "2016": 4,
+            "2017": 9,
+            "2018": 12,
+            "2019": 9,
+            "2020": 10,
+            "2021": 9
+          },
+          "min_year_n": 4,
+          "max_year_n": 12,
+          "entry_dow_counts": {
+            "0": 16,
+            "1": 7,
+            "2": 10,
+            "3": 13,
+            "4": 12
+          },
+          "sl_and_spread_tax": {
+            "n": 58,
+            "core_sl_le_80p_n": 58,
+            "excess_sl_gt_80p_n": 0,
+            "excess_sl_gt_80p_rate_pct": 0.0,
+            "sl_binding_counts": {
+              "FLOOR_30P": 0,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 58
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.0,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 100.0
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 58,
+              "missing": 0,
+              "p05": 38.271161,
+              "p25": 44.777679,
+              "p50": 55.735714,
+              "p75": 63.496875,
+              "p95": 72.899464,
+              "max": 79.757143
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 58,
+              "missing": 0,
+              "p05": 0.4,
+              "p25": 0.5,
+              "p50": 0.6,
+              "p75": 0.8,
+              "p95": 1.215,
+              "max": 1.5
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 58,
+              "missing": 0,
+              "p05": 0.006827,
+              "p25": 0.009173,
+              "p50": 0.011722,
+              "p75": 0.014615,
+              "p95": 0.021938,
+              "max": 0.027716
+            },
+            "spread_to_sl_ratio_p50_pct": 1.1722,
+            "spread_to_sl_ratio_p95_pct": 2.1938,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 58,
+            "min_cell_n": 2,
+            "median_cell_n": 7.0,
+            "max_cell_n": 13,
+            "cells_n_eq_0": 0,
+            "cells_n_lt_30": 9,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 8,
+              "[0.00, 0.50)|[0.90, 1.15)": 13,
+              "[0.00, 0.50)|[1.15, inf)": 4,
+              "[0.50, 1.00)|(0.00, 0.90)": 5,
+              "[0.50, 1.00)|[0.90, 1.15)": 8,
+              "[0.50, 1.00)|[1.15, inf)": 3,
+              "[1.00, inf)|(0.00, 0.90)": 7,
+              "[1.00, inf)|[0.90, 1.15)": 8,
+              "[1.00, inf)|[1.15, inf)": 2
+            }
+          }
+        },
+        "TRACK_B_ALL": {
+          "n": 116,
+          "pass_rate_vs_d1_baseline_pct": 6.6705,
+          "avg_trades_per_year": 16.57,
+          "theoretical_se_125": 0.11606,
+          "implied_er_for_clb_plus005": 0.2775,
+          "buy_n": 50,
+          "sell_n": 66,
+          "buy_rate_pct": 43.1034,
+          "sell_rate_pct": 56.8966,
+          "yearly_counts": {
+            "2015": 19,
+            "2016": 14,
+            "2017": 18,
+            "2018": 12,
+            "2019": 12,
+            "2020": 16,
+            "2021": 25
+          },
+          "min_year_n": 12,
+          "max_year_n": 25,
+          "entry_dow_counts": {
+            "0": 22,
+            "1": 22,
+            "2": 21,
+            "3": 25,
+            "4": 26
+          },
+          "sl_and_spread_tax": {
+            "n": 116,
+            "core_sl_le_80p_n": 94,
+            "excess_sl_gt_80p_n": 22,
+            "excess_sl_gt_80p_rate_pct": 18.9655,
+            "sl_binding_counts": {
+              "FLOOR_30P": 0,
+              "SPREAD_20X": 1,
+              "ATR14_D1_075X": 115
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.0,
+              "SPREAD_20X": 0.8621,
+              "ATR14_D1_075X": 99.1379
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 116,
+              "missing": 0,
+              "p05": 43.169196,
+              "p25": 52.844196,
+              "p50": 60.846429,
+              "p75": 72.246429,
+              "p95": 129.999107,
+              "max": 179.785714
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 116,
+              "missing": 0,
+              "p05": 0.4,
+              "p25": 0.5,
+              "p50": 0.7,
+              "p75": 1.1,
+              "p95": 1.5,
+              "max": 5.6
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 116,
+              "missing": 0,
+              "p05": 0.007999,
+              "p25": 0.009181,
+              "p50": 0.011241,
+              "p75": 0.014495,
+              "p95": 0.018765,
+              "max": 0.05
+            },
+            "spread_to_sl_ratio_p50_pct": 1.1241,
+            "spread_to_sl_ratio_p95_pct": 1.8765,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 116,
+            "min_cell_n": 0,
+            "median_cell_n": 10.0,
+            "max_cell_n": 41,
+            "cells_n_eq_0": 3,
+            "cells_n_lt_30": 7,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 0,
+              "[0.00, 0.50)|[0.90, 1.15)": 0,
+              "[0.00, 0.50)|[1.15, inf)": 0,
+              "[0.50, 1.00)|(0.00, 0.90)": 14,
+              "[0.50, 1.00)|[0.90, 1.15)": 41,
+              "[0.50, 1.00)|[1.15, inf)": 7,
+              "[1.00, inf)|(0.00, 0.90)": 10,
+              "[1.00, inf)|[0.90, 1.15)": 30,
+              "[1.00, inf)|[1.15, inf)": 14
+            }
+          }
+        },
+        "TRACK_B_CORE": {
+          "n": 94,
+          "pass_rate_vs_d1_baseline_pct": 5.4054,
+          "avg_trades_per_year": 13.43,
+          "theoretical_se_125": 0.128928,
+          "implied_er_for_clb_plus005": 0.3027,
+          "buy_n": 45,
+          "sell_n": 49,
+          "buy_rate_pct": 47.8723,
+          "sell_rate_pct": 52.1277,
+          "yearly_counts": {
+            "2015": 10,
+            "2016": 5,
+            "2017": 18,
+            "2018": 12,
+            "2019": 12,
+            "2020": 12,
+            "2021": 25
+          },
+          "min_year_n": 5,
+          "max_year_n": 25,
+          "entry_dow_counts": {
+            "0": 16,
+            "1": 18,
+            "2": 15,
+            "3": 22,
+            "4": 23
+          },
+          "sl_and_spread_tax": {
+            "n": 94,
+            "core_sl_le_80p_n": 94,
+            "excess_sl_gt_80p_n": 0,
+            "excess_sl_gt_80p_rate_pct": 0.0,
+            "sl_binding_counts": {
+              "FLOOR_30P": 0,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 94
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.0,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 100.0
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 94,
+              "missing": 0,
+              "p05": 42.047679,
+              "p25": 50.851339,
+              "p50": 58.666071,
+              "p75": 65.520536,
+              "p95": 73.345982,
+              "max": 78.9
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 94,
+              "missing": 0,
+              "p05": 0.4,
+              "p25": 0.5,
+              "p50": 0.6,
+              "p75": 0.9,
+              "p95": 1.235,
+              "max": 1.7
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 94,
+              "missing": 0,
+              "p05": 0.008106,
+              "p25": 0.009264,
+              "p50": 0.011687,
+              "p75": 0.015092,
+              "p95": 0.018675,
+              "max": 0.02397
+            },
+            "spread_to_sl_ratio_p50_pct": 1.1687,
+            "spread_to_sl_ratio_p95_pct": 1.8675,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 94,
+            "min_cell_n": 0,
+            "median_cell_n": 5.0,
+            "max_cell_n": 35,
+            "cells_n_eq_0": 3,
+            "cells_n_lt_30": 8,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 0,
+              "[0.00, 0.50)|[0.90, 1.15)": 0,
+              "[0.00, 0.50)|[1.15, inf)": 0,
+              "[0.50, 1.00)|(0.00, 0.90)": 13,
+              "[0.50, 1.00)|[0.90, 1.15)": 35,
+              "[0.50, 1.00)|[1.15, inf)": 2,
+              "[1.00, inf)|(0.00, 0.90)": 10,
+              "[1.00, inf)|[0.90, 1.15)": 29,
+              "[1.00, inf)|[1.15, inf)": 5
+            }
+          }
+        },
+        "TRACK_B_NONOVERLAP_10D": {
+          "n": 46,
+          "pass_rate_vs_d1_baseline_pct": 2.6452,
+          "avg_trades_per_year": 6.57,
+          "theoretical_se_125": 0.184302,
+          "implied_er_for_clb_plus005": 0.4112,
+          "buy_n": 23,
+          "sell_n": 23,
+          "buy_rate_pct": 50.0,
+          "sell_rate_pct": 50.0,
+          "yearly_counts": {
+            "2015": 6,
+            "2016": 2,
+            "2017": 9,
+            "2018": 5,
+            "2019": 8,
+            "2020": 6,
+            "2021": 10
+          },
+          "min_year_n": 2,
+          "max_year_n": 10,
+          "entry_dow_counts": {
+            "0": 6,
+            "1": 12,
+            "2": 5,
+            "3": 12,
+            "4": 11
+          },
+          "sl_and_spread_tax": {
+            "n": 46,
+            "core_sl_le_80p_n": 46,
+            "excess_sl_gt_80p_n": 0,
+            "excess_sl_gt_80p_rate_pct": 0.0,
+            "sl_binding_counts": {
+              "FLOOR_30P": 0,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 46
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.0,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 100.0
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 46,
+              "missing": 0,
+              "p05": 37.7625,
+              "p25": 51.0375,
+              "p50": 59.260714,
+              "p75": 64.502679,
+              "p95": 70.545536,
+              "max": 78.9
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 46,
+              "missing": 0,
+              "p05": 0.4,
+              "p25": 0.5,
+              "p50": 0.65,
+              "p75": 1.0,
+              "p95": 1.2,
+              "max": 1.7
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 46,
+              "missing": 0,
+              "p05": 0.008312,
+              "p25": 0.009238,
+              "p50": 0.012197,
+              "p75": 0.015758,
+              "p95": 0.0195,
+              "max": 0.02397
+            },
+            "spread_to_sl_ratio_p50_pct": 1.2197,
+            "spread_to_sl_ratio_p95_pct": 1.95,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 46,
+            "min_cell_n": 0,
+            "median_cell_n": 3.0,
+            "max_cell_n": 17,
+            "cells_n_eq_0": 3,
+            "cells_n_lt_30": 9,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 0,
+              "[0.00, 0.50)|[0.90, 1.15)": 0,
+              "[0.00, 0.50)|[1.15, inf)": 0,
+              "[0.50, 1.00)|(0.00, 0.90)": 7,
+              "[0.50, 1.00)|[0.90, 1.15)": 17,
+              "[0.50, 1.00)|[1.15, inf)": 1,
+              "[1.00, inf)|(0.00, 0.90)": 7,
+              "[1.00, inf)|[0.90, 1.15)": 11,
+              "[1.00, inf)|[1.15, inf)": 3
+            }
+          }
+        }
+      },
+      "feature_quantiles_baseline": {
+        "planned_sl_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 39.882857,
+          "p25": 49.947321,
+          "p50": 59.169643,
+          "p75": 70.936607,
+          "p95": 115.185,
+          "max": 204.4125
+        },
+        "spread_to_sl_ratio": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.00689,
+          "p25": 0.009184,
+          "p50": 0.011517,
+          "p75": 0.014798,
+          "p95": 0.020098,
+          "max": 0.05
+        },
+        "median_spread_60s_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.4,
+          "p25": 0.5,
+          "p50": 0.7,
+          "p75": 1.0,
+          "p95": 1.455,
+          "max": 8.55
+        },
+        "pre_signal_spread_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.4,
+          "p25": 0.5,
+          "p50": 0.7,
+          "p75": 1.0,
+          "p95": 1.5,
+          "max": 11.5
+        },
+        "atr14_d1_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 53.142143,
+          "p25": 66.489286,
+          "p50": 78.707143,
+          "p75": 94.264286,
+          "p95": 153.513571,
+          "max": 272.55
+        },
+        "med_60d_atr14_d1_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 57.757143,
+          "p25": 67.269643,
+          "p50": 78.2,
+          "p75": 95.882143,
+          "p95": 136.135357,
+          "max": 161.396429
+        },
+        "v_regime_d1": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.695076,
+          "p25": 0.87633,
+          "p50": 0.987792,
+          "p75": 1.10884,
+          "p95": 1.656179,
+          "max": 3.889801
+        },
+        "z_mom_20d": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": -1.593642,
+          "p25": -0.664203,
+          "p50": 0.014695,
+          "p75": 0.704919,
+          "p95": 1.67836,
+          "max": 4.769716
+        },
+        "z_mom_60d": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": -1.323183,
+          "p25": -0.752153,
+          "p50": -0.126294,
+          "p75": 0.65551,
+          "p95": 1.521732,
+          "max": 2.763089
+        },
+        "abs_z_mom_60d": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.058931,
+          "p25": 0.330256,
+          "p50": 0.729363,
+          "p75": 1.137164,
+          "p95": 1.680834,
+          "max": 2.763089
+        },
+        "z_ret_5d": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": -1.80714,
+          "p25": -0.656084,
+          "p50": 0.035668,
+          "p75": 0.703835,
+          "p95": 1.642662,
+          "max": 2.999042
+        },
+        "d1_body_to_range": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.044109,
+          "p25": 0.2544,
+          "p50": 0.45069,
+          "p75": 0.665668,
+          "p95": 0.859178,
+          "max": 0.99292
+        },
+        "d1_range_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 36.5,
+          "p25": 54.25,
+          "p50": 74.3,
+          "p75": 104.7,
+          "p95": 173.04,
+          "max": 910.0
+        },
+        "holding_m1_coverage_ratio": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.994028,
+          "p25": 0.9975,
+          "p50": 0.999236,
+          "p75": 0.999861,
+          "p95": 1.0,
+          "max": 1.0
+        }
+      },
+      "total_ticks_scanned": 199705787,
+      "is_max_tick_ts_ms": 1640987996124,
+      "oos_ticks_verified_lt_2022": true
+    },
+    "EURUSD": {
+      "symbol": "EURUSD",
+      "pip_size": 0.0001,
+      "is_max_m1_ts_ms": 1640987940000,
+      "oos_verified_lt_2022": true,
+      "d1_resampling_quality": {
+        "total_m1_bars": 2610900,
+        "weekend_m1_bars_dropped": 0,
+        "total_ny_weekday_dates": 1822,
+        "excl_d1_insufficient_m1_bars_lt_600": 6,
+        "excl_d1_non_positive_range": 0,
+        "valid_d1_bars_count": 1816,
+        "d1_m1_bars_quantiles": {
+          "finite": 1816,
+          "missing": 0,
+          "p05": 1422.0,
+          "p25": 1436.0,
+          "p50": 1439.0,
+          "p75": 1440.0,
+          "p95": 1440.0,
+          "max": 1440.0
+        },
+        "ny_dst_bars_count": 1190,
+        "ny_std_bars_count": 626
+      },
+      "population_flow": {
+        "total_ny_weekday_dates": 1822,
+        "valid_d1_bars_count": 1816,
+        "excluded_total": 83,
+        "excluded_breakdown": {
+          "d1_insufficient_m1_bars_lt_600": 6,
+          "d1_non_positive_range": 0,
+          "d1_feature_warmup": 60,
+          "is_end_horizon_truncated": 11,
+          "missing_pre_entry_60s_ticks": 6
+        },
+        "final_d1_baseline_accepted": 1739,
+        "conservation_verified": true,
+        "track_a_signals_all": 169,
+        "track_a_core_sl_le_80p": 152,
+        "track_a_nonoverlap_10d": 69,
+        "track_b_signals_all": 112,
+        "track_b_core_sl_le_80p": 95,
+        "track_b_nonoverlap_10d": 50,
+        "both_tracks_same_day_overlap": 0
+      },
+      "continuity_and_rollover": {
+        "entry_m1_exists_true": 1739,
+        "entry_m1_exists_rate_pct": 100.0,
+        "forced_close_m1_window_exists_true": 1734,
+        "forced_close_m1_window_exists_rate_pct": 99.7125,
+        "both_entry_and_fc_exists": 1734,
+        "both_entry_and_fc_rate_pct": 99.7125,
+        "holding_m1_coverage_quantiles": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.98298,
+          "p25": 0.995348,
+          "p50": 0.999097,
+          "p75": 0.999653,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "rollover_and_swap_schedule": {
+          "scheduled_rollover_crossings_min": 10,
+          "scheduled_rollover_crossings_max": 10,
+          "scheduled_wed_triple_swap_min": 2,
+          "scheduled_wed_triple_swap_max": 2,
+          "scheduled_swap_day_equivalents_min": 14,
+          "scheduled_swap_day_equivalents_max": 14,
+          "scheduled_weekend_crossings_min": 2,
+          "scheduled_weekend_crossings_max": 2
+        }
+      },
+      "cohorts": {
+        "ALL_D1_BASELINE": {
+          "n": 1739,
+          "pass_rate_vs_d1_baseline_pct": 100.0,
+          "avg_trades_per_year": 248.43,
+          "theoretical_se_125": 0.029975,
+          "implied_er_for_clb_plus005": 0.1088,
+          "buy_n": 0,
+          "sell_n": 0,
+          "buy_rate_pct": 0.0,
+          "sell_rate_pct": 0.0,
+          "yearly_counts": {
+            "2015": 198,
+            "2016": 259,
+            "2017": 258,
+            "2018": 258,
+            "2019": 258,
+            "2020": 259,
+            "2021": 249
+          },
+          "min_year_n": 198,
+          "max_year_n": 259,
+          "entry_dow_counts": {
+            "0": 345,
+            "1": 348,
+            "2": 348,
+            "3": 349,
+            "4": 349
+          },
+          "sl_and_spread_tax": {
+            "n": 1739,
+            "core_sl_le_80p_n": 1481,
+            "excess_sl_gt_80p_n": 258,
+            "excess_sl_gt_80p_rate_pct": 14.8361,
+            "sl_binding_counts": {
+              "FLOOR_30P": 12,
+              "SPREAD_20X": 1,
+              "ATR14_D1_075X": 1726
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.6901,
+              "SPREAD_20X": 0.0575,
+              "ATR14_D1_075X": 99.2524
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 1739,
+              "missing": 0,
+              "p05": 35.253214,
+              "p25": 48.728571,
+              "p50": 57.953571,
+              "p75": 69.771429,
+              "p95": 101.84625,
+              "max": 149.925
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 1739,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.4,
+              "p95": 0.4,
+              "max": 4.0
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 1739,
+              "missing": 0,
+              "p05": 0.002706,
+              "p25": 0.004398,
+              "p50": 0.00563,
+              "p75": 0.006832,
+              "p95": 0.009048,
+              "max": 0.05
+            },
+            "spread_to_sl_ratio_p50_pct": 0.563,
+            "spread_to_sl_ratio_p95_pct": 0.9048,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 1739,
+            "min_cell_n": 54,
+            "median_cell_n": 151.0,
+            "max_cell_n": 377,
+            "cells_n_eq_0": 0,
+            "cells_n_lt_30": 0,
+            "cells_n_ge_100": 6,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 308,
+              "[0.00, 0.50)|[0.90, 1.15)": 377,
+              "[0.00, 0.50)|[1.15, inf)": 75,
+              "[0.50, 1.00)|(0.00, 0.90)": 146,
+              "[0.50, 1.00)|[0.90, 1.15)": 310,
+              "[0.50, 1.00)|[1.15, inf)": 54,
+              "[1.00, inf)|(0.00, 0.90)": 73,
+              "[1.00, inf)|[0.90, 1.15)": 245,
+              "[1.00, inf)|[1.15, inf)": 151
+            }
+          }
+        },
+        "CORE_D1_BASELINE": {
+          "n": 1481,
+          "pass_rate_vs_d1_baseline_pct": 85.1639,
+          "avg_trades_per_year": 211.57,
+          "theoretical_se_125": 0.032481,
+          "implied_er_for_clb_plus005": 0.1137,
+          "buy_n": 0,
+          "sell_n": 0,
+          "buy_rate_pct": 0.0,
+          "sell_rate_pct": 0.0,
+          "yearly_counts": {
+            "2015": 53,
+            "2016": 195,
+            "2017": 255,
+            "2018": 239,
+            "2019": 258,
+            "2020": 232,
+            "2021": 249
+          },
+          "min_year_n": 53,
+          "max_year_n": 258,
+          "entry_dow_counts": {
+            "0": 292,
+            "1": 297,
+            "2": 295,
+            "3": 298,
+            "4": 299
+          },
+          "sl_and_spread_tax": {
+            "n": 1481,
+            "core_sl_le_80p_n": 1481,
+            "excess_sl_gt_80p_n": 0,
+            "excess_sl_gt_80p_rate_pct": 0.0,
+            "sl_binding_counts": {
+              "FLOOR_30P": 12,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 1469
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.8103,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 99.1897
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 1481,
+              "missing": 0,
+              "p05": 34.569643,
+              "p25": 46.564286,
+              "p50": 55.483929,
+              "p75": 63.567857,
+              "p95": 74.925,
+              "max": 79.960714
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 1481,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.4,
+              "p95": 0.4,
+              "max": 2.5
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 1481,
+              "missing": 0,
+              "p05": 0.003534,
+              "p25": 0.004914,
+              "p50": 0.005905,
+              "p75": 0.007081,
+              "p95": 0.009118,
+              "max": 0.045356
+            },
+            "spread_to_sl_ratio_p50_pct": 0.5905,
+            "spread_to_sl_ratio_p95_pct": 0.9118,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 1481,
+            "min_cell_n": 24,
+            "median_cell_n": 142.0,
+            "max_cell_n": 321,
+            "cells_n_eq_0": 0,
+            "cells_n_lt_30": 1,
+            "cells_n_ge_100": 6,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 287,
+              "[0.00, 0.50)|[0.90, 1.15)": 321,
+              "[0.00, 0.50)|[1.15, inf)": 33,
+              "[0.50, 1.00)|(0.00, 0.90)": 142,
+              "[0.50, 1.00)|[0.90, 1.15)": 263,
+              "[0.50, 1.00)|[1.15, inf)": 24,
+              "[1.00, inf)|(0.00, 0.90)": 73,
+              "[1.00, inf)|[0.90, 1.15)": 236,
+              "[1.00, inf)|[1.15, inf)": 102
+            }
+          }
+        },
+        "TRACK_A_ALL": {
+          "n": 169,
+          "pass_rate_vs_d1_baseline_pct": 9.7182,
+          "avg_trades_per_year": 24.14,
+          "theoretical_se_125": 0.096154,
+          "implied_er_for_clb_plus005": 0.2385,
+          "buy_n": 80,
+          "sell_n": 89,
+          "buy_rate_pct": 47.3373,
+          "sell_rate_pct": 52.6627,
+          "yearly_counts": {
+            "2015": 15,
+            "2016": 21,
+            "2017": 27,
+            "2018": 28,
+            "2019": 18,
+            "2020": 34,
+            "2021": 26
+          },
+          "min_year_n": 15,
+          "max_year_n": 34,
+          "entry_dow_counts": {
+            "0": 36,
+            "1": 24,
+            "2": 28,
+            "3": 46,
+            "4": 35
+          },
+          "sl_and_spread_tax": {
+            "n": 169,
+            "core_sl_le_80p_n": 152,
+            "excess_sl_gt_80p_n": 17,
+            "excess_sl_gt_80p_rate_pct": 10.0592,
+            "sl_binding_counts": {
+              "FLOOR_30P": 0,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 169
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.0,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 100.0
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 169,
+              "missing": 0,
+              "p05": 34.599643,
+              "p25": 50.678571,
+              "p50": 56.266071,
+              "p75": 64.291071,
+              "p95": 87.8175,
+              "max": 108.975
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 169,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.4,
+              "p95": 0.4,
+              "max": 0.8
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 169,
+              "missing": 0,
+              "p05": 0.003468,
+              "p25": 0.00475,
+              "p50": 0.005655,
+              "p75": 0.006802,
+              "p95": 0.008934,
+              "max": 0.011901
+            },
+            "spread_to_sl_ratio_p50_pct": 0.5655,
+            "spread_to_sl_ratio_p95_pct": 0.8934,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 169,
+            "min_cell_n": 2,
+            "median_cell_n": 20.0,
+            "max_cell_n": 43,
+            "cells_n_eq_0": 0,
+            "cells_n_lt_30": 8,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 20,
+              "[0.00, 0.50)|[0.90, 1.15)": 22,
+              "[0.00, 0.50)|[1.15, inf)": 2,
+              "[0.50, 1.00)|(0.00, 0.90)": 22,
+              "[0.50, 1.00)|[0.90, 1.15)": 24,
+              "[0.50, 1.00)|[1.15, inf)": 11,
+              "[1.00, inf)|(0.00, 0.90)": 6,
+              "[1.00, inf)|[0.90, 1.15)": 43,
+              "[1.00, inf)|[1.15, inf)": 19
+            }
+          }
+        },
+        "TRACK_A_CORE": {
+          "n": 152,
+          "pass_rate_vs_d1_baseline_pct": 8.7407,
+          "avg_trades_per_year": 21.71,
+          "theoretical_se_125": 0.101388,
+          "implied_er_for_clb_plus005": 0.2487,
+          "buy_n": 72,
+          "sell_n": 80,
+          "buy_rate_pct": 47.3684,
+          "sell_rate_pct": 52.6316,
+          "yearly_counts": {
+            "2015": 5,
+            "2016": 14,
+            "2017": 27,
+            "2018": 28,
+            "2019": 18,
+            "2020": 34,
+            "2021": 26
+          },
+          "min_year_n": 5,
+          "max_year_n": 34,
+          "entry_dow_counts": {
+            "0": 31,
+            "1": 22,
+            "2": 26,
+            "3": 42,
+            "4": 31
+          },
+          "sl_and_spread_tax": {
+            "n": 152,
+            "core_sl_le_80p_n": 152,
+            "excess_sl_gt_80p_n": 0,
+            "excess_sl_gt_80p_rate_pct": 0.0,
+            "sl_binding_counts": {
+              "FLOOR_30P": 0,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 152
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.0,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 100.0
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 152,
+              "missing": 0,
+              "p05": 34.272589,
+              "p25": 49.670089,
+              "p50": 55.414286,
+              "p75": 61.805357,
+              "p95": 74.963304,
+              "max": 79.671429
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 152,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.3625,
+              "p95": 0.4,
+              "max": 0.8
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 152,
+              "missing": 0,
+              "p05": 0.003969,
+              "p25": 0.005032,
+              "p50": 0.005806,
+              "p75": 0.00691,
+              "p95": 0.009012,
+              "max": 0.011901
+            },
+            "spread_to_sl_ratio_p50_pct": 0.5806,
+            "spread_to_sl_ratio_p95_pct": 0.9012,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 152,
+            "min_cell_n": 2,
+            "median_cell_n": 17.0,
+            "max_cell_n": 42,
+            "cells_n_eq_0": 0,
+            "cells_n_lt_30": 8,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 17,
+              "[0.00, 0.50)|[0.90, 1.15)": 18,
+              "[0.00, 0.50)|[1.15, inf)": 2,
+              "[0.50, 1.00)|(0.00, 0.90)": 21,
+              "[0.50, 1.00)|[0.90, 1.15)": 23,
+              "[0.50, 1.00)|[1.15, inf)": 9,
+              "[1.00, inf)|(0.00, 0.90)": 6,
+              "[1.00, inf)|[0.90, 1.15)": 42,
+              "[1.00, inf)|[1.15, inf)": 14
+            }
+          }
+        },
+        "TRACK_A_NONOVERLAP_10D": {
+          "n": 69,
+          "pass_rate_vs_d1_baseline_pct": 3.9678,
+          "avg_trades_per_year": 9.86,
+          "theoretical_se_125": 0.150482,
+          "implied_er_for_clb_plus005": 0.3449,
+          "buy_n": 35,
+          "sell_n": 34,
+          "buy_rate_pct": 50.7246,
+          "sell_rate_pct": 49.2754,
+          "yearly_counts": {
+            "2015": 4,
+            "2016": 8,
+            "2017": 12,
+            "2018": 10,
+            "2019": 12,
+            "2020": 13,
+            "2021": 10
+          },
+          "min_year_n": 4,
+          "max_year_n": 13,
+          "entry_dow_counts": {
+            "0": 17,
+            "1": 5,
+            "2": 10,
+            "3": 25,
+            "4": 12
+          },
+          "sl_and_spread_tax": {
+            "n": 69,
+            "core_sl_le_80p_n": 69,
+            "excess_sl_gt_80p_n": 0,
+            "excess_sl_gt_80p_rate_pct": 0.0,
+            "sl_binding_counts": {
+              "FLOOR_30P": 0,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 69
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.0,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 100.0
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 69,
+              "missing": 0,
+              "p05": 35.023929,
+              "p25": 49.676786,
+              "p50": 56.25,
+              "p75": 62.705357,
+              "p95": 75.081429,
+              "max": 79.671429
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 69,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.4,
+              "p95": 0.4,
+              "max": 0.5
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 69,
+              "missing": 0,
+              "p05": 0.003966,
+              "p25": 0.005006,
+              "p50": 0.005886,
+              "p75": 0.006682,
+              "p95": 0.008566,
+              "max": 0.009813
+            },
+            "spread_to_sl_ratio_p50_pct": 0.5886,
+            "spread_to_sl_ratio_p95_pct": 0.8566,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 69,
+            "min_cell_n": 2,
+            "median_cell_n": 7.0,
+            "max_cell_n": 16,
+            "cells_n_eq_0": 0,
+            "cells_n_lt_30": 9,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 12,
+              "[0.00, 0.50)|[0.90, 1.15)": 11,
+              "[0.00, 0.50)|[1.15, inf)": 2,
+              "[0.50, 1.00)|(0.00, 0.90)": 7,
+              "[0.50, 1.00)|[0.90, 1.15)": 9,
+              "[0.50, 1.00)|[1.15, inf)": 3,
+              "[1.00, inf)|(0.00, 0.90)": 3,
+              "[1.00, inf)|[0.90, 1.15)": 16,
+              "[1.00, inf)|[1.15, inf)": 6
+            }
+          }
+        },
+        "TRACK_B_ALL": {
+          "n": 112,
+          "pass_rate_vs_d1_baseline_pct": 6.4405,
+          "avg_trades_per_year": 16.0,
+          "theoretical_se_125": 0.118114,
+          "implied_er_for_clb_plus005": 0.2815,
+          "buy_n": 59,
+          "sell_n": 53,
+          "buy_rate_pct": 52.6786,
+          "sell_rate_pct": 47.3214,
+          "yearly_counts": {
+            "2015": 12,
+            "2016": 17,
+            "2017": 21,
+            "2018": 17,
+            "2019": 10,
+            "2020": 10,
+            "2021": 25
+          },
+          "min_year_n": 10,
+          "max_year_n": 25,
+          "entry_dow_counts": {
+            "0": 24,
+            "1": 28,
+            "2": 21,
+            "3": 20,
+            "4": 19
+          },
+          "sl_and_spread_tax": {
+            "n": 112,
+            "core_sl_le_80p_n": 95,
+            "excess_sl_gt_80p_n": 17,
+            "excess_sl_gt_80p_rate_pct": 15.1786,
+            "sl_binding_counts": {
+              "FLOOR_30P": 0,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 112
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.0,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 100.0
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 112,
+              "missing": 0,
+              "p05": 35.278125,
+              "p25": 49.311161,
+              "p50": 62.541964,
+              "p75": 72.782143,
+              "p95": 96.593571,
+              "max": 135.883929
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 112,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.4,
+              "p95": 0.4,
+              "max": 0.5
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 112,
+              "missing": 0,
+              "p05": 0.002813,
+              "p25": 0.004208,
+              "p50": 0.005264,
+              "p75": 0.006662,
+              "p95": 0.008998,
+              "max": 0.011639
+            },
+            "spread_to_sl_ratio_p50_pct": 0.5264,
+            "spread_to_sl_ratio_p95_pct": 0.8998,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 112,
+            "min_cell_n": 0,
+            "median_cell_n": 6.0,
+            "max_cell_n": 44,
+            "cells_n_eq_0": 3,
+            "cells_n_lt_30": 8,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 0,
+              "[0.00, 0.50)|[0.90, 1.15)": 0,
+              "[0.00, 0.50)|[1.15, inf)": 0,
+              "[0.50, 1.00)|(0.00, 0.90)": 19,
+              "[0.50, 1.00)|[0.90, 1.15)": 44,
+              "[0.50, 1.00)|[1.15, inf)": 6,
+              "[1.00, inf)|(0.00, 0.90)": 5,
+              "[1.00, inf)|[0.90, 1.15)": 21,
+              "[1.00, inf)|[1.15, inf)": 17
+            }
+          }
+        },
+        "TRACK_B_CORE": {
+          "n": 95,
+          "pass_rate_vs_d1_baseline_pct": 5.4629,
+          "avg_trades_per_year": 13.57,
+          "theoretical_se_125": 0.128247,
+          "implied_er_for_clb_plus005": 0.3014,
+          "buy_n": 51,
+          "sell_n": 44,
+          "buy_rate_pct": 53.6842,
+          "sell_rate_pct": 46.3158,
+          "yearly_counts": {
+            "2015": 2,
+            "2016": 13,
+            "2017": 20,
+            "2018": 15,
+            "2019": 10,
+            "2020": 10,
+            "2021": 25
+          },
+          "min_year_n": 2,
+          "max_year_n": 25,
+          "entry_dow_counts": {
+            "0": 21,
+            "1": 24,
+            "2": 18,
+            "3": 16,
+            "4": 16
+          },
+          "sl_and_spread_tax": {
+            "n": 95,
+            "core_sl_le_80p_n": 95,
+            "excess_sl_gt_80p_n": 0,
+            "excess_sl_gt_80p_rate_pct": 0.0,
+            "sl_binding_counts": {
+              "FLOOR_30P": 0,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 95
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.0,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 100.0
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 95,
+              "missing": 0,
+              "p05": 34.891607,
+              "p25": 47.45625,
+              "p50": 60.080357,
+              "p75": 67.566964,
+              "p95": 78.088929,
+              "max": 79.891071
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 95,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.4,
+              "p95": 0.4,
+              "max": 0.5
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 95,
+              "missing": 0,
+              "p05": 0.003062,
+              "p25": 0.004507,
+              "p50": 0.005633,
+              "p75": 0.006782,
+              "p95": 0.009171,
+              "max": 0.011639
+            },
+            "spread_to_sl_ratio_p50_pct": 0.5633,
+            "spread_to_sl_ratio_p95_pct": 0.9171,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 95,
+            "min_cell_n": 0,
+            "median_cell_n": 5.0,
+            "max_cell_n": 36,
+            "cells_n_eq_0": 3,
+            "cells_n_lt_30": 8,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 0,
+              "[0.00, 0.50)|[0.90, 1.15)": 0,
+              "[0.00, 0.50)|[1.15, inf)": 0,
+              "[0.50, 1.00)|(0.00, 0.90)": 18,
+              "[0.50, 1.00)|[0.90, 1.15)": 36,
+              "[0.50, 1.00)|[1.15, inf)": 3,
+              "[1.00, inf)|(0.00, 0.90)": 5,
+              "[1.00, inf)|[0.90, 1.15)": 20,
+              "[1.00, inf)|[1.15, inf)": 13
+            }
+          }
+        },
+        "TRACK_B_NONOVERLAP_10D": {
+          "n": 50,
+          "pass_rate_vs_d1_baseline_pct": 2.8752,
+          "avg_trades_per_year": 7.14,
+          "theoretical_se_125": 0.176777,
+          "implied_er_for_clb_plus005": 0.3965,
+          "buy_n": 25,
+          "sell_n": 25,
+          "buy_rate_pct": 50.0,
+          "sell_rate_pct": 50.0,
+          "yearly_counts": {
+            "2015": 1,
+            "2016": 7,
+            "2017": 10,
+            "2018": 10,
+            "2019": 6,
+            "2020": 5,
+            "2021": 11
+          },
+          "min_year_n": 1,
+          "max_year_n": 11,
+          "entry_dow_counts": {
+            "0": 13,
+            "1": 14,
+            "2": 6,
+            "3": 12,
+            "4": 5
+          },
+          "sl_and_spread_tax": {
+            "n": 50,
+            "core_sl_le_80p_n": 50,
+            "excess_sl_gt_80p_n": 0,
+            "excess_sl_gt_80p_rate_pct": 0.0,
+            "sl_binding_counts": {
+              "FLOOR_30P": 0,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 50
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.0,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 100.0
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 50,
+              "missing": 0,
+              "p05": 35.972411,
+              "p25": 49.670089,
+              "p50": 58.569643,
+              "p75": 66.670982,
+              "p95": 77.796429,
+              "max": 79.891071
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 50,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.4,
+              "p95": 0.4,
+              "max": 0.4
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 50,
+              "missing": 0,
+              "p05": 0.003787,
+              "p25": 0.004583,
+              "p50": 0.005533,
+              "p75": 0.006726,
+              "p95": 0.009261,
+              "max": 0.011281
+            },
+            "spread_to_sl_ratio_p50_pct": 0.5533,
+            "spread_to_sl_ratio_p95_pct": 0.9261,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 50,
+            "min_cell_n": 0,
+            "median_cell_n": 2.0,
+            "max_cell_n": 21,
+            "cells_n_eq_0": 3,
+            "cells_n_lt_30": 9,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 0,
+              "[0.00, 0.50)|[0.90, 1.15)": 0,
+              "[0.00, 0.50)|[1.15, inf)": 0,
+              "[0.50, 1.00)|(0.00, 0.90)": 7,
+              "[0.50, 1.00)|[0.90, 1.15)": 21,
+              "[0.50, 1.00)|[1.15, inf)": 1,
+              "[1.00, inf)|(0.00, 0.90)": 2,
+              "[1.00, inf)|[0.90, 1.15)": 12,
+              "[1.00, inf)|[1.15, inf)": 7
+            }
+          }
+        }
+      },
+      "feature_quantiles_baseline": {
+        "planned_sl_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 35.253214,
+          "p25": 48.728571,
+          "p50": 57.953571,
+          "p75": 69.771429,
+          "p95": 101.84625,
+          "max": 149.925
+        },
+        "spread_to_sl_ratio": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.002706,
+          "p25": 0.004398,
+          "p50": 0.00563,
+          "p75": 0.006832,
+          "p95": 0.009048,
+          "max": 0.05
+        },
+        "median_spread_60s_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.2,
+          "p25": 0.3,
+          "p50": 0.3,
+          "p75": 0.4,
+          "p95": 0.4,
+          "max": 4.0
+        },
+        "pre_signal_spread_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.1,
+          "p25": 0.2,
+          "p50": 0.3,
+          "p75": 0.4,
+          "p95": 0.5,
+          "max": 4.0
+        },
+        "atr14_d1_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 47.004286,
+          "p25": 64.971429,
+          "p50": 77.271429,
+          "p75": 93.028571,
+          "p95": 135.795,
+          "max": 199.9
+        },
+        "med_60d_atr14_d1_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 49.15,
+          "p25": 65.853571,
+          "p50": 79.553571,
+          "p75": 90.739286,
+          "p95": 134.432143,
+          "max": 145.328571
+        },
+        "v_regime_d1": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.771679,
+          "p25": 0.880775,
+          "p50": 0.968556,
+          "p75": 1.065078,
+          "p95": 1.450844,
+          "max": 4.128338
+        },
+        "z_mom_20d": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": -1.530499,
+          "p25": -0.584699,
+          "p50": -0.055061,
+          "p75": 0.580509,
+          "p95": 1.566874,
+          "max": 3.29509
+        },
+        "z_mom_60d": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": -1.480392,
+          "p25": -0.583193,
+          "p50": -0.087101,
+          "p75": 0.604808,
+          "p95": 1.6936,
+          "max": 2.970066
+        },
+        "abs_z_mom_60d": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.051476,
+          "p25": 0.268586,
+          "p50": 0.591363,
+          "p75": 1.054368,
+          "p95": 1.797412,
+          "max": 2.970066
+        },
+        "z_ret_5d": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": -1.603808,
+          "p25": -0.70547,
+          "p50": -0.012055,
+          "p75": 0.675795,
+          "p95": 1.650417,
+          "max": 3.493525
+        },
+        "d1_body_to_range": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.058761,
+          "p25": 0.258697,
+          "p50": 0.465802,
+          "p75": 0.667689,
+          "p95": 0.868585,
+          "max": 0.964953
+        },
+        "d1_range_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 33.89,
+          "p25": 54.0,
+          "p50": 73.4,
+          "p75": 98.1,
+          "p95": 154.91,
+          "max": 516.2
+        },
+        "holding_m1_coverage_ratio": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.98298,
+          "p25": 0.995348,
+          "p50": 0.999097,
+          "p75": 0.999653,
+          "p95": 1.0,
+          "max": 1.0
+        }
+      },
+      "total_ticks_scanned": 195560194,
+      "is_max_tick_ts_ms": 1640987996170,
+      "oos_ticks_verified_lt_2022": true
+    },
+    "USDJPY": {
+      "symbol": "USDJPY",
+      "pip_size": 0.01,
+      "is_max_m1_ts_ms": 1640987940000,
+      "oos_verified_lt_2022": true,
+      "d1_resampling_quality": {
+        "total_m1_bars": 2608784,
+        "weekend_m1_bars_dropped": 0,
+        "total_ny_weekday_dates": 1821,
+        "excl_d1_insufficient_m1_bars_lt_600": 5,
+        "excl_d1_non_positive_range": 0,
+        "valid_d1_bars_count": 1816,
+        "d1_m1_bars_quantiles": {
+          "finite": 1816,
+          "missing": 0,
+          "p05": 1419.0,
+          "p25": 1434.0,
+          "p50": 1438.0,
+          "p75": 1440.0,
+          "p95": 1440.0,
+          "max": 1440.0
+        },
+        "ny_dst_bars_count": 1190,
+        "ny_std_bars_count": 626
+      },
+      "population_flow": {
+        "total_ny_weekday_dates": 1821,
+        "valid_d1_bars_count": 1816,
+        "excluded_total": 82,
+        "excluded_breakdown": {
+          "d1_insufficient_m1_bars_lt_600": 5,
+          "d1_non_positive_range": 0,
+          "d1_feature_warmup": 60,
+          "is_end_horizon_truncated": 11,
+          "missing_pre_entry_60s_ticks": 6
+        },
+        "final_d1_baseline_accepted": 1739,
+        "conservation_verified": true,
+        "track_a_signals_all": 152,
+        "track_a_core_sl_le_80p": 126,
+        "track_a_nonoverlap_10d": 54,
+        "track_b_signals_all": 127,
+        "track_b_core_sl_le_80p": 103,
+        "track_b_nonoverlap_10d": 59,
+        "both_tracks_same_day_overlap": 1
+      },
+      "continuity_and_rollover": {
+        "entry_m1_exists_true": 1739,
+        "entry_m1_exists_rate_pct": 100.0,
+        "forced_close_m1_window_exists_true": 1734,
+        "forced_close_m1_window_exists_rate_pct": 99.7125,
+        "both_entry_and_fc_exists": 1734,
+        "both_entry_and_fc_rate_pct": 99.7125,
+        "holding_m1_coverage_quantiles": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.981314,
+          "p25": 0.995,
+          "p50": 0.997986,
+          "p75": 0.999028,
+          "p95": 0.999792,
+          "max": 1.0
+        },
+        "rollover_and_swap_schedule": {
+          "scheduled_rollover_crossings_min": 10,
+          "scheduled_rollover_crossings_max": 10,
+          "scheduled_wed_triple_swap_min": 2,
+          "scheduled_wed_triple_swap_max": 2,
+          "scheduled_swap_day_equivalents_min": 14,
+          "scheduled_swap_day_equivalents_max": 14,
+          "scheduled_weekend_crossings_min": 2,
+          "scheduled_weekend_crossings_max": 2
+        }
+      },
+      "cohorts": {
+        "ALL_D1_BASELINE": {
+          "n": 1739,
+          "pass_rate_vs_d1_baseline_pct": 100.0,
+          "avg_trades_per_year": 248.43,
+          "theoretical_se_125": 0.029975,
+          "implied_er_for_clb_plus005": 0.1088,
+          "buy_n": 0,
+          "sell_n": 0,
+          "buy_rate_pct": 0.0,
+          "sell_rate_pct": 0.0,
+          "yearly_counts": {
+            "2015": 198,
+            "2016": 259,
+            "2017": 258,
+            "2018": 258,
+            "2019": 258,
+            "2020": 259,
+            "2021": 249
+          },
+          "min_year_n": 198,
+          "max_year_n": 259,
+          "entry_dow_counts": {
+            "0": 345,
+            "1": 348,
+            "2": 348,
+            "3": 349,
+            "4": 349
+          },
+          "sl_and_spread_tax": {
+            "n": 1739,
+            "core_sl_le_80p_n": 1456,
+            "excess_sl_gt_80p_n": 283,
+            "excess_sl_gt_80p_rate_pct": 16.2737,
+            "sl_binding_counts": {
+              "FLOOR_30P": 13,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 1726
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.7476,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 99.2524
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 1739,
+              "missing": 0,
+              "p05": 34.317857,
+              "p25": 43.055357,
+              "p50": 54.444643,
+              "p75": 70.65,
+              "p95": 110.263393,
+              "max": 188.957143
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 1739,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.4,
+              "p95": 0.5,
+              "max": 2.9
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 1739,
+              "missing": 0,
+              "p05": 0.003237,
+              "p25": 0.004633,
+              "p50": 0.005821,
+              "p75": 0.007047,
+              "p95": 0.009356,
+              "max": 0.046722
+            },
+            "spread_to_sl_ratio_p50_pct": 0.5821,
+            "spread_to_sl_ratio_p95_pct": 0.9356,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 1739,
+            "min_cell_n": 82,
+            "median_cell_n": 187.0,
+            "max_cell_n": 302,
+            "cells_n_eq_0": 0,
+            "cells_n_lt_30": 0,
+            "cells_n_ge_100": 8,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 271,
+              "[0.00, 0.50)|[0.90, 1.15)": 302,
+              "[0.00, 0.50)|[1.15, inf)": 103,
+              "[0.50, 1.00)|(0.00, 0.90)": 187,
+              "[0.50, 1.00)|[0.90, 1.15)": 283,
+              "[0.50, 1.00)|[1.15, inf)": 125,
+              "[1.00, inf)|(0.00, 0.90)": 82,
+              "[1.00, inf)|[0.90, 1.15)": 227,
+              "[1.00, inf)|[1.15, inf)": 159
+            }
+          }
+        },
+        "CORE_D1_BASELINE": {
+          "n": 1456,
+          "pass_rate_vs_d1_baseline_pct": 83.7263,
+          "avg_trades_per_year": 208.0,
+          "theoretical_se_125": 0.032759,
+          "implied_er_for_clb_plus005": 0.1142,
+          "buy_n": 0,
+          "sell_n": 0,
+          "buy_rate_pct": 0.0,
+          "sell_rate_pct": 0.0,
+          "yearly_counts": {
+            "2015": 160,
+            "2016": 88,
+            "2017": 220,
+            "2018": 258,
+            "2019": 249,
+            "2020": 232,
+            "2021": 249
+          },
+          "min_year_n": 88,
+          "max_year_n": 258,
+          "entry_dow_counts": {
+            "0": 286,
+            "1": 290,
+            "2": 293,
+            "3": 293,
+            "4": 294
+          },
+          "sl_and_spread_tax": {
+            "n": 1456,
+            "core_sl_le_80p_n": 1456,
+            "excess_sl_gt_80p_n": 0,
+            "excess_sl_gt_80p_rate_pct": 0.0,
+            "sl_binding_counts": {
+              "FLOOR_30P": 13,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 1443
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.8929,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 99.1071
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 1456,
+              "missing": 0,
+              "p05": 33.69375,
+              "p25": 41.714732,
+              "p50": 49.947321,
+              "p75": 62.562054,
+              "p95": 74.537946,
+              "max": 79.944643
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 1456,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.4,
+              "p95": 0.5,
+              "max": 2.2
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 1456,
+              "missing": 0,
+              "p05": 0.003518,
+              "p25": 0.005012,
+              "p50": 0.006153,
+              "p75": 0.007252,
+              "p95": 0.009451,
+              "max": 0.046722
+            },
+            "spread_to_sl_ratio_p50_pct": 0.6153,
+            "spread_to_sl_ratio_p95_pct": 0.9451,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 1456,
+            "min_cell_n": 59,
+            "median_cell_n": 181.0,
+            "max_cell_n": 291,
+            "cells_n_eq_0": 0,
+            "cells_n_lt_30": 0,
+            "cells_n_ge_100": 5,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 257,
+              "[0.00, 0.50)|[0.90, 1.15)": 291,
+              "[0.00, 0.50)|[1.15, inf)": 59,
+              "[0.50, 1.00)|(0.00, 0.90)": 186,
+              "[0.50, 1.00)|[0.90, 1.15)": 251,
+              "[0.50, 1.00)|[1.15, inf)": 72,
+              "[1.00, inf)|(0.00, 0.90)": 73,
+              "[1.00, inf)|[0.90, 1.15)": 181,
+              "[1.00, inf)|[1.15, inf)": 86
+            }
+          }
+        },
+        "TRACK_A_ALL": {
+          "n": 152,
+          "pass_rate_vs_d1_baseline_pct": 8.7407,
+          "avg_trades_per_year": 21.71,
+          "theoretical_se_125": 0.101388,
+          "implied_er_for_clb_plus005": 0.2487,
+          "buy_n": 82,
+          "sell_n": 70,
+          "buy_rate_pct": 53.9474,
+          "sell_rate_pct": 46.0526,
+          "yearly_counts": {
+            "2015": 13,
+            "2016": 29,
+            "2017": 17,
+            "2018": 30,
+            "2019": 14,
+            "2020": 23,
+            "2021": 26
+          },
+          "min_year_n": 13,
+          "max_year_n": 30,
+          "entry_dow_counts": {
+            "0": 31,
+            "1": 19,
+            "2": 27,
+            "3": 37,
+            "4": 38
+          },
+          "sl_and_spread_tax": {
+            "n": 152,
+            "core_sl_le_80p_n": 126,
+            "excess_sl_gt_80p_n": 26,
+            "excess_sl_gt_80p_rate_pct": 17.1053,
+            "sl_binding_counts": {
+              "FLOOR_30P": 1,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 151
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.6579,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 99.3421
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 152,
+              "missing": 0,
+              "p05": 37.575,
+              "p25": 43.509375,
+              "p50": 50.919643,
+              "p75": 69.84375,
+              "p95": 111.219107,
+              "max": 123.369643
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 152,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.4,
+              "p95": 0.7,
+              "max": 2.4
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 152,
+              "missing": 0,
+              "p05": 0.003414,
+              "p25": 0.004597,
+              "p50": 0.006308,
+              "p75": 0.007299,
+              "p95": 0.009903,
+              "max": 0.028455
+            },
+            "spread_to_sl_ratio_p50_pct": 0.6308,
+            "spread_to_sl_ratio_p95_pct": 0.9903,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 152,
+            "min_cell_n": 2,
+            "median_cell_n": 18.0,
+            "max_cell_n": 39,
+            "cells_n_eq_0": 0,
+            "cells_n_lt_30": 8,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 16,
+              "[0.00, 0.50)|[0.90, 1.15)": 18,
+              "[0.00, 0.50)|[1.15, inf)": 2,
+              "[0.50, 1.00)|(0.00, 0.90)": 18,
+              "[0.50, 1.00)|[0.90, 1.15)": 22,
+              "[0.50, 1.00)|[1.15, inf)": 7,
+              "[1.00, inf)|(0.00, 0.90)": 11,
+              "[1.00, inf)|[0.90, 1.15)": 19,
+              "[1.00, inf)|[1.15, inf)": 39
+            }
+          }
+        },
+        "TRACK_A_CORE": {
+          "n": 126,
+          "pass_rate_vs_d1_baseline_pct": 7.2455,
+          "avg_trades_per_year": 18.0,
+          "theoretical_se_125": 0.111359,
+          "implied_er_for_clb_plus005": 0.2683,
+          "buy_n": 70,
+          "sell_n": 56,
+          "buy_rate_pct": 55.5556,
+          "sell_rate_pct": 44.4444,
+          "yearly_counts": {
+            "2015": 12,
+            "2016": 8,
+            "2017": 17,
+            "2018": 30,
+            "2019": 13,
+            "2020": 20,
+            "2021": 26
+          },
+          "min_year_n": 8,
+          "max_year_n": 30,
+          "entry_dow_counts": {
+            "0": 26,
+            "1": 15,
+            "2": 24,
+            "3": 32,
+            "4": 29
+          },
+          "sl_and_spread_tax": {
+            "n": 126,
+            "core_sl_le_80p_n": 126,
+            "excess_sl_gt_80p_n": 0,
+            "excess_sl_gt_80p_rate_pct": 0.0,
+            "sl_binding_counts": {
+              "FLOOR_30P": 1,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 125
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.7937,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 99.2063
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 126,
+              "missing": 0,
+              "p05": 37.508036,
+              "p25": 42.691071,
+              "p50": 47.049107,
+              "p75": 60.873214,
+              "p95": 73.388839,
+              "max": 77.416071
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 126,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.4,
+              "p95": 0.5,
+              "max": 1.55
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 126,
+              "missing": 0,
+              "p05": 0.003493,
+              "p25": 0.004874,
+              "p50": 0.006454,
+              "p75": 0.007461,
+              "p95": 0.009956,
+              "max": 0.028455
+            },
+            "spread_to_sl_ratio_p50_pct": 0.6454,
+            "spread_to_sl_ratio_p95_pct": 0.9956,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 126,
+            "min_cell_n": 2,
+            "median_cell_n": 16.0,
+            "max_cell_n": 21,
+            "cells_n_eq_0": 0,
+            "cells_n_lt_30": 9,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 16,
+              "[0.00, 0.50)|[0.90, 1.15)": 18,
+              "[0.00, 0.50)|[1.15, inf)": 2,
+              "[0.50, 1.00)|(0.00, 0.90)": 18,
+              "[0.50, 1.00)|[0.90, 1.15)": 21,
+              "[0.50, 1.00)|[1.15, inf)": 5,
+              "[1.00, inf)|(0.00, 0.90)": 11,
+              "[1.00, inf)|[0.90, 1.15)": 15,
+              "[1.00, inf)|[1.15, inf)": 20
+            }
+          }
+        },
+        "TRACK_A_NONOVERLAP_10D": {
+          "n": 54,
+          "pass_rate_vs_d1_baseline_pct": 3.1052,
+          "avg_trades_per_year": 7.71,
+          "theoretical_se_125": 0.170103,
+          "implied_er_for_clb_plus005": 0.3834,
+          "buy_n": 29,
+          "sell_n": 25,
+          "buy_rate_pct": 53.7037,
+          "sell_rate_pct": 46.2963,
+          "yearly_counts": {
+            "2015": 6,
+            "2016": 3,
+            "2017": 9,
+            "2018": 11,
+            "2019": 6,
+            "2020": 8,
+            "2021": 11
+          },
+          "min_year_n": 3,
+          "max_year_n": 11,
+          "entry_dow_counts": {
+            "0": 12,
+            "1": 4,
+            "2": 11,
+            "3": 15,
+            "4": 12
+          },
+          "sl_and_spread_tax": {
+            "n": 54,
+            "core_sl_le_80p_n": 54,
+            "excess_sl_gt_80p_n": 0,
+            "excess_sl_gt_80p_rate_pct": 0.0,
+            "sl_binding_counts": {
+              "FLOOR_30P": 1,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 53
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 1.8519,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 98.1481
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 54,
+              "missing": 0,
+              "p05": 36.712232,
+              "p25": 42.195536,
+              "p50": 47.335714,
+              "p75": 61.656696,
+              "p95": 72.611786,
+              "max": 77.416071
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 54,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.4,
+              "p95": 0.435,
+              "max": 0.55
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 54,
+              "missing": 0,
+              "p05": 0.003686,
+              "p25": 0.004663,
+              "p50": 0.006327,
+              "p75": 0.007411,
+              "p95": 0.010023,
+              "max": 0.010582
+            },
+            "spread_to_sl_ratio_p50_pct": 0.6327,
+            "spread_to_sl_ratio_p95_pct": 1.0023,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 54,
+            "min_cell_n": 0,
+            "median_cell_n": 6.0,
+            "max_cell_n": 12,
+            "cells_n_eq_0": 1,
+            "cells_n_lt_30": 9,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 8,
+              "[0.00, 0.50)|[0.90, 1.15)": 9,
+              "[0.00, 0.50)|[1.15, inf)": 0,
+              "[0.50, 1.00)|(0.00, 0.90)": 6,
+              "[0.50, 1.00)|[0.90, 1.15)": 12,
+              "[0.50, 1.00)|[1.15, inf)": 2,
+              "[1.00, inf)|(0.00, 0.90)": 4,
+              "[1.00, inf)|[0.90, 1.15)": 6,
+              "[1.00, inf)|[1.15, inf)": 7
+            }
+          }
+        },
+        "TRACK_B_ALL": {
+          "n": 127,
+          "pass_rate_vs_d1_baseline_pct": 7.303,
+          "avg_trades_per_year": 18.14,
+          "theoretical_se_125": 0.11092,
+          "implied_er_for_clb_plus005": 0.2674,
+          "buy_n": 60,
+          "sell_n": 67,
+          "buy_rate_pct": 47.2441,
+          "sell_rate_pct": 52.7559,
+          "yearly_counts": {
+            "2015": 18,
+            "2016": 21,
+            "2017": 17,
+            "2018": 20,
+            "2019": 24,
+            "2020": 7,
+            "2021": 20
+          },
+          "min_year_n": 7,
+          "max_year_n": 24,
+          "entry_dow_counts": {
+            "0": 20,
+            "1": 32,
+            "2": 25,
+            "3": 26,
+            "4": 24
+          },
+          "sl_and_spread_tax": {
+            "n": 127,
+            "core_sl_le_80p_n": 103,
+            "excess_sl_gt_80p_n": 24,
+            "excess_sl_gt_80p_rate_pct": 18.8976,
+            "sl_binding_counts": {
+              "FLOOR_30P": 1,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 126
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.7874,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 99.2126
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 127,
+              "missing": 0,
+              "p05": 34.648393,
+              "p25": 44.729464,
+              "p50": 56.544643,
+              "p75": 73.904464,
+              "p95": 107.022321,
+              "max": 126.433929
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 127,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.4,
+              "p95": 0.5,
+              "max": 0.9
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 127,
+              "missing": 0,
+              "p05": 0.003286,
+              "p25": 0.004681,
+              "p50": 0.005847,
+              "p75": 0.007053,
+              "p95": 0.009285,
+              "max": 0.014979
+            },
+            "spread_to_sl_ratio_p50_pct": 0.5847,
+            "spread_to_sl_ratio_p95_pct": 0.9285,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 127,
+            "min_cell_n": 0,
+            "median_cell_n": 16.0,
+            "max_cell_n": 40,
+            "cells_n_eq_0": 3,
+            "cells_n_lt_30": 8,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 0,
+              "[0.00, 0.50)|[0.90, 1.15)": 0,
+              "[0.00, 0.50)|[1.15, inf)": 0,
+              "[0.50, 1.00)|(0.00, 0.90)": 25,
+              "[0.50, 1.00)|[0.90, 1.15)": 40,
+              "[0.50, 1.00)|[1.15, inf)": 17,
+              "[1.00, inf)|(0.00, 0.90)": 8,
+              "[1.00, inf)|[0.90, 1.15)": 21,
+              "[1.00, inf)|[1.15, inf)": 16
+            }
+          }
+        },
+        "TRACK_B_CORE": {
+          "n": 103,
+          "pass_rate_vs_d1_baseline_pct": 5.9229,
+          "avg_trades_per_year": 14.71,
+          "theoretical_se_125": 0.123166,
+          "implied_er_for_clb_plus005": 0.2914,
+          "buy_n": 55,
+          "sell_n": 48,
+          "buy_rate_pct": 53.3981,
+          "sell_rate_pct": 46.6019,
+          "yearly_counts": {
+            "2015": 13,
+            "2016": 5,
+            "2017": 14,
+            "2018": 20,
+            "2019": 24,
+            "2020": 7,
+            "2021": 20
+          },
+          "min_year_n": 5,
+          "max_year_n": 24,
+          "entry_dow_counts": {
+            "0": 17,
+            "1": 25,
+            "2": 19,
+            "3": 22,
+            "4": 20
+          },
+          "sl_and_spread_tax": {
+            "n": 103,
+            "core_sl_le_80p_n": 103,
+            "excess_sl_gt_80p_n": 0,
+            "excess_sl_gt_80p_rate_pct": 0.0,
+            "sl_binding_counts": {
+              "FLOOR_30P": 1,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 102
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.9709,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 99.0291
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 103,
+              "missing": 0,
+              "p05": 33.958929,
+              "p25": 42.334821,
+              "p50": 51.369643,
+              "p75": 63.942857,
+              "p95": 74.668393,
+              "max": 79.944643
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 103,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.4,
+              "p95": 0.5,
+              "max": 0.9
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 103,
+              "missing": 0,
+              "p05": 0.003678,
+              "p25": 0.005359,
+              "p50": 0.006106,
+              "p75": 0.007149,
+              "p95": 0.009448,
+              "max": 0.014979
+            },
+            "spread_to_sl_ratio_p50_pct": 0.6106,
+            "spread_to_sl_ratio_p95_pct": 0.9448,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 103,
+            "min_cell_n": 0,
+            "median_cell_n": 9.0,
+            "max_cell_n": 36,
+            "cells_n_eq_0": 3,
+            "cells_n_lt_30": 8,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 0,
+              "[0.00, 0.50)|[0.90, 1.15)": 0,
+              "[0.00, 0.50)|[1.15, inf)": 0,
+              "[0.50, 1.00)|(0.00, 0.90)": 25,
+              "[0.50, 1.00)|[0.90, 1.15)": 36,
+              "[0.50, 1.00)|[1.15, inf)": 10,
+              "[1.00, inf)|(0.00, 0.90)": 7,
+              "[1.00, inf)|[0.90, 1.15)": 16,
+              "[1.00, inf)|[1.15, inf)": 9
+            }
+          }
+        },
+        "TRACK_B_NONOVERLAP_10D": {
+          "n": 59,
+          "pass_rate_vs_d1_baseline_pct": 3.3928,
+          "avg_trades_per_year": 8.43,
+          "theoretical_se_125": 0.162736,
+          "implied_er_for_clb_plus005": 0.369,
+          "buy_n": 32,
+          "sell_n": 27,
+          "buy_rate_pct": 54.2373,
+          "sell_rate_pct": 45.7627,
+          "yearly_counts": {
+            "2015": 7,
+            "2016": 4,
+            "2017": 8,
+            "2018": 12,
+            "2019": 13,
+            "2020": 5,
+            "2021": 10
+          },
+          "min_year_n": 4,
+          "max_year_n": 13,
+          "entry_dow_counts": {
+            "0": 8,
+            "1": 15,
+            "2": 12,
+            "3": 9,
+            "4": 15
+          },
+          "sl_and_spread_tax": {
+            "n": 59,
+            "core_sl_le_80p_n": 59,
+            "excess_sl_gt_80p_n": 0,
+            "excess_sl_gt_80p_rate_pct": 0.0,
+            "sl_binding_counts": {
+              "FLOOR_30P": 0,
+              "SPREAD_20X": 0,
+              "ATR14_D1_075X": 59
+            },
+            "sl_binding_rates_pct": {
+              "FLOOR_30P": 0.0,
+              "SPREAD_20X": 0.0,
+              "ATR14_D1_075X": 100.0
+            },
+            "planned_sl_pips_quantiles": {
+              "finite": 59,
+              "missing": 0,
+              "p05": 34.679464,
+              "p25": 42.010714,
+              "p50": 51.257143,
+              "p75": 64.149107,
+              "p95": 75.111964,
+              "max": 79.944643
+            },
+            "median_spread_60s_pips_quantiles": {
+              "finite": 59,
+              "missing": 0,
+              "p05": 0.2,
+              "p25": 0.3,
+              "p50": 0.3,
+              "p75": 0.4,
+              "p95": 0.5,
+              "max": 0.9
+            },
+            "spread_to_sl_ratio_quantiles": {
+              "finite": 59,
+              "missing": 0,
+              "p05": 0.004447,
+              "p25": 0.005437,
+              "p50": 0.006238,
+              "p75": 0.007141,
+              "p95": 0.009475,
+              "max": 0.014979
+            },
+            "spread_to_sl_ratio_p50_pct": 0.6238,
+            "spread_to_sl_ratio_p95_pct": 0.9475,
+            "meets_spread_tax_p50_le_2pct": true
+          },
+          "grid_9cell": {
+            "total_rows": 59,
+            "min_cell_n": 0,
+            "median_cell_n": 5.0,
+            "max_cell_n": 18,
+            "cells_n_eq_0": 3,
+            "cells_n_lt_30": 9,
+            "cells_n_ge_100": 0,
+            "cell_counts": {
+              "[0.00, 0.50)|(0.00, 0.90)": 0,
+              "[0.00, 0.50)|[0.90, 1.15)": 0,
+              "[0.00, 0.50)|[1.15, inf)": 0,
+              "[0.50, 1.00)|(0.00, 0.90)": 18,
+              "[0.50, 1.00)|[0.90, 1.15)": 17,
+              "[0.50, 1.00)|[1.15, inf)": 7,
+              "[1.00, inf)|(0.00, 0.90)": 4,
+              "[1.00, inf)|[0.90, 1.15)": 8,
+              "[1.00, inf)|[1.15, inf)": 5
+            }
+          }
+        }
+      },
+      "feature_quantiles_baseline": {
+        "planned_sl_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 34.317857,
+          "p25": 43.055357,
+          "p50": 54.444643,
+          "p75": 70.65,
+          "p95": 110.263393,
+          "max": 188.957143
+        },
+        "spread_to_sl_ratio": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.003237,
+          "p25": 0.004633,
+          "p50": 0.005821,
+          "p75": 0.007047,
+          "p95": 0.009356,
+          "max": 0.046722
+        },
+        "median_spread_60s_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.2,
+          "p25": 0.3,
+          "p50": 0.3,
+          "p75": 0.4,
+          "p95": 0.5,
+          "max": 2.9
+        },
+        "pre_signal_spread_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.1,
+          "p25": 0.2,
+          "p50": 0.3,
+          "p75": 0.4,
+          "p95": 0.6,
+          "max": 4.6
+        },
+        "atr14_d1_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 45.757143,
+          "p25": 57.407143,
+          "p50": 72.592857,
+          "p75": 94.2,
+          "p95": 147.017857,
+          "max": 251.942857
+        },
+        "med_60d_atr14_d1_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 50.580357,
+          "p25": 57.110714,
+          "p50": 70.607143,
+          "p75": 91.157143,
+          "p95": 127.424643,
+          "max": 143.335714
+        },
+        "v_regime_d1": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.71741,
+          "p25": 0.866539,
+          "p50": 0.980221,
+          "p75": 1.119786,
+          "p95": 1.514424,
+          "max": 4.760375
+        },
+        "z_mom_20d": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": -1.458158,
+          "p25": -0.611185,
+          "p50": -0.01203,
+          "p75": 0.634055,
+          "p95": 1.730135,
+          "max": 3.187849
+        },
+        "z_mom_60d": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": -1.350287,
+          "p25": -0.604763,
+          "p50": -0.047989,
+          "p75": 0.694262,
+          "p95": 1.631424,
+          "max": 3.21721
+        },
+        "abs_z_mom_60d": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.079335,
+          "p25": 0.316319,
+          "p50": 0.639117,
+          "p75": 1.042116,
+          "p95": 1.754386,
+          "max": 3.21721
+        },
+        "z_ret_5d": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": -1.725656,
+          "p25": -0.67207,
+          "p50": 0.041821,
+          "p75": 0.676293,
+          "p95": 1.697477,
+          "max": 2.955109
+        },
+        "d1_body_to_range": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.049755,
+          "p25": 0.242291,
+          "p50": 0.452869,
+          "p75": 0.657335,
+          "p95": 0.861238,
+          "max": 0.995539
+        },
+        "d1_range_pips": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 30.29,
+          "p25": 49.4,
+          "p50": 68.3,
+          "p75": 95.25,
+          "p95": 168.87,
+          "max": 785.4
+        },
+        "holding_m1_coverage_ratio": {
+          "finite": 1739,
+          "missing": 0,
+          "p05": 0.981314,
+          "p25": 0.995,
+          "p50": 0.997986,
+          "p75": 0.999028,
+          "p95": 0.999792,
+          "max": 1.0
+        }
+      },
+      "total_ticks_scanned": 159688107,
+      "is_max_tick_ts_ms": 1640987996151,
+      "oos_ticks_verified_lt_2022": true
+    }
+  },
+  "multiday_concurrency_and_margin_3pair": {
+    "account_initial_jpy": 50000.0,
+    "domestic_leverage": 25.0,
+    "min_lot_units": 1000.0,
+    "per_symbol_001lot_core": {
+      "AUDJPY": {
+        "n_core": 1428,
+        "margin_25x_jpy_001lot_quantiles": {
+          "finite": 1428,
+          "missing": 0,
+          "p05": 2913.804,
+          "p25": 3079.36,
+          "p50": 3264.28,
+          "p75": 3395.95,
+          "p95": 3633.026,
+          "max": 3869.44
+        },
+        "sl_risk_jpy_001lot_quantiles": {
+          "finite": 1428,
+          "missing": 0,
+          "p05": 390.270536,
+          "p25": 476.477679,
+          "p50": 561.803571,
+          "p75": 634.299107,
+          "p95": 735.176786,
+          "max": 797.571429
+        }
+      },
+      "EURUSD": {
+        "n_core": 1481,
+        "margin_25x_jpy_001lot_quantiles": {
+          "finite": 1481,
+          "missing": 0,
+          "p05": 4621.286227,
+          "p25": 4861.330952,
+          "p50": 5035.82601,
+          "p75": 5204.023608,
+          "p95": 5331.209277,
+          "max": 5547.88416
+        },
+        "sl_risk_jpy_001lot_quantiles": {
+          "finite": 1481,
+          "missing": 0,
+          "p05": 381.030274,
+          "p25": 505.554716,
+          "p50": 604.376434,
+          "p75": 699.891254,
+          "p95": 854.077474,
+          "max": 983.114348
+        }
+      },
+      "USDJPY": {
+        "n_core": 1456,
+        "margin_25x_jpy_001lot_quantiles": {
+          "finite": 1456,
+          "missing": 0,
+          "p05": 4162.84,
+          "p25": 4310.85,
+          "p50": 4397.78,
+          "p75": 4501.53,
+          "p95": 4900.04,
+          "max": 5023.12
+        },
+        "sl_risk_jpy_001lot_quantiles": {
+          "finite": 1456,
+          "missing": 0,
+          "p05": 336.9375,
+          "p25": 417.147321,
+          "p50": 499.473214,
+          "p75": 625.620536,
+          "p95": 745.379464,
+          "max": 799.446429
+        }
+      }
+    },
+    "portfolios": {
+      "TRACK_A_NONOVERLAP_10D": {
+        "total_positions": 181,
+        "same_day_active_days": 164,
+        "same_day_1_sym": 148,
+        "same_day_2_sym": 15,
+        "same_day_3_sym": 1,
+        "same_day_conservation_verified": true,
+        "max_concurrent_open_positions": 3,
+        "max_concurrent_distinct_symbols": 3,
+        "peak_simultaneous_margin_25x_jpy_001lot": 13681.25,
+        "min_margin_maintenance_ratio_pct_at_50k": 365.46,
+        "peak_simultaneous_sl_risk_jpy_001lot": 2220.66,
+        "peak_simultaneous_sl_risk_pct_of_50k": 4.44,
+        "active_weekday_occupancy_days": {
+          "1_pos": 644,
+          "2_pos": 391,
+          "3_pos": 128,
+          "gt3_pos": 0,
+          "total_active_weekdays": 1163
+        }
+      },
+      "TRACK_B_NONOVERLAP_10D": {
+        "total_positions": 155,
+        "same_day_active_days": 142,
+        "same_day_1_sym": 129,
+        "same_day_2_sym": 13,
+        "same_day_3_sym": 0,
+        "same_day_conservation_verified": true,
+        "max_concurrent_open_positions": 3,
+        "max_concurrent_distinct_symbols": 3,
+        "peak_simultaneous_margin_25x_jpy_001lot": 13823.99,
+        "min_margin_maintenance_ratio_pct_at_50k": 361.69,
+        "peak_simultaneous_sl_risk_jpy_001lot": 2013.93,
+        "peak_simultaneous_sl_risk_pct_of_50k": 4.03,
+        "active_weekday_occupancy_days": {
+          "1_pos": 675,
+          "2_pos": 361,
+          "3_pos": 51,
+          "gt3_pos": 0,
+          "total_active_weekdays": 1087
+        }
+      },
+      "TRACK_A_OR_B_1POS_PER_SYM_10D": {
+        "total_positions": 280,
+        "same_day_active_days": 250,
+        "same_day_1_sym": 220,
+        "same_day_2_sym": 30,
+        "same_day_3_sym": 0,
+        "same_day_conservation_verified": true,
+        "max_concurrent_open_positions": 3,
+        "max_concurrent_distinct_symbols": 3,
+        "peak_simultaneous_margin_25x_jpy_001lot": 13700.17,
+        "min_margin_maintenance_ratio_pct_at_50k": 364.96,
+        "peak_simultaneous_sl_risk_jpy_001lot": 2220.66,
+        "peak_simultaneous_sl_risk_pct_of_50k": 4.44,
+        "active_weekday_occupancy_days": {
+          "1_pos": 497,
+          "2_pos": 676,
+          "3_pos": 317,
+          "gt3_pos": 0,
+          "total_active_weekdays": 1490
+        }
+      },
+      "TRACK_A_CORE_UNRESTRICTED_STACK": {
+        "total_positions": 417,
+        "same_day_active_days": 348,
+        "same_day_1_sym": 281,
+        "same_day_2_sym": 65,
+        "same_day_3_sym": 2,
+        "same_day_conservation_verified": true,
+        "max_concurrent_open_positions": 13,
+        "max_concurrent_distinct_symbols": 3,
+        "peak_simultaneous_margin_25x_jpy_001lot": 56846.84,
+        "min_margin_maintenance_ratio_pct_at_50k": 87.96,
+        "peak_simultaneous_sl_risk_jpy_001lot": 7073.58,
+        "peak_simultaneous_sl_risk_pct_of_50k": 14.15,
+        "active_weekday_occupancy_days": {
+          "1_pos": 315,
+          "2_pos": 301,
+          "3_pos": 194,
+          "gt3_pos": 472,
+          "total_active_weekdays": 1282
+        }
+      },
+      "TRACK_B_CORE_UNRESTRICTED_STACK": {
+        "total_positions": 292,
+        "same_day_active_days": 261,
+        "same_day_1_sym": 230,
+        "same_day_2_sym": 31,
+        "same_day_3_sym": 0,
+        "same_day_conservation_verified": true,
+        "max_concurrent_open_positions": 10,
+        "max_concurrent_distinct_symbols": 3,
+        "peak_simultaneous_margin_25x_jpy_001lot": 37655.32,
+        "min_margin_maintenance_ratio_pct_at_50k": 132.78,
+        "peak_simultaneous_sl_risk_jpy_001lot": 6426.48,
+        "peak_simultaneous_sl_risk_pct_of_50k": 12.85,
+        "active_weekday_occupancy_days": {
+          "1_pos": 378,
+          "2_pos": 340,
+          "3_pos": 231,
+          "gt3_pos": 256,
+          "total_active_weekdays": 1205
+        }
+      }
+    }
+  },
+  "local_ssd_ledgers_never_git_or_drive": {
+    "parquet_path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w06\\is_2015_2021_opportunity_ledger_gsr_fxswg_001.parquet",
+    "parquet_size_bytes": 1216876,
+    "parquet_sha256": "024a9a17e8c1c66e7b2224c700524ea98644c74a2462c6c4c733803b1bba3626",
+    "csv_path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w06\\is_2015_2021_opportunity_ledger_gsr_fxswg_001.csv",
+    "csv_size_bytes": 4470643,
+    "csv_sha256": "9b5bd25d849d88f55f20f45ebbeebf471f5ca095565d61c7c3fb33469a05fd4a",
+    "row_count": 5217
+  },
+  "resource_guard_telemetry": {
+    "label": "gsr_fxswg_001_stage1",
+    "memory_unit": "GiB (1024^3 bytes)",
+    "started_at_jst": "2026-12-29T12:03:26.895208+09:00",
+    "ended_at_jst": "2026-12-29T12:03:35.832528+09:00",
+    "elapsed_sec": 8.9366,
+    "sample_count": 28,
+    "peak_process_tree_rss_gib": 6.814,
+    "peak_process_count": 5,
+    "min_system_avail_ram_gib": 45.31,
+    "peak_cpu_percent": 50.0,
+    "limits_gib": {
+      "warning_rss_gib": 22.0,
+      "max_process_tree_ram_gib": 24.0,
+      "min_system_avail_ram_gib": 10.0
+    },
+    "warning_triggered": false,
+    "new_work_halted": false,
+    "shared_stop_signaled": false,
+    "breached": false,
+    "breach_kind": null,
+    "breach_reason": null,
+    "breach_evidence_path": null,
+    "cpu_temperature": {
+      "available": false,
+      "max_temp_c": null,
+      "mean_temp_c": null,
+      "source": "unavailable_on_platform",
+      "note": "CPU temperature sensors are not exposed via psutil or non-admin WMI on Windows 11."
+    },
+    "forced_thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYARROW_NUM_THREADS": "1"
+    },
+    "wall_clock_total_sec": 9.9079
+  }
+}
