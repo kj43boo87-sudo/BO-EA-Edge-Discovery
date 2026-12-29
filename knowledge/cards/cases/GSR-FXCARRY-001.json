@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-FXCARRY-001",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2027W08",
+  "domain": "FX_EXPANSION",
+  "status": "REJECTED_PERMANENT_FREEZE",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "AUDJPY",
+      "EURUSD",
+      "USDJPY"
+    ],
+    "timeframe": "D1_NY_CLOSE_MACRO_2Y_VIX_TICK",
+    "direction_mode": "CARRY_ALIGNED_AND_RISKOFF_UNWIND_M2",
+    "mechanism_family": "EXTERNAL_MACRO_2Y_CARRY_AND_VIX_RISKOFF_FX",
+    "mechanism_summary_label_free": "Phase 2 macro carry and cross-asset first trial joining 6 primary official daily external series (US Treasury 2Y, MOF Japan 2Y, RBA Table F2 2Y, Bundesbank 2Y, CBOE VIX, and S&P 500 daily close; zero monthly fallback and zero synthetic series) onto 3-pair major FX NY-Close D1 bars with strict publication-lag causality (observation day D available at 22:00 UTC and eligible only from next weekday 02:00 UTC via backward as-of join, no backfill), evaluating zero-base M=2 hypotheses under 1-position-per-symbol live-slot-release time-stop exits: Track A 3-pair 10-weekday positive-carry alignment gated by 75bp yield differential and calm VIX, versus Track B 2-pair JPY 5-weekday risk-off unwind hedge triggered by VIX surge or S&P 500 drawdown.",
+    "prohibited_rescues": [
+      "Isolating EURUSD alone post-hoc from the 3-pair Track A universe",
+      "Switching official contract from primary EXIT_A_TIMESTOP to secondary EXIT_B post-hoc",
+      "Restricting sample to COVID 2020 to 2021 window or EST winter season alone",
+      "Cherry-picking the isolated n=4 cell from the Track B discretized volatility grid",
+      "Retuning the 75bp yield threshold to 50bp or 100bp or altering swap haircut assumptions",
+      "Launching any further major 3-pair FX slicing or derivatives after formal graduation of major 3-pair FX exploration"
+    ],
+    "linked_failure_ids": [
+      "FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE"
+    ],
+    "structural_coords": {
+      "payoff_type": "FX_MACRO_CARRY_SL_TIMESTOP_OR_BE_TRAIL",
+      "holding_horizon_min": 14400,
+      "session_anchor": "NY_CLOSE_MACRO_2200Z_TO_0200Z",
+      "signal_family": "SOVEREIGN_2Y_CARRY_AND_VIX_SP500_RISKOFF",
+      "regime_gates_count": 2
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "IS 2015-2021 only for BOTH 3-pair price tick dataset (554,954,088 ticks, 10,671 outcome rows, 0 missing entries) and 6 primary daily external macro series (5,566 post-2021 macro rows discarded; zero OOS touch); 1-pos/symbol live-slot release Track A EXIT_A n=543, Track B EXIT_A n=131, EXIT_B n=692/153",
+    "verdict_summary": "REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed [Track A 1/4, Track B 2/4]; EXIT_B also 0/2 FAIL; 2-pair JPY carry and A+B combined FAIL; zero OOS opened; Spark audit waived by Owner Option A fast-close for IS-reject only, backed by Master Director 100% independent Python reconciliation of all 12 series and 10,671 outcome rows; Major 3-Pair FX Exploration formally graduated after 23 strategies / 12 failures, pivoting to Phase 3 Step 3-A Gold XAUUSD).",
+    "key_metrics_note": "Track A (3-pair 10d positive-carry, n=543, 1/4 PASS): spot s01_noswap -0.0155R + swap(50bp) +0.0414R (8.01d, +3.05p) = s01_base_50bp +0.0260R (WR 34.8%, PF 1.042, CLB -0.1075, Bonf2 -0.1267, s02_100bp +0.0098R, WF Early -0.0017 / Late +0.0874, 2/3 pairs [AUDJPY -0.0888, USDJPY +0.0191, EURUSD +0.1223], Mode 1 DD 32.72%, Mode 2-A +9,382 JPY / DD 55.92% / minMMR 226.6%, 0/9 pos CLB cells, Reverse Track A n=559 s01_base_50bp +0.0241R [spot +0.0964R, swap -0.0724R]). Track B (2-pair JPY 5d risk-off unwind hedge, n=131, 2/4 PASS): spot +0.0453R + swap -0.0283R = s01_base_50bp +0.0170R (WR 38.2%, PF 1.031, CLB -0.3358, Bonf2 -0.3873, s02_100bp +0.0076R, WF Early +0.1708 / Late -0.1254, BYE(2018) -0.0825, Mode 1 DD 17.03%, Mode 2-A +5,613 JPY / DD 21.05% / minMMR 521.9%, 1/9 pos CLB cell [n=4 isolated], Reverse Track B -0.0922R). EXIT_B 0/2 FAIL (TA +0.0205R/CLB -0.0870, TB +0.1217R/CLB -0.2187); 2-pair JPY Carry -0.0377R; Combined A+B +0.0266R/CLB -0.1008/M1 DD 28.33%/M2A DD 48.32%.",
+    "spark_audit_id": "WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY",
+    "spark_audit_verdict": "WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W08_decision.md",
+      "sha256": "badc2bb844ed90ab1093686dd20c5b5d3cfb9b6d03ce08ba74fb16ee16fe4bf3",
+      "note": "2027W08 Director final ruling permanently freezing GSR-FXCARRY-001 and formally graduating major 3-pair FX"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w08/stage2_results_summary_gsr_fxcarry_001.json",
+      "sha256": "f29e0f615b993ff5bda7a61fb395b82aebb1f1b4b5facc2a27c48ee0d72f606c",
+      "note": "Measured Stage 2 IS 2015-2021 full-tick Bid/Ask and causal yield-diff swap summary JSON"
+    },
+    {
+      "evidence_type": "FROZEN_SPEC",
+      "repo_rel_path": "research/gsr_2027w08/GSR-2027W08_Stage2_FXCARRY001_Report.md",
+      "sha256": "81a991206d416ab101db09b56e9ce0d4102ee5de0f2c5acf01c2d91b0318faf0",
+      "note": "Stage 2 IS audit report documenting M=2 0/2 rejection, spot-vs-swap decomposition, and reverse symmetry"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W08_Stage3_to_W09_Stage1_Handover.md",
+      "sha256": "9797197089fbf0c2b4125ef8e95c432cd15c71a6109c6873303bcc31ed5b4e40",
+      "note": "W08 to W09 Phase 3 Step 3-A Gold spot XAUUSD handover and major FX graduation record"
+    }
+  ]
+}

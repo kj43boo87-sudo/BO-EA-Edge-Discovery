@@ -1,16 +1,16 @@
-<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=6f8b9c866d48bf974efdaf99a9f6170d5c142978a1c5dc74a13c3148a234810b -->
+<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=d7021b498da6999ebc969e0566ed5e7d16d6954638fd40e1b6f22526fefc1615 -->
 # Stage 1 Label-Free Exploration Brief (Outcome-Quarantined View)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `6f8b9c866d48bf974efdaf99a9f6170d5c142978a1c5dc74a13c3148a234810b`
+> **source_cards_sha256**: `d7021b498da6999ebc969e0566ed5e7d16d6954638fd40e1b6f22526fefc1615`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
 ## 0. Quarantine Contract
 
 - This view is compiled strictly from `label_free_space`, structural coordinates, governance status, OOS lock status, prohibited rescue boundaries, and label-free physical failure mechanisms.
 - Performance metrics and audit outcome blocks are physically excluded at compile time.
-- Active Head Case Cards: `19` (Superseded historical lineage nodes retained in manifest: `3`).
-- Active Structural Failure Cards: `11`.
+- Active Head Case Cards: `20` (Superseded historical lineage nodes retained in manifest: `3`).
+- Active Structural Failure Cards: `12`.
 
 ## 1. Active Explored Mechanism Registry (Label-Free)
 
@@ -35,6 +35,7 @@
 | `GSR-FXREG-001-AUDJPY_V2` | `GSR-2027W05` | `FX_EXPANSION` | `OOS_FAIL_PERMANENT_FREEZE` | `CONSUMED_VIEWED_EVAL_LOCKED` | AUDJPY | `M30_H1_H4_TICK` | `CONTINUATION` | `REGIME_ALIGNED_ASIA_LONDON_BREAKOUT_FX` | `FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT, FAIL-USDJPY-H4-OVEREXTENSION-REVERSION` |
 | `GSR-FXSWG-001` | `GSR-2027W06` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `D1_NY_CLOSE_TICK` | `CONTINUATION_AND_PULLBACK_M2` | `MULTIDAY_D1_TSMOM_BREAKOUT_AND_PULLBACK_FX` | `FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG` |
 | `GSR-FXCS-001` | `GSR-2027W07` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `D1_NY_CLOSE_2LEG_SYNC_TICK` | `CROSS_SECTIONAL_MOMENTUM_AND_REVERSION_M2` | `MULTIDAY_D1_4CCY_ORTHOGONAL_2LEG_MARKET_NEUTRAL_SPREAD_FX` | `FAIL-PRICE-ONLY-FX-CROSS-SECTIONAL-ZERO-ALPHA` |
+| `GSR-FXCARRY-001` | `GSR-2027W08` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `D1_NY_CLOSE_MACRO_2Y_VIX_TICK` | `CARRY_ALIGNED_AND_RISKOFF_UNWIND_M2` | `EXTERNAL_MACRO_2Y_CARRY_AND_VIX_RISKOFF_FX` | `FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE` |
 
 ## 2. Prohibited Rescue & Structural Boundary Specifications
 
@@ -202,6 +203,18 @@
   - Cherry-picking any single cell from the 9-cell (|z_signal| x v_regime_spread) grid
   - Launching any further price-only 3-pair major FX (AUDJPY/EURUSD/USDJPY) derivatives or parameter retunes after formal graduation of the price-only 3-pair FX domain
 
+### `GSR-FXCARRY-001` (GSR-2027W08 / `FX_EXPANSION` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: Phase 2 macro carry and cross-asset first trial joining 6 primary official daily external series (US Treasury 2Y, MOF Japan 2Y, RBA Table F2 2Y, Bundesbank 2Y, CBOE VIX, and S&P 500 daily close; zero monthly fallback and zero synthetic series) onto 3-pair major FX NY-Close D1 bars with strict publication-lag causality (observation day D available at 22:00 UTC and eligible only from next weekday 02:00 UTC via backward as-of join, no backfill), evaluating zero-base M=2 hypotheses under 1-position-per-symbol live-slot-release time-stop exits: Track A 3-pair 10-weekday positive-carry alignment gated by 75bp yield differential and calm VIX, versus Track B 2-pair JPY 5-weekday risk-off unwind hedge triggered by VIX surge or S&P 500 drawdown.
+- **Structural Coords**: payoff=`FX_MACRO_CARRY_SL_TIMESTOP_OR_BE_TRAIL`, horizon=`14400m`, anchor=`NY_CLOSE_MACRO_2200Z_TO_0200Z`, signal=`SOVEREIGN_2Y_CARRY_AND_VIX_SP500_RISKOFF`, regime_gates=`2`
+- **Prohibited Rescues**:
+  - Isolating EURUSD alone post-hoc from the 3-pair Track A universe
+  - Switching official contract from primary EXIT_A_TIMESTOP to secondary EXIT_B post-hoc
+  - Restricting sample to COVID 2020 to 2021 window or EST winter season alone
+  - Cherry-picking the isolated n=4 cell from the Track B discretized volatility grid
+  - Retuning the 75bp yield threshold to 50bp or 100bp or altering swap haircut assumptions
+  - Launching any further major 3-pair FX slicing or derivatives after formal graduation of major 3-pair FX exploration
+
 ## 3. Structural Failure Mechanisms & Legitimate Reopen Conditions (Label-Free)
 
 ### `FAIL-BO5M-BE-WALL` — 5分BO 固定ペイオフ右裾切り捨て障壁 (Fixed-Payout 5m Binary Truncated Right Tail)
@@ -231,6 +244,13 @@
 - **Reopen Conditions (Required Premise Shifts)**:
   - Move away from static clock-fixing 5-minute contrarian bets into non-fixing session-transition breakout/trend mechanisms with volatility-adaptive sizing and stops
   - Pre-register explicit IS-vs-OOS covariate-shift diagnostics (ATR, spread, intervention dates) before any fresh untouched OOS evaluation
+
+### `FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE` — 主要3通貨FX金利差キャリー超低S/N・スポット変動支配崩壊 (Major FX 2Y Carry Low Signal-to-Noise & Spot Volatility Dominance)
+- **Physical Mechanism (Label-Free)**: Even when integrating real daily primary sovereign 2-year yield differentials across USD, JPY, AUD, and EUR to flip overnight holding carry from a persistent drag into a positive structural tailwind after conservative retail swap haircuts, major G10 FX spot price dispersion over 5 to 10 weekday holding windows vastly dominates the small per-trade interest accrual. This severe signal-to-noise mismatch yields near-symmetric forward and reverse outcomes on carry-aligned portfolios, deep capital swings under 50,000 JPY domestic 25x sizing, and pronounced regime fragility on low-frequency VIX and S&P 500 risk-off unwinds where calm macro years generate zero triggers and multi-year subperiods suffer prolonged deterioration.
+- **Applicability Scope**: payoff=`Single-pair multi-day FX carry alignment and JPY risk-off unwind with volatility stop and 5 to 10 weekday time-stop or BE-trail under 50,000 JPY domestic 25x capital cap` | timeframe=`NY-Close D1 bars joined causally (D 22:00 UTC to next weekday 02:00 UTC) with 5 to 10 weekday holding horizons` | execution=`Strict Bid/Ask sequential tick execution with conservative 50 to 100 bp/year retail swap haircut and 1-position-per-symbol live-slot-release portfolio` | market=`Major G10 FX spot pairs (AUDJPY, USDJPY, EURUSD) traded with 2Y sovereign yield carry and CBOE VIX / S&P 500 risk-off gates`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Pivot to genuinely different non-FX asset classes with structural non-zero-sum risk premia (Phase 3: Gold spot XAUUSD, equity indices US500/JP225, equities, or crypto) reusing the validated audit factory and W08 primary US 2Y / VIX / S&P 500 IS macro cache
+  - Only reconsider FX carry under fundamentally different institutional instruments and horizons (e.g., diversified G10 plus EM multi-currency carry basket with substantially larger capital base beyond 50,000 JPY and multi-month rebalancing)
 
 ### `FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT` — 既閲覧ISレジーム過適合×ロンドンM30順張り行き過ぎ崩壊 (London M30 Breakout IS-Regime Overfit & Overextension Collapse)
 - **Physical Mechanism (Label-Free)**: Designing multi-timeframe breakout gates (causal H4 30-bar drift alignment and H1 480-bar volatility expansion) on a previously inspected low-rate historical regime (2015 to 2021) and retaining a single surviving currency pair induces structural selection bias. When transitioning into a high-volatility, shifting interest-rate differential macro regime, intraday London M30 breakouts following already-extended H4 drift suffer late-stage exhaustion and mean reversion rather than persistent session continuation, collapsing both upper-tail trend bands and full-cohort drift under fixed same-day forced close.

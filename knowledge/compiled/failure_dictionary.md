@@ -1,11 +1,11 @@
-<!-- GENERATED_DO_NOT_EDIT | view=failure_dictionary.md | source_cards_sha256=6f8b9c866d48bf974efdaf99a9f6170d5c142978a1c5dc74a13c3148a234810b -->
+<!-- GENERATED_DO_NOT_EDIT | view=failure_dictionary.md | source_cards_sha256=d7021b498da6999ebc969e0566ed5e7d16d6954638fd40e1b6f22526fefc1615 -->
 # Structural Failure Dictionary (Anti-False-Rejection Scoped Catalog)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `6f8b9c866d48bf974efdaf99a9f6170d5c142978a1c5dc74a13c3148a234810b`
+> **source_cards_sha256**: `d7021b498da6999ebc969e0566ed5e7d16d6954638fd40e1b6f22526fefc1615`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
-- **Active Structural Failure Cards**: `11` | **Superseded**: `0`
+- **Active Structural Failure Cards**: `12` | **Superseded**: `0`
 
 | Failure ID | Title | Payoff Scope | Timeframe Scope | Linked Cases |
 |---|---|---|---|---|
@@ -13,6 +13,7 @@
 | `FAIL-COMPRESSION-SL-PARADOX` | 圧縮-SLパラドックス (Volatility Compression Stop-Loss Shrinkage Paradox) | FX stop-loss strategies with volatility-proportional SL and no absolute/spread floor | M15 or lower-timeframe compression breakout entries | `GSR-FXVOL-001` |
 | `FAIL-EURUSD-HOME-ADVERSE-SELECTION` | EURUSD ロンドン自国市場ストップ掃討・先着逆選択 (EURUSD Home-Market Liquidity Sweep & First-In Adverse Selection) | FX Asia-to-London breakout continuation with shared multi-pair portfolio risk cap | M30 London opening breakout window | `GSR-FXSES-001` |
 | `FAIL-FIXING-COVARIATE-SHIFT` | 定時フィキシング構造的非定常・共変量シフト崩壊 (Scheduled Fixing Regime & Covariate Shift) | Fixed 5-minute binary contrarian settlement around benchmark fixing timestamps | M1 pre-15m excursion triggers at fixed clock timestamps | `GSR-TKYFIX-002, GSR-LDNFIX-002` |
+| `FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE` | 主要3通貨FX金利差キャリー超低S/N・スポット変動支配崩壊 (Major FX 2Y Carry Low Signal-to-Noise & Spot Volatility Dominance) | Single-pair multi-day FX carry alignment and JPY risk-off unwind with volatility stop and 5 to 10 weekday time-stop or BE-trail under 50,000 JPY domestic 25x capital cap | NY-Close D1 bars joined causally (D 22:00 UTC to next weekday 02:00 UTC) with 5 to 10 weekday holding horizons | `GSR-FXCARRY-001` |
 | `FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT` | 既閲覧ISレジーム過適合×ロンドンM30順張り行き過ぎ崩壊 (London M30 Breakout IS-Regime Overfit & Overextension Collapse) | Intraday FX continuation breakout with BE + ATR trailing stop and same-day 20:30 UTC forced close | M30 London breakout gated by H4 30-bar OLS trend and H1 480-bar volatility ratio | `GSR-FXREG-001-AUDJPY_V2, GSR-FXREG-001-USDJPY, GSR-FXSES-001` |
 | `FAIL-MICRO-FRICTION-COLLAPSE` | 微細値幅・スプレッド摩擦崩壊 (TRAP-05 Micro-Move Friction Collapse) | 5-minute binary options or ultra-tight stop FX strategies | M1 / sub-minute tick triggers with 5-minute horizon | `GSR-EXHAUST-001, GSR-SHOCKDECAY-001, GSR-NYCUT-001, GSR-VOLBRK-001, GSR-LIQSHIFT-001` |
 | `FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG` | 単一通貨D1マルチデイTSMOM高分散・負スワップ税・伸長失速崩壊 (Single-Pair Multi-Day D1 TSMOM Dispersion, Negative Swap Drag & Extended-Trend Decay) | Single-pair directional FX multi-day swing with volatility-floored stop-loss max(30p, 20*spread, 0.75*ATR14_D1) <= 80p and 10-trading-day time-stop or BE-plus-ATR trail under 50,000 JPY 25x capital cap | NY-Close 17:00 America/New_York 5-day D1 bars entering 02:00 UTC next weekday with 10-weekday holding horizon | `GSR-FXSWG-001` |
@@ -82,6 +83,23 @@
 - **Primary Evidence Refs**:
   - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W49_decision.md` (SHA-256: `2063deb23cfb5740f87c2917db48dd6439415a559fea19b00942658be581ee5d`) — W49 One-Shot OOS failure of GSR-TKYFIX-002 under 1.74x ATR covariate shift
   - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2026W51_decision.md` (SHA-256: `fdac9a42c769b6f3f5fbd1e457151e5de1c7ca3e2ac06f2a2187d93055b74551`) — W51 One-Shot OOS 4-fold non-stationarity collapse of GSR-LDNFIX-002
+
+## `FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE` — 主要3通貨FX金利差キャリー超低S/N・スポット変動支配崩壊 (Major FX 2Y Carry Low Signal-to-Noise & Spot Volatility Dominance)
+
+- **Physical Mechanism (Label-Free)**: Even when integrating real daily primary sovereign 2-year yield differentials across USD, JPY, AUD, and EUR to flip overnight holding carry from a persistent drag into a positive structural tailwind after conservative retail swap haircuts, major G10 FX spot price dispersion over 5 to 10 weekday holding windows vastly dominates the small per-trade interest accrual. This severe signal-to-noise mismatch yields near-symmetric forward and reverse outcomes on carry-aligned portfolios, deep capital swings under 50,000 JPY domestic 25x sizing, and pronounced regime fragility on low-frequency VIX and S&P 500 risk-off unwinds where calm macro years generate zero triggers and multi-year subperiods suffer prolonged deterioration.
+- **Applicability Scope**:
+  - `payoff_structure`: Single-pair multi-day FX carry alignment and JPY risk-off unwind with volatility stop and 5 to 10 weekday time-stop or BE-trail under 50,000 JPY domestic 25x capital cap
+  - `timeframe`: NY-Close D1 bars joined causally (D 22:00 UTC to next weekday 02:00 UTC) with 5 to 10 weekday holding horizons
+  - `execution_contract`: Strict Bid/Ask sequential tick execution with conservative 50 to 100 bp/year retail swap haircut and 1-position-per-symbol live-slot-release portfolio
+  - `market_scope`: Major G10 FX spot pairs (AUDJPY, USDJPY, EURUSD) traded with 2Y sovereign yield carry and CBOE VIX / S&P 500 risk-off gates
+- **Reopen Conditions (Legitimate Premise Changes)**:
+  - Pivot to genuinely different non-FX asset classes with structural non-zero-sum risk premia (Phase 3: Gold spot XAUUSD, equity indices US500/JP225, equities, or crypto) reusing the validated audit factory and W08 primary US 2Y / VIX / S&P 500 IS macro cache
+  - Only reconsider FX carry under fundamentally different institutional instruments and horizons (e.g., diversified G10 plus EM multi-currency carry basket with substantially larger capital base beyond 50,000 JPY and multi-month rebalancing)
+- **Linked Case IDs**: `GSR-FXCARRY-001`
+- **Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W08_decision.md` (SHA-256: `badc2bb844ed90ab1093686dd20c5b5d3cfb9b6d03ce08ba74fb16ee16fe4bf3`) — 2027W08 Director final ruling documenting spot volatility dominance over 2Y carry and formal major FX graduation
+  - `[IS_MEASURED_JSON]` `research/gsr_2027w08/stage2_results_summary_gsr_fxcarry_001.json` (SHA-256: `f29e0f615b993ff5bda7a61fb395b82aebb1f1b4b5facc2a27c48ee0d72f606c`) — Measured Stage 2 IS 2015-2021 full-tick summary showing +0.0414R swap tailwind overwhelmed by spot dispersion and reverse symmetry
+  - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W08_Stage3_to_W09_Stage1_Handover.md` (SHA-256: `9797197089fbf0c2b4125ef8e95c432cd15c71a6109c6873303bcc31ed5b4e40`) — W08 to W09 Phase 3 Step 3-A Gold spot XAUUSD handover contract
 
 ## `FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT` — 既閲覧ISレジーム過適合×ロンドンM30順張り行き過ぎ崩壊 (London M30 Breakout IS-Regime Overfit & Overextension Collapse)
 

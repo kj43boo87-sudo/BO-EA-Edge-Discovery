@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE",
+  "immutable": true,
+  "supersedes": null,
+  "title": "主要3通貨FX金利差キャリー超低S/N・スポット変動支配崩壊 (Major FX 2Y Carry Low Signal-to-Noise & Spot Volatility Dominance)",
+  "physical_mechanism_label_free": "Even when integrating real daily primary sovereign 2-year yield differentials across USD, JPY, AUD, and EUR to flip overnight holding carry from a persistent drag into a positive structural tailwind after conservative retail swap haircuts, major G10 FX spot price dispersion over 5 to 10 weekday holding windows vastly dominates the small per-trade interest accrual. This severe signal-to-noise mismatch yields near-symmetric forward and reverse outcomes on carry-aligned portfolios, deep capital swings under 50,000 JPY domestic 25x sizing, and pronounced regime fragility on low-frequency VIX and S&P 500 risk-off unwinds where calm macro years generate zero triggers and multi-year subperiods suffer prolonged deterioration.",
+  "applicability_scope": {
+    "payoff_structure": "Single-pair multi-day FX carry alignment and JPY risk-off unwind with volatility stop and 5 to 10 weekday time-stop or BE-trail under 50,000 JPY domestic 25x capital cap",
+    "timeframe": "NY-Close D1 bars joined causally (D 22:00 UTC to next weekday 02:00 UTC) with 5 to 10 weekday holding horizons",
+    "execution_contract": "Strict Bid/Ask sequential tick execution with conservative 50 to 100 bp/year retail swap haircut and 1-position-per-symbol live-slot-release portfolio",
+    "market_scope": "Major G10 FX spot pairs (AUDJPY, USDJPY, EURUSD) traded with 2Y sovereign yield carry and CBOE VIX / S&P 500 risk-off gates"
+  },
+  "reopen_conditions": [
+    "Pivot to genuinely different non-FX asset classes with structural non-zero-sum risk premia (Phase 3: Gold spot XAUUSD, equity indices US500/JP225, equities, or crypto) reusing the validated audit factory and W08 primary US 2Y / VIX / S&P 500 IS macro cache",
+    "Only reconsider FX carry under fundamentally different institutional instruments and horizons (e.g., diversified G10 plus EM multi-currency carry basket with substantially larger capital base beyond 50,000 JPY and multi-month rebalancing)"
+  ],
+  "linked_case_ids": [
+    "GSR-FXCARRY-001"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W08_decision.md",
+      "sha256": "badc2bb844ed90ab1093686dd20c5b5d3cfb9b6d03ce08ba74fb16ee16fe4bf3",
+      "note": "2027W08 Director final ruling documenting spot volatility dominance over 2Y carry and formal major FX graduation"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w08/stage2_results_summary_gsr_fxcarry_001.json",
+      "sha256": "f29e0f615b993ff5bda7a61fb395b82aebb1f1b4b5facc2a27c48ee0d72f606c",
+      "note": "Measured Stage 2 IS 2015-2021 full-tick summary showing +0.0414R swap tailwind overwhelmed by spot dispersion and reverse symmetry"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W08_Stage3_to_W09_Stage1_Handover.md",
+      "sha256": "9797197089fbf0c2b4125ef8e95c432cd15c71a6109c6873303bcc31ed5b4e40",
+      "note": "W08 to W09 Phase 3 Step 3-A Gold spot XAUUSD handover contract"
+    }
+  ]
+}

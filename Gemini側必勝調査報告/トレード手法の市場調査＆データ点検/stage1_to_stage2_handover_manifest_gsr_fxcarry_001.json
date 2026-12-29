@@ -1,0 +1,760 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W08-S1-FXCARRY-001",
+  "week_id": "GSR-2027W08",
+  "candidate_id": "GSR-FXCARRY-001",
+  "strategy_track": "PHASE2_EXTERNAL_MACRO_CARRY_AND_CROSS_ASSET",
+  "stage": "STAGE1_PURE_LABEL_FREE_EXTERNAL_MACRO_INGESTION_AND_PROFILING",
+  "script": "research/gsr_2027w08/stage1_profile_gsr_fxcarry_001.py",
+  "script_version": "1.0.0",
+  "gsr_audit_core_version": "1.0.0",
+  "generated_at_jst": "2026-12-29 17:18:47 JST",
+  "elapsed_sec": 19.162,
+  "python_version": "3.12.10",
+  "oos_lock_assertions": {
+    "oos_locked": true,
+    "oos_outcomes_locked": true,
+    "oos_price_rows_inspected": 0,
+    "oos_macro_rows_saved": 0,
+    "max_ledger_entry_ts_ms": 1639706400000,
+    "max_ledger_forced_close_ts_ms_a": 1640916000000,
+    "max_macro_available_at_ts_ms": 1640988000000,
+    "oos_start_ms": 1640995200000,
+    "label_free_forbidden_columns_overlap": 0
+  },
+  "gate1_input_verifications": [
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md",
+      "expected_sha256": "0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9",
+      "actual_sha256": "0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9",
+      "matched": true,
+      "name": "MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md",
+      "size_bytes": 6107
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\GSR-2027W07_Stage3_to_W08_Stage1_Handover.md",
+      "expected_sha256": "9a5f8c22d2ef732321d96572768f6aa8c6f28934b9dba06f93736f58b4d784cb",
+      "actual_sha256": "9a5f8c22d2ef732321d96572768f6aa8c6f28934b9dba06f93736f58b4d784cb",
+      "matched": true,
+      "name": "GSR-2027W07_Stage3_to_W08_Stage1_Handover.md",
+      "size_bytes": 11418
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\knowledge\\compiled\\stage1_label_free_brief.md",
+      "expected_sha256": "3ee0fb3a735d4431665195bb1482c04aae8c6ea934f1f436f122d5279d779426",
+      "actual_sha256": "3ee0fb3a735d4431665195bb1482c04aae8c6ea934f1f436f122d5279d779426",
+      "matched": true,
+      "name": "stage1_label_free_brief.md (KC01 latest compiled Label-Free brief: 22 cases / 11 failures)",
+      "size_bytes": 38011
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\knowledge\\compiled\\explored_space_matrix.md",
+      "expected_sha256": "1c12b2f1f42687b9c5a0b81e37ef98bffa435e4c3948f3e3fd3b104343aad339",
+      "actual_sha256": "1c12b2f1f42687b9c5a0b81e37ef98bffa435e4c3948f3e3fd3b104343aad339",
+      "matched": true,
+      "name": "explored_space_matrix.md (KC01 latest explored space matrix)",
+      "size_bytes": 4828
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\data\\parquet_is\\parquet_is_manifest.json",
+      "expected_sha256": "de7655d2f2db250f73d4176b7ec63a6d7e3f1349f5700715212cdb07672e09f7",
+      "actual_sha256": "de7655d2f2db250f73d4176b7ec63a6d7e3f1349f5700715212cdb07672e09f7",
+      "matched": true,
+      "name": "parquet_is_manifest.json (v1.3 frozen)",
+      "size_bytes": 63702
+    }
+  ],
+  "external_macro_manifest_ref": {
+    "repo_path": "research/gsr_2027w08/macro_is_manifest_gsr_2027w08.json",
+    "sha256": "ff7516047b156e7edfa441cb00ab40e1103b3ab388b2dca8387a54651a9fc737",
+    "all_6_series_daily": true,
+    "eurusd_rate_verified_daily": true,
+    "synthetic_fallback_used": false
+  },
+  "local_ssd_artifacts_never_git_or_drive": {
+    "opportunity_ledger_parquet": {
+      "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w08\\is_2015_2021_opportunity_ledger_gsr_fxcarry_001.parquet",
+      "size_bytes": 1228496,
+      "sha256": "c0559009b26bf45c9932b668a40d2b18c6f3c02a6df0def4d4eaa1b23588834c",
+      "row_count": 5334,
+      "column_count": 109
+    },
+    "opportunity_ledger_csv": {
+      "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w08\\is_2015_2021_opportunity_ledger_gsr_fxcarry_001.csv",
+      "size_bytes": 5965832,
+      "sha256": "f7b97ace1fc26da35684e2df3b5aab1b7305700122f1027088b2e2dd6e6fcccb"
+    },
+    "macro_unified_parquet": {
+      "path": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w08\\is_2014h2_2021_macro_long_gsr_2027w08.parquet",
+      "size_bytes": 83731,
+      "sha256": "da6ebe42012eb0a6c64b2ac070f53f551bdc15ef1a30a476df4ef78064827e05",
+      "row_count": 11280
+    }
+  },
+  "repo_and_drive_deliverables": {
+    "stage1_profile_report_md": {
+      "repo_path": "research/gsr_2027w08/GSR-2027W08_Stage1_FXCARRY001_Profile_Report.md",
+      "size_bytes": 18472,
+      "sha256": "0501e84e56dc570a726a8b6f6a2a52717daf94e26a1210de01b927a3eb0aa085"
+    },
+    "macro_is_manifest_json": {
+      "repo_path": "research/gsr_2027w08/macro_is_manifest_gsr_2027w08.json",
+      "size_bytes": 11778,
+      "sha256": "ff7516047b156e7edfa441cb00ab40e1103b3ab388b2dca8387a54651a9fc737"
+    }
+  },
+  "total_is_ticks_scanned_for_60s_spread": 554954088,
+  "summary": {
+    "total_baseline_rows_3pair": 5334,
+    "per_symbol_conservation": {
+      "AUDJPY": {
+        "symbol": "AUDJPY",
+        "d1_construction": {
+          "total_m1_bars": 2614638,
+          "weekend_m1_bars_dropped": 0,
+          "total_ny_weekday_dates": 1821,
+          "excl_d1_insufficient_m1_bars_lt_600": 5,
+          "excl_d1_non_positive_range": 0,
+          "valid_d1_bars_count": 1816
+        },
+        "valid_d1_bars": 1816,
+        "excl_warmup": 20,
+        "excl_is_end_horizon": 11,
+        "excl_missing_pre_entry_tick": 6,
+        "excl_stale_or_missing_macro": 1,
+        "baseline_rows": 1778,
+        "conservation_exact": true
+      },
+      "USDJPY": {
+        "symbol": "USDJPY",
+        "d1_construction": {
+          "total_m1_bars": 2608784,
+          "weekend_m1_bars_dropped": 0,
+          "total_ny_weekday_dates": 1821,
+          "excl_d1_insufficient_m1_bars_lt_600": 5,
+          "excl_d1_non_positive_range": 0,
+          "valid_d1_bars_count": 1816
+        },
+        "valid_d1_bars": 1816,
+        "excl_warmup": 20,
+        "excl_is_end_horizon": 11,
+        "excl_missing_pre_entry_tick": 6,
+        "excl_stale_or_missing_macro": 1,
+        "baseline_rows": 1778,
+        "conservation_exact": true
+      },
+      "EURUSD": {
+        "symbol": "EURUSD",
+        "d1_construction": {
+          "total_m1_bars": 2610900,
+          "weekend_m1_bars_dropped": 0,
+          "total_ny_weekday_dates": 1822,
+          "excl_d1_insufficient_m1_bars_lt_600": 6,
+          "excl_d1_non_positive_range": 0,
+          "valid_d1_bars_count": 1816
+        },
+        "valid_d1_bars": 1816,
+        "excl_warmup": 20,
+        "excl_is_end_horizon": 11,
+        "excl_missing_pre_entry_tick": 6,
+        "excl_stale_or_missing_macro": 1,
+        "baseline_rows": 1778,
+        "conservation_exact": true
+      }
+    },
+    "track_a_3pair": {
+      "universe": [
+        "AUDJPY",
+        "USDJPY",
+        "EURUSD"
+      ],
+      "signal_all": 3359,
+      "core_pass": 3245,
+      "nonoverlap_10d": 379,
+      "theoretical_se_nonov": 0.06420818711718926,
+      "spread_tax_pct_p50": 0.49845715642018695,
+      "spread_tax_pct_p95": 1.3416954829615504,
+      "grid_9cell_core": {
+        "[75, 125)|(0, 14)": 230,
+        "[75, 125)|[14, 19)": 367,
+        "[75, 125)|[19, 25)": 179,
+        "[125, 175)|(0, 14)": 378,
+        "[125, 175)|[14, 19)": 149,
+        "[125, 175)|[19, 25)": 27,
+        "[175, inf)|(0, 14)": 1153,
+        "[175, inf)|[14, 19)": 605,
+        "[175, inf)|[19, 25)": 157
+      },
+      "grid_9cell_nonov": {
+        "[75, 125)|(0, 14)": 26,
+        "[75, 125)|[14, 19)": 43,
+        "[75, 125)|[19, 25)": 26,
+        "[125, 175)|(0, 14)": 38,
+        "[125, 175)|[14, 19)": 21,
+        "[125, 175)|[19, 25)": 5,
+        "[175, inf)|(0, 14)": 135,
+        "[175, inf)|[14, 19)": 54,
+        "[175, inf)|[19, 25)": 31
+      },
+      "margin_50k_25x": {
+        "trades": 379,
+        "peak_concurrent_positions": 3,
+        "peak_margin_jpy": 14378.952520000003,
+        "min_mmr_pct_at_50k": 347.7304757106187,
+        "peak_margin_date_utc": "2015-06-11"
+      }
+    },
+    "track_a_2pair_jpy_carry": {
+      "universe": [
+        "AUDJPY",
+        "USDJPY"
+      ],
+      "signal_all": 2011,
+      "core_pass": 1919,
+      "nonoverlap_10d": 227,
+      "theoretical_se_nonov": 0.0829654139499965,
+      "spread_tax_pct_p50": 0.6537473733360862,
+      "spread_tax_pct_p95": 1.4542175273945799,
+      "grid_9cell_core": {
+        "[75, 125)|(0, 14)": 159,
+        "[75, 125)|[14, 19)": 172,
+        "[75, 125)|[19, 25)": 27,
+        "[125, 175)|(0, 14)": 291,
+        "[125, 175)|[14, 19)": 52,
+        "[125, 175)|[19, 25)": 1,
+        "[175, inf)|(0, 14)": 693,
+        "[175, inf)|[14, 19)": 415,
+        "[175, inf)|[19, 25)": 109
+      },
+      "grid_9cell_nonov": {
+        "[75, 125)|(0, 14)": 18,
+        "[75, 125)|[14, 19)": 21,
+        "[75, 125)|[19, 25)": 8,
+        "[125, 175)|(0, 14)": 31,
+        "[125, 175)|[14, 19)": 8,
+        "[125, 175)|[19, 25)": 1,
+        "[175, inf)|(0, 14)": 82,
+        "[175, inf)|[14, 19)": 37,
+        "[175, inf)|[19, 25)": 21
+      },
+      "margin_50k_25x": {
+        "trades": 227,
+        "peak_concurrent_positions": 2,
+        "peak_margin_jpy": 8776.0,
+        "min_mmr_pct_at_50k": 569.735642661805,
+        "peak_margin_date_utc": "2015-06-11"
+      }
+    },
+    "track_b_jpy_hedge": {
+      "universe": [
+        "AUDJPY",
+        "USDJPY"
+      ],
+      "signal_all": 372,
+      "core_pass": 312,
+      "nonoverlap_5d": 116,
+      "by_symbol_all": {
+        "AUDJPY": 186,
+        "USDJPY": 186
+      },
+      "by_symbol_core": {
+        "AUDJPY": 149,
+        "USDJPY": 163
+      },
+      "by_symbol_nonov": {
+        "AUDJPY": 56,
+        "USDJPY": 60
+      },
+      "trigger_source_all": {
+        "VIX_ONLY": 108,
+        "SP500_ONLY": 114,
+        "BOTH": 150
+      },
+      "trigger_source_nonov": {
+        "VIX_ONLY": 36,
+        "SP500_ONLY": 50,
+        "BOTH": 30
+      },
+      "theoretical_se_nonov": 0.11605958636065743,
+      "spread_tax_pct_p50": 0.5835480250702021,
+      "spread_tax_pct_p95": 1.3174809925216497,
+      "grid_9cell_plus_sp500_core": {
+        "[1.5, 2.2)|[20, 26)": 42,
+        "[1.5, 2.2)|[26, 35)": 21,
+        "[1.5, 2.2)|[35, inf)": 2,
+        "[2.2, 3.0)|[20, 26)": 22,
+        "[2.2, 3.0)|[26, 35)": 27,
+        "[2.2, 3.0)|[35, inf)": 2,
+        "[3.0, inf)|[20, 26)": 36,
+        "[3.0, inf)|[26, 35)": 24,
+        "[3.0, inf)|[35, inf)": 28,
+        "SP500_ONLY_OUTSIDE_VIX_GRID": 108
+      },
+      "grid_9cell_plus_sp500_nonov": {
+        "[1.5, 2.2)|[20, 26)": 12,
+        "[1.5, 2.2)|[26, 35)": 5,
+        "[1.5, 2.2)|[35, inf)": 0,
+        "[2.2, 3.0)|[20, 26)": 12,
+        "[2.2, 3.0)|[26, 35)": 7,
+        "[2.2, 3.0)|[35, inf)": 2,
+        "[3.0, inf)|[20, 26)": 14,
+        "[3.0, inf)|[26, 35)": 8,
+        "[3.0, inf)|[35, inf)": 6,
+        "SP500_ONLY_OUTSIDE_VIX_GRID": 50
+      },
+      "margin_50k_25x": {
+        "trades": 116,
+        "peak_concurrent_positions": 2,
+        "peak_margin_jpy": 8664.76,
+        "min_mmr_pct_at_50k": 577.0500279292213,
+        "peak_margin_date_utc": "2015-06-30"
+      }
+    },
+    "regime_separation_track_a_vs_b": {
+      "track_a_calendar_days_3pair": 1354,
+      "track_a_calendar_days_jpy": 1092,
+      "track_b_calendar_days_jpy": 186,
+      "overlap_calendar_days_3pair_vs_b": 15,
+      "overlap_calendar_days_jpy_vs_b": 15,
+      "row_level_both_tracks_jpy": 25,
+      "mutual_exclusivity_pct_jpy_days": 98.812351543943,
+      "overlap_sample_dates_jpy": [
+        "2015-03-11",
+        "2015-03-12",
+        "2015-07-28",
+        "2015-09-24",
+        "2015-09-25",
+        "2015-11-13",
+        "2015-11-16",
+        "2016-02-08",
+        "2018-03-20",
+        "2018-03-28"
+      ]
+    },
+    "yearly_carry_diff_and_covid_sensitivity": {
+      "AUDJPY": {
+        "2015": {
+          "baseline_days": 238,
+          "carry_diff_bps_p05": 173.58,
+          "carry_diff_bps_p50": 190.15,
+          "carry_diff_bps_p95": 209.05999999999997,
+          "track_a_sig_50bp": 204,
+          "track_a_sig_75bp": 204,
+          "track_a_sig_100bp": 204,
+          "track_a_nonov_75bp": 21
+        },
+        "2016": {
+          "baseline_days": 259,
+          "carry_diff_bps_p05": 164.01,
+          "carry_diff_bps_p50": 194.4,
+          "carry_diff_bps_p95": 218.6,
+          "track_a_sig_50bp": 207,
+          "track_a_sig_75bp": 207,
+          "track_a_sig_100bp": 207,
+          "track_a_nonov_75bp": 21
+        },
+        "2017": {
+          "baseline_days": 258,
+          "carry_diff_bps_p05": 176.16500000000002,
+          "carry_diff_bps_p50": 197.6,
+          "carry_diff_bps_p95": 211.54500000000002,
+          "track_a_sig_50bp": 220,
+          "track_a_sig_75bp": 220,
+          "track_a_sig_100bp": 220,
+          "track_a_nonov_75bp": 25
+        },
+        "2018": {
+          "baseline_days": 258,
+          "carry_diff_bps_p05": 207.49999999999997,
+          "carry_diff_bps_p50": 213.99999999999997,
+          "carry_diff_bps_p95": 221.91500000000002,
+          "track_a_sig_50bp": 199,
+          "track_a_sig_75bp": 199,
+          "track_a_sig_100bp": 199,
+          "track_a_nonov_75bp": 23
+        },
+        "2019": {
+          "baseline_days": 257,
+          "carry_diff_bps_p05": 90.7,
+          "carry_diff_bps_p50": 117.30000000000001,
+          "carry_diff_bps_p95": 200.1,
+          "track_a_sig_50bp": 223,
+          "track_a_sig_75bp": 223,
+          "track_a_sig_100bp": 182,
+          "track_a_nonov_75bp": 25
+        },
+        "2020": {
+          "baseline_days": 259,
+          "carry_diff_bps_p05": 22.77,
+          "carry_diff_bps_p50": 39.300000000000004,
+          "carry_diff_bps_p95": 90.62,
+          "track_a_sig_50bp": 27,
+          "track_a_sig_75bp": 27,
+          "track_a_sig_100bp": 1,
+          "track_a_nonov_75bp": 4
+        },
+        "2021": {
+          "baseline_days": 249,
+          "carry_diff_bps_p05": 13.5,
+          "carry_diff_bps_p50": 20.5,
+          "carry_diff_bps_p95": 68.88,
+          "track_a_sig_50bp": 29,
+          "track_a_sig_75bp": 1,
+          "track_a_sig_100bp": 0,
+          "track_a_nonov_75bp": 1
+        }
+      },
+      "USDJPY": {
+        "2015": {
+          "baseline_days": 238,
+          "carry_diff_bps_p05": 52.47,
+          "carry_diff_bps_p50": 66.2,
+          "carry_diff_bps_p95": 98.64999999999998,
+          "track_a_sig_50bp": 198,
+          "track_a_sig_75bp": 43,
+          "track_a_sig_100bp": 10,
+          "track_a_nonov_75bp": 7
+        },
+        "2016": {
+          "baseline_days": 259,
+          "carry_diff_bps_p05": 87.58999999999999,
+          "carry_diff_bps_p50": 102.89999999999999,
+          "carry_diff_bps_p95": 134.04999999999998,
+          "track_a_sig_50bp": 207,
+          "track_a_sig_75bp": 207,
+          "track_a_sig_100bp": 132,
+          "track_a_nonov_75bp": 22
+        },
+        "2017": {
+          "baseline_days": 258,
+          "carry_diff_bps_p05": 141.07,
+          "carry_diff_bps_p50": 148.60000000000002,
+          "carry_diff_bps_p95": 196.63,
+          "track_a_sig_50bp": 220,
+          "track_a_sig_75bp": 220,
+          "track_a_sig_100bp": 220,
+          "track_a_nonov_75bp": 24
+        },
+        "2018": {
+          "baseline_days": 258,
+          "carry_diff_bps_p05": 219.36,
+          "carry_diff_bps_p50": 270.1,
+          "carry_diff_bps_p95": 300.12999999999994,
+          "track_a_sig_50bp": 199,
+          "track_a_sig_75bp": 199,
+          "track_a_sig_100bp": 199,
+          "track_a_nonov_75bp": 23
+        },
+        "2019": {
+          "baseline_days": 257,
+          "carry_diff_bps_p05": 173.96000000000004,
+          "carry_diff_bps_p50": 204.1,
+          "carry_diff_bps_p95": 270.71999999999997,
+          "track_a_sig_50bp": 223,
+          "track_a_sig_75bp": 223,
+          "track_a_sig_100bp": 223,
+          "track_a_nonov_75bp": 25
+        },
+        "2020": {
+          "baseline_days": 259,
+          "carry_diff_bps_p05": 25.4,
+          "carry_diff_bps_p50": 31.900000000000002,
+          "carry_diff_bps_p95": 165.65,
+          "track_a_sig_50bp": 27,
+          "track_a_sig_75bp": 27,
+          "track_a_sig_100bp": 27,
+          "track_a_nonov_75bp": 4
+        },
+        "2021": {
+          "baseline_days": 249,
+          "carry_diff_bps_p05": 23.639999999999997,
+          "carry_diff_bps_p50": 32.99999999999999,
+          "carry_diff_bps_p95": 74.39999999999999,
+          "track_a_sig_50bp": 38,
+          "track_a_sig_75bp": 11,
+          "track_a_sig_100bp": 0,
+          "track_a_nonov_75bp": 2
+        }
+      },
+      "EURUSD": {
+        "2015": {
+          "baseline_days": 238,
+          "carry_diff_bps_p05": -135.0,
+          "carry_diff_bps_p50": -91.0,
+          "carry_diff_bps_p95": -78.85000000000001,
+          "track_a_sig_50bp": 204,
+          "track_a_sig_75bp": 198,
+          "track_a_sig_100bp": 55,
+          "track_a_nonov_75bp": 20
+        },
+        "2016": {
+          "baseline_days": 259,
+          "carry_diff_bps_p05": -192.0,
+          "carry_diff_bps_p50": -138.0,
+          "carry_diff_bps_p95": -122.0,
+          "track_a_sig_50bp": 207,
+          "track_a_sig_75bp": 207,
+          "track_a_sig_100bp": 207,
+          "track_a_nonov_75bp": 23
+        },
+        "2017": {
+          "baseline_days": 258,
+          "carry_diff_bps_p05": -256.0,
+          "carry_diff_bps_p50": -206.0,
+          "carry_diff_bps_p95": -194.0,
+          "track_a_sig_50bp": 220,
+          "track_a_sig_75bp": 220,
+          "track_a_sig_100bp": 220,
+          "track_a_nonov_75bp": 25
+        },
+        "2018": {
+          "baseline_days": 258,
+          "carry_diff_bps_p05": -350.15,
+          "carry_diff_bps_p50": -321.0,
+          "carry_diff_bps_p95": -262.85,
+          "track_a_sig_50bp": 199,
+          "track_a_sig_75bp": 199,
+          "track_a_sig_100bp": 199,
+          "track_a_nonov_75bp": 23
+        },
+        "2019": {
+          "baseline_days": 257,
+          "carry_diff_bps_p05": -315.99999999999994,
+          "carry_diff_bps_p50": -256.0,
+          "carry_diff_bps_p95": -225.0,
+          "track_a_sig_50bp": 223,
+          "track_a_sig_75bp": 223,
+          "track_a_sig_100bp": 223,
+          "track_a_nonov_75bp": 25
+        },
+        "2020": {
+          "baseline_days": 259,
+          "carry_diff_bps_p05": -213.4,
+          "carry_diff_bps_p50": -90.0,
+          "carry_diff_bps_p95": -82.0,
+          "track_a_sig_50bp": 90,
+          "track_a_sig_75bp": 90,
+          "track_a_sig_100bp": 27,
+          "track_a_nonov_75bp": 12
+        },
+        "2021": {
+          "baseline_days": 249,
+          "carry_diff_bps_p05": -139.2,
+          "carry_diff_bps_p50": -93.0,
+          "carry_diff_bps_p95": -83.0,
+          "track_a_sig_50bp": 211,
+          "track_a_sig_75bp": 211,
+          "track_a_sig_100bp": 63,
+          "track_a_nonov_75bp": 24
+        }
+      }
+    },
+    "carry_economics_by_symbol": {
+      "AUDJPY": {
+        "baseline_days": 1778,
+        "track_a_signal_all": 1081,
+        "track_a_core": 1027,
+        "track_a_nonoverlap_10d": 120,
+        "track_a_buy_nonov": 120,
+        "track_a_sell_nonov": 0,
+        "planned_sl_a_p50": 79.97857142857144,
+        "spread_tax_a_pct_p50": 0.99039919151056,
+        "spread_tax_a_pct_p95": 1.5725590745407165,
+        "carry_14d_pips_0bp_p50_on_ta_core": 6.447816756164383,
+        "carry_to_sl_pct_r_0bp_p50_on_ta_core": 7.370366953570226,
+        "carry_to_sl_pct_r_0bp_p95_on_ta_core": 11.308987141145035,
+        "carry_14d_pips_50bp_p50_on_ta_core": 4.784998400000001,
+        "carry_to_sl_pct_r_50bp_p50_on_ta_core": 5.388155385146421,
+        "carry_to_sl_pct_r_50bp_p95_on_ta_core": 8.638640385097487,
+        "carry_14d_pips_100bp_p50_on_ta_core": 3.080776942465754,
+        "carry_to_sl_pct_r_100bp_p50_on_ta_core": 3.4369151278521857,
+        "carry_to_sl_pct_r_100bp_p95_on_ta_core": 5.895530794436912
+      },
+      "USDJPY": {
+        "baseline_days": 1778,
+        "track_a_signal_all": 930,
+        "track_a_core": 892,
+        "track_a_nonoverlap_10d": 107,
+        "track_a_buy_nonov": 107,
+        "track_a_sell_nonov": 0,
+        "planned_sl_a_p50": 76.73928571428559,
+        "spread_tax_a_pct_p50": 0.41870755095587675,
+        "spread_tax_a_pct_p95": 0.6650360799869794,
+        "carry_14d_pips_0bp_p50_on_ta_core": 7.370842183561644,
+        "carry_to_sl_pct_r_0bp_p50_on_ta_core": 10.904003490303177,
+        "carry_to_sl_pct_r_0bp_p95_on_ta_core": 22.09542705733377,
+        "carry_14d_pips_50bp_p50_on_ta_core": 5.273235742465754,
+        "carry_to_sl_pct_r_50bp_p50_on_ta_core": 8.125067303981064,
+        "carry_to_sl_pct_r_50bp_p95_on_ta_core": 18.260062578560113,
+        "carry_14d_pips_100bp_p50_on_ta_core": 3.13211001369863,
+        "carry_to_sl_pct_r_100bp_p50_on_ta_core": 5.1605146388200165,
+        "carry_to_sl_pct_r_100bp_p95_on_ta_core": 14.312042796776597
+      },
+      "EURUSD": {
+        "baseline_days": 1778,
+        "track_a_signal_all": 1348,
+        "track_a_core": 1326,
+        "track_a_nonoverlap_10d": 152,
+        "track_a_buy_nonov": 0,
+        "track_a_sell_nonov": 152,
+        "planned_sl_a_p50": 75.96428571428567,
+        "spread_tax_a_pct_p50": 0.4214931423347272,
+        "spread_tax_a_pct_p95": 0.6732859812834178,
+        "carry_14d_pips_0bp_p50_on_ta_core": 8.010561424657535,
+        "carry_to_sl_pct_r_0bp_p50_on_ta_core": 9.620194059515907,
+        "carry_to_sl_pct_r_0bp_p95_on_ta_core": 23.05222386173696,
+        "carry_14d_pips_50bp_p50_on_ta_core": 5.961699780821918,
+        "carry_to_sl_pct_r_50bp_p50_on_ta_core": 6.490093026689532,
+        "carry_to_sl_pct_r_50bp_p95_on_ta_core": 18.684054239294905,
+        "carry_14d_pips_100bp_p50_on_ta_core": 3.9181470136986305,
+        "carry_to_sl_pct_r_100bp_p50_on_ta_core": 4.032903830091115,
+        "carry_to_sl_pct_r_100bp_p95_on_ta_core": 14.727142788176817
+      }
+    },
+    "yearly_vix_sp500_and_track_b": {
+      "2015": {
+        "calendar_days": 238,
+        "vix_p05": 12.283999999999999,
+        "vix_p50": 15.125,
+        "vix_p95": 26.0915,
+        "vix_max": 40.74,
+        "sp500_ret5d_pct_p05": -2.971913692295364,
+        "sp500_ret5d_pct_p50": 0.2600395574534333,
+        "sp500_ret5d_pct_min": -11.581003347479667,
+        "track_b_vix_only": 10,
+        "track_b_sp500_only": 26,
+        "track_b_both": 14,
+        "track_b_nonov_5d": 16
+      },
+      "2016": {
+        "calendar_days": 259,
+        "vix_p05": 11.746,
+        "vix_p50": 14.38,
+        "vix_p95": 25.238,
+        "vix_max": 28.14,
+        "sp500_ret5d_pct_p05": -2.7615132932528526,
+        "sp500_ret5d_pct_p50": 0.27861352239352144,
+        "sp500_ret5d_pct_min": -6.14973546262648,
+        "track_b_vix_only": 26,
+        "track_b_sp500_only": 8,
+        "track_b_both": 24,
+        "track_b_nonov_5d": 14
+      },
+      "2017": {
+        "calendar_days": 258,
+        "vix_p05": 9.547,
+        "vix_p50": 10.85,
+        "vix_p95": 14.283999999999995,
+        "vix_max": 16.04,
+        "sp500_ret5d_pct_p05": -1.1616626543355515,
+        "sp500_ret5d_pct_p50": 0.3072602014267236,
+        "sp500_ret5d_pct_min": -1.7912145619986792,
+        "track_b_vix_only": 0,
+        "track_b_sp500_only": 0,
+        "track_b_both": 0,
+        "track_b_nonov_5d": 0
+      },
+      "2018": {
+        "calendar_days": 258,
+        "vix_p05": 11.0725,
+        "vix_p50": 15.545,
+        "vix_p95": 25.58,
+        "vix_max": 37.32,
+        "sp500_ret5d_pct_p05": -4.766978341099901,
+        "sp500_ret5d_pct_p50": 0.27483813924083295,
+        "sp500_ret5d_pct_min": -8.926183857569733,
+        "track_b_vix_only": 16,
+        "track_b_sp500_only": 32,
+        "track_b_both": 36,
+        "track_b_nonov_5d": 26
+      },
+      "2019": {
+        "calendar_days": 257,
+        "vix_p05": 12.26,
+        "vix_p50": 14.88,
+        "vix_p95": 20.286,
+        "vix_max": 25.45,
+        "sp500_ret5d_pct_p05": -2.1896868058979013,
+        "sp500_ret5d_pct_p50": 0.7249814201662106,
+        "sp500_ret5d_pct_min": -6.010629060225024,
+        "track_b_vix_only": 6,
+        "track_b_sp500_only": 10,
+        "track_b_both": 10,
+        "track_b_nonov_5d": 12
+      },
+      "2020": {
+        "calendar_days": 259,
+        "vix_p05": 13.657,
+        "vix_p50": 26.84,
+        "vix_p95": 57.062000000000005,
+        "vix_max": 82.69,
+        "sp500_ret5d_pct_p05": -6.49094103346522,
+        "sp500_ret5d_pct_p50": 0.9384395224720445,
+        "sp500_ret5d_pct_min": -19.804404937797756,
+        "track_b_vix_only": 18,
+        "track_b_sp500_only": 36,
+        "track_b_both": 46,
+        "track_b_nonov_5d": 26
+      },
+      "2021": {
+        "calendar_days": 249,
+        "vix_p05": 15.67,
+        "vix_p50": 18.69,
+        "vix_p95": 27.186,
+        "vix_max": 37.21,
+        "sp500_ret5d_pct_p05": -2.312190061503589,
+        "sp500_ret5d_pct_p50": 0.5762455745157519,
+        "sp500_ret5d_pct_min": -3.8610873945636017,
+        "track_b_vix_only": 32,
+        "track_b_sp500_only": 2,
+        "track_b_both": 20,
+        "track_b_nonov_5d": 22
+      }
+    },
+    "holding_continuity_label_free": {
+      "entry_m1_exists_pct": 100.0,
+      "fc_window_a_exists_pct": 99.71878515185601,
+      "fc_window_b_exists_pct": 99.71878515185601,
+      "holding_cov_a_p50_pct": 99.88195264217762,
+      "holding_cov_b_p50_pct": 99.90279127898903
+    }
+  },
+  "resource_guard_telemetry": {
+    "label": "gsr_2027w08_stage1_fxcarry001",
+    "memory_unit": "GiB (1024^3 bytes)",
+    "started_at_jst": "2026-12-29T17:18:28.283137+09:00",
+    "ended_at_jst": "2026-12-29T17:18:47.380366+09:00",
+    "elapsed_sec": 19.1024,
+    "sample_count": 29,
+    "peak_process_tree_rss_gib": 2.7742,
+    "peak_process_count": 1,
+    "min_system_avail_ram_gib": 47.1094,
+    "peak_cpu_percent": 10.9,
+    "limits_gib": {
+      "warning_rss_gib": 22.0,
+      "max_process_tree_ram_gib": 24.0,
+      "min_system_avail_ram_gib": 10.0
+    },
+    "warning_triggered": false,
+    "new_work_halted": false,
+    "shared_stop_signaled": false,
+    "breached": false,
+    "breach_kind": null,
+    "breach_reason": null,
+    "breach_evidence_path": null,
+    "cpu_temperature": {
+      "available": false,
+      "max_temp_c": null,
+      "mean_temp_c": null,
+      "source": "unavailable_on_platform",
+      "note": "CPU temperature sensors are not exposed via psutil or non-admin WMI on Windows 11."
+    },
+    "forced_thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYARROW_NUM_THREADS": "1"
+    }
+  }
+}
