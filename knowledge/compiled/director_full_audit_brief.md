@@ -1,13 +1,13 @@
-<!-- GENERATED_DO_NOT_EDIT | view=director_full_audit_brief.md | source_cards_sha256=d7021b498da6999ebc969e0566ed5e7d16d6954638fd40e1b6f22526fefc1615 -->
+<!-- GENERATED_DO_NOT_EDIT | view=director_full_audit_brief.md | source_cards_sha256=ede8ba3ed29a7bdec6009d87600293385c5e00874ebb45ed121104f2208fe3cf -->
 # Master Director Full Audit Brief (Outcomes & Provenance)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `d7021b498da6999ebc969e0566ed5e7d16d6954638fd40e1b6f22526fefc1615`
+> **source_cards_sha256**: `ede8ba3ed29a7bdec6009d87600293385c5e00874ebb45ed121104f2208fe3cf`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
 ## 0. Portfolio Governance Overview
 
-- **Active Head Cases**: `20` | **Superseded Ancestors**: `3` | **Active Failure Cards**: `12`
+- **Active Head Cases**: `21` | **Superseded Ancestors**: `3` | **Active Failure Cards**: `13`
 
 ## 1. Active Case Audit Ledger
 
@@ -33,6 +33,7 @@
 | `GSR-FXSWG-001` | `GSR-2027W06` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY` (`WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED`) | REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed, 0/2 EXIT_B diagnostic passed; zero OOS touched; Spark audit waived under owner-approved IS-reject fast-close with Master Director 100% independent Python reconciliation). |
 | `GSR-FXCS-001` | `GSR-2027W07` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY` (`WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED`) | REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed [0/4 each], 0/2 EXIT_B diagnostic passed, gross Mid negative across all 4 series; zero OOS touched; Spark audit waived under owner-approved IS-reject fast-close with Master Director 100% independent Python reconciliation; Price-Only 3-Pair FX formally graduated after 22 cases / 11 failures across all 5 price-only domains). |
 | `GSR-FXCARRY-001` | `GSR-2027W08` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY` (`WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED`) | REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed [Track A 1/4, Track B 2/4]; EXIT_B also 0/2 FAIL; 2-pair JPY carry and A+B combined FAIL; zero OOS opened; Spark audit waived by Owner Option A fast-close for IS-reject only, backed by Master Director 100% independent Python reconciliation of all 12 series and 10,671 outcome rows; Major 3-Pair FX Exploration formally graduated after 23 strategies / 12 failures, pivoting to Phase 3 Step 3-A Gold XAUUSD). |
+| `GSR-XAUUSD-001` | `GSR-2027W09` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY` (`WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED`) | REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed [Track A 2/4, Track B 1/4]; secondary EXIT_B 0/2 FAIL; Combined A+B FAIL; Reverse SHORT strongly negative confirming non-zero-sum Gold directional asymmetry; XAUUSD 2022-2026 OOS remains 100% UNTOUCHED_LOCKED; Spark audit waived by Owner fast-close for IS-reject only, backed by Master Director 100% independent Python reconciliation of all 13 series and 5,258 outcome rows; W10 steps up to GSR-XAUUSD-002 H1/H4 macro-aligned Gold strategy plus DIAG-POSTLOSS-RETRY-001 registered in Director backlog). |
 
 ## 2. Detailed Audit Outcomes & Primary SHA-256 Evidence
 
@@ -240,6 +241,18 @@
   - `[IS_MEASURED_JSON]` `research/gsr_2027w08/stage2_results_summary_gsr_fxcarry_001.json` (SHA-256: `f29e0f615b993ff5bda7a61fb395b82aebb1f1b4b5facc2a27c48ee0d72f606c`) — Measured Stage 2 IS 2015-2021 full-tick Bid/Ask and causal yield-diff swap summary JSON
   - `[FROZEN_SPEC]` `research/gsr_2027w08/GSR-2027W08_Stage2_FXCARRY001_Report.md` (SHA-256: `81a991206d416ab101db09b56e9ce0d4102ee5de0f2c5acf01c2d91b0318faf0`) — Stage 2 IS audit report documenting M=2 0/2 rejection, spot-vs-swap decomposition, and reverse symmetry
   - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W08_Stage3_to_W09_Stage1_Handover.md` (SHA-256: `9797197089fbf0c2b4125ef8e95c432cd15c71a6109c6873303bcc31ed5b4e40`) — W08 to W09 Phase 3 Step 3-A Gold spot XAUUSD handover and major FX graduation record
+
+### `GSR-XAUUSD-001` (GSR-2027W09 / `REJECTED_PERMANENT_FREEZE`)
+- **Evaluated Scope**: IS 2015-2021 only for independent 14-file XAUUSD Parquet (2,478,151 M1 bars + 299,428,528 ticks; 228,166 CR-02 cross-file dedup; 420/420 bit-exact; oos_price_parse_attempted_count=0), read-only USDJPY IS ticks (159,688,107 ticks for causal exit JPY conversion), and W09 4-series daily IS macro cache (7,538 rows; oos_macro_rows_saved=0; 5,258 simulated outcome rows); 1-pos live-slot release Track A EXIT_A n=80, Track B EXIT_A n=87, EXIT_B n=95/99, Unconditional 10d/5d benchmarks n=270/399, Combined A+B n=148, Reverse SHORT n=107/98
+- **Verdict Summary**: REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed [Track A 2/4, Track B 1/4]; secondary EXIT_B 0/2 FAIL; Combined A+B FAIL; Reverse SHORT strongly negative confirming non-zero-sum Gold directional asymmetry; XAUUSD 2022-2026 OOS remains 100% UNTOUCHED_LOCKED; Spark audit waived by Owner fast-close for IS-reject only, backed by Master Director 100% independent Python reconciliation of all 13 series and 5,258 outcome rows; W10 steps up to GSR-XAUUSD-002 H1/H4 macro-aligned Gold strategy plus DIAG-POSTLOSS-RETRY-001 registered in Director backlog).
+- **Key Metrics Note**: Track A (10d real-yield drop x trend LONG, n=80, 2/4 PASS): spot s01_nofund +0.3174R + funding(+150bp) -0.0455R (7.55d, -$0.731/oz) = s01_base_150bp +0.2719R (Sharpe_pt 0.133, skew +1.907, CLB -0.1578, Bonf2 -0.2214 [C1 FAIL]; s02_250bp +0.2487R [C2 PASS]; WF Early +0.1886 / Late +0.3435, BYE(2020) +0.2063, 6/7 profitable years [C3 PASS]; Mode 1 +10,875 JPY / DD 6.21% vs Mode 2-A 20x 1oz +35,658 JPY / DD 29.68% > 25% [4.78x amplification] / minMMR 515.9% [C4 FAIL]; excess alpha vs Unconditional 10d LONG [+0.0948R, M2A DD 70.23%] = +0.1771R [Welch t=+0.709, p=0.2400]; Reverse SHORT -0.1399R). Track B (5d safe-haven LONG, n=87, 1/4 PASS): spot +0.0446R + funding -0.0266R = s01_base_150bp +0.0180R (CLB -0.2759, Bonf2 -0.3192, s02_250bp +0.0029R, WF Early -0.0679 / Late +0.1020, BYE(2019) -0.0539, 4/6 active years, Mode 1 DD 11.78%, Mode 2-A 20x -1,732 JPY / DD 45.56% / minMMR 423.4%, trails Unconditional 5d LONG [+0.0407R] by -0.0227R; VIX_ONLY -0.1634R / SP500_ONLY +0.1164R / BOTH -0.0158R; Reverse SHORT -0.1238R). EXIT_B 0/2 FAIL (TA +0.2387R / Bonf4 -0.2223 / M2A DD 27.23%, TB +0.0235R / Bonf4 -0.3200 / M2A DD 47.28%); Combined A+B +0.1097R / CLB -0.1540 / M2A DD 64.93%.
+- **Spark Independent Audit**: `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY` -> `WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED`
+- **Linked Failure IDs**: `FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD`
+- **Verified Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W09_decision.md` (SHA-256: `c9dcdcdf35d842c09a2e2784e8637c6f32ef5af6e839cf19b383c0593914a755`) — 2027W09 Director final ruling permanently freezing GSR-XAUUSD-001 and authorizing W10 H1/H4 step-up
+  - `[IS_MEASURED_JSON]` `research/gsr_2027w09/stage2_results_summary_gsr_xauusd_001.json` (SHA-256: `96e044be35dadec022105b4177c9b88769371875a2c03991ba0f40c0792083c6`) — Measured Stage 2 IS 2015-2021 299.4M-tick Bid/Ask and causal US 2Y daily Gold funding summary JSON
+  - `[FROZEN_SPEC]` `research/gsr_2027w09/GSR-2027W09_Stage2_XAUUSD001_Report.md` (SHA-256: `b327fa51c257140f2cc4b2a9a7ff4be6f6b6150bfbf1ac6fd7fd736eb339715a`) — Stage 2 IS audit report documenting M=2 0/2 rejection, power wall, 1oz discrete DD amplification, and benchmark comparison
+  - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W09_Stage3_to_W10_Stage1_Handover.md` (SHA-256: `f8440c7f379a93687ac7b695a81b196a6be4eb507ded170f0033c05be01de6af`) — W09 to W10 GSR-XAUUSD-002 H1/H4 step-up and DIAG-POSTLOSS-RETRY-001 backlog registration handover
 
 ## 3. Superseded Historical Case Cards (Append-Only Lineage)
 

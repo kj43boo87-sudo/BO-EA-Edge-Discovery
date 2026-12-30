@@ -1,11 +1,11 @@
-<!-- GENERATED_DO_NOT_EDIT | view=failure_dictionary.md | source_cards_sha256=d7021b498da6999ebc969e0566ed5e7d16d6954638fd40e1b6f22526fefc1615 -->
+<!-- GENERATED_DO_NOT_EDIT | view=failure_dictionary.md | source_cards_sha256=ede8ba3ed29a7bdec6009d87600293385c5e00874ebb45ed121104f2208fe3cf -->
 # Structural Failure Dictionary (Anti-False-Rejection Scoped Catalog)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `d7021b498da6999ebc969e0566ed5e7d16d6954638fd40e1b6f22526fefc1615`
+> **source_cards_sha256**: `ede8ba3ed29a7bdec6009d87600293385c5e00874ebb45ed121104f2208fe3cf`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
-- **Active Structural Failure Cards**: `12` | **Superseded**: `0`
+- **Active Structural Failure Cards**: `13` | **Superseded**: `0`
 
 | Failure ID | Title | Payoff Scope | Timeframe Scope | Linked Cases |
 |---|---|---|---|---|
@@ -21,6 +21,7 @@
 | `FAIL-PRICE-ONLY-FX-CROSS-SECTIONAL-ZERO-ALPHA` | 価格オンリー主要3通貨FXクロスセクショナル・ゼロアルファ崩壊 (Price-Only Major 3-Pair FX Cross-Sectional Zero-Alpha Exhaustion) | 2-leg market-neutral cross-sectional FX spreads (SYN_AUDUSD, SYN_EURJPY) with synthetic volatility stop max(50bp, 1.25*sigma_20d) <= 150bp and 5-weekday time-stop or BE-plus-1.5R take-profit under 50,000 JPY domestic 25x capital cap | NY-Close 17:00 America/New_York 5-day strictly synchronized common D1 bars entering 02:00 UTC next weekday with 5-weekday holding horizon | `GSR-FXCS-001` |
 | `FAIL-PSEUDO-PLATEAU-CUMULATIVE` | 累積不等号格子による擬似プラトー錯覚 (Cumulative-Grid Pseudo-Plateau Artifact) | Any BO or FX parameter-grid stability evaluation | All timeframes | `GSR-FAKEOUT-001, GSR-CLIMAX-001` |
 | `FAIL-USDJPY-H4-OVEREXTENSION-REVERSION` | USDJPY H4トレンド伸長×H1高ボラ時のロンドン追いかけ失速 (USDJPY Late-Stage Trend Overextension Trap) | FX continuation breakout with BE + ATR trailing stop | M30 London breakout gated by H4 30-bar OLS trend and H1 480-bar volatility expansion | `GSR-FXREG-001-USDJPY` |
+| `FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD` | 金スポットD1長期保有の標本検定力壁＆最小1oz離散ロット資本振幅増幅 (Gold Spot D1 Multi-Week Statistical Power Wall & 1oz Discrete Lot Capital Amplification) | Single-position Gold spot XAUUSD CFD (0.01 lot = 1 troy oz minimum) with daily ATR volatility stop and 5 to 10 weekday time-stop or trailing exit under a 50,000 JPY domestic 20x account cap | NY-Close D1 bars joined causally (D 22:00 UTC to next weekday 02:00 UTC) with 5 to 10 weekday holding horizons | `GSR-XAUUSD-001` |
 
 ## `FAIL-BO5M-BE-WALL` — 5分BO 固定ペイオフ右裾切り捨て障壁 (Fixed-Payout 5m Binary Truncated Right Tail)
 
@@ -217,3 +218,21 @@
 - **Primary Evidence Refs**:
   - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W04_decision.md` (SHA-256: `ac22047bf10fdd03383f7e4bf49a18b69ba20db83e418b39ef92bcfba4453f7c`) — 2027W04 split decision permanently freezing USDJPY leg
   - `[SPARK_AUDIT]` `research/gsr_2027w04/GSR-202701-W3-SPARK.md` (SHA-256: `496e264e09a54d5b119c2abca879b31861ba246bb82dee61a45687d66d2fbb64`) — Aegis independent audit refuting common Yen-cross hypothesis via heterogeneity test
+
+## `FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD` — 金スポットD1長期保有の標本検定力壁＆最小1oz離散ロット資本振幅増幅 (Gold Spot D1 Multi-Week Statistical Power Wall & 1oz Discrete Lot Capital Amplification)
+
+- **Physical Mechanism (Label-Free)**: On a 50,000 JPY domestic 20x commodity CFD account constrained to a minimum trade size of 0.01 lot (1 troy oz), pairing daily NY-Close macro triggers with 5 to 10 weekday holding horizons and daily ATR-scaled stop distances (roughly 15 to 25 USD/oz) creates two simultaneous structural walls. First, a 7-year in-sample window yields too few non-overlapping 10-weekday cycles to overcome right-skewed single-trade dispersion under Newey-West HAC and Bonferroni intervals (a pure sample-size statistical power wall). Second, holding 1 troy oz with a wide daily stop distance elevates single-trade yen exposure to roughly 4 percent of initial capital (about four times a fixed 500 JPY baseline unit), amplifying capital path excursions nearly fivefold even when statutory 20x margin maintenance ratios stay comfortably elevated. In addition, immediate equity-stress triggers encounter initial dash-for-cash liquidation flows in Gold spot.
+- **Applicability Scope**:
+  - `payoff_structure`: Single-position Gold spot XAUUSD CFD (0.01 lot = 1 troy oz minimum) with daily ATR volatility stop and 5 to 10 weekday time-stop or trailing exit under a 50,000 JPY domestic 20x account cap
+  - `timeframe`: NY-Close D1 bars joined causally (D 22:00 UTC to next weekday 02:00 UTC) with 5 to 10 weekday holding horizons
+  - `execution_contract`: Strict Bid/Ask sequential tick execution with daily US 2Y linked funding markup (+150 to +250 bp/year) and 1-position live-slot-release slot gating
+  - `market_scope`: Gold spot (XAUUSD) gated by US Treasury 10Y real-yield 20-day changes or CBOE VIX / S&P 500 stress indicators
+- **Reopen Conditions (Legitimate Premise Changes)**:
+  - Step down entry execution, stop sizing, and holding horizon to H1/H4 intraday-to-short-swing structure (target SL 5 to 8 USD/oz keeping 1 troy oz exposure near 1.2 to 1.8 percent of 50,000 JPY, holding 1 to 2 weekdays, targeting 250 to 400 independent IS observations) while retaining daily US 10Y real-yield macro alignment (W10 GSR-XAUUSD-002)
+  - Alternatively operate on an instrument or account base where fractional lot sizing keeps per-trade exposure strictly aligned with 1 percent of equity
+  - If W10 H1/H4 Gold spot step-up also does not clear IS gates, formally graduate from Gold spot and transition to Phase 3 Step 3-B equity index CFDs (US500 / JP225)
+- **Linked Case IDs**: `GSR-XAUUSD-001`
+- **Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W09_decision.md` (SHA-256: `c9dcdcdf35d842c09a2e2784e8637c6f32ef5af6e839cf19b383c0593914a755`) — 2027W09 Director final ruling documenting the D1 n=80 power wall and 1oz discrete capital amplification
+  - `[IS_MEASURED_JSON]` `research/gsr_2027w09/stage2_results_summary_gsr_xauusd_001.json` (SHA-256: `96e044be35dadec022105b4177c9b88769371875a2c03991ba0f40c0792083c6`) — Measured Stage 2 IS summary quantifying Track A n=80, 4.78x Mode 2-A vs Mode 1 excursion ratio, and Track B stress liquidation
+  - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W09_Stage3_to_W10_Stage1_Handover.md` (SHA-256: `f8440c7f379a93687ac7b695a81b196a6be4eb507ded170f0033c05be01de6af`) — W09 to W10 H1/H4 structural resolution design and W10 graduation gate contract

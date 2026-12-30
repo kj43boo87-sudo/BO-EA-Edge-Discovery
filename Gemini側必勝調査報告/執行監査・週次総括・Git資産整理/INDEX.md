@@ -1,9 +1,9 @@
-# BO-EA-Edge-Discovery 正本資産台帳（INDEX.md — GSR-2027W08 最終確定版・主要3通貨FX全探索正式卒業 ➔ Phase 3 XAUUSD 移行）
+# BO-EA-Edge-Discovery 正本資産台帳（INDEX.md — GSR-2027W09 最終確定版・Phase 3 初戦 `GSR-XAUUSD-001` 永久凍結 ➔ W10 `GSR-XAUUSD-002` H1/H4 ステップアップ）
 
 - **最終更新日**: 2026-12-30 (JST)
-- **更新レコード**: `GSR-202701-W4-WED`（`GSR-2027W08` / `GSR-2027W08-S3-CLOSE`: **`GSR-FXCARRY-001`［Phase 2 初戦・一次公式 2 年国債金利差キャリー×VIX/S&P500 リスクオフ統合 `M=2`］IS 完敗最終裁定 `IS_FAIL_PERMANENT_FREEZE` 確定 ＆ 主要 3 通貨 FX 全探索正式卒業（オーナー案 A 承認）** — 公式 `M=2` `0/2` 不通過［Track A `1/4`: `+0.0260 R, CLB -0.1075, M1 DD 32.72%, M2A DD 55.92%, Reverse A +0.0241 R` / Track B `2/4`: `+0.0170 R, CLB -0.3358, WF後半 -0.1254, BYE -0.0825`］・副次 `EXIT_B` `0/2` 不通過・OOS 完全非接触 `oos_rows_inspected=0`・Spark 独立監査はオーナー承認 Fast-Close 規定 `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY`（虚偽成果物ゼロ・総監督 Python 独立検算全 12 系列＆10,671 明細行一致）・**KC01 Append-Only 実運用更新（23戦略［現役20/世代交代3］＋12敗因・既存33カード0バイト非改変・5/5 Lint PASS）**・ローカル SHA-256 全件照合完遂（baseline/current サイズ分離明記）・全121回帰テスト PASS・**W09 Phase 3 Step 3-A 金スポット `XAUUSD` 工場横展開（W08 一次公式 US2Y/VIX/SP500 IS マクロキャッシュ再利用）引き継ぎ確定**）
-- **M1 Pro ローカルGit正本**: `C:\GSR_EdgeDiscovery\BO-EA-Edge-Discovery`（`core.autocrlf false` / `core.eol lf` / 統合ブランチ `gsr/2027w08-stage3-close`・`main a8aeb45` 非改変・未 Push）
-- **OOS保護状態**: `oos_locked=True` / `oos_outcomes_locked=True`（**W08 `oos_rows_inspected=0` 価格・マクロ双方全非接触完遂［OOSマクロ `5,566` 行物理破棄］**；`AUDJPY` 2022–2026 ロンドン M30 帯域は W05 消費済 `CONSUMED_VIEWED_EVAL_LOCKED` 継続；`USDJPY` / `EURUSD` 非フィキシング帯域および Multi-Day D1 OOS 帯域は `UNTOUCHED_LOCKED` 100% 無傷維持）
+- **更新レコード**: `GSR-202701-W5-THU`（`GSR-2027W09` / `GSR-2027W09-S3-CLOSE`: **`GSR-XAUUSD-001`［Phase 3 Step 3-A 金スポット初戦・独立 IS Parquet 14本（2.99億ティック）× 米10Y実質金利＋VIX/SP500 `M=2` LONG ONLY］IS 不通過最終裁定 `IS_FAIL_PERMANENT_FREEZE` 確定（オーナー承認ファストクローズ ➔ W10『`GSR-XAUUSD-002`』H1/H4 ステップアップ ＆ 診断バックログ `DIAG-POSTLOSS-RETRY-001` 登録）** — 公式 `M=2` `0/2` 不通過［Track A `2/4`: `+0.2719 R, CLB -0.1578, WF前後半正, 6/7年黒字, M1 DD 6.21%, M2A 20x +35,658円/DD 29.68%>25%` / Track B `1/4`: `+0.0180 R, CLB -0.2759, 無条件5d劣後, M2A 20x -1,732円/DD 45.56%`］・副次 `EXIT_B` `0/2` 不通過・OOS 完全非接触 `oos_rows_inspected=0`（`XAUUSD` 2022–2026 100% 未開封維持）・Spark 独立監査はオーナー承認 Fast-Close 規定 `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY`（虚偽成果物ゼロ・総監督 Python 独立検算全 13 系列＆5,258 明細行一致）・**KC01 Append-Only 実運用更新（24戦略［現役21/世代交代3］＋13敗因・既存35カード0バイト非改変・5/5 Lint PASS）**・全131回帰テスト PASS）
+- **M1 Pro ローカルGit正本**: `C:\GSR_EdgeDiscovery\BO-EA-Edge-Discovery`（`core.autocrlf false` / `core.eol lf` / 統合ブランチ `gsr/2027w09-stage3-close`・`main 1cbda41` 非改変・未 Push）
+- **OOS保護状態**: `oos_locked=True` / `oos_outcomes_locked=True`（**W09 `oos_rows_inspected=0`・`XAUUSD` 2022–2026 100% `UNTOUCHED_LOCKED`［`oos_price_parse_attempted_count=0`, `oos_macro_rows_saved=0`］**；`AUDJPY` 2022–2026 ロンドン M30 帯域は W05 消費済 `CONSUMED_VIEWED_EVAL_LOCKED` 継続；`USDJPY` / `EURUSD` 非フィキシング帯域および Multi-Day D1 OOS 帯域は `UNTOUCHED_LOCKED` 100% 無傷維持）
 - **永久除外リスト（再検証・単純符号反転・事後フィルター・小標本スライス救済厳禁）**:
   - W46–W47: `GSR-CLIMAX-001`, `GSR-PULLBACK-001`, `GSR-FAKEOUT-001`, `GSR-SURVEY-001`, `BO-EUR-004`, `BO-EUR-005`, `GSR-EXHAUST-001`, `GSR-SHOCKDECAY-001`
   - W49–W51: `GSR-TKYFIX-001` (`WEAK_SUB`), `GSR-TKYFIX-002`（OOS敗退・TKY0955ロック）, `GSR-NYCUT-001`, `GSR-LDNFIX-002`（OOS敗退・LDN1600ロック）
@@ -16,6 +16,7 @@
   - 2027W06: `GSR-FXSWG-001`（フロンティアA Multi-Day D1スイング TSMOM `M=2` `0/2` 敗退 — `IS_FAIL_PERMANENT_FREEZE`）
   - 2027W07: `GSR-FXCS-001`（フロンティアB 4通貨直交分解×2脚マーケットニュートラル相対強度 `M=2` `0/2` 敗退・粗Mid全負 — `IS_FAIL_PERMANENT_FREEZE` ＆ 価格オンリーFX卒業）
   - **2027W08**: **`GSR-FXCARRY-001`**（Phase 2 初戦・一次公式 2Y 国債金利差キャリー×VIX/S&P500 リスクオフ統合 `M=2` `0/2` 敗退［Track A `1/4` `+0.0260 R / CLB -0.1075 / M2A DD 55.92% / Reverse A +0.0241 R`、Track B `2/4` `+0.0170 R / CLB -0.3358`］・副次 `EXIT_B` `0/2` 敗退・OOS非接触 `0件` — **`IS_FAIL_PERMANENT_FREEZE` ＆ 主要3通貨FX全探索［W46–W08：23戦略・12敗因］正式卒業・`EURUSD`単独/`EXIT_B`単独/`2020–2021`/`EST`/`n=4`セル/`50-100bp`変更および一切の主要3通貨FX再探索永久禁止**）
+  - **2027W09**: **`GSR-XAUUSD-001`**（Phase 3 Step 3-A 金スポット初戦 D1 10d/5d LONG `M=2` `0/2` 敗退［Track A `2/4` `+0.2719 R / CLB -0.1578 / M2A 20x +35,658円 DD 29.68%>25%`、Track B `1/4` `+0.0180 R / 無条件5d劣後 / M2A DD 45.56%`］・副次 `EXIT_B` `0/2` 敗退・`XAUUSD` OOS 100% 未開封 — **`IS_FAIL_PERMANENT_FREEZE`・D1枠内での `EXIT_B`単独/`2019–2021`限定/`-5,-15bp`変更/9セル局所切り出し永久禁止 ➔ W10 `GSR-XAUUSD-002` H1/H4 ステップアップ**）
 - **Git / Drive 除外対象（厳守）**: 生M1/TICK CSV、`*.parquet`、`*opportunity_ledger*.csv`、全行勝敗CSV、500KB超未承認データ、`_DEPRECATED_*`、`_archived_*`、`* (*).*`、ZIP、`.gdoc`
 
 ---
@@ -25,12 +26,17 @@
 | ファイル名 | 確認区分 | SHA256 | 用途・状態 |
 | :--- | :--- | :--- | :--- |
 | `MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md` | 現行版確認済み | `0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9` | 総監督ガバナンス規定 v1.2 |
+| `GSR-2027W09_decision.md` | 現行版確認済み | `c9dcdcdf35d842c09a2e2784e8637c6f32ef5af6e839cf19b383c0593914a755` | **W09 総監督最終裁定書（`GSR-XAUUSD-001` `IS_FAIL_PERMANENT_FREEZE` 確定・W10 H1/H4 ステップアップ＆`DIAG-POSTLOSS-RETRY-001` 登録・Spark Fast-Close免除明記）** |
+| `GSR-2027W09_Executive_Audit_and_Weekly_Summary_2026-12-30.md` | 現行版確認済み | `0f987bc65647c34e0bcb6817d803a3c7552a6cd4184105020fb5a3036e8f0fe4` | **W09 週次統合総括書（Phase 3 Step 3-A 金初戦審判・2壁特定・KC01 24+13更新・W10転換）** |
+| `GSR-2027W09_Stage3_to_W10_Stage1_Handover.md` | 現行版確認済み | `f8440c7f379a93687ac7b695a81b196a6be4eb507ded170f0033c05be01de6af` | **`GSR-2027W10` 本命（`GSR-XAUUSD-002` H1/H4 2壁突破＋卒業ゲート＋`DIAG-POSTLOSS-RETRY-001` バックログ）引き継ぎ書（3拠点5コピー単一SHA256）** |
+| `GSR-2027W09_SHA256_MANIFEST.txt` | 実行確認済み | `b1dbd53584992e6e47dd84e7167910cc4898dd42765d4b4e887604d8ff9f58e8` | W09 ローカルSHA-256全件照合マニフェスト（baseline/current 分離明記・テキスト版） |
+| `GSR-2027W09_SHA256_MANIFEST.json` | 実行確認済み | `6584a9abdaf56fd3e10ee1ea89978ef59ea76c4bafa795099aca49406f3b3f61` | W09 ローカルSHA-256全件照合マニフェスト（厳格JSON版） |
+| `01_過去棄却ログ・失敗事例集.md` | 現行版確認済み | `ed9772a04595ad7b6e9c12bc787cb4679f1878624ada7864277dc6b0e431d9bf` | 過去棄却・永久凍結リスト（W01〜W09 `GSR-XAUUSD-001` 永久凍結反映済） |
 | `GSR-2027W08_decision.md` | 現行版確認済み | `badc2bb844ed90ab1093686dd20c5b5d3cfb9b6d03ce08ba74fb16ee16fe4bf3` | **W08 総監督最終裁定書（`GSR-FXCARRY-001` `IS_FAIL_PERMANENT_FREEZE` 確定・主要3通貨FX全探索正式卒業・Spark Fast-Close免除明記）** |
 | `GSR-2027W08_Executive_Audit_and_Weekly_Summary_2026-12-30.md` | 現行版確認済み | `a9f2affd0636fa37a0f5e5d2c0a4b4af265c757b110d63d944d6eca18eb03ffd` | **W08 週次統合総括書（Phase 2 審判・FX 全 6 領域卒業総括・KC01 23+12更新・Phase 3 XAUUSD 転換）** |
 | `GSR-2027W08_Stage3_to_W09_Stage1_Handover.md` | 現行版確認済み | `9797197089fbf0c2b4125ef8e95c432cd15c71a6109c6873303bcc31ed5b4e40` | **`GSR-2027W09` Phase 3 Step 3-A（金スポット `XAUUSD`＋W08 US2Y/VIX/SP500 再利用）引き継ぎ書（3拠点5コピー単一SHA256）** |
 | `GSR-2027W08_SHA256_MANIFEST.txt` | 実行確認済み | `520e239074f2bff8a16db4eedd00ab222519bf217ba4ca41b426f410387c247b` | W08 ローカルSHA-256全件照合マニフェスト（baseline/current 分離明記・テキスト版） |
 | `GSR-2027W08_SHA256_MANIFEST.json` | 実行確認済み | `4975510753fc67a9de00dac7093eda31a0a8694cbec6fa0c73f3bb2ea8f5340d` | W08 ローカルSHA-256全件照合マニフェスト（厳格JSON版） |
-| `01_過去棄却ログ・失敗事例集.md` | 現行版確認済み | `cbf86fb3519a60f478b7dc84bb391ec3f564697c348d5db6b52dda2fe6c79ae3` | 過去棄却・永久凍結リスト（W01〜W08 `GSR-FXCARRY-001` 永久凍結＆主要3通貨FX全探索卒業反映済） |
 | `GSR-2027W07_decision.md` | アーカイブ確認済み | `d96ce87a3a42b399b3a78c922535ad86441acc8496fb7797ce3e56fc74d89cde` | **W07 総監督最終裁定書（`GSR-FXCS-001` `IS_FAIL_PERMANENT_FREEZE` 確定・価格オンリーFX正式卒業・Spark Fast-Close免除明記）** |
 | `GSR-2027W07_Executive_Audit_and_Weekly_Summary_2026-12-29.md` | アーカイブ確認済み | `b8dbb62a4f628f5f5ec3ac9316a17ec130a0c897a6e495b363a6ad82d3b0991c` | **W07 週次統合総括書（Frontier B 審判・価格オンリーFX 5領域総括・KC01 22+11更新・W08 Phase 2 転換）** |
 | `GSR-2027W07_Stage3_to_W08_Stage1_Handover.md` | アーカイブ確認済み | `9a5f8c22d2ef732321d96572768f6aa8c6f28934b9dba06f93736f58b4d784cb` | **`GSR-2027W08` Phase 2（FRED 日米豪金利差＆VIX キャリー `GSR-FXCARRY-001`）➔ Phase 3 非FX市場 虱潰し引き継ぎ書（3拠点5コピー単一SHA256）** |
@@ -84,7 +90,40 @@
 
 ---
 
-## 3. `GSR-2027W08` 確定正本資産（Phase 2 第1陣初戦・一次公式2Y金利差キャリー×VIX/SP500 `M=2` / `IS_FAIL_PERMANENT_FREEZE` / 主要3通貨FX全探索正式卒業 / OOS非接触 / 全121テスト PASS）
+## 3. `GSR-2027W09` 確定正本資産（Phase 3 Step 3-A 金スポット初戦 `XAUUSD` 14本IS Parquet＋米10Y実質金利 `M=2` LONG ONLY / `IS_FAIL_PERMANENT_FREEZE` / OOS非接触 / 全131テスト PASS）
+
+### 3.1 独立監査ステータス（オーナー承認 Fast-Close 規定）
+
+- **Spark（Aegis）独立監査**: `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY`（IS 0/2 不通過［Track A 2/4・Track B 1/4］・`XAUUSD` OOS 未開封・EA 不採用のため許容。虚偽 Spark 成果物ゼロ、総監督 Python 独立検算で全 13 系列・`spot+funding` 分解・HAC/Bonf・無条件基準超過アルファ Welch・WF/BYE・9セル＋SP500保存則・Mode 1/2-A 20x/25x・全 5,258 明細行一致確認済）
+
+### 3.2 `GSR-XAUUSD-001`（独立 XAUUSD IS Parquet 構築 / 米10Y実質金利取得 / Stage 1 Pure Label-Free / Stage 2 2.99億ティック＆因果ファンディング監査 / テスト / SSD専用）
+
+| 工程 | ファイル名 | 確認区分 | SHA256 |
+| :--- | :--- | :--- | :--- |
+| Parquet構築 | `research/gsr_2027w09/build_xauusd_is_parquet_cache.py` | 実行確認済み | `480b01a92adabcc551f6109f7e45ade5083fc250fe2efcf39e8833cafe644366` |
+| Parquet正本 | `research/gsr_2027w09/xauusd_parquet_is_manifest.json` | 現行版確認済み（W10再利用） | `c9e1268191913318c9312fb1c332d56f83ff49c5b90e3771e3b73f36a4185033` |
+| マクロ取得 | `research/gsr_2027w09/fetch_is_real_yield_gsr_2027w09.py` | 実行確認済み | `61fc408465e279add2bd4f874ccc1cba84cef9d8df2a0fc5112deb55e42075b6` |
+| マクロ正本 | `research/gsr_2027w09/macro_is_manifest_gsr_2027w09.json` | 現行版確認済み（W10再利用） | `eff81ce2fab8897b2cf7578d71446b4bf02f51f216c9734362359269bffdd987` |
+| 第1工程 | `research/gsr_2027w09/stage1_profile_gsr_xauusd_001.py` | 実行確認済み | `7fd7afdf7a24a1148e9c032e8a0fec46c126540232bb6cd1f69bae3427de534b` |
+| 第1工程 | `research/gsr_2027w09/stage1_to_stage2_handover_manifest_gsr_xauusd_001.json` | 現行版確認済み | `d29843d6ef5b9d6212da5c7fb7f8be6d77acb1246ea09a55b9cfa1b65b750e2d` |
+| 第1工程 | `research/gsr_2027w09/GSR-2027W09_Stage1_XAUUSD001_Profile_Report.md` | 現行版確認済み | `8289d9f1f0168fdb27be8503bbe314e45b40d521398d0cde480154d555f5c134` |
+| 第2工程 | `research/gsr_2027w09/stage2_evaluate_gsr_xauusd_001.py` | 実行確認済み | `2e8c3da8c5995ee35aa942c1b1b2b5e6adf8f0ae030c0ed240926820e997a576` |
+| 第2工程 | `research/gsr_2027w09/stage2_results_summary_gsr_xauusd_001.json` | 実行確認済み | `96e044be35dadec022105b4177c9b88769371875a2c03991ba0f40c0792083c6` |
+| 第2工程 | `research/gsr_2027w09/spark_audit_handover_manifest_gsr_xauusd_001.json` | 現行版確認済み | `0678ee72b98aca3385b1ad2888676530db1874a1651ff22d26e48f83d64dad76` |
+| 第2工程 | `research/gsr_2027w09/GSR-2027W09_Stage2_XAUUSD001_Report.md` | 現行版確認済み | `b327fa51c257140f2cc4b2a9a7ff4be6f6b6150bfbf1ac6fd7fd736eb339715a` |
+| 第2工程 | `research/gsr_2027w09/stage2_xauusd001_summary_and_funding_stress_gsr_2027w09.csv` | 実行確認済み | `6a5cbeaecb3e2927176ff88e7496a5709cf65cf7bfc687dd7bb6b887acb8f152` |
+| 第2工程 | `research/gsr_2027w09/stage2_xauusd001_9cell_yearly_regime_gsr_2027w09.csv` | 実行確認済み | `3c4dcf5bb20b8ba644a4e9d0bb8fe49b34a7ae8628e6d146c8dbfe666c37e58e` |
+| 第2工程 | `research/gsr_2027w09/stage2_xauusd001_portfolio_streaks_dd_gsr_2027w09.csv` | 実行確認済み | `c3a774066edbbda6ac5067b272baea872b1a5f74ab5cfe082e9aa331a8ba8ed0` |
+| テスト | `tests/test_stage1_gsr_xauusd_001.py` | 実行確認済み | `1e55ad15f308edad6e3cea3eeaf137376a09cf4f8e118113988977ace3da5a11` |
+| テスト | `tests/test_stage2_gsr_xauusd_001.py` | 実行確認済み | `b6246999c40d559dbe9855a411e7075a5106dea09ba113656342dcca30579c54` |
+| SSD専用（W10再利用） | `is_2014h2_2021_macro_xauusd_gsr_2027w09.parquet` | 記録のみ（Git/Drive除外） | `b96770d711be0083a2c97081c44dcd0cd55911f008843e212681cc6db72b3a08` |
+| SSD専用 | `is_2015_2021_opportunity_ledger_gsr_xauusd_001.parquet` | 記録のみ（Git/Drive除外） | `5dc3871719fed8b7fe701de3c41a9f17378654d43e4ff18dbd6a0d9921366de3` |
+| SSD専用 | `is_2015_2021_opportunity_ledger_gsr_xauusd_001.csv` | 記録のみ（Git/Drive除外） | `2f861df2940cf0640cca4770424c998b5e2b3a7c14ce125a700747ade71e1ec1` |
+| SSD専用 | `is_2015_2021_stage2_trade_outcomes_gsr_xauusd_001.parquet` | 記録のみ（Git/Drive除外） | `5ce6a00f3664cfcee934465a1d21e932dc01436f8bde1d48384b6d8d27f8433f` |
+
+---
+
+## 3B. `GSR-2027W08` 確定正本資産（アーカイブ済・Phase 2 第1陣初戦・一次公式2Y金利差キャリー×VIX/SP500 `M=2` / `IS_FAIL_PERMANENT_FREEZE` / 主要3通貨FX全探索正式卒業 / OOS非接触 / 全121テスト PASS）
 
 ### 3.1 独立監査ステータス（オーナー案 A 承認 Fast-Close 規定）
 
@@ -115,17 +154,19 @@
 
 ---
 
-## 4. Knowledge Compiler (`KC01`) 知識ベース実運用更新資産（23 戦略カード［現役20/世代交代3］＋12 敗因カード / 5盲点 Lint `5/5 PASS`）
+## 4. Knowledge Compiler (`KC01`) 知識ベース実運用更新資産（24 戦略カード［現役21/世代交代3］＋13 敗因カード / 5盲点 Lint `5/5 PASS`）
 
 | 区分 | ファイル名 | 確認区分 | SHA256 |
 | :--- | :--- | :--- | :--- |
-| W08 新規戦略カード | `knowledge/cards/cases/GSR-FXCARRY-001.json` | Append-Only 追加済 | `aa63f0129e2bf9b7b21273d816898fa897bf18f61258363d986e14d555aa6f61` |
-| W08 新規敗因カード | `knowledge/cards/failures/FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE.json` | Append-Only 追加済 | `b8bed8ab9b98ba7807fac12aebd7c952b5ae6fee1c42aa48f69a94f4146352a1` |
-| コンパイル済 View | `knowledge/compiled/stage1_label_free_brief.md` | 5/5 Lint PASS | `8b4b2cda61aec4cd305bbc6826810c24cc7204c0f32325951d4cdc9cdad7707f` |
-| コンパイル済 View | `knowledge/compiled/director_full_audit_brief.md` | 5/5 Lint PASS | `c3b8a1dce4af10c6353c48eab603f3d4a5344ca71aa3b6017a2b0c215ed2698f` |
-| コンパイル済 View | `knowledge/compiled/explored_space_matrix.md` | 5/5 Lint PASS | `4c9f0f6c037eda85a64b7c51e34ca2deb876266f606898fd44809cae7ffd7100` |
-| コンパイル済 View | `knowledge/compiled/failure_dictionary.md` | 5/5 Lint PASS | `609dcaed80e29724d6f731b4565e17396ba9b58c54457146a2956889e6628803` |
-| コンパイル済 Manifest | `knowledge/compiled/knowledge_compile_manifest.json` | 5/5 Lint PASS | `856150dafc7c56630230af4c757295c4e5b98ae8c0cab20b8e9cedbea91f1e30` |
+| W09 新規戦略カード | `knowledge/cards/cases/GSR-XAUUSD-001.json` | Append-Only 追加済 | `86cc0be8a857af194633d23ea1ddbf4f0ec23c675665fbaf945103d7b4c9c15d` |
+| W09 新規敗因カード | `knowledge/cards/failures/FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD.json` | Append-Only 追加済 | `081ad13bdba630c9419804f1d7497f8e05c2d7088da950458b9f05b1a3c29465` |
+| コンパイル済 View | `knowledge/compiled/stage1_label_free_brief.md` | 5/5 Lint PASS | `edb15e4633c920837150369c7da2660afd18b35e8cc378afd27f3fdff6f81655` |
+| コンパイル済 View | `knowledge/compiled/director_full_audit_brief.md` | 5/5 Lint PASS | `68495e44fbfaf2a382ee115191c751a9ee923793cf3721653882ed5b469462bf` |
+| コンパイル済 View | `knowledge/compiled/explored_space_matrix.md` | 5/5 Lint PASS | `029e55373a104f525551d326b3007aa2f6d62bd679f8e72f8d3ccfd8c8263cf2` |
+| コンパイル済 View | `knowledge/compiled/failure_dictionary.md` | 5/5 Lint PASS | `b0ba5839040df3539bf0b693f9386f8024dba87d57cbdbc6a8647741ced7bdc0` |
+| コンパイル済 Manifest | `knowledge/compiled/knowledge_compile_manifest.json` | 5/5 Lint PASS | `c59d2c875cbe6788ca8f9b7e92d89446ff6839c5fbf3f99f05bda510f0fdd4a4` |
+| W08 新規戦略カード | `knowledge/cards/cases/GSR-FXCARRY-001.json` | 0バイト非改変 | `aa63f0129e2bf9b7b21273d816898fa897bf18f61258363d986e14d555aa6f61` |
+| W08 新規敗因カード | `knowledge/cards/failures/FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE.json` | 0バイト非改変 | `b8bed8ab9b98ba7807fac12aebd7c952b5ae6fee1c42aa48f69a94f4146352a1` |
 | W07 新規戦略カード | `knowledge/cards/cases/GSR-FXCS-001.json` | 0バイト非改変 | `3ff6c2268854fb61f5006ac374348fc40dda60b7db4c98e7b545da4956a06e98` |
 | W07 新規敗因カード | `knowledge/cards/failures/FAIL-PRICE-ONLY-FX-CROSS-SECTIONAL-ZERO-ALPHA.json` | 0バイト非改変 | `47f6f3c8b05e18479296cc29e3f2ab9701d6624b331ffc2ee0a4fcb13e3d0dc6` |
 | W06 新規戦略カード | `knowledge/cards/cases/GSR-FXSWG-001.json` | 0バイト非改変 | `daccb12b6bce7698b9b249272c407eef658ab7624f95a406b40ffc469eb4bc23` |

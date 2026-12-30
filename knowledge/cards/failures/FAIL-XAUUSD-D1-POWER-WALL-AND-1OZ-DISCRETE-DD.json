@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD",
+  "immutable": true,
+  "supersedes": null,
+  "title": "金スポットD1長期保有の標本検定力壁＆最小1oz離散ロット資本振幅増幅 (Gold Spot D1 Multi-Week Statistical Power Wall & 1oz Discrete Lot Capital Amplification)",
+  "physical_mechanism_label_free": "On a 50,000 JPY domestic 20x commodity CFD account constrained to a minimum trade size of 0.01 lot (1 troy oz), pairing daily NY-Close macro triggers with 5 to 10 weekday holding horizons and daily ATR-scaled stop distances (roughly 15 to 25 USD/oz) creates two simultaneous structural walls. First, a 7-year in-sample window yields too few non-overlapping 10-weekday cycles to overcome right-skewed single-trade dispersion under Newey-West HAC and Bonferroni intervals (a pure sample-size statistical power wall). Second, holding 1 troy oz with a wide daily stop distance elevates single-trade yen exposure to roughly 4 percent of initial capital (about four times a fixed 500 JPY baseline unit), amplifying capital path excursions nearly fivefold even when statutory 20x margin maintenance ratios stay comfortably elevated. In addition, immediate equity-stress triggers encounter initial dash-for-cash liquidation flows in Gold spot.",
+  "applicability_scope": {
+    "payoff_structure": "Single-position Gold spot XAUUSD CFD (0.01 lot = 1 troy oz minimum) with daily ATR volatility stop and 5 to 10 weekday time-stop or trailing exit under a 50,000 JPY domestic 20x account cap",
+    "timeframe": "NY-Close D1 bars joined causally (D 22:00 UTC to next weekday 02:00 UTC) with 5 to 10 weekday holding horizons",
+    "execution_contract": "Strict Bid/Ask sequential tick execution with daily US 2Y linked funding markup (+150 to +250 bp/year) and 1-position live-slot-release slot gating",
+    "market_scope": "Gold spot (XAUUSD) gated by US Treasury 10Y real-yield 20-day changes or CBOE VIX / S&P 500 stress indicators"
+  },
+  "reopen_conditions": [
+    "Step down entry execution, stop sizing, and holding horizon to H1/H4 intraday-to-short-swing structure (target SL 5 to 8 USD/oz keeping 1 troy oz exposure near 1.2 to 1.8 percent of 50,000 JPY, holding 1 to 2 weekdays, targeting 250 to 400 independent IS observations) while retaining daily US 10Y real-yield macro alignment (W10 GSR-XAUUSD-002)",
+    "Alternatively operate on an instrument or account base where fractional lot sizing keeps per-trade exposure strictly aligned with 1 percent of equity",
+    "If W10 H1/H4 Gold spot step-up also does not clear IS gates, formally graduate from Gold spot and transition to Phase 3 Step 3-B equity index CFDs (US500 / JP225)"
+  ],
+  "linked_case_ids": [
+    "GSR-XAUUSD-001"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W09_decision.md",
+      "sha256": "c9dcdcdf35d842c09a2e2784e8637c6f32ef5af6e839cf19b383c0593914a755",
+      "note": "2027W09 Director final ruling documenting the D1 n=80 power wall and 1oz discrete capital amplification"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w09/stage2_results_summary_gsr_xauusd_001.json",
+      "sha256": "96e044be35dadec022105b4177c9b88769371875a2c03991ba0f40c0792083c6",
+      "note": "Measured Stage 2 IS summary quantifying Track A n=80, 4.78x Mode 2-A vs Mode 1 excursion ratio, and Track B stress liquidation"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W09_Stage3_to_W10_Stage1_Handover.md",
+      "sha256": "f8440c7f379a93687ac7b695a81b196a6be4eb507ded170f0033c05be01de6af",
+      "note": "W09 to W10 H1/H4 structural resolution design and W10 graduation gate contract"
+    }
+  ]
+}

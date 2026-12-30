@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-XAUUSD-001",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2027W09",
+  "domain": "FX_EXPANSION",
+  "status": "REJECTED_PERMANENT_FREEZE",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "XAUUSD"
+    ],
+    "timeframe": "D1_NY_CLOSE_REAL_YIELD_VIX_SP500_TICK",
+    "direction_mode": "LONG_ONLY_ZERO_BASE_M2",
+    "mechanism_family": "PHASE3_GOLD_SPOT_REAL_YIELD_AND_SAFE_HAVEN_CFD",
+    "mechanism_summary_label_free": "Phase 3 Step 3-A non-FX expansion first trial on Gold spot XAUUSD using an independent 14-file IS Parquet cache (2015-2021 M1 and full ticks built under 4-stage OOS isolation and CR-02 cross-file dedup) joined causally (observation day D available at 22:00 UTC and eligible only from next weekday 02:00 UTC via backward as-of join, zero backfill) with primary official daily US Treasury 10Y Real Yield plus reused W08 US 2Y, CBOE VIX, and S&P 500 series, evaluating zero-base M=2 long-only hypotheses under 1-position live-slot-release time-stop exits and daily US 2Y linked funding costs: Track A 10-weekday real-yield decline with 20-day spot trend under calm VIX, versus Track B 5-weekday VIX surge or S&P 500 stress flow.",
+    "prohibited_rescues": [
+      "Switching official contract from primary EXIT_A_TIMESTOP to secondary EXIT_B_BE_TRAIL post-hoc on the D1 horizon",
+      "Restricting sample to the 2019 to 2021 negative real-yield subperiod alone",
+      "Retuning the 20-day US 10Y real-yield change threshold from -10 bps to -5 bps or -15 bps post-hoc",
+      "Cherry-picking local Track A 9-cell grid cells or isolating Track B SP500_ONLY triggers post-hoc",
+      "Relaxing the 50,000 JPY domestic 20x CFD account risk ceiling or omitting discrete 1 troy oz lot sizing constraints"
+    ],
+    "linked_failure_ids": [
+      "FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD"
+    ],
+    "structural_coords": {
+      "payoff_type": "GOLD_CFD_1OZ_SL_TIMESTOP_OR_BE_TRAIL",
+      "holding_horizon_min": 14400,
+      "session_anchor": "NY_CLOSE_MACRO_2200Z_TO_0200Z",
+      "signal_family": "US10Y_REAL_YIELD_TREND_AND_VIX_SP500_SAFE_HAVEN",
+      "regime_gates_count": 3
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "IS 2015-2021 only for independent 14-file XAUUSD Parquet (2,478,151 M1 bars + 299,428,528 ticks; 228,166 CR-02 cross-file dedup; 420/420 bit-exact; oos_price_parse_attempted_count=0), read-only USDJPY IS ticks (159,688,107 ticks for causal exit JPY conversion), and W09 4-series daily IS macro cache (7,538 rows; oos_macro_rows_saved=0; 5,258 simulated outcome rows); 1-pos live-slot release Track A EXIT_A n=80, Track B EXIT_A n=87, EXIT_B n=95/99, Unconditional 10d/5d benchmarks n=270/399, Combined A+B n=148, Reverse SHORT n=107/98",
+    "verdict_summary": "REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed [Track A 2/4, Track B 1/4]; secondary EXIT_B 0/2 FAIL; Combined A+B FAIL; Reverse SHORT strongly negative confirming non-zero-sum Gold directional asymmetry; XAUUSD 2022-2026 OOS remains 100% UNTOUCHED_LOCKED; Spark audit waived by Owner fast-close for IS-reject only, backed by Master Director 100% independent Python reconciliation of all 13 series and 5,258 outcome rows; W10 steps up to GSR-XAUUSD-002 H1/H4 macro-aligned Gold strategy plus DIAG-POSTLOSS-RETRY-001 registered in Director backlog).",
+    "key_metrics_note": "Track A (10d real-yield drop x trend LONG, n=80, 2/4 PASS): spot s01_nofund +0.3174R + funding(+150bp) -0.0455R (7.55d, -$0.731/oz) = s01_base_150bp +0.2719R (Sharpe_pt 0.133, skew +1.907, CLB -0.1578, Bonf2 -0.2214 [C1 FAIL]; s02_250bp +0.2487R [C2 PASS]; WF Early +0.1886 / Late +0.3435, BYE(2020) +0.2063, 6/7 profitable years [C3 PASS]; Mode 1 +10,875 JPY / DD 6.21% vs Mode 2-A 20x 1oz +35,658 JPY / DD 29.68% > 25% [4.78x amplification] / minMMR 515.9% [C4 FAIL]; excess alpha vs Unconditional 10d LONG [+0.0948R, M2A DD 70.23%] = +0.1771R [Welch t=+0.709, p=0.2400]; Reverse SHORT -0.1399R). Track B (5d safe-haven LONG, n=87, 1/4 PASS): spot +0.0446R + funding -0.0266R = s01_base_150bp +0.0180R (CLB -0.2759, Bonf2 -0.3192, s02_250bp +0.0029R, WF Early -0.0679 / Late +0.1020, BYE(2019) -0.0539, 4/6 active years, Mode 1 DD 11.78%, Mode 2-A 20x -1,732 JPY / DD 45.56% / minMMR 423.4%, trails Unconditional 5d LONG [+0.0407R] by -0.0227R; VIX_ONLY -0.1634R / SP500_ONLY +0.1164R / BOTH -0.0158R; Reverse SHORT -0.1238R). EXIT_B 0/2 FAIL (TA +0.2387R / Bonf4 -0.2223 / M2A DD 27.23%, TB +0.0235R / Bonf4 -0.3200 / M2A DD 47.28%); Combined A+B +0.1097R / CLB -0.1540 / M2A DD 64.93%.",
+    "spark_audit_id": "WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY",
+    "spark_audit_verdict": "WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W09_decision.md",
+      "sha256": "c9dcdcdf35d842c09a2e2784e8637c6f32ef5af6e839cf19b383c0593914a755",
+      "note": "2027W09 Director final ruling permanently freezing GSR-XAUUSD-001 and authorizing W10 H1/H4 step-up"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w09/stage2_results_summary_gsr_xauusd_001.json",
+      "sha256": "96e044be35dadec022105b4177c9b88769371875a2c03991ba0f40c0792083c6",
+      "note": "Measured Stage 2 IS 2015-2021 299.4M-tick Bid/Ask and causal US 2Y daily Gold funding summary JSON"
+    },
+    {
+      "evidence_type": "FROZEN_SPEC",
+      "repo_rel_path": "research/gsr_2027w09/GSR-2027W09_Stage2_XAUUSD001_Report.md",
+      "sha256": "b327fa51c257140f2cc4b2a9a7ff4be6f6b6150bfbf1ac6fd7fd736eb339715a",
+      "note": "Stage 2 IS audit report documenting M=2 0/2 rejection, power wall, 1oz discrete DD amplification, and benchmark comparison"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W09_Stage3_to_W10_Stage1_Handover.md",
+      "sha256": "f8440c7f379a93687ac7b695a81b196a6be4eb507ded170f0033c05be01de6af",
+      "note": "W09 to W10 GSR-XAUUSD-002 H1/H4 step-up and DIAG-POSTLOSS-RETRY-001 backlog registration handover"
+    }
+  ]
+}
