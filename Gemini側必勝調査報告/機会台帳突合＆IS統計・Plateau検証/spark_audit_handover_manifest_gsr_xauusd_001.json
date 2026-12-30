@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W09-S2-XAUUSD-001",
+  "week_id": "GSR-2027W09",
+  "candidate_id": "GSR-XAUUSD-001",
+  "strategy_track": "PHASE3_STEP3A_GOLD_SPOT_XAUUSD_NON_FX_EXPANSION",
+  "generated_at_jst": "2026-12-30T09:54:04.356254+09:00",
+  "oos_locked": true,
+  "oos_outcomes_locked": true,
+  "oos_rows_inspected": 0,
+  "official_m2_overall_verdict": {
+    "official_m2_tracks": [
+      "TRACK_A_EXIT_A_LSR",
+      "TRACK_B_EXIT_A_LSR"
+    ],
+    "track_a_passed": false,
+    "track_b_passed": false,
+    "passed_tracks_count": 0,
+    "overall_verdict": "IS_FAIL_0_OF_2_PROVISIONAL_FREEZE"
+  },
+  "track_a_exit_a_lsr_headline": {
+    "n": 80,
+    "s01_nofund_er": 0.3173907415774616,
+    "s01_base_150bp_er": 0.2718804901676828,
+    "s01_base_150bp_clb975": -0.1578010384543288,
+    "s01_base_150bp_bonf2": -0.2213698922094715,
+    "s02_stress_250bp_er": 0.24870592959666377,
+    "excess_alpha_vs_10d_bench": {
+      "strategy_label": "TRACK_A_EXIT_A_LSR",
+      "benchmark_label": "UNCONDITIONAL_BASELINE_10D_LONG",
+      "n_strategy": 80,
+      "n_benchmark": 270,
+      "strategy_mean_r": 0.2718804901676828,
+      "benchmark_mean_r": 0.09478814209897261,
+      "excess_mean_r": 0.17709234806871016,
+      "strategy_sharpe_pt": 0.1333333364104801,
+      "benchmark_sharpe_pt": 0.05638231226472394,
+      "welch_t_stat": 0.7086973439647062,
+      "welch_p_2side": 0.4799758955663912,
+      "welch_p_1side_gt": 0.2399879477831956,
+      "beats_benchmark_p05_1side": false
+    },
+    "mode1_dd_pct": 6.213049977397852,
+    "mode2a_20x_net_jpy": 35658.4,
+    "mode2a_20x_dd_pct": 29.68,
+    "verdict": {
+      "criterion_1_s01_base_150bp_stat": false,
+      "criterion_1_breakdown": {
+        "er_gt_0": true,
+        "clb_975_t_gt_0": false,
+        "bonf2_gt_0": false
+      },
+      "criterion_2_s02_stress_250bp_er_gt_0": true,
+      "criterion_3_robustness": true,
+      "criterion_3_breakdown": {
+        "wf_early_gt_0": true,
+        "wf_late_gt_0": true,
+        "best_year_excl_gt_0": true,
+        "profitable_years_pass": true,
+        "profitable_active_years": 6,
+        "total_active_years": 7,
+        "required_profitable_years": 4
+      },
+      "criterion_4_capital_50k_20x_cfd": false,
+      "criterion_4_breakdown": {
+        "mode1_dd_le_25_no_ruin": true,
+        "mode2a_20x_net_profit_gt_0": true,
+        "mode2a_20x_dd_le_25_no_ruin": false,
+        "mode2a_20x_min_mmr_ge_100": true
+      },
+      "criteria_passed_count": 2,
+      "criteria_total_count": 4,
+      "all_criteria_passed": false,
+      "official_verdict": "IS_FAIL_CANDIDATE_REJECT"
+    }
+  },
+  "track_b_exit_a_lsr_headline": {
+    "n": 87,
+    "s01_nofund_er": 0.04455942024420104,
+    "s01_base_150bp_er": 0.017998232964618333,
+    "s01_base_150bp_clb975": -0.275874243248512,
+    "s01_base_150bp_bonf2": -0.31924531567751324,
+    "s02_stress_250bp_er": 0.0028781495227349348,
+    "excess_alpha_vs_5d_bench": {
+      "strategy_label": "TRACK_B_EXIT_A_LSR",
+      "benchmark_label": "UNCONDITIONAL_BASELINE_5D_LONG",
+      "n_strategy": 87,
+      "n_benchmark": 399,
+      "strategy_mean_r": 0.017998232964618333,
+      "benchmark_mean_r": 0.04070784904420319,
+      "excess_mean_r": -0.022709616079584855,
+      "strategy_sharpe_pt": 0.013126107760504546,
+      "benchmark_sharpe_pt": 0.03319905680922868,
+      "welch_t_stat": -0.14255211469535825,
+      "welch_p_2side": 0.8868873870142084,
+      "welch_p_1side_gt": 0.5565563064928958,
+      "beats_benchmark_p05_1side": false
+    },
+    "mode1_dd_pct": 11.781327604902355,
+    "mode2a_20x_net_jpy": -1731.66,
+    "mode2a_20x_dd_pct": 45.56,
+    "verdict": {
+      "criterion_1_s01_base_150bp_stat": false,
+      "criterion_1_breakdown": {
+        "er_gt_0": true,
+        "clb_975_t_gt_0": false,
+        "bonf2_gt_0": false
+      },
+      "criterion_2_s02_stress_250bp_er_gt_0": true,
+      "criterion_3_robustness": false,
+      "criterion_3_breakdown": {
+        "wf_early_gt_0": false,
+        "wf_late_gt_0": true,
+        "best_year_excl_gt_0": false,
+        "profitable_years_pass": true,
+        "profitable_active_years": 4,
+        "total_active_years": 6,
+        "required_profitable_years": 4
+      },
+      "criterion_4_capital_50k_20x_cfd": false,
+      "criterion_4_breakdown": {
+        "mode1_dd_le_25_no_ruin": true,
+        "mode2a_20x_net_profit_gt_0": false,
+        "mode2a_20x_dd_le_25_no_ruin": false,
+        "mode2a_20x_min_mmr_ge_100": true
+      },
+      "criteria_passed_count": 1,
+      "criteria_total_count": 4,
+      "all_criteria_passed": false,
+      "official_verdict": "IS_FAIL_CANDIDATE_REJECT"
+    }
+  },
+  "deliverables_sha256": {
+    "stage2_results_summary_gsr_xauusd_001.json": {
+      "size_bytes": 448235,
+      "sha256": "96e044be35dadec022105b4177c9b88769371875a2c03991ba0f40c0792083c6"
+    },
+    "GSR-2027W09_Stage2_XAUUSD001_Report.md": {
+      "size_bytes": 13821,
+      "sha256": "b327fa51c257140f2cc4b2a9a7ff4be6f6b6150bfbf1ac6fd7fd736eb339715a"
+    },
+    "stage2_xauusd001_summary_and_funding_stress_gsr_2027w09.csv": {
+      "size_bytes": 33752,
+      "sha256": "6a5cbeaecb3e2927176ff88e7496a5709cf65cf7bfc687dd7bb6b887acb8f152"
+    },
+    "stage2_xauusd001_9cell_yearly_regime_gsr_2027w09.csv": {
+      "size_bytes": 13191,
+      "sha256": "3c4dcf5bb20b8ba644a4e9d0bb8fe49b34a7ae8628e6d146c8dbfe666c37e58e"
+    },
+    "stage2_xauusd001_portfolio_streaks_dd_gsr_2027w09.csv": {
+      "size_bytes": 2969,
+      "sha256": "c3a774066edbbda6ac5067b272baea872b1a5f74ab5cfe082e9aa331a8ba8ed0"
+    }
+  },
+  "local_ssd_trade_outcomes": {
+    "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w09\\is_2015_2021_stage2_trade_outcomes_gsr_xauusd_001.parquet",
+    "size_bytes": 1169372,
+    "sha256": "5ce6a00f3664cfcee934465a1d21e932dc01436f8bde1d48384b6d8d27f8433f",
+    "rows": 5258,
+    "cols": 72
+  },
+  "resource_guard": {
+    "label": "w09_stage2_xauusd001",
+    "memory_unit": "GiB (1024^3 bytes)",
+    "started_at_jst": "2026-12-30T09:53:29.121328+09:00",
+    "ended_at_jst": "2026-12-30T09:54:04.356254+09:00",
+    "elapsed_sec": 35.2389,
+    "sample_count": 18,
+    "peak_process_tree_rss_gib": 2.9389,
+    "peak_process_count": 1,
+    "min_system_avail_ram_gib": 48.8134,
+    "peak_cpu_percent": 9.5,
+    "limits_gib": {
+      "warning_rss_gib": 22.0,
+      "max_process_tree_ram_gib": 24.0,
+      "min_system_avail_ram_gib": 10.0
+    },
+    "warning_triggered": false,
+    "new_work_halted": false,
+    "shared_stop_signaled": false,
+    "breached": false,
+    "breach_kind": null,
+    "breach_reason": null,
+    "breach_evidence_path": null,
+    "cpu_temperature": {
+      "available": false,
+      "max_temp_c": null,
+      "mean_temp_c": null,
+      "source": "unavailable_on_platform",
+      "note": "CPU temperature sensors are not exposed via psutil or non-admin WMI on Windows 11."
+    },
+    "forced_thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYARROW_NUM_THREADS": "1"
+    },
+    "max_workers": 4,
+    "total_elapsed_sec": 35.239
+  }
+}

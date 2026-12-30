@@ -1,16 +1,16 @@
-<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=d7021b498da6999ebc969e0566ed5e7d16d6954638fd40e1b6f22526fefc1615 -->
+<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=ede8ba3ed29a7bdec6009d87600293385c5e00874ebb45ed121104f2208fe3cf -->
 # Stage 1 Label-Free Exploration Brief (Outcome-Quarantined View)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `d7021b498da6999ebc969e0566ed5e7d16d6954638fd40e1b6f22526fefc1615`
+> **source_cards_sha256**: `ede8ba3ed29a7bdec6009d87600293385c5e00874ebb45ed121104f2208fe3cf`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
 ## 0. Quarantine Contract
 
 - This view is compiled strictly from `label_free_space`, structural coordinates, governance status, OOS lock status, prohibited rescue boundaries, and label-free physical failure mechanisms.
 - Performance metrics and audit outcome blocks are physically excluded at compile time.
-- Active Head Case Cards: `20` (Superseded historical lineage nodes retained in manifest: `3`).
-- Active Structural Failure Cards: `12`.
+- Active Head Case Cards: `21` (Superseded historical lineage nodes retained in manifest: `3`).
+- Active Structural Failure Cards: `13`.
 
 ## 1. Active Explored Mechanism Registry (Label-Free)
 
@@ -36,6 +36,7 @@
 | `GSR-FXSWG-001` | `GSR-2027W06` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `D1_NY_CLOSE_TICK` | `CONTINUATION_AND_PULLBACK_M2` | `MULTIDAY_D1_TSMOM_BREAKOUT_AND_PULLBACK_FX` | `FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG` |
 | `GSR-FXCS-001` | `GSR-2027W07` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `D1_NY_CLOSE_2LEG_SYNC_TICK` | `CROSS_SECTIONAL_MOMENTUM_AND_REVERSION_M2` | `MULTIDAY_D1_4CCY_ORTHOGONAL_2LEG_MARKET_NEUTRAL_SPREAD_FX` | `FAIL-PRICE-ONLY-FX-CROSS-SECTIONAL-ZERO-ALPHA` |
 | `GSR-FXCARRY-001` | `GSR-2027W08` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `D1_NY_CLOSE_MACRO_2Y_VIX_TICK` | `CARRY_ALIGNED_AND_RISKOFF_UNWIND_M2` | `EXTERNAL_MACRO_2Y_CARRY_AND_VIX_RISKOFF_FX` | `FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE` |
+| `GSR-XAUUSD-001` | `GSR-2027W09` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | XAUUSD | `D1_NY_CLOSE_REAL_YIELD_VIX_SP500_TICK` | `LONG_ONLY_ZERO_BASE_M2` | `PHASE3_GOLD_SPOT_REAL_YIELD_AND_SAFE_HAVEN_CFD` | `FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD` |
 
 ## 2. Prohibited Rescue & Structural Boundary Specifications
 
@@ -215,6 +216,17 @@
   - Retuning the 75bp yield threshold to 50bp or 100bp or altering swap haircut assumptions
   - Launching any further major 3-pair FX slicing or derivatives after formal graduation of major 3-pair FX exploration
 
+### `GSR-XAUUSD-001` (GSR-2027W09 / `FX_EXPANSION` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: Phase 3 Step 3-A non-FX expansion first trial on Gold spot XAUUSD using an independent 14-file IS Parquet cache (2015-2021 M1 and full ticks built under 4-stage OOS isolation and CR-02 cross-file dedup) joined causally (observation day D available at 22:00 UTC and eligible only from next weekday 02:00 UTC via backward as-of join, zero backfill) with primary official daily US Treasury 10Y Real Yield plus reused W08 US 2Y, CBOE VIX, and S&P 500 series, evaluating zero-base M=2 long-only hypotheses under 1-position live-slot-release time-stop exits and daily US 2Y linked funding costs: Track A 10-weekday real-yield decline with 20-day spot trend under calm VIX, versus Track B 5-weekday VIX surge or S&P 500 stress flow.
+- **Structural Coords**: payoff=`GOLD_CFD_1OZ_SL_TIMESTOP_OR_BE_TRAIL`, horizon=`14400m`, anchor=`NY_CLOSE_MACRO_2200Z_TO_0200Z`, signal=`US10Y_REAL_YIELD_TREND_AND_VIX_SP500_SAFE_HAVEN`, regime_gates=`3`
+- **Prohibited Rescues**:
+  - Switching official contract from primary EXIT_A_TIMESTOP to secondary EXIT_B_BE_TRAIL post-hoc on the D1 horizon
+  - Restricting sample to the 2019 to 2021 negative real-yield subperiod alone
+  - Retuning the 20-day US 10Y real-yield change threshold from -10 bps to -5 bps or -15 bps post-hoc
+  - Cherry-picking local Track A 9-cell grid cells or isolating Track B SP500_ONLY triggers post-hoc
+  - Relaxing the 50,000 JPY domestic 20x CFD account risk ceiling or omitting discrete 1 troy oz lot sizing constraints
+
 ## 3. Structural Failure Mechanisms & Legitimate Reopen Conditions (Label-Free)
 
 ### `FAIL-BO5M-BE-WALL` — 5分BO 固定ペイオフ右裾切り捨て障壁 (Fixed-Payout 5m Binary Truncated Right Tail)
@@ -302,6 +314,14 @@
 - **Reopen Conditions (Required Premise Shifts)**:
   - Treat USDJPY and AUDJPY as distinct microstructural instruments rather than assuming a shared Yen-cross continuation law
   - Require a fundamentally different, pre-registered USDJPY economic catalyst (not H4xH1 London continuation or inverted OUTSIDE rescue) before any future USDJPY research track
+
+### `FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD` — 金スポットD1長期保有の標本検定力壁＆最小1oz離散ロット資本振幅増幅 (Gold Spot D1 Multi-Week Statistical Power Wall & 1oz Discrete Lot Capital Amplification)
+- **Physical Mechanism (Label-Free)**: On a 50,000 JPY domestic 20x commodity CFD account constrained to a minimum trade size of 0.01 lot (1 troy oz), pairing daily NY-Close macro triggers with 5 to 10 weekday holding horizons and daily ATR-scaled stop distances (roughly 15 to 25 USD/oz) creates two simultaneous structural walls. First, a 7-year in-sample window yields too few non-overlapping 10-weekday cycles to overcome right-skewed single-trade dispersion under Newey-West HAC and Bonferroni intervals (a pure sample-size statistical power wall). Second, holding 1 troy oz with a wide daily stop distance elevates single-trade yen exposure to roughly 4 percent of initial capital (about four times a fixed 500 JPY baseline unit), amplifying capital path excursions nearly fivefold even when statutory 20x margin maintenance ratios stay comfortably elevated. In addition, immediate equity-stress triggers encounter initial dash-for-cash liquidation flows in Gold spot.
+- **Applicability Scope**: payoff=`Single-position Gold spot XAUUSD CFD (0.01 lot = 1 troy oz minimum) with daily ATR volatility stop and 5 to 10 weekday time-stop or trailing exit under a 50,000 JPY domestic 20x account cap` | timeframe=`NY-Close D1 bars joined causally (D 22:00 UTC to next weekday 02:00 UTC) with 5 to 10 weekday holding horizons` | execution=`Strict Bid/Ask sequential tick execution with daily US 2Y linked funding markup (+150 to +250 bp/year) and 1-position live-slot-release slot gating` | market=`Gold spot (XAUUSD) gated by US Treasury 10Y real-yield 20-day changes or CBOE VIX / S&P 500 stress indicators`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Step down entry execution, stop sizing, and holding horizon to H1/H4 intraday-to-short-swing structure (target SL 5 to 8 USD/oz keeping 1 troy oz exposure near 1.2 to 1.8 percent of 50,000 JPY, holding 1 to 2 weekdays, targeting 250 to 400 independent IS observations) while retaining daily US 10Y real-yield macro alignment (W10 GSR-XAUUSD-002)
+  - Alternatively operate on an instrument or account base where fractional lot sizing keeps per-trade exposure strictly aligned with 1 percent of equity
+  - If W10 H1/H4 Gold spot step-up also does not clear IS gates, formally graduate from Gold spot and transition to Phase 3 Step 3-B equity index CFDs (US500 / JP225)
 
 ## 4. Superseded Case Lineage (Inactive Ancestors)
 
