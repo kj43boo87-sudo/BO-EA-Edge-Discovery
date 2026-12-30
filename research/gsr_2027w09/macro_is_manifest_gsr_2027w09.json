@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W09-S1-XAUUSD-001",
+  "week_id": "GSR-2027W09",
+  "candidate_id": "GSR-XAUUSD-001",
+  "script_version": "1.0.0",
+  "generated_at_jst": "2026-12-30T09:16:45.704308+09:00",
+  "machine": "DESKTOP-0CRNJJ1",
+  "python_version": "3.12.10",
+  "gsr_audit_core_version": "1.0.0",
+  "oos_locked": true,
+  "oos_macro_rows_saved": 0,
+  "allow_synthetic_macro_fallback_in_production": false,
+  "warmup_window": "2014-07-01 .. 2021-12-31",
+  "is_window": "2015-01-01 .. 2021-12-31",
+  "max_available_at_ts_ms_global": 1640988000000,
+  "oos_start_ms": 1640995200000,
+  "local_ssd_macro_parquet_never_git_or_drive": {
+    "path": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w09\\is_2014h2_2021_macro_xauusd_gsr_2027w09.parquet",
+    "size_bytes": 67856,
+    "sha256": "b96770d711be0083a2c97081c44dcd0cd55911f008843e212681cc6db72b3a08",
+    "total_rows": 7538,
+    "series_count": 4
+  },
+  "series": {
+    "r_usd_10y_real_pct": {
+      "series_key": "us_10y_real_yield",
+      "origin": "NEW_W09_PRIMARY_OFFICIAL_FETCH",
+      "source_mode": "US_TREASURY_DAILY_REAL_YIELD_CURVE_10YR",
+      "provider": "US Department of the Treasury — Daily Treasury Real Yield Curve Rates (10 YR, Primary Official Source of FRED DFII10)",
+      "source_urls": [
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2014/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2014&page&_format=csv",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2015/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2015&page&_format=csv",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2016/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2016&page&_format=csv",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2017/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2017&page&_format=csv",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2018/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2018&page&_format=csv",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2019/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2019&page&_format=csv",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2020/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2020&page&_format=csv",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2021&page&_format=csv"
+      ],
+      "http_status": {
+        "2014": 200,
+        "2015": 200,
+        "2016": 200,
+        "2017": 200,
+        "2018": 200,
+        "2019": 200,
+        "2020": 200,
+        "2021": 200
+      },
+      "observation_frequency": "daily",
+      "unit": "percent_per_annum",
+      "publication_lag_rule": "obs_date D -> available_at_utc = D 22:00:00Z (strictly < next weekday 02:00:00Z entry)",
+      "local_ssd_csv_path": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w09\\us_10y_real_yield_is.csv",
+      "local_ssd_csv_bytes": 96142,
+      "local_ssd_csv_sha256": "9d054664bb88109bf14dd769cbe7b3b8531602eab25facb16b6ff8bb2f874b98",
+      "stats": {
+        "raw_rows_scanned": 2002,
+        "pre_warmup_rows_discarded": 124,
+        "oos_rows_discarded_ge_2022": 0,
+        "oos_macro_rows_saved": 0,
+        "missing_or_blank_in_window": 0,
+        "duplicate_dates_overwritten": 0,
+        "is_total_rows_saved": 1878,
+        "warmup_2014h2_rows": 126,
+        "is_2015_2021_rows": 1752,
+        "first_obs_date": "2014-07-01",
+        "last_obs_date": "2021-12-31",
+        "max_available_at_ts_ms": 1640988000000,
+        "value_min": -1.19,
+        "value_p50": 0.35,
+        "value_max": 1.17
+      }
+    },
+    "r_usd_2y_pct": {
+      "series_key": "r_usd_2y_pct",
+      "origin": "REUSED_W08_FROZEN_IS_MACRO_CACHE",
+      "reused_from_parquet": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w08\\is_2014h2_2021_macro_long_gsr_2027w08.parquet",
+      "reused_from_parquet_sha256": "da6ebe42012eb0a6c64b2ac070f53f551bdc15ef1a30a476df4ef78064827e05",
+      "observation_frequency": "daily",
+      "publication_lag_rule": "obs_date D -> available_at_utc = D 22:00:00Z (strictly < next weekday 02:00:00Z entry)",
+      "stats": {
+        "oos_macro_rows_saved": 0,
+        "is_total_rows_saved": 1878,
+        "warmup_2014h2_rows": 126,
+        "is_2015_2021_rows": 1752,
+        "first_obs_date": "2014-07-01",
+        "last_obs_date": "2021-12-31",
+        "max_available_at_ts_ms": 1640988000000,
+        "value_min": 0.09,
+        "value_p50": 0.82,
+        "value_max": 2.98
+      }
+    },
+    "vix_close": {
+      "series_key": "vix_close",
+      "origin": "REUSED_W08_FROZEN_IS_MACRO_CACHE",
+      "reused_from_parquet": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w08\\is_2014h2_2021_macro_long_gsr_2027w08.parquet",
+      "reused_from_parquet_sha256": "da6ebe42012eb0a6c64b2ac070f53f551bdc15ef1a30a476df4ef78064827e05",
+      "observation_frequency": "daily",
+      "publication_lag_rule": "obs_date D -> available_at_utc = D 22:00:00Z (strictly < next weekday 02:00:00Z entry)",
+      "stats": {
+        "oos_macro_rows_saved": 0,
+        "is_total_rows_saved": 1891,
+        "warmup_2014h2_rows": 128,
+        "is_2015_2021_rows": 1763,
+        "first_obs_date": "2014-07-01",
+        "last_obs_date": "2021-12-31",
+        "max_available_at_ts_ms": 1640988000000,
+        "value_min": 9.14,
+        "value_p50": 15.57,
+        "value_max": 82.69
+      }
+    },
+    "sp500_close": {
+      "series_key": "sp500_close",
+      "origin": "REUSED_W08_FROZEN_IS_MACRO_CACHE",
+      "reused_from_parquet": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w08\\is_2014h2_2021_macro_long_gsr_2027w08.parquet",
+      "reused_from_parquet_sha256": "da6ebe42012eb0a6c64b2ac070f53f551bdc15ef1a30a476df4ef78064827e05",
+      "observation_frequency": "daily",
+      "publication_lag_rule": "obs_date D -> available_at_utc = D 22:00:00Z (strictly < next weekday 02:00:00Z entry)",
+      "stats": {
+        "oos_macro_rows_saved": 0,
+        "is_total_rows_saved": 1891,
+        "warmup_2014h2_rows": 128,
+        "is_2015_2021_rows": 1763,
+        "first_obs_date": "2014-07-01",
+        "last_obs_date": "2021-12-31",
+        "max_available_at_ts_ms": 1640988000000,
+        "value_min": 1829.0799560546875,
+        "value_p50": 2656.300048828125,
+        "value_max": 4793.06005859375
+      }
+    }
+  }
+}
