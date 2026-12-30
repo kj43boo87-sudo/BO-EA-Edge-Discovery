@@ -5,17 +5,17 @@
   "oos_locked": true,
   "oos_rows_inspected": 0,
   "hierarchy_contract": "PRIMARY_CANONICAL > KNOWLEDGE_CARDS > COMPILED_VIEWS",
-  "source_cards_sha256": "6f8b9c866d48bf974efdaf99a9f6170d5c142978a1c5dc74a13c3148a234810b",
+  "source_cards_sha256": "d7021b498da6999ebc969e0566ed5e7d16d6954638fd40e1b6f22526fefc1615",
   "schema_hashes": {
     "knowledge/schema/case_card.schema.json": "69b48c914379ff602d2df36fce41a7506de2e9d78458b77dd2bc1e03009634ba",
     "knowledge/schema/failure_card.schema.json": "e2d15cefe5f977540c80bce279a4b1439da6f9cefdd663efe8142451cb91d492"
   },
   "counts": {
-    "total_case_cards": 22,
-    "active_case_cards": 19,
+    "total_case_cards": 23,
+    "active_case_cards": 20,
     "superseded_case_cards": 3,
-    "total_failure_cards": 11,
-    "active_failure_cards": 11,
+    "total_failure_cards": 12,
+    "active_failure_cards": 12,
     "superseded_failure_cards": 0,
     "compiled_markdown_views": 4
   },
@@ -38,7 +38,8 @@
     "GSR-FXREG-001-USDJPY",
     "GSR-FXREG-001-AUDJPY_V2",
     "GSR-FXSWG-001",
-    "GSR-FXCS-001"
+    "GSR-FXCS-001",
+    "GSR-FXCARRY-001"
   ],
   "superseded_case_ids": [
     "GSR-TKYFIX-001",
@@ -50,6 +51,7 @@
     "FAIL-COMPRESSION-SL-PARADOX",
     "FAIL-EURUSD-HOME-ADVERSE-SELECTION",
     "FAIL-FIXING-COVARIATE-SHIFT",
+    "FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE",
     "FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT",
     "FAIL-MICRO-FRICTION-COLLAPSE",
     "FAIL-MULTIDAY-D1-SINGLE-PAIR-TSMOM-DISPERSION-AND-SWAP-DRAG",
@@ -89,6 +91,11 @@
       "repo_rel_path": "knowledge/cards/cases/GSR-FAKEOUT-001.json",
       "id": "GSR-FAKEOUT-001",
       "sha256": "64bafc13480687f070fab421e2a676331bb5e99ca2fab42878063bda00f65b33"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-FXCARRY-001.json",
+      "id": "GSR-FXCARRY-001",
+      "sha256": "aa63f0129e2bf9b7b21273d816898fa897bf18f61258363d986e14d555aa6f61"
     },
     {
       "repo_rel_path": "knowledge/cards/cases/GSR-FXCS-001.json",
@@ -191,6 +198,11 @@
       "sha256": "df3bab07959ce3cadeb5b66c42898da4aadeb881dc23f0203fdfd31b6914aad3"
     },
     {
+      "repo_rel_path": "knowledge/cards/failures/FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE.json",
+      "id": "FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE",
+      "sha256": "b8bed8ab9b98ba7807fac12aebd7c952b5ae6fee1c42aa48f69a94f4146352a1"
+    },
+    {
       "repo_rel_path": "knowledge/cards/failures/FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT.json",
       "id": "FAIL-LONDON-BREAKOUT-IS-REGIME-OVERFIT",
       "sha256": "55868b5ba9056b56bd7605791309d52595684f2c55a71375115301013128e53a"
@@ -229,23 +241,23 @@
   "compiled_views": [
     {
       "repo_rel_path": "knowledge/compiled/director_full_audit_brief.md",
-      "size_bytes": 32257,
-      "sha256": "8c14f39338d2b97c13ee5f36e09567011721e5355662f11258ff98a7162f943c"
+      "size_bytes": 36112,
+      "sha256": "c3b8a1dce4af10c6353c48eab603f3d4a5344ca71aa3b6017a2b0c215ed2698f"
     },
     {
       "repo_rel_path": "knowledge/compiled/explored_space_matrix.md",
-      "size_bytes": 4828,
-      "sha256": "1c12b2f1f42687b9c5a0b81e37ef98bffa435e4c3948f3e3fd3b104343aad339"
+      "size_bytes": 5100,
+      "sha256": "4c9f0f6c037eda85a64b7c51e34ca2deb876266f606898fd44809cae7ffd7100"
     },
     {
       "repo_rel_path": "knowledge/compiled/failure_dictionary.md",
-      "size_bytes": 28579,
-      "sha256": "7549ce5ff6db554a5096ee2556b52390876125de2532be39f88461d66e240564"
+      "size_bytes": 32148,
+      "sha256": "609dcaed80e29724d6f731b4565e17396ba9b58c54457146a2956889e6628803"
     },
     {
       "repo_rel_path": "knowledge/compiled/stage1_label_free_brief.md",
-      "size_bytes": 38011,
-      "sha256": "3ee0fb3a735d4431665195bb1482c04aae8c6ea934f1f436f122d5279d779426"
+      "size_bytes": 42129,
+      "sha256": "8b4b2cda61aec4cd305bbc6826810c24cc7204c0f32325951d4cdc9cdad7707f"
     }
   ]
 }

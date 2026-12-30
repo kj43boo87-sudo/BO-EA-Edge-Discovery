@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W08-S2-FXCARRY-001",
+  "week_id": "GSR-2027W08",
+  "candidate_id": "GSR-FXCARRY-001",
+  "generated_at_jst": "2026-12-29 17:43:49 JST",
+  "oos_locked": true,
+  "oos_outcomes_locked": true,
+  "official_m2_summary": {
+    "m_official": 2,
+    "passed_count": 0,
+    "total_count": 2,
+    "overall_provisional_ruling": "IS_FAIL_CANDIDATE_REJECT",
+    "track_a_exit_a_verdict": "IS_FAIL_CANDIDATE_REJECT",
+    "track_b_exit_a_verdict": "IS_FAIL_CANDIDATE_REJECT"
+  },
+  "deliverables_repo_and_drive_s2": {
+    "stage2_results_summary_json": {
+      "repo_path": "research/gsr_2027w08/stage2_results_summary_gsr_fxcarry_001.json",
+      "size_bytes": 365310,
+      "sha256": "f29e0f615b993ff5bda7a61fb395b82aebb1f1b4b5facc2a27c48ee0d72f606c"
+    },
+    "stage2_report_md": {
+      "repo_path": "research/gsr_2027w08/GSR-2027W08_Stage2_FXCARRY001_Report.md",
+      "size_bytes": 15042,
+      "sha256": "81a991206d416ab101db09b56e9ce0d4102ee5de0f2c5acf01c2d91b0318faf0"
+    },
+    "csvs": {
+      "stage2_fxcarry001_summary_and_swap_stress_gsr_2027w08.csv": {
+        "repo_path": "research/gsr_2027w08/stage2_fxcarry001_summary_and_swap_stress_gsr_2027w08.csv",
+        "size_bytes": 22183,
+        "sha256": "3412e16d02a90d2848b78fc67d5e50f37c1b75393e039de7704e85bfd342f0bd"
+      },
+      "stage2_fxcarry001_9cell_yearly_symbol_gsr_2027w08.csv": {
+        "repo_path": "research/gsr_2027w08/stage2_fxcarry001_9cell_yearly_symbol_gsr_2027w08.csv",
+        "size_bytes": 14019,
+        "sha256": "7acdb7f1c41e697f0c6e8a51996d30469ece69c9e6bc5f683653e1489dbfed9c"
+      },
+      "stage2_fxcarry001_portfolio_streaks_dd_gsr_2027w08.csv": {
+        "repo_path": "research/gsr_2027w08/stage2_fxcarry001_portfolio_streaks_dd_gsr_2027w08.csv",
+        "size_bytes": 2319,
+        "sha256": "25e8764e9b20b2f9924ef43f643581fd4d9edfb6191af98e0fa1361a16f06ae2"
+      }
+    }
+  },
+  "local_ssd_outcomes_parquet": {
+    "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w08\\is_2015_2021_stage2_trade_outcomes_gsr_fxcarry_001.parquet",
+    "size_bytes": 2124698,
+    "sha256": "ad7a615b95480a59f89fc65f25c41ae842e4274616312b080832dbaa9cb3991a",
+    "row_count": 10671
+  }
+}
