@@ -1,16 +1,16 @@
-<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=ce6d3e837649cf7c7270a4226b4a185cdc2969b566aa3d3497739726bbdeb6e8 -->
+<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=f68f24a67ad3a3404c991bb61f27b45f2857aa88d2c02b7f693514dbab051bc6 -->
 # Stage 1 Label-Free Exploration Brief (Outcome-Quarantined View)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `ce6d3e837649cf7c7270a4226b4a185cdc2969b566aa3d3497739726bbdeb6e8`
+> **source_cards_sha256**: `f68f24a67ad3a3404c991bb61f27b45f2857aa88d2c02b7f693514dbab051bc6`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
 ## 0. Quarantine Contract
 
 - This view is compiled strictly from `label_free_space`, structural coordinates, governance status, OOS lock status, prohibited rescue boundaries, and label-free physical failure mechanisms.
 - Performance metrics and audit outcome blocks are physically excluded at compile time.
-- Active Head Case Cards: `22` (Superseded historical lineage nodes retained in manifest: `3`).
-- Active Structural Failure Cards: `14`.
+- Active Head Case Cards: `23` (Superseded historical lineage nodes retained in manifest: `3`).
+- Active Structural Failure Cards: `15`.
 
 ## 1. Active Explored Mechanism Registry (Label-Free)
 
@@ -38,6 +38,7 @@
 | `GSR-FXCARRY-001` | `GSR-2027W08` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `D1_NY_CLOSE_MACRO_2Y_VIX_TICK` | `CARRY_ALIGNED_AND_RISKOFF_UNWIND_M2` | `EXTERNAL_MACRO_2Y_CARRY_AND_VIX_RISKOFF_FX` | `FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE` |
 | `GSR-XAUUSD-001` | `GSR-2027W09` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | XAUUSD | `D1_NY_CLOSE_REAL_YIELD_VIX_SP500_TICK` | `LONG_ONLY_ZERO_BASE_M2` | `PHASE3_GOLD_SPOT_REAL_YIELD_AND_SAFE_HAVEN_CFD` | `FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD` |
 | `GSR-XAUUSD-002` | `GSR-2027W10` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | XAUUSD | `H1_H4_INTRADAY_TO_48H_MACRO_ALIGNED_TICK` | `LONG_ONLY_ZERO_BASE_M2` | `PHASE3_GOLD_SPOT_H1H4_2WALL_RESOLUTION_CFD` | `FAIL-XAUUSD-H1H4-FRICTION-COMPRESSION-SN-COLLAPSE` |
+| `GSR-EQIDX-001` | `GSR-2027W11` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | US500, JP225 | `D1_CASH_OPEN_4D_TO_5D_SHORT_SWING_CFD` | `LONG_ONLY_ZERO_BASE_M2` | `PHASE3_EQUITY_INDEX_CFD_SHORT_SWING_PULLBACK_AND_TOM` | `FAIL-EQIDX-SHORT-SWING-CFD-FRICTION-AND-DRIFT-DOMINANCE` |
 
 ## 2. Prohibited Rescue & Structural Boundary Specifications
 
@@ -239,6 +240,17 @@
   - Switching the official contract to unconditional CORE without the macro gate, to secondary EXIT_B_BE_TRAIL, or to reverse short direction post-hoc
   - Further spot Gold XAUUSD parameter exploration under the 50,000 JPY domestic 20x CFD (minimum 1 troy oz) constraint after triggering the pre-registered W10 Gold Graduation Gate
 
+### `GSR-EQIDX-001` (GSR-2027W11 / `FX_EXPANSION` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: Phase 3 Step 3-B Round 1 Equity Index CFD trial on US500 (^GSPC) and JP225 (^N225) using newly constructed IS-only float64 Zstd daily OHLC Parquet files (2014 SMA200 warmup plus 2015-2021 IS with immediate discard of 2022+ rows) joined causally with the frozen W08 official daily US 2Y, Japan 2Y, and CBOE VIX IS macro cache and frozen USDJPY IS M1 Parquet for causal yen conversion under strict NY/Tokyo session timezone causality. Evaluates zero-base M=2 long-only structures on a 50,000 JPY domestic 10x statutory leverage account (MICRO primary sizing US500 0.1x / JP225 1.0x vs STANDARD reference US500 1.0x / JP225 10.0x) with conservative daily OHLC SL-first execution, honest next-open gap-through-SL fills, zero dividend credit, and causal sovereign 2Y plus broker markup funding: Track A structural bull short-term pullback reversal (Close above SMA200, 2-period Wilder RSI at or below 15, down close, VIX below 35, 5-trading-day horizon) versus Track B pure-calendar Turn-of-the-Month institutional flow (first trading day of month with calendar day at or above days_in_month minus 3, VIX below 30, 4-trading-day horizon) under 1-position-per-index live-slot-release and paired against unconditional 5d/4d long benchmarks.
+- **Structural Coords**: payoff=`EQUITY_INDEX_CFD_MICRO_10X_D1_SL_TIMESTOP_OR_BE_TRAIL`, horizon=`5760m`, anchor=`CASH_OPEN_NY_0930_AND_TOKYO_0900_D1_SWING`, signal=`SMA200_RSI2_PULLBACK_AND_PURE_CALENDAR_TURN_OF_MONTH_LONG`, regime_gates=`2`
+- **Prohibited Rescues**:
+  - Isolating US500 alone by dropping JP225 post-hoc
+  - Promoting Track B post-hoc while relying on single-year 2017 concentration or cherry-picking the single below-SMA200 cell
+  - Retuning the Track A RSI(2) threshold from 15 to 5, 10, or 20 post-hoc
+  - Switching the official contract post-hoc to secondary EXIT_B_BE_TRAIL or to Combined Track A+B
+  - Adopting STANDARD 10x contract sizing (US500 1.0x / JP225 10.0x) on a 50,000 JPY domestic account
+
 ## 3. Structural Failure Mechanisms & Legitimate Reopen Conditions (Label-Free)
 
 ### `FAIL-BO5M-BE-WALL` — 5分BO 固定ペイオフ右裾切り捨て障壁 (Fixed-Payout 5m Binary Truncated Right Tail)
@@ -254,6 +266,13 @@
 - **Reopen Conditions (Required Premise Shifts)**:
   - Impose an explicit structural SL floor max(15p, 15*median_spread_60s, 1.0*ATR14_H1) to decouple stop distance from compressed M15 noise
   - Require volatility expansion (v_regime_h1 >= 1.0) rather than volatility compression at entry time
+
+### `FAIL-EQIDX-SHORT-SWING-CFD-FRICTION-AND-DRIFT-DOMINANCE` — 株価指数CFD 4-5日高回転スイングにおける摩擦・金利ドラグ圧縮および受動ドリフト優位 (Equity Index CFD 4-5d Short-Swing Turnover Friction Drag & Passive Drift Dominance)
+- **Physical Mechanism (Label-Free)**: Although major equity indices (US500 and JP225) carry a genuine structural long-run equity risk premium and domestic 10x MICRO CFD contract sizing resolves the discrete-lot account distortion observed in spot Gold, rotating short 4-to-5-trading-day cash-open CFD swings repeatedly incurs round-trip spread, slippage, and daily sovereign-plus-broker overnight funding markups while conservatively omitting dividend credits. Under realistic volatility stop-losses and honest next-open gap-through-stop fills, high-turnover entry filters based on short-horizon daily RSI(2) pullbacks or month-end calendar windows struggle to separate statistically from passive unconditional index exposure, suffer adverse stop-outs during volatility expansions, and depend heavily on isolated favorable calendar years.
+- **Applicability Scope**: payoff=`US500 (^GSPC) and JP225 (^N225) daily-bar 4-to-5-trading-day long-only CFD swings under domestic 10x MICRO sizing with volatility-floored stops, time-stop or next-bar trailing exits, and conservative zero dividend credit` | timeframe=`Daily cash-open 4-trading-day Turn-of-the-Month and 5-trading-day SMA200 plus RSI(2) pullback horizons` | execution=`Conservative daily OHLC SL-first evaluation with honest next-open gap-through-SL fills, realistic spread plus round-trip slippage, and causal daily US 2Y / Japan 2Y sovereign funding plus retail broker markup` | market=`Major developed-market equity index CFDs (US500 and JP225) traded via short-horizon high-turnover daily swings on a 50,000 JPY domestic 10x account`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Shift to structurally distinct session or holding horizons that avoid high-turnover 4-to-5-day CFD drag, such as pure overnight-versus-intraday session decomposition or low-turnover 20+ trading-day trend and volatility-targeting on domestic 10x MICRO CFDs
+  - Pivot primary exploration to higher-volatility alternative markets with stronger retail flow inefficiencies (such as Phase 3 Step 3-C crypto BTCUSD on verified IS-only historical data) or external cross-asset macro data fusion
 
 ### `FAIL-EURUSD-HOME-ADVERSE-SELECTION` — EURUSD ロンドン自国市場ストップ掃討・先着逆選択 (EURUSD Home-Market Liquidity Sweep & First-In Adverse Selection)
 - **Physical Mechanism (Label-Free)**: Because London is the primary domestic liquidity session for EUR, thin Asia-session ranges on EURUSD function as stop-sweep liquidity pools rather than sustained breakout anchors. Furthermore, EURUSD triggers earlier inside the London open window than Yen crosses, causing risk-capped multi-pair portfolios to allocate scarce risk budget preferentially to the structurally weaker pair.

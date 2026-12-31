@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-EQIDX-001",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2027W11",
+  "domain": "FX_EXPANSION",
+  "status": "REJECTED_PERMANENT_FREEZE",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "US500",
+      "JP225"
+    ],
+    "timeframe": "D1_CASH_OPEN_4D_TO_5D_SHORT_SWING_CFD",
+    "direction_mode": "LONG_ONLY_ZERO_BASE_M2",
+    "mechanism_family": "PHASE3_EQUITY_INDEX_CFD_SHORT_SWING_PULLBACK_AND_TOM",
+    "mechanism_summary_label_free": "Phase 3 Step 3-B Round 1 Equity Index CFD trial on US500 (^GSPC) and JP225 (^N225) using newly constructed IS-only float64 Zstd daily OHLC Parquet files (2014 SMA200 warmup plus 2015-2021 IS with immediate discard of 2022+ rows) joined causally with the frozen W08 official daily US 2Y, Japan 2Y, and CBOE VIX IS macro cache and frozen USDJPY IS M1 Parquet for causal yen conversion under strict NY/Tokyo session timezone causality. Evaluates zero-base M=2 long-only structures on a 50,000 JPY domestic 10x statutory leverage account (MICRO primary sizing US500 0.1x / JP225 1.0x vs STANDARD reference US500 1.0x / JP225 10.0x) with conservative daily OHLC SL-first execution, honest next-open gap-through-SL fills, zero dividend credit, and causal sovereign 2Y plus broker markup funding: Track A structural bull short-term pullback reversal (Close above SMA200, 2-period Wilder RSI at or below 15, down close, VIX below 35, 5-trading-day horizon) versus Track B pure-calendar Turn-of-the-Month institutional flow (first trading day of month with calendar day at or above days_in_month minus 3, VIX below 30, 4-trading-day horizon) under 1-position-per-index live-slot-release and paired against unconditional 5d/4d long benchmarks.",
+    "prohibited_rescues": [
+      "Isolating US500 alone by dropping JP225 post-hoc",
+      "Promoting Track B post-hoc while relying on single-year 2017 concentration or cherry-picking the single below-SMA200 cell",
+      "Retuning the Track A RSI(2) threshold from 15 to 5, 10, or 20 post-hoc",
+      "Switching the official contract post-hoc to secondary EXIT_B_BE_TRAIL or to Combined Track A+B",
+      "Adopting STANDARD 10x contract sizing (US500 1.0x / JP225 10.0x) on a 50,000 JPY domestic account"
+    ],
+    "linked_failure_ids": [
+      "FAIL-EQIDX-SHORT-SWING-CFD-FRICTION-AND-DRIFT-DOMINANCE"
+    ],
+    "structural_coords": {
+      "payoff_type": "EQUITY_INDEX_CFD_MICRO_10X_D1_SL_TIMESTOP_OR_BE_TRAIL",
+      "holding_horizon_min": 5760,
+      "session_anchor": "CASH_OPEN_NY_0930_AND_TOKYO_0900_D1_SWING",
+      "signal_family": "SMA200_RSI2_PULLBACK_AND_PURE_CALENDAR_TURN_OF_MONTH_LONG",
+      "regime_gates_count": 2
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "IS 2015-2021 only (2014 warmup for SMA200; oos_rows_saved=0, oos_rows_inspected=0, external_network_calls=0 in Stage 2). Newly constructed IS daily OHLC Parquet (US500 ^GSPC 2,015 rows [1,891/1,891 bit-exact with W08 sp500_close, max_abs_diff=0.0] & JP225 ^N225 1,954 rows, 0 OHLC anomalies) + W08 US2Y/JP2Y/VIX IS cache + frozen USDJPY IS M1 Parquet (0 exit fallbacks). Stage 1 opportunity ledger 3,471 rows (common valid 3,470: US500 1,762 / JP225 1,708; Track A all 287 / nonov 161; Track B nonov 155). Stage 2 conservative daily OHLC SL-first & gap-through-SL audit with zero dividend credit across 12 series (8,252 simulated trades): official M=2 1-pos/index LSR Track A EXIT_A n=191, Track B EXIT_A n=155; EXIT_B n=191/155; Unconditional 5d/4d LONG LSR n=791/945; Combined A+B n=294; Reverse SHORT n=162/155.",
+    "verdict_summary": "REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed [Track A 1/4, Track B 2/4]; secondary EXIT_B 0/2 FAIL; Combined A+B statistically unconfirmed; Reverse SHORT negative; US500 & JP225 2022-2026 OOS remain 100% UNTOUCHED_LOCKED; Spark audit waived by Owner fast-close for IS-reject only, backed by Master Director 100% independent Python reconciliation of all 12 series and 8,252 trade rows; empirically validated 50k JPY domestic 10x MICRO CFD account viability with DD amp ratio 0.85x-0.88x and minMMR 633.9%-706.1% while proving STANDARD 10x unviable; Owner 2-step sequence locked: DIAG-TECH-SWING-001 [EMA20/80/300 5-track] next -> W12 pivot to alternative markets & external data fusion).",
+    "key_metrics_note": "Track A (Close>SMA200 & RSI2<=15 & Down & VIX<35, 5d LONG, n=191, 1/4 FAIL): gross +0.0541R -> friction -0.0266R -> s01_nofund +0.0275R -> funding(+200bp, 4.77d) -0.0199R = s01_base_200bp +0.0076R (WR 52.4%, PF 1.019, CLB -0.1210, Bonf2 -0.1397 [C1 FAIL]; s02_300bp -0.0266R [C2 FAIL]; WF Early +0.0205 / Late -0.0107, BYE(2021) -0.0166R, 4/7 yrs, US500 +0.1015 vs JP225 -0.1023 Cochran Q=2.3033 p=0.1291 I^2=56.6% [C3 FAIL]; vs Uncond 5d LONG [+0.0552R, n=791] excess -0.0476R Welch t=-0.612 p=0.7297; M1 DD 12.69%, M2A MICRO 10x +6,040 JPY / DD 10.81% [0.85x] / minMMR 633.9% [C4 PASS]; M2A STANDARD DD 49.44%; GAP_THROUGH_SL 8; 0/9 positive CLB cells). Track B (Pure-calendar TOM 4d LONG & VIX<30, n=155, 2/4 FAIL): gross +0.1242R -> friction -0.0260R -> s01_nofund +0.0982R -> funding(+200bp, 3.73d) -0.0150R = s01_base_200bp +0.0832R (WR 55.5%, PF 1.242, CLB -0.0894, Bonf2 -0.1146 [C1 FAIL]; s02_300bp +0.0514R, s04_harsh +0.0196R [C2 PASS]; WF Early +0.1318 / Late +0.0041, US500 +0.1323 & JP225 +0.0335 Cochran Q=0.4200 p=0.5169 I^2=0.0%, but BYE(2017) -0.0177R due to +15.21R 2017 concentration and 4/7<5/7 yrs [C3 FAIL]; vs Uncond 4d LONG [+0.0502R, n=945] excess +0.0331R Welch t=+0.409 p=0.3416; M1 DD 8.69%, M2A MICRO 10x +7,675 JPY / DD 7.67% [0.88x] / minMMR 706.1% [C4 PASS]; M2A STANDARD -32,884 JPY / DD 68.31% / 125 skips; GAP_THROUGH_SL 6; 1/9 positive CLB cells). EXIT_B 0/2 FAIL (TA +0.0140R / Bonf4 -0.1508, TB +0.0903R / Bonf4 -0.1312); Combined A+B n=294 +0.0916R (CLB -0.0209, MICRO +21,137 JPY / DD 6.92%); Reverse SHORT negative (TA -0.0081R, TB -0.1095R).",
+    "spark_audit_id": "WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY",
+    "spark_audit_verdict": "WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W11_decision.md",
+      "sha256": "67453574a500d4c23c49d7d4b8727631cb77c61134047c358e842953ea3c5706",
+      "note": "2027W11 Director final ruling permanently freezing GSR-EQIDX-001 while validating 50k domestic 10x MICRO equity CFD compatibility"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w11/stage2_results_summary_gsr_eqidx_001.json",
+      "sha256": "a7a157e0376ca996a2aafcaa14e1f14473eaac3a1ed80b4fe4216f24a1e69b2d",
+      "note": "Measured Stage 2 IS 2015-2021 daily OHLC SL-first, gap-through-SL, and causal US2Y/JP2Y funding audit summary JSON across 12 series"
+    },
+    {
+      "evidence_type": "FROZEN_SPEC",
+      "repo_rel_path": "research/gsr_2027w11/GSR-2027W11_Stage2_EQIDX001_Report.md",
+      "sha256": "dcb16baa570f9deafcac943feb812ec75eb4b26095fc6c831f3e940f58d335eb",
+      "note": "Stage 2 IS evaluation report documenting M=2 0/2 rejection, MICRO vs STANDARD 10x sizing audit, and unconditional long benchmark comparison"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W11_Stage3_to_W12_Stage1_Handover.md",
+      "sha256": "f9c8091df713211ed76ce739c176f92ea751c516e6dc43de876b6c3e62c34ae3",
+      "note": "W11 Stage 3 handover to DIAG-TECH-SWING-001 (EMA20/80/300 5-track) and W12 pivot to alternative markets and external data fusion"
+    }
+  ]
+}
