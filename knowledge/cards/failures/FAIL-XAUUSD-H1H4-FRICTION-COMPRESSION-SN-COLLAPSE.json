@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-XAUUSD-H1H4-FRICTION-COMPRESSION-SN-COLLAPSE",
+  "immutable": true,
+  "supersedes": null,
+  "title": "金スポットH1/H4 SL圧縮による1oz DD壁解消と引き換えの摩擦比率膨張・S/N崩壊 (Gold Spot H1/H4 Stop Compression Friction Dominance & Signal-to-Noise Collapse)",
+  "physical_mechanism_label_free": "On a 50,000 JPY domestic 20x Gold spot CFD account restricted to a minimum discrete contract size of 0.01 lot (1 troy oz), compressing stop-loss distances from daily swing scale (15 to 25 USD/oz) down to H1/H4 intraday-to-48-hour scale (5 to 10 USD/oz) aligns single-trade yen exposure near 1.2 to 1.4 percent of initial capital and removes discrete-lot capital excursion amplification. However, because retail Gold bid-ask spread, round-trip execution slippage, and overnight funding scale proportionally against a much tighter stop denominator while intraday and 48-hour spot excursions remain noise-dominated, transaction friction absorbs over half of raw mid-price movement and sharply compresses per-trade signal-to-noise. Meanwhile, shorter-horizon moving-average pullback reclaims on H4 bars suffer severe adverse selection during volatile trend pauses. Together with the D1 discrete-lot and sample-size barrier, this establishes a structural sizing-versus-friction pincer on 50,000 JPY spot Gold CFDs.",
+  "applicability_scope": {
+    "payoff_structure": "XAUUSD spot CFD at 50,000 JPY domestic 20x leverage (0.01 lot = 1 troy oz minimum) with H1/H4 volatility stops capped at 5 to 10 USD/oz and 24h/48h Friday-capped time-stop or trailing exits",
+    "timeframe": "UTC H1 London/NY Asia range breakout (24h horizon) and UTC H4 EMA20 pullback reclaim (48h horizon) gated by causal daily US Treasury 10Y real-yield 20-day shifts",
+    "execution_contract": "Strict Bid/Ask sequential tick execution with realistic retail spread, 0.10 to 0.20 USD/oz round-trip slippage, and daily US 2Y linked funding markup (+150 to +250 bp/year)",
+    "market_scope": "Spot Gold (XAUUSD) intraday-to-48-hour CFD trading under a 50,000 JPY domestic 20x capital base"
+  },
+  "reopen_conditions": [
+    "Access genuinely smaller fractional Gold sizing (such as 0.1 oz micro CFD or ETF fractional units) OR operate on a larger capital base (>= 250,000 JPY) where D1 10-weekday swing stops can execute at 1 percent risk per trade without 4.78x discrete-lot capital excursion amplification",
+    "Deploy the audited research factory to a distinct non-FX asset class with structural equity risk premia and mean-reverting stress liquidity dynamics (Phase 3 Step 3-B Equity Index CFDs US500 / JP225)"
+  ],
+  "linked_case_ids": [
+    "GSR-XAUUSD-002"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W10_decision.md",
+      "sha256": "c2cc53f705db1b09c2124b3f517b8d2d66160640ed8a0e204747f49c0807a29c",
+      "note": "2027W10 Director final ruling proving the 50k JPY 1oz-vs-friction pincer and formally graduating Gold spot XAUUSD"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w10/stage2_results_summary_gsr_xauusd_002.json",
+      "sha256": "e287af42eb962d0683622502da84c4b0016e2acec8c46a38ce19a4e4855877d3",
+      "note": "Measured Stage 2 IS summary quantifying 1.29x Mode 2-A vs Mode 1 DD ratio alongside 52.8% friction absorption and H4 pullback collapse"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W10_Stage3_to_W11_Stage1_Handover.md",
+      "sha256": "7b35df57378365aec3849a946f91758d9274a104546fbb5964856867ef4ea0bb",
+      "note": "W10 Gold graduation handover to DIAG-POSTLOSS-RETRY-001 and W11 Phase 3 Step 3-B Equity Index CFDs"
+    }
+  ]
+}

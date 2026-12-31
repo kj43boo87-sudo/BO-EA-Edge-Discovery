@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-XAUUSD-002",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2027W10",
+  "domain": "FX_EXPANSION",
+  "status": "REJECTED_PERMANENT_FREEZE",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "XAUUSD"
+    ],
+    "timeframe": "H1_H4_INTRADAY_TO_48H_MACRO_ALIGNED_TICK",
+    "direction_mode": "LONG_ONLY_ZERO_BASE_M2",
+    "mechanism_family": "PHASE3_GOLD_SPOT_H1H4_2WALL_RESOLUTION_CFD",
+    "mechanism_summary_label_free": "Phase 3 Step 3-A Round 2 final Gold spot trial on XAUUSD reusing the frozen W09 14-file IS M1 and tick archive plus primary official daily US Treasury 10Y Real Yield, US 2Y, CBOE VIX, and S&P 500 IS macro cache with zero external network access. Pairs a causal daily macro tailwind gate (20-day real yield change at or below -5 bps, positive 20-day NY-Close Gold change, and VIX below 30) plus a 50,000 JPY domestic 20x 1-oz physical sizing gate (stop distance 5 to 10 USD/oz, pre-entry spread at or below 0.50 USD/oz, spread-to-stop ratio at or below 6 percent) and Friday 20:30 UTC horizon caps against zero-base M=2 long-only structures under 1-position live-slot-release time-stop exits and daily US 2Y linked short-horizon funding: Track A London/NY H1 Asia range breakout (24h horizon) versus Track B H4 EMA20 pullback reclaim (48h horizon), evaluated alongside unconditional and outside-macro ablation complements.",
+    "prohibited_rescues": [
+      "Cherry-picking specific UTC entry hours (such as 08Z or 16Z) post-hoc on Track A",
+      "Selecting isolated local cells from the Track A or Track B 9-cell grid post-hoc",
+      "Retuning the daily US 10Y real-yield 20-day threshold from -5 bps to 0 bps or -10 bps post-hoc",
+      "Switching the official contract to unconditional CORE without the macro gate, to secondary EXIT_B_BE_TRAIL, or to reverse short direction post-hoc",
+      "Further spot Gold XAUUSD parameter exploration under the 50,000 JPY domestic 20x CFD (minimum 1 troy oz) constraint after triggering the pre-registered W10 Gold Graduation Gate"
+    ],
+    "linked_failure_ids": [
+      "FAIL-XAUUSD-H1H4-FRICTION-COMPRESSION-SN-COLLAPSE"
+    ],
+    "structural_coords": {
+      "payoff_type": "GOLD_CFD_1OZ_H1H4_SL_TIMESTOP_OR_BE_TRAIL",
+      "holding_horizon_min": 1440,
+      "session_anchor": "UTC_H1_LDN_NY_ASIA_BREAK_AND_H4_EMA20_FRI_2030Z_CAP",
+      "signal_family": "H1_ASIA_BREAKOUT_AND_H4_EMA20_PULLBACK_WITH_US10Y_REAL_YIELD_TAILWIND",
+      "regime_gates_count": 3
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "IS 2015-2021 only reusing W09 frozen 14-file XAUUSD archive (2,478,151 M1 bars -> 41,329 H1 / 10,718 H4 valid UTC bars + 299,428,528 ticks), read-only USDJPY IS ticks (159,688,107 ticks for causal exit JPY conversion, 0 fallbacks), and W09 4-series daily IS macro cache (zero external calls, oos_rows_inspected=0). Stage 1 opportunity ledger 1,524 ablation rows (TA 882 / TB 642); Stage 2 full-tick Bid/Ask & causal US 2Y short-horizon funding across 15 series (1,923 simulated trades): official M=2 1-pos LSR Track A EXIT_A n=187, Track B EXIT_A n=111; EXIT_B n=196/121; Unconditional CORE LSR n=627/352; Outside-Macro Complement LSR n=447/246; Combined A+B n=237; Reverse SHORT n=192/112.",
+    "verdict_summary": "REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed [Track A 3/4, Track B 0/4]; secondary EXIT_B 0/2 FAIL; Combined A+B FAIL; Reverse SHORT negative; XAUUSD 2022-2026 OOS remains 100% UNTOUCHED_LOCKED; Spark audit waived by Owner Option A fast-close for IS-reject only, backed by Master Director 100% independent Python reconciliation of all 15 series and 1,923 outcome rows; triggers pre-registered W10 Gold Graduation Gate -> Phase 3 Step 3-A Gold Spot XAUUSD exploration FORMALLY GRADUATED; Owner Option A sequence locked: DIAG-POSTLOSS-RETRY-001 next -> W11 Phase 3 Step 3-B Equity Index CFD US500/JP225).",
+    "key_metrics_note": "Track A (H1 Asia breakout 24h LONG, n=187, 3/4 FAIL): gross Mid +0.1527R -> spread -0.0500R -> slip -0.0170R -> funding(+150bp, 0.72d, -$0.077/oz) -0.0137R = s01_base_150bp +0.0720R (52.8% of gross Mid consumed by friction; WR 42.8%, PF 1.129, Sharpe_pt 0.0507, skew +1.058, SE 0.0959, CLB -0.1173, Bonf2 -0.1448 [C1 FAIL, requires n>=1,495 for CLB97.5%>0]; s02_250bp +0.0502R [C2 PASS]; WF Early +0.0155 / Late +0.1369, BYE(2020) +0.0359, 4/7 profitable years [C3 PASS]; Mode 1 +6,733 JPY / DD 19.31% & Mode 2-A 20x 1oz +8,969 JPY / DD 24.86% / minMMR 538.9% / DD amplification 1.29x vs W09 4.78x [-73.07% reduction] [C4 PASS]; Macro lift vs OUTSIDE_MACRO complement [-0.0164R, n=447] = +0.0884R [Welch t=+0.736, p=0.2311, non-significant]; 0 weekend crossings / 0 weekend gap exits; 0/9 positive CLB cells). Track B (H4 EMA20 pullback 48h LONG, n=111, 0/4 FAIL): s01_nofund -0.3772R, s01_base_150bp -0.3998R (SE 0.1402, CLB -0.6777, Bonf2 -0.7185, s02_250bp -0.4238R, WF Early -0.4886 / Late -0.3095, BYE(2021) -0.4863, 1/7 profitable years, Mode 1 DD 50.17%, Mode 2-A 20x -28,937 JPY / DD 70.20% / 1.40x amp / minMMR 153.7%; Macro lift vs OUTSIDE_MACRO [-0.1103R] = -0.2895R [Welch t=-1.805, p=0.9639]; 0 weekend gap exits [4 US-holiday Friday fallbacks]; 0/9 positive CLB cells). EXIT_B 0/2 FAIL (TA -0.0200R / Bonf4 -0.2586, TB -0.1910R / Bonf4 -0.4944); Combined A+B -0.0396R (CLB -0.2195, M2A DD 35.71%); Reverse SHORT negative (TA -0.1771R, TB -0.0181R).",
+    "spark_audit_id": "WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY",
+    "spark_audit_verdict": "WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W10_decision.md",
+      "sha256": "c2cc53f705db1b09c2124b3f517b8d2d66160640ed8a0e204747f49c0807a29c",
+      "note": "2027W10 Director final ruling permanently freezing GSR-XAUUSD-002 and formally graduating Gold spot XAUUSD"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w10/stage2_results_summary_gsr_xauusd_002.json",
+      "sha256": "e287af42eb962d0683622502da84c4b0016e2acec8c46a38ce19a4e4855877d3",
+      "note": "Measured Stage 2 IS 2015-2021 299.4M-tick H1/H4 Bid/Ask, macro ablation, and short-horizon funding summary JSON"
+    },
+    {
+      "evidence_type": "FROZEN_SPEC",
+      "repo_rel_path": "research/gsr_2027w10/GSR-2027W10_Stage2_XAUUSD002_Report.md",
+      "sha256": "767697a50219de32dfbef2a1807dc1180f23c15c5fddcf228fa17a4f6a6792f2",
+      "note": "Stage 2 IS audit report documenting M=2 0/2 rejection, 1.29x DD compression vs friction S/N collapse, and macro ablation"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W10_Stage3_to_W11_Stage1_Handover.md",
+      "sha256": "7b35df57378365aec3849a946f91758d9274a104546fbb5964856867ef4ea0bb",
+      "note": "W10 Gold graduation handover to DIAG-POSTLOSS-RETRY-001 and W11 Phase 3 Step 3-B Equity Index CFD (US500/JP225)"
+    }
+  ]
+}
