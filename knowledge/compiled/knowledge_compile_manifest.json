@@ -5,17 +5,17 @@
   "oos_locked": true,
   "oos_rows_inspected": 0,
   "hierarchy_contract": "PRIMARY_CANONICAL > KNOWLEDGE_CARDS > COMPILED_VIEWS",
-  "source_cards_sha256": "ede8ba3ed29a7bdec6009d87600293385c5e00874ebb45ed121104f2208fe3cf",
+  "source_cards_sha256": "ce6d3e837649cf7c7270a4226b4a185cdc2969b566aa3d3497739726bbdeb6e8",
   "schema_hashes": {
     "knowledge/schema/case_card.schema.json": "69b48c914379ff602d2df36fce41a7506de2e9d78458b77dd2bc1e03009634ba",
     "knowledge/schema/failure_card.schema.json": "e2d15cefe5f977540c80bce279a4b1439da6f9cefdd663efe8142451cb91d492"
   },
   "counts": {
-    "total_case_cards": 24,
-    "active_case_cards": 21,
+    "total_case_cards": 25,
+    "active_case_cards": 22,
     "superseded_case_cards": 3,
-    "total_failure_cards": 13,
-    "active_failure_cards": 13,
+    "total_failure_cards": 14,
+    "active_failure_cards": 14,
     "superseded_failure_cards": 0,
     "compiled_markdown_views": 4
   },
@@ -40,7 +40,8 @@
     "GSR-FXSWG-001",
     "GSR-FXCS-001",
     "GSR-FXCARRY-001",
-    "GSR-XAUUSD-001"
+    "GSR-XAUUSD-001",
+    "GSR-XAUUSD-002"
   ],
   "superseded_case_ids": [
     "GSR-TKYFIX-001",
@@ -60,7 +61,8 @@
     "FAIL-PRICE-ONLY-FX-CROSS-SECTIONAL-ZERO-ALPHA",
     "FAIL-PSEUDO-PLATEAU-CUMULATIVE",
     "FAIL-USDJPY-H4-OVEREXTENSION-REVERSION",
-    "FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD"
+    "FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD",
+    "FAIL-XAUUSD-H1H4-FRICTION-COMPRESSION-SN-COLLAPSE"
   ],
   "superseded_failure_ids": [],
   "source_card_hashes": [
@@ -185,6 +187,11 @@
       "sha256": "86cc0be8a857af194633d23ea1ddbf4f0ec23c675665fbaf945103d7b4c9c15d"
     },
     {
+      "repo_rel_path": "knowledge/cards/cases/GSR-XAUUSD-002.json",
+      "id": "GSR-XAUUSD-002",
+      "sha256": "ac335c7821eb5931382624065f3dab9607b32e5b245b6edac0430368c3dfabd4"
+    },
+    {
       "repo_rel_path": "knowledge/cards/failures/FAIL-BO5M-BE-WALL.json",
       "id": "FAIL-BO5M-BE-WALL",
       "sha256": "ef760e0dd45ce709364a4582f4fd95c9d404ccc260b2cb42927340d4e2fcac0f"
@@ -248,28 +255,33 @@
       "repo_rel_path": "knowledge/cards/failures/FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD.json",
       "id": "FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD",
       "sha256": "081ad13bdba630c9419804f1d7497f8e05c2d7088da950458b9f05b1a3c29465"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/failures/FAIL-XAUUSD-H1H4-FRICTION-COMPRESSION-SN-COLLAPSE.json",
+      "id": "FAIL-XAUUSD-H1H4-FRICTION-COMPRESSION-SN-COLLAPSE",
+      "sha256": "c8e698ea5db7090470778fbc7a9c2d757ff0f1284535523b1c603e60ff0692f5"
     }
   ],
   "compiled_views": [
     {
       "repo_rel_path": "knowledge/compiled/director_full_audit_brief.md",
-      "size_bytes": 40626,
-      "sha256": "68495e44fbfaf2a382ee115191c751a9ee923793cf3721653882ed5b469462bf"
+      "size_bytes": 45716,
+      "sha256": "bd1199d487d8ec8fe7cc522374bc1fec5f461d4dd6ab30b59ea6884d86415df1"
     },
     {
       "repo_rel_path": "knowledge/compiled/explored_space_matrix.md",
-      "size_bytes": 5360,
-      "sha256": "029e55373a104f525551d326b3007aa2f6d62bd679f8e72f8d3ccfd8c8263cf2"
+      "size_bytes": 5668,
+      "sha256": "a9d72bc1830e9a7cf7d7706fb8e496b804116abec8e07630fdf0cde9b585a327"
     },
     {
       "repo_rel_path": "knowledge/compiled/failure_dictionary.md",
-      "size_bytes": 36205,
-      "sha256": "b0ba5839040df3539bf0b693f9386f8024dba87d57cbdbc6a8647741ced7bdc0"
+      "size_bytes": 40309,
+      "sha256": "89a4ad59650d43332287a4e3004e6eb6425e3c99d03bec010d824235993ae766"
     },
     {
       "repo_rel_path": "knowledge/compiled/stage1_label_free_brief.md",
-      "size_bytes": 46625,
-      "sha256": "edb15e4633c920837150369c7da2660afd18b35e8cc378afd27f3fdff6f81655"
+      "size_bytes": 51406,
+      "sha256": "5f0a3d6994b5cce4bd97de1216f471ddd0372ac9d0f87bfc153bf86e25c01964"
     }
   ]
 }

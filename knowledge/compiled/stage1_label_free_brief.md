@@ -1,16 +1,16 @@
-<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=ede8ba3ed29a7bdec6009d87600293385c5e00874ebb45ed121104f2208fe3cf -->
+<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=ce6d3e837649cf7c7270a4226b4a185cdc2969b566aa3d3497739726bbdeb6e8 -->
 # Stage 1 Label-Free Exploration Brief (Outcome-Quarantined View)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `ede8ba3ed29a7bdec6009d87600293385c5e00874ebb45ed121104f2208fe3cf`
+> **source_cards_sha256**: `ce6d3e837649cf7c7270a4226b4a185cdc2969b566aa3d3497739726bbdeb6e8`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
 ## 0. Quarantine Contract
 
 - This view is compiled strictly from `label_free_space`, structural coordinates, governance status, OOS lock status, prohibited rescue boundaries, and label-free physical failure mechanisms.
 - Performance metrics and audit outcome blocks are physically excluded at compile time.
-- Active Head Case Cards: `21` (Superseded historical lineage nodes retained in manifest: `3`).
-- Active Structural Failure Cards: `13`.
+- Active Head Case Cards: `22` (Superseded historical lineage nodes retained in manifest: `3`).
+- Active Structural Failure Cards: `14`.
 
 ## 1. Active Explored Mechanism Registry (Label-Free)
 
@@ -37,6 +37,7 @@
 | `GSR-FXCS-001` | `GSR-2027W07` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `D1_NY_CLOSE_2LEG_SYNC_TICK` | `CROSS_SECTIONAL_MOMENTUM_AND_REVERSION_M2` | `MULTIDAY_D1_4CCY_ORTHOGONAL_2LEG_MARKET_NEUTRAL_SPREAD_FX` | `FAIL-PRICE-ONLY-FX-CROSS-SECTIONAL-ZERO-ALPHA` |
 | `GSR-FXCARRY-001` | `GSR-2027W08` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | AUDJPY, EURUSD, USDJPY | `D1_NY_CLOSE_MACRO_2Y_VIX_TICK` | `CARRY_ALIGNED_AND_RISKOFF_UNWIND_M2` | `EXTERNAL_MACRO_2Y_CARRY_AND_VIX_RISKOFF_FX` | `FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE` |
 | `GSR-XAUUSD-001` | `GSR-2027W09` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | XAUUSD | `D1_NY_CLOSE_REAL_YIELD_VIX_SP500_TICK` | `LONG_ONLY_ZERO_BASE_M2` | `PHASE3_GOLD_SPOT_REAL_YIELD_AND_SAFE_HAVEN_CFD` | `FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD` |
+| `GSR-XAUUSD-002` | `GSR-2027W10` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | XAUUSD | `H1_H4_INTRADAY_TO_48H_MACRO_ALIGNED_TICK` | `LONG_ONLY_ZERO_BASE_M2` | `PHASE3_GOLD_SPOT_H1H4_2WALL_RESOLUTION_CFD` | `FAIL-XAUUSD-H1H4-FRICTION-COMPRESSION-SN-COLLAPSE` |
 
 ## 2. Prohibited Rescue & Structural Boundary Specifications
 
@@ -227,6 +228,17 @@
   - Cherry-picking local Track A 9-cell grid cells or isolating Track B SP500_ONLY triggers post-hoc
   - Relaxing the 50,000 JPY domestic 20x CFD account risk ceiling or omitting discrete 1 troy oz lot sizing constraints
 
+### `GSR-XAUUSD-002` (GSR-2027W10 / `FX_EXPANSION` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: Phase 3 Step 3-A Round 2 final Gold spot trial on XAUUSD reusing the frozen W09 14-file IS M1 and tick archive plus primary official daily US Treasury 10Y Real Yield, US 2Y, CBOE VIX, and S&P 500 IS macro cache with zero external network access. Pairs a causal daily macro tailwind gate (20-day real yield change at or below -5 bps, positive 20-day NY-Close Gold change, and VIX below 30) plus a 50,000 JPY domestic 20x 1-oz physical sizing gate (stop distance 5 to 10 USD/oz, pre-entry spread at or below 0.50 USD/oz, spread-to-stop ratio at or below 6 percent) and Friday 20:30 UTC horizon caps against zero-base M=2 long-only structures under 1-position live-slot-release time-stop exits and daily US 2Y linked short-horizon funding: Track A London/NY H1 Asia range breakout (24h horizon) versus Track B H4 EMA20 pullback reclaim (48h horizon), evaluated alongside unconditional and outside-macro ablation complements.
+- **Structural Coords**: payoff=`GOLD_CFD_1OZ_H1H4_SL_TIMESTOP_OR_BE_TRAIL`, horizon=`1440m`, anchor=`UTC_H1_LDN_NY_ASIA_BREAK_AND_H4_EMA20_FRI_2030Z_CAP`, signal=`H1_ASIA_BREAKOUT_AND_H4_EMA20_PULLBACK_WITH_US10Y_REAL_YIELD_TAILWIND`, regime_gates=`3`
+- **Prohibited Rescues**:
+  - Cherry-picking specific UTC entry hours (such as 08Z or 16Z) post-hoc on Track A
+  - Selecting isolated local cells from the Track A or Track B 9-cell grid post-hoc
+  - Retuning the daily US 10Y real-yield 20-day threshold from -5 bps to 0 bps or -10 bps post-hoc
+  - Switching the official contract to unconditional CORE without the macro gate, to secondary EXIT_B_BE_TRAIL, or to reverse short direction post-hoc
+  - Further spot Gold XAUUSD parameter exploration under the 50,000 JPY domestic 20x CFD (minimum 1 troy oz) constraint after triggering the pre-registered W10 Gold Graduation Gate
+
 ## 3. Structural Failure Mechanisms & Legitimate Reopen Conditions (Label-Free)
 
 ### `FAIL-BO5M-BE-WALL` — 5分BO 固定ペイオフ右裾切り捨て障壁 (Fixed-Payout 5m Binary Truncated Right Tail)
@@ -322,6 +334,13 @@
   - Step down entry execution, stop sizing, and holding horizon to H1/H4 intraday-to-short-swing structure (target SL 5 to 8 USD/oz keeping 1 troy oz exposure near 1.2 to 1.8 percent of 50,000 JPY, holding 1 to 2 weekdays, targeting 250 to 400 independent IS observations) while retaining daily US 10Y real-yield macro alignment (W10 GSR-XAUUSD-002)
   - Alternatively operate on an instrument or account base where fractional lot sizing keeps per-trade exposure strictly aligned with 1 percent of equity
   - If W10 H1/H4 Gold spot step-up also does not clear IS gates, formally graduate from Gold spot and transition to Phase 3 Step 3-B equity index CFDs (US500 / JP225)
+
+### `FAIL-XAUUSD-H1H4-FRICTION-COMPRESSION-SN-COLLAPSE` — 金スポットH1/H4 SL圧縮による1oz DD壁解消と引き換えの摩擦比率膨張・S/N崩壊 (Gold Spot H1/H4 Stop Compression Friction Dominance & Signal-to-Noise Collapse)
+- **Physical Mechanism (Label-Free)**: On a 50,000 JPY domestic 20x Gold spot CFD account restricted to a minimum discrete contract size of 0.01 lot (1 troy oz), compressing stop-loss distances from daily swing scale (15 to 25 USD/oz) down to H1/H4 intraday-to-48-hour scale (5 to 10 USD/oz) aligns single-trade yen exposure near 1.2 to 1.4 percent of initial capital and removes discrete-lot capital excursion amplification. However, because retail Gold bid-ask spread, round-trip execution slippage, and overnight funding scale proportionally against a much tighter stop denominator while intraday and 48-hour spot excursions remain noise-dominated, transaction friction absorbs over half of raw mid-price movement and sharply compresses per-trade signal-to-noise. Meanwhile, shorter-horizon moving-average pullback reclaims on H4 bars suffer severe adverse selection during volatile trend pauses. Together with the D1 discrete-lot and sample-size barrier, this establishes a structural sizing-versus-friction pincer on 50,000 JPY spot Gold CFDs.
+- **Applicability Scope**: payoff=`XAUUSD spot CFD at 50,000 JPY domestic 20x leverage (0.01 lot = 1 troy oz minimum) with H1/H4 volatility stops capped at 5 to 10 USD/oz and 24h/48h Friday-capped time-stop or trailing exits` | timeframe=`UTC H1 London/NY Asia range breakout (24h horizon) and UTC H4 EMA20 pullback reclaim (48h horizon) gated by causal daily US Treasury 10Y real-yield 20-day shifts` | execution=`Strict Bid/Ask sequential tick execution with realistic retail spread, 0.10 to 0.20 USD/oz round-trip slippage, and daily US 2Y linked funding markup (+150 to +250 bp/year)` | market=`Spot Gold (XAUUSD) intraday-to-48-hour CFD trading under a 50,000 JPY domestic 20x capital base`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Access genuinely smaller fractional Gold sizing (such as 0.1 oz micro CFD or ETF fractional units) OR operate on a larger capital base (>= 250,000 JPY) where D1 10-weekday swing stops can execute at 1 percent risk per trade without 4.78x discrete-lot capital excursion amplification
+  - Deploy the audited research factory to a distinct non-FX asset class with structural equity risk premia and mean-reverting stress liquidity dynamics (Phase 3 Step 3-B Equity Index CFDs US500 / JP225)
 
 ## 4. Superseded Case Lineage (Inactive Ancestors)
 

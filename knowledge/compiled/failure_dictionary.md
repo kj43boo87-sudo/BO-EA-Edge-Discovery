@@ -1,11 +1,11 @@
-<!-- GENERATED_DO_NOT_EDIT | view=failure_dictionary.md | source_cards_sha256=ede8ba3ed29a7bdec6009d87600293385c5e00874ebb45ed121104f2208fe3cf -->
+<!-- GENERATED_DO_NOT_EDIT | view=failure_dictionary.md | source_cards_sha256=ce6d3e837649cf7c7270a4226b4a185cdc2969b566aa3d3497739726bbdeb6e8 -->
 # Structural Failure Dictionary (Anti-False-Rejection Scoped Catalog)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `ede8ba3ed29a7bdec6009d87600293385c5e00874ebb45ed121104f2208fe3cf`
+> **source_cards_sha256**: `ce6d3e837649cf7c7270a4226b4a185cdc2969b566aa3d3497739726bbdeb6e8`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
-- **Active Structural Failure Cards**: `13` | **Superseded**: `0`
+- **Active Structural Failure Cards**: `14` | **Superseded**: `0`
 
 | Failure ID | Title | Payoff Scope | Timeframe Scope | Linked Cases |
 |---|---|---|---|---|
@@ -22,6 +22,7 @@
 | `FAIL-PSEUDO-PLATEAU-CUMULATIVE` | 累積不等号格子による擬似プラトー錯覚 (Cumulative-Grid Pseudo-Plateau Artifact) | Any BO or FX parameter-grid stability evaluation | All timeframes | `GSR-FAKEOUT-001, GSR-CLIMAX-001` |
 | `FAIL-USDJPY-H4-OVEREXTENSION-REVERSION` | USDJPY H4トレンド伸長×H1高ボラ時のロンドン追いかけ失速 (USDJPY Late-Stage Trend Overextension Trap) | FX continuation breakout with BE + ATR trailing stop | M30 London breakout gated by H4 30-bar OLS trend and H1 480-bar volatility expansion | `GSR-FXREG-001-USDJPY` |
 | `FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD` | 金スポットD1長期保有の標本検定力壁＆最小1oz離散ロット資本振幅増幅 (Gold Spot D1 Multi-Week Statistical Power Wall & 1oz Discrete Lot Capital Amplification) | Single-position Gold spot XAUUSD CFD (0.01 lot = 1 troy oz minimum) with daily ATR volatility stop and 5 to 10 weekday time-stop or trailing exit under a 50,000 JPY domestic 20x account cap | NY-Close D1 bars joined causally (D 22:00 UTC to next weekday 02:00 UTC) with 5 to 10 weekday holding horizons | `GSR-XAUUSD-001` |
+| `FAIL-XAUUSD-H1H4-FRICTION-COMPRESSION-SN-COLLAPSE` | 金スポットH1/H4 SL圧縮による1oz DD壁解消と引き換えの摩擦比率膨張・S/N崩壊 (Gold Spot H1/H4 Stop Compression Friction Dominance & Signal-to-Noise Collapse) | XAUUSD spot CFD at 50,000 JPY domestic 20x leverage (0.01 lot = 1 troy oz minimum) with H1/H4 volatility stops capped at 5 to 10 USD/oz and 24h/48h Friday-capped time-stop or trailing exits | UTC H1 London/NY Asia range breakout (24h horizon) and UTC H4 EMA20 pullback reclaim (48h horizon) gated by causal daily US Treasury 10Y real-yield 20-day shifts | `GSR-XAUUSD-002` |
 
 ## `FAIL-BO5M-BE-WALL` — 5分BO 固定ペイオフ右裾切り捨て障壁 (Fixed-Payout 5m Binary Truncated Right Tail)
 
@@ -236,3 +237,20 @@
   - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W09_decision.md` (SHA-256: `c9dcdcdf35d842c09a2e2784e8637c6f32ef5af6e839cf19b383c0593914a755`) — 2027W09 Director final ruling documenting the D1 n=80 power wall and 1oz discrete capital amplification
   - `[IS_MEASURED_JSON]` `research/gsr_2027w09/stage2_results_summary_gsr_xauusd_001.json` (SHA-256: `96e044be35dadec022105b4177c9b88769371875a2c03991ba0f40c0792083c6`) — Measured Stage 2 IS summary quantifying Track A n=80, 4.78x Mode 2-A vs Mode 1 excursion ratio, and Track B stress liquidation
   - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W09_Stage3_to_W10_Stage1_Handover.md` (SHA-256: `f8440c7f379a93687ac7b695a81b196a6be4eb507ded170f0033c05be01de6af`) — W09 to W10 H1/H4 structural resolution design and W10 graduation gate contract
+
+## `FAIL-XAUUSD-H1H4-FRICTION-COMPRESSION-SN-COLLAPSE` — 金スポットH1/H4 SL圧縮による1oz DD壁解消と引き換えの摩擦比率膨張・S/N崩壊 (Gold Spot H1/H4 Stop Compression Friction Dominance & Signal-to-Noise Collapse)
+
+- **Physical Mechanism (Label-Free)**: On a 50,000 JPY domestic 20x Gold spot CFD account restricted to a minimum discrete contract size of 0.01 lot (1 troy oz), compressing stop-loss distances from daily swing scale (15 to 25 USD/oz) down to H1/H4 intraday-to-48-hour scale (5 to 10 USD/oz) aligns single-trade yen exposure near 1.2 to 1.4 percent of initial capital and removes discrete-lot capital excursion amplification. However, because retail Gold bid-ask spread, round-trip execution slippage, and overnight funding scale proportionally against a much tighter stop denominator while intraday and 48-hour spot excursions remain noise-dominated, transaction friction absorbs over half of raw mid-price movement and sharply compresses per-trade signal-to-noise. Meanwhile, shorter-horizon moving-average pullback reclaims on H4 bars suffer severe adverse selection during volatile trend pauses. Together with the D1 discrete-lot and sample-size barrier, this establishes a structural sizing-versus-friction pincer on 50,000 JPY spot Gold CFDs.
+- **Applicability Scope**:
+  - `payoff_structure`: XAUUSD spot CFD at 50,000 JPY domestic 20x leverage (0.01 lot = 1 troy oz minimum) with H1/H4 volatility stops capped at 5 to 10 USD/oz and 24h/48h Friday-capped time-stop or trailing exits
+  - `timeframe`: UTC H1 London/NY Asia range breakout (24h horizon) and UTC H4 EMA20 pullback reclaim (48h horizon) gated by causal daily US Treasury 10Y real-yield 20-day shifts
+  - `execution_contract`: Strict Bid/Ask sequential tick execution with realistic retail spread, 0.10 to 0.20 USD/oz round-trip slippage, and daily US 2Y linked funding markup (+150 to +250 bp/year)
+  - `market_scope`: Spot Gold (XAUUSD) intraday-to-48-hour CFD trading under a 50,000 JPY domestic 20x capital base
+- **Reopen Conditions (Legitimate Premise Changes)**:
+  - Access genuinely smaller fractional Gold sizing (such as 0.1 oz micro CFD or ETF fractional units) OR operate on a larger capital base (>= 250,000 JPY) where D1 10-weekday swing stops can execute at 1 percent risk per trade without 4.78x discrete-lot capital excursion amplification
+  - Deploy the audited research factory to a distinct non-FX asset class with structural equity risk premia and mean-reverting stress liquidity dynamics (Phase 3 Step 3-B Equity Index CFDs US500 / JP225)
+- **Linked Case IDs**: `GSR-XAUUSD-002`
+- **Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W10_decision.md` (SHA-256: `c2cc53f705db1b09c2124b3f517b8d2d66160640ed8a0e204747f49c0807a29c`) — 2027W10 Director final ruling proving the 50k JPY 1oz-vs-friction pincer and formally graduating Gold spot XAUUSD
+  - `[IS_MEASURED_JSON]` `research/gsr_2027w10/stage2_results_summary_gsr_xauusd_002.json` (SHA-256: `e287af42eb962d0683622502da84c4b0016e2acec8c46a38ce19a4e4855877d3`) — Measured Stage 2 IS summary quantifying 1.29x Mode 2-A vs Mode 1 DD ratio alongside 52.8% friction absorption and H4 pullback collapse
+  - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W10_Stage3_to_W11_Stage1_Handover.md` (SHA-256: `7b35df57378365aec3849a946f91758d9274a104546fbb5964856867ef4ea0bb`) — W10 Gold graduation handover to DIAG-POSTLOSS-RETRY-001 and W11 Phase 3 Step 3-B Equity Index CFDs
