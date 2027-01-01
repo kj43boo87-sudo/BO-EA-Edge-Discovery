@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-EQIDX-OVERNIGHT-FRICTION-AND-20D-FUNDING-PINCER",
+  "immutable": true,
+  "supersedes": null,
+  "title": "株価指数CFD 短期オーバーナイト摩擦税 vs 20日長期保有累積金利税の構造挟み撃ち (Equity Index CFD Two-Sided Cost Pincer: Overnight Friction vs 20d Cumulative Funding Drag)",
+  "physical_mechanism_label_free": "Retail leveraged equity index CFDs (US500 and JP225) face a two-sided structural cost pincer across holding horizons when evaluated conservatively without dividend credits: (1) On 1-night overnight sessions (Close to next Open), a genuine gross overnight risk premium exists relative to intraday noise, but nightly retail CFD round-trip spread and slippage alone exceed the entire gross overnight premium even before overnight sovereign-plus-broker funding markups, with multi-day weekend and holiday holds amplifying the financing burden further. (2) Stretching the holding horizon to 20 trading days compresses entry-exit spread drag to a minor fraction of stop width, yet cumulative multi-week overnight financing across roughly 28 calendar days consumes the gross trend gain while calm-volatility gating misses high-return post-drawdown rebounds relative to passive unconditional index exposure. Together with intermediate 4-to-5-day swings and deeply adverse short-side drift, retail leveraged equity index CFDs cannot structurally outperform passive zero-funding spot index vehicles.",
+  "applicability_scope": {
+    "payoff_structure": "US500 (^GSPC) and JP225 (^N225) retail domestic 10x MICRO CFD positions across 1-night overnight, intermediate 4-to-5-day swing, and 20-trading-day trend horizons under conservative zero dividend credit",
+    "timeframe": "1-night overnight (Close[d] to Open[d+1]), 4-to-5-day daily swing, and 20-trading-day low-turnover daily trend horizons",
+    "execution_contract": "Realistic retail round-trip spread plus slippage (US500 0.7pt / JP225 12pt), causal daily US 2Y / Japan 2Y sovereign funding plus retail broker markup, conservative daily OHLC SL-first and honest gap-through-SL fills, and zero dividend credit",
+    "market_scope": "Major developed-market equity index CFDs (US500 and JP225) traded via retail leveraged CFD contracts on a 50,000 JPY domestic 10x account"
+  },
+  "reopen_conditions": [
+    "Only via zero-funding and low-fee spot index ETFs or institutional index futures with full dividend capture and institutional execution costs (outside the retail leveraged CFD vehicle scope)",
+    "Pivot primary exploration to higher-volatility alternative asset classes with stronger structural inefficiencies, starting with Phase 3 Step 3-C crypto BTCUSD on verified IS-only historical data under strict domestic leverage and micro-lot economics auditing"
+  ],
+  "linked_case_ids": [
+    "GSR-EQIDX-002"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W12_decision.md",
+      "sha256": "55133411e4aa5cec99f6688745af1a46595da4f2dc97c9fd65a56012f6cbfa7e",
+      "note": "2027W12 Director final ruling proving the overnight friction versus 20-day cumulative funding cost pincer and graduating Equity Index CFD"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w12/stage2_results_summary_gsr_eqidx_002.json",
+      "sha256": "e52a612df953d957830871cda71d6e5dc7fb3d1eadcb32f6e95bddc2c0949d34",
+      "note": "Measured Stage 2 IS summary quantifying gross-to-friction-to-funding decomposition across 16 overnight and 20-day trend series"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W12_Stage3_to_W13_Stage1_Handover.md",
+      "sha256": "2c73b488754c2b9eb98624e4290c0969cdde48724a1323b1d4c95de842d151c7",
+      "note": "W12 Stage 3 handover documenting Equity Index CFD formal graduation and W13 pivot to Phase 3 Step 3-C Crypto BTCUSD"
+    }
+  ]
+}
