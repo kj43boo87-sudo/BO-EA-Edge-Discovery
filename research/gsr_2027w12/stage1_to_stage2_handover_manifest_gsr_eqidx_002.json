@@ -1,0 +1,721 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W12-S1-EQIDX-002",
+  "week_id": "GSR-2027W12",
+  "candidate_id": "GSR-EQIDX-002",
+  "strategy_track": "PHASE3_STEP3B_EQUITY_INDEX_CFD_ROUND2_FINAL_GRADUATION_GATE",
+  "stage": "STAGE1_PURE_LABEL_FREE_OVERNIGHT_AND_LOW_TURNOVER_TREND_PROFILING",
+  "script_version": "1.0.0",
+  "generated_at_jst": "2027-01-01T17:06:12+09:00",
+  "machine": "DESKTOP-0CRNJJ1 (Minisforum M1 Pro)",
+  "python_version": "3.12.10",
+  "oos_locked": true,
+  "oos_outcomes_locked": true,
+  "oos_rows_inspected": 0,
+  "external_network_calls": 0,
+  "pure_label_free_verified": true,
+  "forbidden_23_columns_found": 0,
+  "elapsed_seconds": 1.37,
+  "resource_telemetry": {
+    "label": "gsr_2027w12_s1_eqidx002",
+    "memory_unit": "GiB (1024^3 bytes)",
+    "started_at_jst": "2027-01-01T17:06:10.913515+09:00",
+    "ended_at_jst": "2027-01-01T17:06:12.272644+09:00",
+    "elapsed_sec": 1.3652,
+    "sample_count": 4,
+    "peak_process_tree_rss_gib": 0.2611,
+    "peak_process_count": 1,
+    "min_system_avail_ram_gib": 53.0439,
+    "peak_cpu_percent": 7.3,
+    "limits_gib": {
+      "warning_rss_gib": 22.0,
+      "max_process_tree_ram_gib": 24.0,
+      "min_system_avail_ram_gib": 10.0
+    },
+    "warning_triggered": false,
+    "new_work_halted": false,
+    "shared_stop_signaled": false,
+    "breached": false,
+    "breach_kind": null,
+    "breach_reason": null,
+    "breach_evidence_path": null,
+    "cpu_temperature": {
+      "available": false,
+      "max_temp_c": null,
+      "mean_temp_c": null,
+      "source": "unavailable_on_platform",
+      "note": "CPU temperature sensors are not exposed via psutil or non-admin WMI on Windows 11."
+    },
+    "forced_thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYARROW_NUM_THREADS": "1"
+    }
+  },
+  "gate1_verified_count": 11,
+  "gate1_results": [
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md",
+      "expected_sha256": "0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9",
+      "actual_sha256": "0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9",
+      "matched": true,
+      "name": "MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md",
+      "size_bytes": 6107
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\GSR-2027W11_decision.md",
+      "expected_sha256": "67453574a500d4c23c49d7d4b8727631cb77c61134047c358e842953ea3c5706",
+      "actual_sha256": "67453574a500d4c23c49d7d4b8727631cb77c61134047c358e842953ea3c5706",
+      "matched": true,
+      "name": "GSR-2027W11_decision.md",
+      "size_bytes": 18670
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\00_Project_Control\\GSR-2027W11_Stage3_to_W12_Stage1_Handover.md",
+      "expected_sha256": "f9c8091df713211ed76ce739c176f92ea751c516e6dc43de876b6c3e62c34ae3",
+      "actual_sha256": "f9c8091df713211ed76ce739c176f92ea751c516e6dc43de876b6c3e62c34ae3",
+      "matched": true,
+      "name": "GSR-2027W11_Stage3_to_W12_Stage1_Handover.md",
+      "size_bytes": 12008
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\knowledge\\compiled\\stage1_label_free_brief.md",
+      "expected_sha256": "b6f10234e087c255588cb5fb2490e8093dbb49ba4e439da0784621068e50db32",
+      "actual_sha256": "b6f10234e087c255588cb5fb2490e8093dbb49ba4e439da0784621068e50db32",
+      "matched": true,
+      "name": "stage1_label_free_brief.md (KC01 26 cases / 15 failures)",
+      "size_bytes": 56239
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\knowledge\\compiled\\explored_space_matrix.md",
+      "expected_sha256": "d12dce59b979c52f0ede9a8a4c11c5fb6c8abdb0344640a7b6c7900af0275fdd",
+      "actual_sha256": "d12dce59b979c52f0ede9a8a4c11c5fb6c8abdb0344640a7b6c7900af0275fdd",
+      "matched": true,
+      "name": "explored_space_matrix.md (KC01 26 cases / 15 failures)",
+      "size_bytes": 5971
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w11\\indices_parquet_is_manifest.json",
+      "expected_sha256": "fa1f00639a9d93e03e3f2dcfbdc8a26ac52de36b5a7a7fe3d6494eaff220b1c6",
+      "actual_sha256": "fa1f00639a9d93e03e3f2dcfbdc8a26ac52de36b5a7a7fe3d6494eaff220b1c6",
+      "matched": true,
+      "name": "indices_parquet_is_manifest.json (W11 frozen US500/JP225 IS Parquet)",
+      "size_bytes": 5499
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\BO-EA-Edge-Discovery\\research\\gsr_2027w08\\macro_is_manifest_gsr_2027w08.json",
+      "expected_sha256": "ff7516047b156e7edfa441cb00ab40e1103b3ab388b2dca8387a54651a9fc737",
+      "actual_sha256": "ff7516047b156e7edfa441cb00ab40e1103b3ab388b2dca8387a54651a9fc737",
+      "matched": true,
+      "name": "macro_is_manifest_gsr_2027w08.json (W08 frozen US2Y/JP2Y/VIX/SP500)",
+      "size_bytes": 11778
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\data\\parquet_is\\parquet_is_manifest.json",
+      "expected_sha256": "de7655d2f2db250f73d4176b7ec63a6d7e3f1349f5700715212cdb07672e09f7",
+      "actual_sha256": "de7655d2f2db250f73d4176b7ec63a6d7e3f1349f5700715212cdb07672e09f7",
+      "matched": true,
+      "name": "parquet_is_manifest.json (v1.3 frozen — read-only USDJPY M1 for JPY conversion)",
+      "size_bytes": 63702
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\data\\parquet_is_indices\\US500_d1_is_2014_2021.parquet",
+      "expected_sha256": "29de0113ec464daef5932c074acf83a77c70cd6dfc52e85d05e851e702ece438",
+      "actual_sha256": "29de0113ec464daef5932c074acf83a77c70cd6dfc52e85d05e851e702ece438",
+      "matched": true,
+      "name": "US500_d1_is_2014_2021.parquet (W11 SSD)",
+      "size_bytes": 88037
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\data\\parquet_is_indices\\JP225_d1_is_2014_2021.parquet",
+      "expected_sha256": "5a7c2b15e31a4a45ca6fa6f69dbcaaec38116685c46a08c0920485ce78f8d432",
+      "actual_sha256": "5a7c2b15e31a4a45ca6fa6f69dbcaaec38116685c46a08c0920485ce78f8d432",
+      "matched": true,
+      "name": "JP225_d1_is_2014_2021.parquet (W11 SSD)",
+      "size_bytes": 83611
+    },
+    {
+      "path": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w08\\is_2014h2_2021_macro_long_gsr_2027w08.parquet",
+      "expected_sha256": "da6ebe42012eb0a6c64b2ac070f53f551bdc15ef1a30a476df4ef78064827e05",
+      "actual_sha256": "da6ebe42012eb0a6c64b2ac070f53f551bdc15ef1a30a476df4ef78064827e05",
+      "matched": true,
+      "name": "is_2014h2_2021_macro_long_gsr_2027w08.parquet (W08 SSD)",
+      "size_bytes": 83731
+    }
+  ],
+  "local_ssd_ledgers": {
+    "parquet": {
+      "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w12\\is_2015_2021_opportunity_ledger_gsr_eqidx_002.parquet",
+      "rows": 3473,
+      "columns": 84,
+      "size_bytes": 1135759,
+      "sha256": "bc903c648b3459961fc60428633c0f93652aed2ec1387895a2379e4745fc4d67",
+      "storage_scope": "LOCAL_SSD_ONLY_NEVER_GIT_OR_DRIVE"
+    },
+    "csv": {
+      "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w12\\is_2015_2021_opportunity_ledger_gsr_eqidx_002.csv",
+      "rows": 3473,
+      "size_bytes": 3079188,
+      "sha256": "912426d694e56ebfbb35899011702a880a79bd4eac3bf44726b8f0f86ca7091e",
+      "storage_scope": "LOCAL_SSD_ONLY_NEVER_GIT_OR_DRIVE"
+    }
+  },
+  "population_summary": {
+    "total_ledger_rows": 3473,
+    "track_a_uncond_us500": 1762,
+    "track_a_uncond_jp225": 1708,
+    "track_a_uncond_total": 3470,
+    "track_a_vix20_us500": 1210,
+    "track_a_vix20_jp225": 882,
+    "track_a_vix20_total": 2092,
+    "track_a_vix25_us500": 1386,
+    "track_a_vix25_jp225": 1019,
+    "track_a_vix25_total": 2405,
+    "track_a_vix30_us500": 1472,
+    "track_a_vix30_jp225": 1098,
+    "track_a_vix30_total": 2570,
+    "track_b_uncond_us500": 1743,
+    "track_b_uncond_jp225": 1689,
+    "track_b_uncond_total": 3432,
+    "track_b_rv16_nonov_us500": 61,
+    "track_b_rv16_nonov_jp225": 41,
+    "track_b_rv16_nonov_total": 102,
+    "track_b_rv20_all_us500": 963,
+    "track_b_rv20_all_jp225": 618,
+    "track_b_rv20_all_total": 1581,
+    "track_b_rv20_nonov_us500": 64,
+    "track_b_rv20_nonov_jp225": 48,
+    "track_b_rv20_nonov_total": 112,
+    "track_b_rv25_nonov_us500": 64,
+    "track_b_rv25_nonov_jp225": 51,
+    "track_b_rv25_nonov_total": 115
+  },
+  "conservation_by_symbol": {
+    "US500": {
+      "conservation_track_a": {
+        "total_is_2015_2021_rows": 1763,
+        "excl_horizon_outside_is": 1,
+        "excl_indicator_warmup_nan": 0,
+        "excl_macro_missing_or_stale": 0,
+        "excl_usdjpy_missing_or_stale": 0,
+        "eligible_valid_rows": 1762
+      },
+      "conservation_track_b": {
+        "total_is_2015_2021_rows": 1763,
+        "excl_horizon_outside_is": 20,
+        "excl_indicator_warmup_nan": 0,
+        "excl_macro_missing_or_stale": 0,
+        "excl_usdjpy_missing_or_stale": 0,
+        "eligible_valid_rows": 1743
+      }
+    },
+    "JP225": {
+      "conservation_track_a": {
+        "total_is_2015_2021_rows": 1710,
+        "excl_horizon_outside_is": 1,
+        "excl_indicator_warmup_nan": 0,
+        "excl_macro_missing_or_stale": 1,
+        "excl_usdjpy_missing_or_stale": 0,
+        "eligible_valid_rows": 1708
+      },
+      "conservation_track_b": {
+        "total_is_2015_2021_rows": 1710,
+        "excl_horizon_outside_is": 20,
+        "excl_indicator_warmup_nan": 0,
+        "excl_macro_missing_or_stale": 1,
+        "excl_usdjpy_missing_or_stale": 0,
+        "eligible_valid_rows": 1689
+      }
+    }
+  },
+  "causality_lag_audit": {
+    "US500": {
+      "vix_lag_hours_a": {
+        "mean": 33.1555,
+        "p50": 22.0,
+        "p95": 71.0,
+        "max": 95.0,
+        "min": 22.0
+      },
+      "vix_lag_hours_b": {
+        "mean": 26.6285,
+        "p50": 15.5,
+        "p95": 64.5,
+        "max": 88.5,
+        "min": 15.5
+      },
+      "usdjpy_lag_min_a": {
+        "mean": 1.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "min": 1.0
+      },
+      "usdjpy_lag_min_b": {
+        "mean": 1.0333,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 58.0,
+        "min": 1.0
+      }
+    },
+    "JP225": {
+      "vix_lag_hours_a": {
+        "mean": 18.6792,
+        "p50": 8.0,
+        "p95": 56.0,
+        "max": 80.0,
+        "min": 8.0
+      },
+      "vix_lag_hours_b": {
+        "mean": 12.643,
+        "p50": 2.0,
+        "p95": 50.0,
+        "max": 74.0,
+        "min": 2.0
+      },
+      "usdjpy_lag_min_a": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "usdjpy_lag_min_b": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      }
+    }
+  },
+  "yearly_signal_counts": {
+    "track_a_official": {
+      "US500": {
+        "2015": 187,
+        "2016": 203,
+        "2017": 251,
+        "2018": 197,
+        "2019": 220,
+        "2020": 98,
+        "2021": 230
+      },
+      "JP225": {
+        "2015": 180,
+        "2016": 61,
+        "2017": 244,
+        "2018": 170,
+        "2019": 101,
+        "2020": 92,
+        "2021": 171
+      },
+      "TOTAL": {
+        "2015": 367,
+        "2016": 264,
+        "2017": 495,
+        "2018": 367,
+        "2019": 321,
+        "2020": 190,
+        "2021": 401
+      }
+    },
+    "track_b_official_nonoverlap": {
+      "US500": {
+        "2015": 9,
+        "2016": 10,
+        "2017": 12,
+        "2018": 9,
+        "2019": 9,
+        "2020": 5,
+        "2021": 10
+      },
+      "JP225": {
+        "2015": 9,
+        "2016": 3,
+        "2017": 11,
+        "2018": 9,
+        "2019": 6,
+        "2020": 4,
+        "2021": 6
+      },
+      "TOTAL": {
+        "2015": 18,
+        "2016": 13,
+        "2017": 23,
+        "2018": 18,
+        "2019": 15,
+        "2020": 9,
+        "2021": 16
+      }
+    }
+  },
+  "grid_9cell_counts": {
+    "track_a": {
+      "US500": {
+        "[0, 5)|(0, 14)": 206,
+        "[0, 5)|[14, 19)": 288,
+        "[0, 5)|[19, 25)": 61,
+        "[5, 10)|(0, 14)": 407,
+        "[5, 10)|[14, 19)": 125,
+        "[5, 10)|[19, 25)": 53,
+        "[10, inf)|(0, 14)": 27,
+        "[10, inf)|[14, 19)": 109,
+        "[10, inf)|[19, 25)": 110
+      },
+      "JP225": {
+        "[0, 5)|(0, 14)": 131,
+        "[0, 5)|[14, 19)": 163,
+        "[0, 5)|[19, 25)": 54,
+        "[5, 10)|(0, 14)": 180,
+        "[5, 10)|[14, 19)": 79,
+        "[5, 10)|[19, 25)": 30,
+        "[10, inf)|(0, 14)": 208,
+        "[10, inf)|[14, 19)": 88,
+        "[10, inf)|[19, 25)": 86
+      },
+      "TOTAL": {
+        "[0, 5)|(0, 14)": 337,
+        "[0, 5)|[14, 19)": 451,
+        "[0, 5)|[19, 25)": 115,
+        "[5, 10)|(0, 14)": 587,
+        "[5, 10)|[14, 19)": 204,
+        "[5, 10)|[19, 25)": 83,
+        "[10, inf)|(0, 14)": 235,
+        "[10, inf)|[14, 19)": 197,
+        "[10, inf)|[19, 25)": 196
+      }
+    },
+    "track_b": {
+      "US500": {
+        "(0, 2.5)|(0, 10)": 24,
+        "(0, 2.5)|[10, 15)": 9,
+        "(0, 2.5)|[15, 20)": 7,
+        "[2.5, 5.0)|(0, 10)": 11,
+        "[2.5, 5.0)|[10, 15)": 5,
+        "[2.5, 5.0)|[15, 20)": 3,
+        "[5.0, inf)|(0, 10)": 0,
+        "[5.0, inf)|[10, 15)": 1,
+        "[5.0, inf)|[15, 20)": 4
+      },
+      "JP225": {
+        "(0, 2.5)|(0, 10)": 4,
+        "(0, 2.5)|[10, 15)": 13,
+        "(0, 2.5)|[15, 20)": 11,
+        "[2.5, 5.0)|(0, 10)": 1,
+        "[2.5, 5.0)|[10, 15)": 3,
+        "[2.5, 5.0)|[15, 20)": 5,
+        "[5.0, inf)|(0, 10)": 3,
+        "[5.0, inf)|[10, 15)": 5,
+        "[5.0, inf)|[15, 20)": 3
+      },
+      "TOTAL": {
+        "(0, 2.5)|(0, 10)": 28,
+        "(0, 2.5)|[10, 15)": 22,
+        "(0, 2.5)|[15, 20)": 18,
+        "[2.5, 5.0)|(0, 10)": 12,
+        "[2.5, 5.0)|[10, 15)": 8,
+        "[2.5, 5.0)|[15, 20)": 8,
+        "[5.0, inf)|(0, 10)": 3,
+        "[5.0, inf)|[10, 15)": 6,
+        "[5.0, inf)|[15, 20)": 7
+      }
+    }
+  },
+  "economics_audit": {
+    "track_a_overnight_micro10x": {
+      "US500": {
+        "n": 1386,
+        "weekend_holiday_share_pct": 21.43,
+        "friction_tax_pct_r": {
+          "mean": 3.4342,
+          "p50": 3.3975,
+          "p95": 4.5205,
+          "max": 4.6838,
+          "min": 1.6889
+        },
+        "friction_tax_pct_ovn_atr": {
+          "mean": 19.427,
+          "p50": 13.362,
+          "p95": 58.4448,
+          "max": 108.6153,
+          "min": 3.3777
+        },
+        "funding_1d_tax_pct_r": {
+          "mean": 1.1555,
+          "p50": 1.1444,
+          "p95": 1.6767,
+          "max": 1.7863,
+          "min": 0.5172
+        },
+        "funding_3d_tax_pct_r": {
+          "mean": 3.4666,
+          "p50": 3.4331,
+          "p95": 5.0301,
+          "max": 5.3589,
+          "min": 1.5515
+        },
+        "funding_real_tax_pct_r": {
+          "mean": 1.6734,
+          "p50": 1.2274,
+          "p95": 4.1397,
+          "max": 6.7799,
+          "min": 0.5172
+        },
+        "risk_1r_micro_jpy": {
+          "mean": 240.9745,
+          "p50": 227.1549,
+          "p95": 370.7596,
+          "max": 436.8987,
+          "min": 156.2989
+        },
+        "risk_1r_micro_pct_50k": {
+          "mean": 0.4819,
+          "p50": 0.4543,
+          "p95": 0.7415,
+          "max": 0.8738,
+          "min": 0.3126
+        }
+      },
+      "JP225": {
+        "n": 1019,
+        "weekend_holiday_share_pct": 22.57,
+        "friction_tax_pct_r": {
+          "mean": 5.7145,
+          "p50": 5.7402,
+          "p95": 8.0489,
+          "max": 9.3378,
+          "min": 2.7977
+        },
+        "friction_tax_pct_ovn_atr": {
+          "mean": 11.8703,
+          "p50": 11.5286,
+          "p95": 18.2653,
+          "max": 23.8234,
+          "min": 5.5954
+        },
+        "funding_1d_tax_pct_r": {
+          "mean": 0.5348,
+          "p50": 0.5332,
+          "p95": 0.6915,
+          "max": 0.7434,
+          "min": 0.2549
+        },
+        "funding_3d_tax_pct_r": {
+          "mean": 1.6045,
+          "p50": 1.5995,
+          "p95": 2.0746,
+          "max": 2.2301,
+          "min": 0.7647
+        },
+        "funding_real_tax_pct_r": {
+          "mean": 0.8029,
+          "p50": 0.5984,
+          "p95": 2.0493,
+          "max": 6.8619,
+          "min": 0.2691
+        },
+        "risk_1r_micro_jpy": {
+          "mean": 227.3719,
+          "p50": 209.0502,
+          "p95": 357.0318,
+          "max": 428.9217,
+          "min": 128.5101
+        },
+        "risk_1r_micro_pct_50k": {
+          "mean": 0.4547,
+          "p50": 0.4181,
+          "p95": 0.7141,
+          "max": 0.8578,
+          "min": 0.257
+        }
+      },
+      "COMBINED": {
+        "n": 2405,
+        "weekend_holiday_share_pct": 21.91,
+        "friction_tax_pct_r": {
+          "mean": 4.4004,
+          "p50": 4.1136,
+          "p95": 7.7304,
+          "max": 9.3378,
+          "min": 1.6889
+        },
+        "friction_tax_pct_ovn_atr": {
+          "mean": 16.2252,
+          "p50": 11.9773,
+          "p95": 46.0487,
+          "max": 108.6153,
+          "min": 3.3777
+        },
+        "funding_1d_tax_pct_r": {
+          "mean": 0.8925,
+          "p50": 0.8073,
+          "p95": 1.6402,
+          "max": 1.7863,
+          "min": 0.2549
+        },
+        "funding_3d_tax_pct_r": {
+          "mean": 2.6776,
+          "p50": 2.4219,
+          "p95": 4.9205,
+          "max": 5.3589,
+          "min": 0.7647
+        },
+        "funding_real_tax_pct_r": {
+          "mean": 1.3046,
+          "p50": 1.0009,
+          "p95": 3.7238,
+          "max": 6.8619,
+          "min": 0.2691
+        },
+        "risk_1r_micro_jpy": {
+          "mean": 235.2111,
+          "p50": 219.6072,
+          "p95": 367.903,
+          "max": 436.8987,
+          "min": 128.5101
+        },
+        "risk_1r_micro_pct_50k": {
+          "mean": 0.4704,
+          "p50": 0.4392,
+          "p95": 0.7358,
+          "max": 0.8738,
+          "min": 0.257
+        }
+      },
+      "concurrent_sweep": {
+        "trade_count": 2405,
+        "peak_concurrent_positions": 2,
+        "dual_index_overlap_events": 2024,
+        "peak_concurrent_margin_10x_micro_jpy": 8410.94,
+        "min_concurrent_mmr_10x_micro_pct_50k": 594.46
+      }
+    },
+    "track_b_20d_trend_micro10x": {
+      "US500": {
+        "n": 64,
+        "friction_tax_pct_sl": {
+          "mean": 1.2445,
+          "p50": 1.2739,
+          "p95": 1.6802,
+          "max": 1.714,
+          "min": 0.462
+        },
+        "funding_28d_tax_pct_sl": {
+          "mean": 11.5644,
+          "p50": 11.468,
+          "p95": 17.4732,
+          "max": 18.3342,
+          "min": 4.2683
+        },
+        "funding_real_tax_pct_sl": {
+          "mean": 11.373,
+          "p50": 11.2591,
+          "p95": 17.322,
+          "max": 17.6822,
+          "min": 4.2683
+        },
+        "risk_1r_micro_jpy": {
+          "mean": 682.1957,
+          "p50": 618.2615,
+          "p95": 1059.8641,
+          "max": 1652.5194,
+          "min": 441.5274
+        },
+        "risk_1r_micro_pct_50k": {
+          "mean": 1.3644,
+          "p50": 1.2365,
+          "p95": 2.1197,
+          "max": 3.305,
+          "min": 0.8831
+        }
+      },
+      "JP225": {
+        "n": 48,
+        "friction_tax_pct_sl": {
+          "mean": 2.476,
+          "p50": 2.5644,
+          "p95": 3.1126,
+          "max": 3.3967,
+          "min": 1.4164
+        },
+        "funding_28d_tax_pct_sl": {
+          "mean": 6.389,
+          "p50": 6.6718,
+          "p95": 7.4417,
+          "max": 7.6981,
+          "min": 4.1896
+        },
+        "funding_real_tax_pct_sl": {
+          "mean": 6.4901,
+          "p50": 6.7076,
+          "p95": 7.7199,
+          "max": 8.6815,
+          "min": 4.1896
+        },
+        "risk_1r_micro_jpy": {
+          "mean": 510.7947,
+          "p50": 467.9546,
+          "p95": 778.3868,
+          "max": 847.2439,
+          "min": 353.2875
+        },
+        "risk_1r_micro_pct_50k": {
+          "mean": 1.0216,
+          "p50": 0.9359,
+          "p95": 1.5568,
+          "max": 1.6945,
+          "min": 0.7066
+        }
+      },
+      "COMBINED": {
+        "n": 112,
+        "friction_tax_pct_sl": {
+          "mean": 1.7722,
+          "p50": 1.5991,
+          "p95": 3.0344,
+          "max": 3.3967,
+          "min": 0.462
+        },
+        "funding_28d_tax_pct_sl": {
+          "mean": 9.3464,
+          "p50": 8.189,
+          "p95": 17.0415,
+          "max": 18.3342,
+          "min": 4.1896
+        },
+        "funding_real_tax_pct_sl": {
+          "mean": 9.2803,
+          "p50": 8.2027,
+          "p95": 16.4916,
+          "max": 17.6822,
+          "min": 4.1896
+        },
+        "risk_1r_micro_jpy": {
+          "mean": 608.7381,
+          "p50": 542.4056,
+          "p95": 978.6568,
+          "max": 1652.5194,
+          "min": 353.2875
+        },
+        "risk_1r_micro_pct_50k": {
+          "mean": 1.2175,
+          "p50": 1.0848,
+          "p95": 1.9573,
+          "max": 3.305,
+          "min": 0.7066
+        }
+      },
+      "concurrent_sweep": {
+        "trade_count": 112,
+        "peak_concurrent_positions": 2,
+        "dual_index_overlap_events": 72,
+        "peak_concurrent_margin_10x_micro_jpy": 8224.81,
+        "min_concurrent_mmr_10x_micro_pct_50k": 607.92
+      }
+    }
+  },
+  "report_md_sha256": "4bb8153a1ecd9956768abc3c3aed3df69484a010ae387aef6b7d8c6cdcfbd4a9"
+}
