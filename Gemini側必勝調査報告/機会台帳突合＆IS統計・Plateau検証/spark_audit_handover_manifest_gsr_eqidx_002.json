@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W12-S2-EQIDX-002",
+  "week_id": "GSR-2027W12",
+  "candidate_id": "GSR-EQIDX-002",
+  "generated_at_jst": "2027-01-01T17:27:18+09:00",
+  "oos_locked": true,
+  "oos_outcomes_locked": true,
+  "oos_rows_inspected": 0,
+  "external_network_calls": 0,
+  "dividend_credit_policy": "CONSERVATIVE_ZERO_DIVIDEND_CREDIT_ON_LONG",
+  "graduation_verdict": {
+    "official_m2_passed_count": 0,
+    "trigger_equity_index_graduation_to_btcusd": true,
+    "overall_verdict": "IS_FAIL_0_OF_2_PROVISIONAL_FREEZE_TRIGGER_EQUITY_INDEX_GRADUATION_TO_BTCUSD"
+  },
+  "official_m2_summary": {
+    "TRACK_A_OVERNIGHT_LONG": {
+      "n": 2405,
+      "mean_r_s01_base": -0.027408104331572314,
+      "clb_975_t": -0.05048055773077683,
+      "clb_bonf2": -0.05379686601747338,
+      "verdict": {
+        "c1_stat": false,
+        "c2_stress": false,
+        "c3_robustness": false,
+        "c4_capital_50k_micro10x": false,
+        "criteria_passed": 0,
+        "all_criteria_passed": false,
+        "series_verdict": "IS_FAIL_CANDIDATE_REJECT"
+      }
+    },
+    "TRACK_B_20D_EXIT_A_LSR": {
+      "n": 136,
+      "mean_r_s01_base": -0.027667773815533276,
+      "clb_975_t": -0.26581105744482697,
+      "clb_bonf2": -0.30060908219410637,
+      "verdict": {
+        "c1_stat": false,
+        "c2_stress": false,
+        "c3_robustness": false,
+        "c4_capital_50k_micro10x": false,
+        "criteria_passed": 0,
+        "all_criteria_passed": false,
+        "series_verdict": "IS_FAIL_CANDIDATE_REJECT"
+      }
+    }
+  },
+  "deliverables_sha256": {
+    "GSR-2027W12_Stage2_EQIDX002_Report.md": "a5e3661b100c9457867b5dc49785e648e683ffdd671befd3afaddd9555d8f889",
+    "stage2_results_summary_gsr_eqidx_002.json": "e52a612df953d957830871cda71d6e5dc7fb3d1eadcb32f6e95bddc2c0949d34",
+    "stage2_eqidx002_summary_and_funding_stress_gsr_2027w12.csv": "29a1a1cb87fab1b50b67b893c6ffa21590f6d87f256bee88680bc44b7f63f18f",
+    "stage2_eqidx002_9cell_yearly_symbol_gsr_2027w12.csv": "d05a22068d9291c7e38b4ec6de80b362ca717d9dc29511d4c29adc42b403cab1",
+    "stage2_eqidx002_portfolio_streaks_dd_gsr_2027w12.csv": "67bfd56ce012de3ce31061480437d34cc8646790fbbf3ce7190c191b75b74d93",
+    "is_2015_2021_stage2_trade_outcomes_gsr_eqidx_002.parquet": "a3b1e3ed04ea04f66745fee3b3568634f00c39a3660fadc3284dbbd4c8c1b7b0"
+  }
+}

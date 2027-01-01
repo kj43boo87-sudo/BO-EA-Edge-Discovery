@@ -1,9 +1,9 @@
-# BO-EA-Edge-Discovery 正本資産台帳（INDEX.md — GSR-2027W11 最終確定版・Phase 3 Step 3-B 初戦 `GSR-EQIDX-001` 永久凍結 ＆ 国内 10 倍 MICRO CFD 口座適合性確定 ➔ Step 1 `DIAG-TECH-SWING-001`［EMA20/80/300 5トラック］➔ Step 2 W12 別市場＆外部データ融合転換）
+# BO-EA-Edge-Discovery 正本資産台帳（INDEX.md — GSR-2027W12 最終確定版・Phase 3 Step 3-B Round 2 最終決戦 `GSR-EQIDX-002` 永久凍結 ＆ 株価指数 CFD 正式卒業 ➔ オーナー承認 案 B：Phase 3 Step 3-C 暗号資産 `BTCUSD` 始動）
 
 - **最終更新日**: 2027-01-01 (JST)
-- **更新レコード**: `GSR-202701-W7-FRI`（`GSR-2027W11` / `GSR-2027W11-S3-CLOSE`: **`GSR-EQIDX-001`［Phase 3 Step 3-B 初戦 株価指数 CFD `US500 / JP225`・IS 専用日次 OHLC Parquet ＋ W08 `US2Y/JP2Y/VIX`・日次 OHLC 厳格 SL 先行＆翌日寄りギャップ貫通誠実約定・配当 `0.0 pt` 保守前提・ゼロベース `M=2` LONG ONLY］IS 不通過最終裁定 `IS_FAIL_PERMANENT_FREEZE`（オーナー承認ファストクローズ ➔ Step 1 納得診断 `DIAG-TECH-SWING-001`［EMA20/80/300 事前固定・5 トラック］➔ Step 2 W12 別市場［株価指数 Round 2 / 暗号資産 `BTCUSD`］＆外部データ融合転換）** — 公式 `M=2` `0/2` 不通過［Track A `1/4`: `n=191`, 粗 `+0.0541R` ➔ 摩擦 `-0.0266R` ➔ 金利 `-0.0199R` ➔ `s01_base_200bp +0.0076R, WR 52.4%, PF 1.019, CLB -0.1210, Bonf(2) -0.1397, s02 -0.0266R, US +0.1015 vs JP -0.1023 (I²=56.6%), 対無条件5d -0.0476R (p=0.7297), M1 DD 12.69%, MICRO 10x +6,040円 / DD 10.81% (乖離 0.85x) / minMMR 633.9%` / Track B `2/4`: `n=155`, 粗 `+0.1242R` ➔ 摩擦 `-0.0260R` ➔ 金利 `-0.0150R` ➔ `s01_base_200bp +0.0832R, WR 55.5%, PF 1.242, CLB -0.0894, Bonf(2) -0.1146, s02 +0.0514R, US +0.1323 & JP +0.0335 (I²=0.0%), BYE(2017) -0.0177R, 黒字 4/7年, 対無条件4d +0.0331R (p=0.3416), M1 DD 8.69%, MICRO 10x +7,675円 / DD 7.67% (乖離 0.88x) / minMMR 706.1%`］・副次 `EXIT_B` `0/2`・合成 A+B `n=294 (+0.0916R, CLB -0.0209, MICRO +21,137円 / DD 6.92%)`・逆方向 SHORT 全負（`-0.0081R / -0.1095R`）・国内 10 倍 MICRO 株価指数 CFD の 5 万円口座適合性を実証（STANDARD 10x は DD `49–93%` で実行不能）・OOS 完全非接触 `oos_rows_inspected=0`（`US500 / JP225` 2022–2026 100% 未開封維持）・Spark 独立監査はオーナー承認 Fast-Close 規定 `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY`（虚偽成果物ゼロ・総監督 Python 独立検算全 `12` 系列＆`8,252` トレード一致）・**KC01 Append-Only 実運用更新（26戦略［現役23/世代交代3］＋15敗因・既存39カード0バイト非改変・5/5 Lint PASS）**・全156回帰テスト PASS）
-- **M1 Pro ローカルGit正本**: `C:\GSR_EdgeDiscovery\BO-EA-Edge-Discovery`（`core.autocrlf false` / `core.eol lf` / 統合ブランチ `gsr/2027w11-stage3-close`・`main 62f6f7f` 非改変・未 Push）
-- **OOS保護状態**: `oos_locked=True` / `oos_outcomes_locked=True`（**W11 `oos_rows_inspected=0`・`US500 / JP225` 2022–2026 100% `UNTOUCHED_LOCKED` 維持**；`XAUUSD` 2022–2026 100% `UNTOUCHED_LOCKED` 継続；`AUDJPY` 2022–2026 ロンドン M30 帯域は W05 消費済 `CONSUMED_VIEWED_EVAL_LOCKED` 継続；`USDJPY` / `EURUSD` 非フィキシング帯域および Multi-Day D1 OOS 帯域は `UNTOUCHED_LOCKED` 100% 無傷維持）
+- **更新レコード**: `GSR-202701-W8-FRI`（`GSR-2027W12` / `GSR-2027W12-S3-CLOSE`: **`GSR-EQIDX-002`［Phase 3 Step 3-B Round 2 最終決戦 株価指数 CFD `US500 / JP225`・W11 凍結日次 OHLC Parquet ＋ W08 `US2Y/JP2Y/VIX`・厳格因果 VIX ラグ・配当 `0.0 pt` 保守前提・ゼロベース `M=2` LONG ONLY］IS 不通過最終裁定 `IS_FAIL_PERMANENT_FREEZE` ＆ Phase 3 Step 3-B 株価指数 CFD 正式卒業（オーナー承認ファストクローズ ➔ 案 B：Phase 3 Step 3-C 暗号資産 `BTCUSD` 始動）** — 公式 `M=2` `0/2` 不通過［Track A 1夜間オーバーナイト `0/4`: `n=2,405`, 粗 `+0.0296R (CLB +0.0066>0)` ➔ 摩擦 `-0.0440R` ➔ 金利 `-0.0130R` ➔ `s01_base_200bp -0.0274R, WR 48.2%, PF 0.86, CLB -0.0505, Bonf(2) -0.0538, s02 -0.0528R, 黒字 0/7年, US -0.0177 / JP -0.0406 (I²=7.6%), 平日 -0.0208R vs 週末跨ぎ -0.0510R, MICRO 10x -13,628円 / DD 28.76%` / Track B 20日低回転トレンド `0/4`: `n=136`, 粗 `+0.0567R` ➔ 摩擦 `-0.0178R` ➔ 金利 `-0.0665R` ➔ `s01_base_200bp -0.0277R, WR 46.3%, PF 0.95, CLB -0.2658, Bonf(2) -0.3006, s02 -0.0611R, 黒字 3/7年, 対無条件 20d LONG (+0.1112R) -0.1389R 劣後 (Welch p=0.8397), MICRO 10x -1,539円 / DD 16.81%`］・副次 `EXIT_B` `0/4` (`-0.0311R`)・合成 A+B `n=2,541 (-0.0274R, MICRO -15,167円 / DD 39.20%)`・逆方向 SHORT 全面壊滅（`-0.0799R / -0.1294R`）・同週並行納得診断 `DIAG-TECH-SWING-001`（`origin/main 699b929`, `EMA20/80/300` 5トラック×4ドメイン＝`40`系統 `0/40` 不通過・価格オンリー王道テクニカル完全卒業）完遂済・OOS 完全非接触 `oos_rows_inspected=0`（`US500 / JP225` 2022–2026 100% 未開封維持）・Spark 独立監査はオーナー承認 Fast-Close 規定 `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY`（虚偽成果物ゼロ・総監督 Python 独立検算全 `16` 系列＆`15,939` トレード一致［HAC 最大誤差 `1.75e-11`］）・**KC01 Append-Only 実運用更新（27戦略［現役24/世代交代3］＋16敗因・既存41カード0バイト非改変・5/5 Lint PASS）**・全171回帰テスト PASS）
+- **M1 Pro ローカルGit正本**: `C:\GSR_EdgeDiscovery\BO-EA-Edge-Discovery`（`core.autocrlf false` / `core.eol lf` / 統合ブランチ `gsr/2027w12-stage3-close`・`main 699b929` 非改変・未 Push）
+- **OOS保護状態**: `oos_locked=True` / `oos_outcomes_locked=True`（**W12 `oos_rows_inspected=0`・`US500 / JP225` 2022–2026 100% `UNTOUCHED_LOCKED` 維持**；`XAUUSD` 2022–2026 100% `UNTOUCHED_LOCKED` 継続；`AUDJPY` 2022–2026 ロンドン M30 帯域は W05 消費済 `CONSUMED_VIEWED_EVAL_LOCKED` 継続；`USDJPY` / `EURUSD` 非フィキシング帯域および Multi-Day D1 OOS 帯域は `UNTOUCHED_LOCKED` 100% 無傷維持）
 - **永久除外リスト（再検証・単純符号反転・事後フィルター・小標本スライス救済厳禁）**:
   - W46–W47: `GSR-CLIMAX-001`, `GSR-PULLBACK-001`, `GSR-FAKEOUT-001`, `GSR-SURVEY-001`, `BO-EUR-004`, `BO-EUR-005`, `GSR-EXHAUST-001`, `GSR-SHOCKDECAY-001`
   - W49–W51: `GSR-TKYFIX-001` (`WEAK_SUB`), `GSR-TKYFIX-002`（OOS敗退・TKY0955ロック）, `GSR-NYCUT-001`, `GSR-LDNFIX-002`（OOS敗退・LDN1600ロック）
@@ -19,6 +19,7 @@
   - **2027W09**: **`GSR-XAUUSD-001`**（Phase 3 Step 3-A 金スポット初戦 D1 10d/5d LONG `M=2` `0/2` 敗退［Track A `2/4` `+0.2719 R / CLB -0.1578 / M2A 20x +35,658円 DD 29.68%>25%`、Track B `1/4` `+0.0180 R / 無条件5d劣後 / M2A DD 45.56%`］・副次 `EXIT_B` `0/2` 敗退・`XAUUSD` OOS 100% 未開封 — **`IS_FAIL_PERMANENT_FREEZE`・D1枠内での `EXIT_B`単独/`2019–2021`限定/`-5,-15bp`変更/9セル局所切り出し永久禁止 ➔ W10 `GSR-XAUUSD-002` H1/H4 ステップアップ**）
   - **2027W10**: **`GSR-XAUUSD-002`**（Phase 3 Step 3-A Round 2 金スポット最終決戦 H1/H4 24h/48h LONG `M=2` `0/2` 敗退［Track A `3/4`: `+0.0720 R, Sharpe/t 0.0507, CLB -0.1173, M2A 20x +8,969円 DD 24.86% (1.29x)`, Track B `0/4`: `-0.3998 R, CLB -0.6777, M2A DD 70.20%`］・副次 `EXIT_B` `0/2`・合成 A+B `-0.0396 R`・逆方向 SHORT 負・`XAUUSD` OOS 100% 未開封 — **`IS_FAIL_PERMANENT_FREEZE` ＆ 金スポット `XAUUSD` 探索［W09–W10：2戦略・2敗因］正式卒業・Entry時間帯(`08Z/16Z`)/9セル局所/閾値`0,-10bp`/無条件切替/5万円1oz枠内の金再探索永久禁止 ➔ `DIAG-POSTLOSS-RETRY-001` ➔ W11 Phase 3 Step 3-B 株価指数 CFD `US500/JP225` 移行**）
   - **2027W11**: **`GSR-EQIDX-001`**（Phase 3 Step 3-B 初戦 株価指数 CFD `US500 / JP225` 4–5日スイング LONG `M=2` `0/2` 敗退［Track A `1/4`: `+0.0076 R, CLB -0.1210, s02 -0.0266 R, US +0.1015 vs JP -0.1023, 対無条件5d -0.0476 R, MICRO +6,040円 DD 10.81%`, Track B `2/4`: `+0.0832 R, CLB -0.0894, s02 +0.0514 R, BYE(2017) -0.0177 R, 黒字 4/7年, 対無条件4d +0.0331 R 非有意, MICRO +7,675円 DD 7.67%`］・副次 `EXIT_B` `0/2`・合成 A+B `CLB -0.0209`・逆方向 SHORT 全負・`US500/JP225` OOS 100% 未開封 — **`IS_FAIL_PERMANENT_FREEZE`・US500単体切り出し/2017集中依存/RSI閾値変更/合成A+B事後昇格/STANDARD 10x採用を永久禁止（国内 10 倍 MICRO CFD 5万円口座適合性 DD 乖離 0.85x–0.88x 実証済）➔ Step 1 `DIAG-TECH-SWING-001`［EMA20/80/300 5トラック］➔ Step 2 W12 別市場＆外部データ融合転換**）
+  - **2027W12**: **`GSR-EQIDX-002`**（Phase 3 Step 3-B Round 2 最終決戦 株価指数 CFD `US500 / JP225` 1夜間オーバーナイト＆20日低回転トレンド LONG `M=2` `0/2` 敗退［Track A `0/4`: `n=2,405`, 粗 `+0.0296R (CLB +0.0066>0)` ➔ 摩擦 `-0.0440R` ➔ 金利 `-0.0130R` ➔ `-0.0274R, Bonf(2) -0.0538, 黒字 0/7年, 平日 -0.0208R vs 週末 -0.0510R, MICRO -13,628円 DD 28.8%`; Track B `0/4`: `n=136`, 粗 `+0.0567R` ➔ 摩擦 `-0.0178R` ➔ 金利 `-0.0665R` ➔ `-0.0277R, Bonf(2) -0.3006, 対無条件20d +0.1112R へ -0.1389R 劣後 (Welch p=0.840), MICRO -1,539円 DD 16.8%`］・副次 `EXIT_B` `0/4` (`-0.0311R`)・合成 A+B `-0.0274R`・逆方向 SHORT 全面壊滅（`-0.0799R / -0.1294R`）・同週並行納得診断 `DIAG-TECH-SWING-001`［`origin/main 699b929`, `EMA20/80/300` 全 40 系統 `0/40` 不通過］完遂・`US500/JP225` OOS 100% 未開封 — **`IS_FAIL_PERMANENT_FREEZE` ＆ Phase 3 Step 3-B 株価指数 CFD 探索［W11–W12：2戦略・2敗因］正式卒業・平日単独切り出し/VIX・RV20閾値変更/無条件20d単独採用/US500単体切り出し永久禁止 ➔ W13 オーナー承認案 B Phase 3 Step 3-C 暗号資産 `BTCUSD` 始動**）
 - **Git / Drive 除外対象（厳守）**: 生M1/TICK CSV、`*.parquet`、`*opportunity_ledger*.csv`、全行勝敗CSV、500KB超未承認データ、`_DEPRECATED_*`、`_archived_*`、`* (*).*`、ZIP、`.gdoc`
 
 ---
@@ -28,12 +29,17 @@
 | ファイル名 | 確認区分 | SHA256 | 用途・状態 |
 | :--- | :--- | :--- | :--- |
 | `MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md` | 現行版確認済み | `0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9` | 総監督ガバナンス規定 v1.2 |
-| `GSR-2027W11_decision.md` | 現行版確認済み | `67453574a500d4c23c49d7d4b8727631cb77c61134047c358e842953ea3c5706` | **W11 総監督最終裁定書（`GSR-EQIDX-001` `IS_FAIL_PERMANENT_FREEZE` ＆ 国内 10 倍 MICRO CFD 適合性確定・オーナー承認 2 段階ロードマップ `DIAG-TECH-SWING-001`［EMA20/80/300 5トラック］➔ W12 別市場＆外部データ融合・Spark Fast-Close免除明記）** |
-| `GSR-2027W11_Executive_Audit_and_Weekly_Summary_2027-01-01.md` | 現行版確認済み | `f11aaf7926f90c7607d1af5d7090a6746ebf93cea5b4b21d42cbf99d1a043c28` | **W11 週次統合総括書（株価指数 CFD 初戦・MICRO 10x 適合性・KC01 26+15 更新・W12 移行計画）** |
-| `GSR-2027W11_Stage3_to_W12_Stage1_Handover.md` | 現行版確認済み | `f9c8091df713211ed76ce739c176f92ea751c516e6dc43de876b6c3e62c34ae3` | **Step 1 `DIAG-TECH-SWING-001`（EMA20/80/300 5トラック）➔ Step 2 `GSR-2027W12` 別市場＆外部データ融合引き継ぎ書（3拠点5コピー単一SHA256）** |
-| `GSR-2027W11_SHA256_MANIFEST.txt` | 実行確認済み | `1f320f16507b67023b92baa1c4a4dce9185f6ffbca50e6eeabbfc9753e8ade72` | W11 ローカルSHA-256全件照合マニフェスト（W10 baseline / W11 current 分離明記・テキスト版） |
-| `GSR-2027W11_SHA256_MANIFEST.json` | 実行確認済み | `308a98ac587fa798c5ec52c19b73c30f404c4ddd6ee30105d064134e13643dfa` | W11 ローカルSHA-256全件照合マニフェスト（厳格JSON版） |
-| `01_過去棄却ログ・失敗事例集.md` | 現行版確認済み | `fa1987b73385d4498a0adeda8673da2c6b642a1261d1bcbc8e1f13f587a46666` | 過去棄却・永久凍結リスト（W01〜W11 `GSR-EQIDX-001` 永久凍結反映済） |
+| `GSR-2027W12_decision.md` | 現行版確認済み | `55133411e4aa5cec99f6688745af1a46595da4f2dc97c9fd65a56012f6cbfa7e` | **W12 総監督最終裁定書（`GSR-EQIDX-002` `IS_FAIL_PERMANENT_FREEZE` ＆ Phase 3 Step 3-B 株価指数 CFD 正式卒業・オーナー承認 案 B Phase 3 Step 3-C 暗号資産 `BTCUSD` 始動・Spark Fast-Close免除明記）** |
+| `GSR-2027W12_Executive_Audit_and_Weekly_Summary_2027-01-01.md` | 現行版確認済み | `d3e777416dcd316e4f8c51c36828e9e4276320330801bfe1d5e574ee893ac26b` | **W12 週次統合総括書（株価指数 CFD Round 2 最終決戦・`DIAG-TECH-SWING-001` 完了・KC01 27+16 更新・W13 `BTCUSD` 移行計画）** |
+| `GSR-2027W12_Stage3_to_W13_Stage1_Handover.md` | 現行版確認済み | `2c73b488754c2b9eb98624e4290c0969cdde48724a1323b1d4c95de842d151c7` | **W12→W13 引き継ぎ書（株価指数 CFD 正式卒業・`DIAG-TECH-SWING-001` 継承 ➔ オーナー承認 案 B Phase 3 Step 3-C 暗号資産 `BTCUSD` 始動計画・3拠点5コピー単一SHA256）** |
+| `GSR-2027W12_SHA256_MANIFEST.txt` | 実行確認済み | `7174e6a7451173f1fce69508737982c6a17e532b6d520f7a5c37c67de1b5175d` | W12 ローカルSHA-256全件照合マニフェスト（W11 baseline / W12 current 分離明記・テキスト版） |
+| `GSR-2027W12_SHA256_MANIFEST.json` | 実行確認済み | `62679980341e3282dff69c9924a5ff07c0b6b12f04176e90f94754c5afb84e94` | W12 ローカルSHA-256全件照合マニフェスト（厳格JSON版） |
+| `01_過去棄却ログ・失敗事例集.md` | 現行版確認済み | `8f73a8b134d1b11b41268dfb6132ebced275d79568e82430c1f1806a1cb51f4e` | 過去棄却・永久凍結リスト（W01〜W12 `GSR-EQIDX-002` 永久凍結＆株価指数 CFD 正式卒業反映済） |
+| `GSR-2027W11_decision.md` | アーカイブ確認済み | `67453574a500d4c23c49d7d4b8727631cb77c61134047c358e842953ea3c5706` | W11 総監督最終裁定書（`GSR-EQIDX-001` `IS_FAIL_PERMANENT_FREEZE`・アーカイブ） |
+| `GSR-2027W11_Executive_Audit_and_Weekly_Summary_2027-01-01.md` | アーカイブ確認済み | `f11aaf7926f90c7607d1af5d7090a6746ebf93cea5b4b21d42cbf99d1a043c28` | W11 週次統合総括書（アーカイブ） |
+| `GSR-2027W11_Stage3_to_W12_Stage1_Handover.md` | アーカイブ確認済み | `f9c8091df713211ed76ce739c176f92ea751c516e6dc43de876b6c3e62c34ae3` | W11→W12 引き継ぎ書（アーカイブ） |
+| `GSR-2027W11_SHA256_MANIFEST.txt` | アーカイブ確認済み | `1f320f16507b67023b92baa1c4a4dce9185f6ffbca50e6eeabbfc9753e8ade72` | W11 SHA-256 マニフェスト（テキスト版・アーカイブ） |
+| `GSR-2027W11_SHA256_MANIFEST.json` | アーカイブ確認済み | `308a98ac587fa798c5ec52c19b73c30f404c4ddd6ee30105d064134e13643dfa` | W11 SHA-256 マニフェスト（厳格JSON版・アーカイブ） |
 | `GSR-2027W10_decision.md` | アーカイブ確認済み | `c2cc53f705db1b09c2124b3f517b8d2d66160640ed8a0e204747f49c0807a29c` | W10 総監督最終裁定書（`GSR-XAUUSD-002` 永久凍結 ＆ 金スポット正式卒業・アーカイブ） |
 | `GSR-2027W10_Executive_Audit_and_Weekly_Summary_2026-12-31.md` | アーカイブ確認済み | `aa4a592a6b6194643fe82a8da19f3fe57a580fd4036d99c5622902cf68370fa2` | W10 週次統合総括書（アーカイブ） |
 | `GSR-2027W10_Stage3_to_W11_Stage1_Handover.md` | アーカイブ確認済み | `7b35df57378365aec3849a946f91758d9274a104546fbb5964856867ef4ea0bb` | W10→W11 引き継ぎ書（アーカイブ） |
@@ -102,7 +108,35 @@
 
 ---
 
-## 3. `GSR-2027W11` 確定正本資産（Phase 3 Step 3-B 初戦 株価指数 CFD `US500 / JP225` IS 専用日次 OHLC Parquet ＋ `M=2` LONG ONLY / `IS_FAIL_PERMANENT_FREEZE` / OOS非接触 / 全156テスト PASS）
+## 3. `GSR-2027W12` 確定正本資産（Phase 3 Step 3-B Round 2 最終決戦 株価指数 CFD `US500 / JP225` 1夜間オーバーナイト vs 20日低回転トレンド `M=2` LONG ONLY / `IS_FAIL_PERMANENT_FREEZE` ＆ 株価指数 CFD 正式卒業 / OOS非接触 / 全171テスト PASS）
+
+### 3.1 独立監査ステータス（オーナー承認 Fast-Close 規定）
+
+- **Spark（Aegis）独立監査**: `WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY`（IS 0/2 不通過［Track A 0/4・Track B 0/4］・`US500 / JP225` OOS 未開封・EA 不採用のため許容。虚偽 Spark 成果物ゼロ、総監督 Python 独立検算で全 `16` 系列・6 コストシナリオ・粗➔摩擦➔金利分解・HAC/Bonf［最大誤差 `1.75e-11`］・平日＋週末／年次／9セル保存則・Cochran Q/$I^2$・無条件 OVN / 20d LONG 比 Welch 超過アルファ・Mode 1 / MICRO 10x・保守的 0 配当前提・全 `15,939` トレード明細一致確認済）
+
+### 3.2 `GSR-EQIDX-002`（Stage 1 Pure Label-Free / Stage 2 オーバーナイト vs 20日低回転＆因果ファンディング監査 / テスト / SSD専用）
+
+| 工程 | ファイル名 | 確認区分 | SHA256 |
+| :--- | :--- | :--- | :--- |
+| 第1工程 | `research/gsr_2027w12/stage1_profile_gsr_eqidx_002.py` | 実行確認済み | `3137067610a0b8fc3bae3d696e0301b1c57c1e5ac1d4daa8efbcb0b6250992c0` |
+| 第1工程 | `research/gsr_2027w12/stage1_to_stage2_handover_manifest_gsr_eqidx_002.json` | 現行版確認済み | `5d0ca89f0ea9a75eda5931bdbeec0d7228e0a82ad424c8d4a372cda58e49e0df` |
+| 第1工程 | `research/gsr_2027w12/GSR-2027W12_Stage1_EQIDX002_Profile_Report.md` | 現行版確認済み | `4bb8153a1ecd9956768abc3c3aed3df69484a010ae387aef6b7d8c6cdcfbd4a9` |
+| 第2工程 | `research/gsr_2027w12/stage2_evaluate_gsr_eqidx_002.py` | 実行確認済み | `b8e709113fbe48289051a0618f8f8283490e05d57ad3872870976302273448dc` |
+| 第2工程 | `research/gsr_2027w12/stage2_results_summary_gsr_eqidx_002.json` | 実行確認済み | `e52a612df953d957830871cda71d6e5dc7fb3d1eadcb32f6e95bddc2c0949d34` |
+| 第2工程 | `research/gsr_2027w12/spark_audit_handover_manifest_gsr_eqidx_002.json` | 現行版確認済み | `80b55e9e8cc22f0f157d61e0bf95773f44eac366e641a8b56da9a8f98cb1ea93` |
+| 第2工程 | `research/gsr_2027w12/GSR-2027W12_Stage2_EQIDX002_Report.md` | 現行版確認済み | `a5e3661b100c9457867b5dc49785e648e683ffdd671befd3afaddd9555d8f889` |
+| 第2工程 | `research/gsr_2027w12/stage2_eqidx002_summary_and_funding_stress_gsr_2027w12.csv` | 実行確認済み | `29a1a1cb87fab1b50b67b893c6ffa21590f6d87f256bee88680bc44b7f63f18f` |
+| 第2工程 | `research/gsr_2027w12/stage2_eqidx002_9cell_yearly_symbol_gsr_2027w12.csv` | 実行確認済み | `d05a22068d9291c7e38b4ec6de80b362ca717d9dc29511d4c29adc42b403cab1` |
+| 第2工程 | `research/gsr_2027w12/stage2_eqidx002_portfolio_streaks_dd_gsr_2027w12.csv` | 実行確認済み | `67bfd56ce012de3ce31061480437d34cc8646790fbbf3ce7190c191b75b74d93` |
+| テスト | `tests/test_stage1_gsr_eqidx_002.py` | 実行確認済み | `aa3ce0e3ef1d1c8233ad0c2e3566aaf7bb12be7d59b71ff775692f3b1d3b7f61` |
+| テスト | `tests/test_stage2_gsr_eqidx_002.py` | 実行確認済み | `1cc6638612ae45aaa05450ae6dc8fc56fe95280f479c53a186707d07e3664820` |
+| SSD専用 | `is_2015_2021_opportunity_ledger_gsr_eqidx_002.parquet` | 記録のみ（Git/Drive除外） | `bc903c648b3459961fc60428633c0f93652aed2ec1387895a2379e4745fc4d67` |
+| SSD専用 | `is_2015_2021_opportunity_ledger_gsr_eqidx_002.csv` | 記録のみ（Git/Drive除外） | `912426d694e56ebfbb35899011702a880a79bd4eac3bf44726b8f0f86ca7091e` |
+| SSD専用 | `is_2015_2021_stage2_trade_outcomes_gsr_eqidx_002.parquet` | 記録のみ（Git/Drive除外） | `a3b1e3ed04ea04f66745fee3b3568634f00c39a3660fadc3284dbbd4c8c1b7b0` |
+
+---
+
+## 3Y. `GSR-2027W11` 確定正本資産（アーカイブ済・Phase 3 Step 3-B 初戦 株価指数 CFD `US500 / JP225` IS 専用日次 OHLC Parquet ＋ `M=2` LONG ONLY / `IS_FAIL_PERMANENT_FREEZE` / OOS非接触 / 全156テスト PASS）
 
 ### 3.1 独立監査ステータス（オーナー承認 Fast-Close 規定）
 
@@ -226,17 +260,19 @@
 
 ---
 
-## 4. Knowledge Compiler (`KC01`) 知識ベース実運用更新資産（26 戦略カード［現役23/世代交代3］＋15 敗因カード / 5盲点 Lint `5/5 PASS`）
+## 4. Knowledge Compiler (`KC01`) 知識ベース実運用更新資産（27 戦略カード［現役24/世代交代3］＋16 敗因カード / 5盲点 Lint `5/5 PASS`）
 
 | 区分 | ファイル名 | 確認区分 | SHA256 |
 | :--- | :--- | :--- | :--- |
-| W11 新規戦略カード | `knowledge/cards/cases/GSR-EQIDX-001.json` | Append-Only 追加済 | `c6023a832e4484f48d22442a3b01755034734f7d131aa093af7c569a7def4b62` |
-| W11 新規敗因カード | `knowledge/cards/failures/FAIL-EQIDX-SHORT-SWING-CFD-FRICTION-AND-DRIFT-DOMINANCE.json` | Append-Only 追加済 | `4c70bcc4daf16ec33800239770d8dea7e24dd17b3fc58e119f65919afa7bce8e` |
-| コンパイル済 View | `knowledge/compiled/stage1_label_free_brief.md` | 5/5 Lint PASS | `b6f10234e087c255588cb5fb2490e8093dbb49ba4e439da0784621068e50db32` |
-| コンパイル済 View | `knowledge/compiled/director_full_audit_brief.md` | 5/5 Lint PASS | `988329744d6cd63d5482ae9d455f71e8f5584035a0c8fb9f8f86401890a62eea` |
-| コンパイル済 View | `knowledge/compiled/explored_space_matrix.md` | 5/5 Lint PASS | `d12dce59b979c52f0ede9a8a4c11c5fb6c8abdb0344640a7b6c7900af0275fdd` |
-| コンパイル済 View | `knowledge/compiled/failure_dictionary.md` | 5/5 Lint PASS | `8456c4fde6dacef8f6ec487d0938f0178879a709235f38c4af690c41664046b8` |
-| コンパイル済 Manifest | `knowledge/compiled/knowledge_compile_manifest.json` | 5/5 Lint PASS | `ae0cb7773b1744e5a6d6cb780512cdf292d2e75514fc698f8a065f6119d88bdd` |
+| W12 新規戦略カード | `knowledge/cards/cases/GSR-EQIDX-002.json` | Append-Only 追加済 | `732608a6e339b6caff5f8801c173b19bf9383caf05e80f10b6404f4985ad56f9` |
+| W12 新規敗因カード | `knowledge/cards/failures/FAIL-EQIDX-OVERNIGHT-FRICTION-AND-20D-FUNDING-PINCER.json` | Append-Only 追加済 | `3f07ce5c93deae07fdf4615cc74e5aba5415df2eaf131227c5b0725ac917387f` |
+| コンパイル済 View | `knowledge/compiled/stage1_label_free_brief.md` | 5/5 Lint PASS | `6fa271d99366065de5d7830d4522c779b483a809f447f607ebeec00b9e5b4093` |
+| コンパイル済 View | `knowledge/compiled/director_full_audit_brief.md` | 5/5 Lint PASS | `b2f016aa1aebc04586c4ad83b9fc740ea7064da0967908369c8d99b85c0f8a23` |
+| コンパイル済 View | `knowledge/compiled/explored_space_matrix.md` | 5/5 Lint PASS | `1a21ef24cd7b765e17c7d879c5a01225a538b71ab043dcec365877c2dc6a6e15` |
+| コンパイル済 View | `knowledge/compiled/failure_dictionary.md` | 5/5 Lint PASS | `28d93976f530c8f4e49e825523cbee9548fa16489821ab2de42ac4d525aa5670` |
+| コンパイル済 Manifest | `knowledge/compiled/knowledge_compile_manifest.json` | 5/5 Lint PASS | `bf5a2ade975cdcad3ced0151ae832e29b6ce2d401555f647ee94b445cc487e06` |
+| W11 新規戦略カード | `knowledge/cards/cases/GSR-EQIDX-001.json` | 0バイト非改変 | `c6023a832e4484f48d22442a3b01755034734f7d131aa093af7c569a7def4b62` |
+| W11 新規敗因カード | `knowledge/cards/failures/FAIL-EQIDX-SHORT-SWING-CFD-FRICTION-AND-DRIFT-DOMINANCE.json` | 0バイト非改変 | `4c70bcc4daf16ec33800239770d8dea7e24dd17b3fc58e119f65919afa7bce8e` |
 | W10 新規戦略カード | `knowledge/cards/cases/GSR-XAUUSD-002.json` | 0バイト非改変 | `ac335c7821eb5931382624065f3dab9607b32e5b245b6edac0430368c3dfabd4` |
 | W10 新規敗因カード | `knowledge/cards/failures/FAIL-XAUUSD-H1H4-FRICTION-COMPRESSION-SN-COLLAPSE.json` | 0バイト非改変 | `c8e698ea5db7090470778fbc7a9c2d757ff0f1284535523b1c603e60ff0692f5` |
 | W09 新規戦略カード | `knowledge/cards/cases/GSR-XAUUSD-001.json` | 0バイト非改変 | `86cc0be8a857af194633d23ea1ddbf4f0ec23c675665fbaf945103d7b4c9c15d` |

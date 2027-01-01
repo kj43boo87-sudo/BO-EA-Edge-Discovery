@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "card_id": "GSR-EQIDX-002",
+  "immutable": true,
+  "supersedes": null,
+  "week_id": "GSR-2027W12",
+  "domain": "FX_EXPANSION",
+  "status": "REJECTED_PERMANENT_FREEZE",
+  "oos_status": "UNTOUCHED_100PCT_LOCKED",
+  "label_free_space": {
+    "symbols": [
+      "US500",
+      "JP225"
+    ],
+    "timeframe": "D1_OVERNIGHT_1NIGHT_AND_20D_LOW_TURNOVER_TREND_CFD",
+    "direction_mode": "LONG_ONLY_ZERO_BASE_M2",
+    "mechanism_family": "PHASE3_EQUITY_INDEX_CFD_OVERNIGHT_PREMIUM_AND_20D_TREND",
+    "mechanism_summary_label_free": "Phase 3 Step 3-B Round 2 Final Equity Index CFD trial on US500 (^GSPC) and JP225 (^N225) reusing frozen W11 IS-only daily OHLC Parquet files joined causally with frozen W08 official daily US 2Y, Japan 2Y, and CBOE VIX IS macro cache and frozen USDJPY IS M1 Parquet for causal yen conversion under strict timezone causality (strict prior-day VIX lag for Close[d] entries with zero same-day lookahead). Evaluates zero-base M=2 long-only structures on a 50,000 JPY domestic 10x statutory leverage MICRO CFD account (US500 0.1x / JP225 1.0x) with conservative zero dividend credit, daily OHLC SL-first execution, honest next-open gap-through-SL fills, and causal sovereign 2Y plus broker markup funding: Track A 1-night overnight session premium (Close[d] to Open[d+1] when Close above SMA200 and causal VIX below 25) versus Track B low-turnover 20-trading-day trend and calm-volatility regime (Open[d+1] to Close[d+20] when Close above SMA200, 20-day return positive, 20-day realized volatility below 20%, and causal VIX below 22 under 1-position-per-index live-slot-release), paired against unconditional overnight, intraday, and 20-trading-day long benchmarks plus weekday-versus-weekend decomposition.",
+    "prohibited_rescues": [
+      "Isolating weekday-only 1-calendar-day overnight holds post-hoc by dropping weekend or holiday holds",
+      "Retuning VIX or 20-day realized volatility filter thresholds post-hoc",
+      "Adopting unconditional 20-trading-day leveraged CFD long exposure post-hoc as a standalone strategy",
+      "Isolating US500 alone by dropping JP225 post-hoc",
+      "Switching the official contract post-hoc to secondary EXIT_B_BE_TRAIL, fixed non-overlap Track B, or Combined Track A+B"
+    ],
+    "linked_failure_ids": [
+      "FAIL-EQIDX-OVERNIGHT-FRICTION-AND-20D-FUNDING-PINCER"
+    ],
+    "structural_coords": {
+      "payoff_type": "EQUITY_INDEX_CFD_MICRO_10X_OVERNIGHT_1NIGHT_AND_20D_TREND",
+      "holding_horizon_min": 28800,
+      "session_anchor": "CASH_CLOSE_TO_NEXT_OPEN_OVERNIGHT_AND_D1_20D_TREND",
+      "signal_family": "SMA200_VIX_OVERNIGHT_AND_20D_RET_RV20_LOW_TURNOVER_LONG",
+      "regime_gates_count": 2
+    }
+  },
+  "director_audit_outcomes": {
+    "evaluated_scope": "IS 2015-2021 only (2014 warmup for SMA200; oos_rows_inspected=0, external_network_calls=0). Reused frozen W11 US500 (^GSPC) & JP225 (^N225) IS daily OHLC Parquet + frozen W08 US2Y/JP2Y/VIX IS cache + frozen USDJPY IS M1 Parquet with strict causal VIX lag (>=22h US500 / >=8h JP225 for Close[d] entries). Stage 1 opportunity ledger 3,473 rows (Track A eligible 3,470, official n=2,405 [US500 1,386 / JP225 1,019]; Track B eligible 3,432, fixed non-overlap n=112 [US500 64 / JP225 48]). Stage 2 conservative daily OHLC SL-first & gap-through-SL audit with conservative zero dividend credit across all 16 series (15,939 simulated trades): official M=2 Track A n=2,405 & Track B EXIT_A LSR n=136; Track B EXIT_B LSR n=151; Unconditional Overnight & Intraday n=3,470 each; Weekday n=1,878 vs Weekend/Holiday n=527; 4 VIX/RV20 sensitivity series; Unconditional 20d LONG LSR n=247; Fixed non-overlap Track B n=112; Combined A+B n=2,541; Reverse SHORT n=2,405 / 148.",
+    "verdict_summary": "REJECTED / IS_FAIL_PERMANENT_FREEZE (0/2 official M=2 passed [Track A 0/4, Track B 0/4]; secondary EXIT_B 0/4 FAIL; Combined A+B negative; Reverse SHORT deeply negative; US500 & JP225 2022-2026 OOS remain 100% UNTOUCHED_LOCKED; Spark audit waived by Owner fast-close for IS-reject only, backed by Master Director 100% independent Python reconciliation of all 16 series and 15,939 trade rows [HAC max diff 1.75e-11]; triggers pre-registered W12 formal graduation from Phase 3 Step 3-B Equity Index CFD after W11+W12 2-round proof and immediate pivot to Owner Option B: Phase 3 Step 3-C Crypto BTCUSD).",
+    "key_metrics_note": "Track A (1-night Overnight Close[d]->Open[d+1] LONG, Close>SMA200 & VIX<25, n=2,405, 0/4 FAIL): gross s00 +0.0296R (CLB +0.0066 > 0) -> friction -0.0440R (149% of gross) -> s01_nofund -0.0144R -> funding(+200bp) -0.0130R = s01_base_200bp -0.0274R (WR 48.2%, PF 0.86, CLB -0.0505, Bonf2 -0.0538, Bonf4 -0.0568 [C1 FAIL]; s02_300bp -0.0528R, s03_0bp -0.0177R, s04_harsh -0.0783R [C2 FAIL]; WF -0.035 / -0.014, BYE(2020) -0.029, 0/7 yrs, US500 -0.0177 / JP225 -0.0406 Cochran Q=1.08 I^2=7.6% [C3 FAIL]; weekday n=1,878 -0.0208R vs weekend/holiday n=527 -0.0510R; M1 -32,958 JPY / DD 67.64%, M2A MICRO 10x -13,628 JPY / DD 28.76% / minMMR 435.0% / MaxLS 16 / Boot P(>0) 0.9% [C4 FAIL]). Unconditional Overnight (n=3,470) gross +0.0387R (CLB +0.0175 > 0) -> nofund -0.0041R -> s01_base -0.0157R (CLB -0.0370, M2A -8,307 JPY) vs Unconditional Intraday (n=3,470) gross +0.0101R (CLB -0.0200) -> s01_base -0.0327R (CLB -0.0628, M2A -27,938 JPY); Track A vs Uncond OVN excess -0.0117R (Welch p=0.8003). Track B (20d Low-Turnover Trend & Low-Vol LONG, Close>SMA200 & ret20>0 & rv20<20% & VIX<22, LSR n=136, 0/4 FAIL): gross +0.0567R -> friction -0.0178R -> s01_nofund +0.0388R -> funding(+200bp, 28 cal days) -0.0665R = s01_base_200bp -0.0277R (WR 46.3%, PF 0.95, CLB -0.2658, Bonf2 -0.3006 [C1 FAIL]; s02_300bp -0.0611R, s03_0bp +0.0222R, s04_harsh -0.0944R [C2 FAIL]; WF -0.078 / +0.068, BYE(2017) -0.137, 3/7 yrs, US500 +0.053 / JP225 -0.127 Q=0.53 I^2=0.0% [C3 FAIL]; vs Uncond 20d LONG [n=247, +0.1112R, M2A +22,317 JPY] excess -0.1389R Welch t=-0.995 p=0.8397; M1 -1,881 JPY / DD 14.73%, M2A MICRO 10x -1,539 JPY / DD 16.81% / minMMR 600.3% / Boot P(>0) 39.6% [C4 FAIL]). EXIT_B LSR (n=151, 0/4) -0.0311R (Bonf4 -0.2846, M2A -3,122 JPY / DD 18.01%); Fixed non-overlap Track B (n=112) -0.0075R (M2A +1 JPY); Combined A+B (n=2,541) -0.0274R (CLB -0.0542, M2A -15,167 JPY / DD 39.20% / minMMR 210.8%); Reverse SHORT deeply negative (TA -0.0799R / M2A -43,070 JPY; TB -0.1294R / M2A -10,472 JPY).",
+    "spark_audit_id": "WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY",
+    "spark_audit_verdict": "WAIVED_OWNER_FAST_CLOSE_DIRECTOR_RECONCILED"
+  },
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W12_decision.md",
+      "sha256": "55133411e4aa5cec99f6688745af1a46595da4f2dc97c9fd65a56012f6cbfa7e",
+      "note": "2027W12 Director final ruling permanently freezing GSR-EQIDX-002 and formally graduating Phase 3 Step 3-B Equity Index CFD"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w12/stage2_results_summary_gsr_eqidx_002.json",
+      "sha256": "e52a612df953d957830871cda71d6e5dc7fb3d1eadcb32f6e95bddc2c0949d34",
+      "note": "Measured Stage 2 IS 2015-2021 overnight and 20d low-turnover trend audit summary JSON across all 16 series"
+    },
+    {
+      "evidence_type": "FROZEN_SPEC",
+      "repo_rel_path": "research/gsr_2027w12/GSR-2027W12_Stage2_EQIDX002_Report.md",
+      "sha256": "a5e3661b100c9457867b5dc49785e648e683ffdd671befd3afaddd9555d8f889",
+      "note": "Stage 2 IS evaluation report documenting M=2 0/2 rejection, overnight vs intraday separation, and Equity Index CFD graduation trigger"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W12_Stage3_to_W13_Stage1_Handover.md",
+      "sha256": "2c73b488754c2b9eb98624e4290c0969cdde48724a1323b1d4c95de842d151c7",
+      "note": "W12 Stage 3 handover formally graduating Equity Index CFD and pivoting W13 to Owner Option B: Phase 3 Step 3-C Crypto BTCUSD"
+    }
+  ]
+}

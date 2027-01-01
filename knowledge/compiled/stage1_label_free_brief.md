@@ -1,16 +1,16 @@
-<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=f68f24a67ad3a3404c991bb61f27b45f2857aa88d2c02b7f693514dbab051bc6 -->
+<!-- GENERATED_DO_NOT_EDIT | view=stage1_label_free_brief.md | source_cards_sha256=1635fc191563285b6f32cb9f42a1377c3497f8fdc0838404afec0dc55594d9cb -->
 # Stage 1 Label-Free Exploration Brief (Outcome-Quarantined View)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `f68f24a67ad3a3404c991bb61f27b45f2857aa88d2c02b7f693514dbab051bc6`
+> **source_cards_sha256**: `1635fc191563285b6f32cb9f42a1377c3497f8fdc0838404afec0dc55594d9cb`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
 ## 0. Quarantine Contract
 
 - This view is compiled strictly from `label_free_space`, structural coordinates, governance status, OOS lock status, prohibited rescue boundaries, and label-free physical failure mechanisms.
 - Performance metrics and audit outcome blocks are physically excluded at compile time.
-- Active Head Case Cards: `23` (Superseded historical lineage nodes retained in manifest: `3`).
-- Active Structural Failure Cards: `15`.
+- Active Head Case Cards: `24` (Superseded historical lineage nodes retained in manifest: `3`).
+- Active Structural Failure Cards: `16`.
 
 ## 1. Active Explored Mechanism Registry (Label-Free)
 
@@ -39,6 +39,7 @@
 | `GSR-XAUUSD-001` | `GSR-2027W09` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | XAUUSD | `D1_NY_CLOSE_REAL_YIELD_VIX_SP500_TICK` | `LONG_ONLY_ZERO_BASE_M2` | `PHASE3_GOLD_SPOT_REAL_YIELD_AND_SAFE_HAVEN_CFD` | `FAIL-XAUUSD-D1-POWER-WALL-AND-1OZ-DISCRETE-DD` |
 | `GSR-XAUUSD-002` | `GSR-2027W10` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | XAUUSD | `H1_H4_INTRADAY_TO_48H_MACRO_ALIGNED_TICK` | `LONG_ONLY_ZERO_BASE_M2` | `PHASE3_GOLD_SPOT_H1H4_2WALL_RESOLUTION_CFD` | `FAIL-XAUUSD-H1H4-FRICTION-COMPRESSION-SN-COLLAPSE` |
 | `GSR-EQIDX-001` | `GSR-2027W11` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | US500, JP225 | `D1_CASH_OPEN_4D_TO_5D_SHORT_SWING_CFD` | `LONG_ONLY_ZERO_BASE_M2` | `PHASE3_EQUITY_INDEX_CFD_SHORT_SWING_PULLBACK_AND_TOM` | `FAIL-EQIDX-SHORT-SWING-CFD-FRICTION-AND-DRIFT-DOMINANCE` |
+| `GSR-EQIDX-002` | `GSR-2027W12` | `FX_EXPANSION` | `REJECTED_PERMANENT_FREEZE` | `UNTOUCHED_100PCT_LOCKED` | US500, JP225 | `D1_OVERNIGHT_1NIGHT_AND_20D_LOW_TURNOVER_TREND_CFD` | `LONG_ONLY_ZERO_BASE_M2` | `PHASE3_EQUITY_INDEX_CFD_OVERNIGHT_PREMIUM_AND_20D_TREND` | `FAIL-EQIDX-OVERNIGHT-FRICTION-AND-20D-FUNDING-PINCER` |
 
 ## 2. Prohibited Rescue & Structural Boundary Specifications
 
@@ -251,6 +252,17 @@
   - Switching the official contract post-hoc to secondary EXIT_B_BE_TRAIL or to Combined Track A+B
   - Adopting STANDARD 10x contract sizing (US500 1.0x / JP225 10.0x) on a 50,000 JPY domestic account
 
+### `GSR-EQIDX-002` (GSR-2027W12 / `FX_EXPANSION` / `REJECTED_PERMANENT_FREEZE`)
+- **OOS Lock**: `UNTOUCHED_100PCT_LOCKED`
+- **Mechanism (Label-Free)**: Phase 3 Step 3-B Round 2 Final Equity Index CFD trial on US500 (^GSPC) and JP225 (^N225) reusing frozen W11 IS-only daily OHLC Parquet files joined causally with frozen W08 official daily US 2Y, Japan 2Y, and CBOE VIX IS macro cache and frozen USDJPY IS M1 Parquet for causal yen conversion under strict timezone causality (strict prior-day VIX lag for Close[d] entries with zero same-day lookahead). Evaluates zero-base M=2 long-only structures on a 50,000 JPY domestic 10x statutory leverage MICRO CFD account (US500 0.1x / JP225 1.0x) with conservative zero dividend credit, daily OHLC SL-first execution, honest next-open gap-through-SL fills, and causal sovereign 2Y plus broker markup funding: Track A 1-night overnight session premium (Close[d] to Open[d+1] when Close above SMA200 and causal VIX below 25) versus Track B low-turnover 20-trading-day trend and calm-volatility regime (Open[d+1] to Close[d+20] when Close above SMA200, 20-day return positive, 20-day realized volatility below 20%, and causal VIX below 22 under 1-position-per-index live-slot-release), paired against unconditional overnight, intraday, and 20-trading-day long benchmarks plus weekday-versus-weekend decomposition.
+- **Structural Coords**: payoff=`EQUITY_INDEX_CFD_MICRO_10X_OVERNIGHT_1NIGHT_AND_20D_TREND`, horizon=`28800m`, anchor=`CASH_CLOSE_TO_NEXT_OPEN_OVERNIGHT_AND_D1_20D_TREND`, signal=`SMA200_VIX_OVERNIGHT_AND_20D_RET_RV20_LOW_TURNOVER_LONG`, regime_gates=`2`
+- **Prohibited Rescues**:
+  - Isolating weekday-only 1-calendar-day overnight holds post-hoc by dropping weekend or holiday holds
+  - Retuning VIX or 20-day realized volatility filter thresholds post-hoc
+  - Adopting unconditional 20-trading-day leveraged CFD long exposure post-hoc as a standalone strategy
+  - Isolating US500 alone by dropping JP225 post-hoc
+  - Switching the official contract post-hoc to secondary EXIT_B_BE_TRAIL, fixed non-overlap Track B, or Combined Track A+B
+
 ## 3. Structural Failure Mechanisms & Legitimate Reopen Conditions (Label-Free)
 
 ### `FAIL-BO5M-BE-WALL` — 5分BO 固定ペイオフ右裾切り捨て障壁 (Fixed-Payout 5m Binary Truncated Right Tail)
@@ -266,6 +278,13 @@
 - **Reopen Conditions (Required Premise Shifts)**:
   - Impose an explicit structural SL floor max(15p, 15*median_spread_60s, 1.0*ATR14_H1) to decouple stop distance from compressed M15 noise
   - Require volatility expansion (v_regime_h1 >= 1.0) rather than volatility compression at entry time
+
+### `FAIL-EQIDX-OVERNIGHT-FRICTION-AND-20D-FUNDING-PINCER` — 株価指数CFD 短期オーバーナイト摩擦税 vs 20日長期保有累積金利税の構造挟み撃ち (Equity Index CFD Two-Sided Cost Pincer: Overnight Friction vs 20d Cumulative Funding Drag)
+- **Physical Mechanism (Label-Free)**: Retail leveraged equity index CFDs (US500 and JP225) face a two-sided structural cost pincer across holding horizons when evaluated conservatively without dividend credits: (1) On 1-night overnight sessions (Close to next Open), a genuine gross overnight risk premium exists relative to intraday noise, but nightly retail CFD round-trip spread and slippage alone exceed the entire gross overnight premium even before overnight sovereign-plus-broker funding markups, with multi-day weekend and holiday holds amplifying the financing burden further. (2) Stretching the holding horizon to 20 trading days compresses entry-exit spread drag to a minor fraction of stop width, yet cumulative multi-week overnight financing across roughly 28 calendar days consumes the gross trend gain while calm-volatility gating misses high-return post-drawdown rebounds relative to passive unconditional index exposure. Together with intermediate 4-to-5-day swings and deeply adverse short-side drift, retail leveraged equity index CFDs cannot structurally outperform passive zero-funding spot index vehicles.
+- **Applicability Scope**: payoff=`US500 (^GSPC) and JP225 (^N225) retail domestic 10x MICRO CFD positions across 1-night overnight, intermediate 4-to-5-day swing, and 20-trading-day trend horizons under conservative zero dividend credit` | timeframe=`1-night overnight (Close[d] to Open[d+1]), 4-to-5-day daily swing, and 20-trading-day low-turnover daily trend horizons` | execution=`Realistic retail round-trip spread plus slippage (US500 0.7pt / JP225 12pt), causal daily US 2Y / Japan 2Y sovereign funding plus retail broker markup, conservative daily OHLC SL-first and honest gap-through-SL fills, and zero dividend credit` | market=`Major developed-market equity index CFDs (US500 and JP225) traded via retail leveraged CFD contracts on a 50,000 JPY domestic 10x account`
+- **Reopen Conditions (Required Premise Shifts)**:
+  - Only via zero-funding and low-fee spot index ETFs or institutional index futures with full dividend capture and institutional execution costs (outside the retail leveraged CFD vehicle scope)
+  - Pivot primary exploration to higher-volatility alternative asset classes with stronger structural inefficiencies, starting with Phase 3 Step 3-C crypto BTCUSD on verified IS-only historical data under strict domestic leverage and micro-lot economics auditing
 
 ### `FAIL-EQIDX-SHORT-SWING-CFD-FRICTION-AND-DRIFT-DOMINANCE` — 株価指数CFD 4-5日高回転スイングにおける摩擦・金利ドラグ圧縮および受動ドリフト優位 (Equity Index CFD 4-5d Short-Swing Turnover Friction Drag & Passive Drift Dominance)
 - **Physical Mechanism (Label-Free)**: Although major equity indices (US500 and JP225) carry a genuine structural long-run equity risk premium and domestic 10x MICRO CFD contract sizing resolves the discrete-lot account distortion observed in spot Gold, rotating short 4-to-5-trading-day cash-open CFD swings repeatedly incurs round-trip spread, slippage, and daily sovereign-plus-broker overnight funding markups while conservatively omitting dividend credits. Under realistic volatility stop-losses and honest next-open gap-through-stop fills, high-turnover entry filters based on short-horizon daily RSI(2) pullbacks or month-end calendar windows struggle to separate statistically from passive unconditional index exposure, suffer adverse stop-outs during volatility expansions, and depend heavily on isolated favorable calendar years.
