@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W11-S1-EQIDX-001",
+  "week_id": "GSR-2027W11",
+  "candidate_id": "GSR-EQIDX-001",
+  "script": "research/gsr_2027w11/fetch_is_equity_indices_gsr_2027w11.py",
+  "script_version": "1.0.0",
+  "generated_at_jst": "2026-12-31T15:53:29.413452+09:00",
+  "is_window_contract": {
+    "warmup_start_date": "2014-01-01",
+    "is_start_date": "2015-01-01",
+    "is_end_date": "2021-12-31",
+    "oos_start_date_blocked": "2022-01-01",
+    "oos_start_ms": 1640995200000,
+    "oos_rows_saved": 0,
+    "oos_rows_discarded_ge_2022_total": 0,
+    "max_close_ts_ms_all_series": 1640984400000,
+    "synthetic_fallback_used": false
+  },
+  "local_inventory_audit": {
+    "scanned_roots": [
+      {
+        "root": "C:\\GSR_EdgeDiscovery\\data",
+        "exists": true,
+        "files_checked": 119
+      },
+      {
+        "root": "G:\\マイドライブ\\AIトレーサビリティ\\BO・EA Edge Discovery",
+        "exists": true,
+        "files_checked": 3032
+      },
+      {
+        "root": "G:\\その他のパソコン",
+        "exists": true,
+        "files_checked": 6947
+      }
+    ],
+    "raw_us500_jp225_intraday_csv_count": 0,
+    "raw_us500_jp225_intraday_matches": [],
+    "known_daily_cache_matches": [
+      {
+        "path": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w08\\sp500_close_is.csv",
+        "size_bytes": 118923
+      }
+    ]
+  },
+  "w08_sp500_close_cross_check": {
+    "w08_parquet_path": "C:\\GSR_EdgeDiscovery\\data\\macro_is\\gsr_2027w08\\is_2014h2_2021_macro_long_gsr_2027w08.parquet",
+    "w08_parquet_sha256": "da6ebe42012eb0a6c64b2ac070f53f551bdc15ef1a30a476df4ef78064827e05",
+    "window_compared": "2014-07-01..2021-12-31",
+    "w08_row_count": 1891,
+    "new_us500_2014h2_2021_row_count": 1891,
+    "matched_date_count": 1891,
+    "w08_only_dates": [],
+    "new_only_dates": [],
+    "exact_match_within_1e6_count": 1891,
+    "max_abs_diff": 0.0,
+    "p99_abs_diff": 0.0,
+    "parity_pass_1e4": true
+  },
+  "series": {
+    "US500": {
+      "symbol": "US500",
+      "yahoo_ticker": "^GSPC",
+      "stooq_ticker": "^spx",
+      "currency": "USD",
+      "session_tz": "America/New_York",
+      "cash_open_local": "09:30",
+      "cash_close_local": "16:00",
+      "source_used": "YAHOO_FINANCE_V8_PRIMARY",
+      "source_url_used": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1388534400&period2=1640995200&interval=1d",
+      "http_status": 200,
+      "primary_error_if_fallback": null,
+      "local_ssd_parquet_path": "C:\\GSR_EdgeDiscovery\\data\\parquet_is_indices\\US500_d1_is_2014_2021.parquet",
+      "local_ssd_parquet_bytes": 88037,
+      "local_ssd_parquet_sha256": "29de0113ec464daef5932c074acf83a77c70cd6dfc52e85d05e851e702ece438",
+      "compression": "zstd",
+      "dtype_contract": "float64_ohlc_int64_epoch_ms",
+      "stats": {
+        "raw_rows_scanned": 2015,
+        "pre_warmup_rows_discarded": 0,
+        "oos_rows_discarded_ge_2022": 0,
+        "oos_rows_saved": 0,
+        "null_ohlc_rows_dropped_count": 0,
+        "null_ohlc_rows_dropped_dates": [],
+        "ohlc_envelope_anomalies_count": 0,
+        "total_rows_saved": 2015,
+        "warmup_2014_rows": 252,
+        "is_2015_2021_rows": 1763,
+        "first_trade_date": "2014-01-02",
+        "last_trade_date": "2021-12-31",
+        "min_open_ts_ms": 1388673000000,
+        "max_close_ts_ms": 1640984400000,
+        "close_min": 1741.89,
+        "close_p50": 2584.96,
+        "close_max": 4793.0601
+      }
+    },
+    "JP225": {
+      "symbol": "JP225",
+      "yahoo_ticker": "^N225",
+      "stooq_ticker": "^nkx",
+      "currency": "JPY",
+      "session_tz": "Asia/Tokyo",
+      "cash_open_local": "09:00",
+      "cash_close_local": "15:00",
+      "source_used": "YAHOO_FINANCE_V8_PRIMARY",
+      "source_url_used": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?period1=1388534400&period2=1640995200&interval=1d",
+      "http_status": 200,
+      "primary_error_if_fallback": null,
+      "local_ssd_parquet_path": "C:\\GSR_EdgeDiscovery\\data\\parquet_is_indices\\JP225_d1_is_2014_2021.parquet",
+      "local_ssd_parquet_bytes": 83611,
+      "local_ssd_parquet_sha256": "5a7c2b15e31a4a45ca6fa6f69dbcaaec38116685c46a08c0920485ce78f8d432",
+      "compression": "zstd",
+      "dtype_contract": "float64_ohlc_int64_epoch_ms",
+      "stats": {
+        "raw_rows_scanned": 1975,
+        "pre_warmup_rows_discarded": 0,
+        "oos_rows_discarded_ge_2022": 0,
+        "oos_rows_saved": 0,
+        "null_ohlc_rows_dropped_count": 21,
+        "null_ohlc_rows_dropped_dates": [
+          "2017-07-17",
+          "2017-08-11",
+          "2017-09-18",
+          "2017-10-09",
+          "2017-11-03",
+          "2017-11-23",
+          "2018-01-01",
+          "2018-01-02",
+          "2018-01-03",
+          "2018-01-08",
+          "2018-02-12",
+          "2018-03-21",
+          "2018-04-30",
+          "2018-05-03",
+          "2018-05-04",
+          "2018-09-17",
+          "2018-09-24",
+          "2018-10-08",
+          "2018-11-23",
+          "2018-12-24",
+          "2018-12-31"
+        ],
+        "ohlc_envelope_anomalies_count": 0,
+        "total_rows_saved": 1954,
+        "warmup_2014_rows": 244,
+        "is_2015_2021_rows": 1710,
+        "first_trade_date": "2014-01-06",
+        "last_trade_date": "2021-12-30",
+        "min_open_ts_ms": 1388966400000,
+        "max_close_ts_ms": 1640844000000,
+        "close_min": 13910.1602,
+        "close_p50": 20563.1553,
+        "close_max": 30670.0996
+      }
+    }
+  }
+}

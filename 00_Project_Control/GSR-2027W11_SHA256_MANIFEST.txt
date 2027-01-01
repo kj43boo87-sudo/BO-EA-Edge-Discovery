@@ -1,0 +1,58 @@
+# GSR-2027W11_SHA256_MANIFEST.txt — Local M1 Pro Verified SHA-256 Audit Log
+# order_id: GSR-2027W11-S3-CLOSE | spark_audit: WAIVED_BY_OWNER_FAST_CLOSE_IS_REJECT_ONLY | ruling: REJECTED / IS_FAIL_PERMANENT_FREEZE | handover: W11_CLOSED_EXECUTE_DIAG_TECH_SWING_001_EMA_5TRACK_THEN_PIVOT_W12_ALT_MARKET_AND_EXTERNAL_DATA
+# generated_at_jst: 2027-01-01T08:47:46.294818+09:00 | main_head_short: 62f6f7f | branch: gsr/2027w11-stage3-close
+
+[1] GATE1_CANONICAL_FILES (16/16 VERIFIED AT GATE 1 — STRICT PRE-UPDATE BASELINE SIZES & HASHES)
+0caca9b9759cc28dfad5a50ef3952f2fac9b868d933b68b11d5592b36345dae9        6107  MASTER_DIRECTOR_ROLE_PROMPT_v1.2.md
+c2cc53f705db1b09c2124b3f517b8d2d66160640ed8a0e204747f49c0807a29c       18682  GSR-2027W10_decision.md
+8328f1967bb989138bbb4ec538d176f8e6bbff3febfbb6cda979d8ab41e76062       17363  01_過去棄却ログ・失敗事例集.md (W10 baseline before W11 update) [PRE-UPDATE W10 BASELINE]
+255f1a932791ae97ad2e870e5f83ecdbb7ba53b5d1f690354e488b6746664939       58783  INDEX.md (W10 baseline before W11 update) [PRE-UPDATE W10 BASELINE]
+a253ece14f3290974c35dcb2828839a60409f15f69ebc7c6876193074e7d1290       31946  fetch_is_equity_indices_gsr_2027w11.py
+e113207ed239cbc9437b0476e5539dd1fd2b46ea565634346cedcf291bece7e9       86922  stage1_profile_gsr_eqidx_001.py
+fa1f00639a9d93e03e3f2dcfbdc8a26ac52de36b5a7a7fe3d6494eaff220b1c6        5499  indices_parquet_is_manifest.json
+2b1e2057b68206a7d3cdb16abbefc20ec52fedef008d7392372f005b3f153cf2       42837  stage1_to_stage2_handover_manifest_gsr_eqidx_001.json
+d6bc10b8246553f396081c44d288e496a494047f1c898294c9fa9b3bfe2fc340       11519  GSR-2027W11_Stage1_EQIDX001_Profile_Report.md
+ff8fcab4ba0b9348f0c26251fd53a87beccdb03a0421b085a1a35488d5a0098d      113027  stage2_evaluate_gsr_eqidx_001.py
+a7a157e0376ca996a2aafcaa14e1f14473eaac3a1ed80b4fe4216f24a1e69b2d      326081  stage2_results_summary_gsr_eqidx_001.json
+abf43c7a675283672836f06c5f897fb52d10edec6e3e0991e9e934de8c6cdb53        6854  spark_audit_handover_manifest_gsr_eqidx_001.json
+dcb16baa570f9deafcac943feb812ec75eb4b26095fc6c831f3e940f58d335eb       15662  GSR-2027W11_Stage2_EQIDX001_Report.md
+6611159c688fb9f75ed04f38fb48cd49fc3a503e90fe64f89d7de7d0cdc9b522       23667  stage2_eqidx001_summary_and_funding_stress_gsr_2027w11.csv
+1c2dc6e81e15c49f8234e4b9e198357fb7c32c38a1ef9de17a76c64f02ed19ea       10059  stage2_eqidx001_9cell_yearly_symbol_gsr_2027w11.csv
+1893eef0d786e47e7189e267fcb8f72e4a40f423771743c5fe1714c0bda964d3        2276  stage2_eqidx001_portfolio_streaks_dd_gsr_2027w11.csv
+
+[2] LOCAL_SSD_IS_ARTIFACTS (5/5 VERIFY_ONLY — NEVER GIT OR DRIVE)
+29de0113ec464daef5932c074acf83a77c70cd6dfc52e85d05e851e702ece438       88037  US500_d1_is_2014_2021.parquet
+5a7c2b15e31a4a45ca6fa6f69dbcaaec38116685c46a08c0920485ce78f8d432       83611  JP225_d1_is_2014_2021.parquet
+5c3ae4e2096fc619206b2436d569f6a58cea6d20d722a5a1e739de3bb1accdb6     1060033  is_2015_2021_opportunity_ledger_gsr_eqidx_001.parquet
+d7cc263d2ebfb0b0c6226a4869bf0df328aec808a50b09496a2b959467725181     3297019  is_2015_2021_opportunity_ledger_gsr_eqidx_001.csv
+7fbb7eeb669f09932b639bc2d0e7ceee11310c9bd23b694307cfbc7146d56c20     1703448  is_2015_2021_stage2_trade_outcomes_gsr_eqidx_001.parquet
+
+[3] STAGE3_CANONICAL_DOCS_AND_TESTS (POST-UPDATE W11 CURRENT SIZES & HASHES)
+67453574a500d4c23c49d7d4b8727631cb77c61134047c358e842953ea3c5706       18670  00_Project_Control/GSR-2027W11_decision.md
+f11aaf7926f90c7607d1af5d7090a6746ebf93cea5b4b21d42cbf99d1a043c28        6972  00_Project_Control/GSR-2027W11_Executive_Audit_and_Weekly_Summary_2027-01-01.md
+f9c8091df713211ed76ce739c176f92ea751c516e6dc43de876b6c3e62c34ae3       12008  00_Project_Control/GSR-2027W11_Stage3_to_W12_Stage1_Handover.md
+fa1987b73385d4498a0adeda8673da2c6b642a1261d1bcbc8e1f13f587a46666       19902  00_Project_Control/01_過去棄却ログ・失敗事例集.md [POST-UPDATE W11 CURRENT]
+3a27ba1adc5d97375067bf381a5c8605d9d0eee23202494097d7ba9a52b401da       26405  tests/test_stage1_gsr_eqidx_001.py
+3e6f3422d55f54456d25dd0269a4d3b834f53b63f85bd5c8957bbacc8ceae7b4       24374  tests/test_stage2_gsr_eqidx_001.py
+
+[4] KC01_APPEND_ONLY_UPDATE (2 NEW CARDS + 5 COMPILED VIEWS | EXISTING 39 CARDS 0-BYTE UNCHANGED | 5/5 LINT PASS)
+c6023a832e4484f48d22442a3b01755034734f7d131aa093af7c569a7def4b62        7592  knowledge/cards/cases/GSR-EQIDX-001.json
+4c70bcc4daf16ec33800239770d8dea7e24dd17b3fc58e119f65919afa7bce8e        3664  knowledge/cards/failures/FAIL-EQIDX-SHORT-SWING-CFD-FRICTION-AND-DRIFT-DOMINANCE.json
+b6f10234e087c255588cb5fb2490e8093dbb49ba4e439da0784621068e50db32       56239  knowledge/compiled/stage1_label_free_brief.md
+988329744d6cd63d5482ae9d455f71e8f5584035a0c8fb9f8f86401890a62eea       51301  knowledge/compiled/director_full_audit_brief.md
+d12dce59b979c52f0ede9a8a4c11c5fb6c8abdb0344640a7b6c7900af0275fdd        5971  knowledge/compiled/explored_space_matrix.md
+8456c4fde6dacef8f6ec487d0938f0178879a709235f38c4af690c41664046b8       44272  knowledge/compiled/failure_dictionary.md
+ae0cb7773b1744e5a6d6cb780512cdf292d2e75514fc698f8a065f6119d88bdd       11778  knowledge/compiled/knowledge_compile_manifest.json
+
+[5] FROZEN_CORE_ZERO_DIFF (8/8 ZERO BYTES MODIFIED VS MAIN)
+a3b2622e536c9d054252eda52a9b7c9f9d4783941646502e0a4fe2dbc8d49e45        3503  gsr_audit_core/__init__.py
+81525705c0ac8842b04dc18a8ae9258e9ed38c3c998c21e1d6d29a9601096bcf        5473  gsr_audit_core/contracts.py
+aca4ed3841df35bfb3167e1510e3574ece0f3f03dfd59e1dbf1aea1f5a8b6dbd       14122  gsr_audit_core/stats_engine.py
+1800a2ca848f69d338cd65ade85b84fba0a9cffcb1d648b3a9104a68df7f6957       11327  gsr_audit_core/stress_tests.py
+ed3193294dcd168d1630a37d8ce37d336d8a948bb772dc027aae47ee1f201244       29398  gsr_audit_core/capital_sim.py
+f01dd6fcf7d286fe39e7d6455a5949cfecefdea75fe4d9f069de32b82ef706fa        3881  gsr_audit_core/integrity.py
+edc2d88a97ff0850ff1657fd638acd16964572bada0604f6779c60d8413e602f       29642  gsr_audit_core/resource_guard.py
+3ba151e4a68319c431616d5c4e93c28c3af4be79bb086ccbb6b31edb1b821e6e       95316  tools/build_is_parquet_cache.py
+
+[6] HANDOVER_5COPY_SINGLE_SHA256: f9c8091df713211ed76ce739c176f92ea751c516e6dc43de876b6c3e62c34ae3  GSR-2027W11_Stage3_to_W12_Stage1_Handover.md (5/5 BYTE_IDENTICAL)
+[7] MANIFEST_JSON_SELF_HASH: 308a98ac587fa798c5ec52c19b73c30f404c4ddd6ee30105d064134e13643dfa  GSR-2027W11_SHA256_MANIFEST.json

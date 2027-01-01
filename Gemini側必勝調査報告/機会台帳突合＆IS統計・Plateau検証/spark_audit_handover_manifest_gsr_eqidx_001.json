@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "order_id": "GSR-2027W11-S2-EQIDX-001",
+  "week_id": "GSR-2027W11",
+  "candidate_id": "GSR-EQIDX-001",
+  "strategy_track": "PHASE3_STEP3B_EQUITY_INDEX_CFD_US500_JP225",
+  "generated_at_jst": "2026-12-31T16:44:19.594763+09:00",
+  "oos_locked": true,
+  "oos_outcomes_locked": true,
+  "oos_rows_inspected": 0,
+  "external_network_calls": 0,
+  "dividend_credit_policy": "CONSERVATIVE_ZERO_DIVIDEND_CREDIT_ON_LONG",
+  "official_m2_overall_verdict": {
+    "official_m2_tracks": [
+      "TRACK_A_EXIT_A_LSR",
+      "TRACK_B_EXIT_A_LSR"
+    ],
+    "track_a_passed": false,
+    "track_b_passed": false,
+    "passed_tracks_count": 0,
+    "overall_verdict": "IS_FAIL_0_OF_2_PROVISIONAL_FREEZE"
+  },
+  "track_a_exit_a_lsr_headline": {
+    "n": 191,
+    "s00_gross_er": 0.05412612923754852,
+    "s01_nofund_er": 0.027546288778727755,
+    "s01_base_200bp_er": 0.0076352441353118175,
+    "s01_base_200bp_clb975": -0.12101080366583312,
+    "s01_base_200bp_bonf2": -0.13971404898221765,
+    "s02_stress_300bp_er": -0.0266495369704962,
+    "excess_alpha_vs_5d_bench": {
+      "strategy_label": "TRACK_A_EXIT_A_LSR",
+      "benchmark_label": "UNCONDITIONAL_BASELINE_5D_LONG",
+      "n_strategy": 191,
+      "n_benchmark": 791,
+      "strategy_mean_r": 0.0076352441353118175,
+      "benchmark_mean_r": 0.05523074987266494,
+      "excess_mean_r": -0.047595505737353126,
+      "strategy_sharpe_pt": 0.007900738317404272,
+      "benchmark_sharpe_pt": 0.05793795750953528,
+      "welch_t_stat": -0.6124943377125643,
+      "welch_df": 285.97412908136204,
+      "welch_p_2side": 0.5406974635461335,
+      "welch_p_1side_gt": 0.7296512682269333,
+      "beats_benchmark_p05_1side": false
+    },
+    "cochran_q_us_vs_jp": {
+      "k_groups": 2,
+      "df": 1,
+      "fixed_effect_mean_r": 0.02161168364165643,
+      "cochran_q": 2.3033372171969524,
+      "p_value": 0.12909636507543432,
+      "i_squared_pct": 56.58473311967101,
+      "heterogeneous_p05": false
+    },
+    "mode1_dd_pct": 12.690998762875727,
+    "mode2a_micro_10x_net_jpy": 6040.2,
+    "mode2a_micro_10x_dd_pct": 10.81,
+    "mode2a_micro_10x_min_mmr_pct": 633.9,
+    "mode2a_std_10x_net_jpy": 46992.72,
+    "mode2a_std_10x_dd_pct": 49.44,
+    "verdict": {
+      "criterion_1_s01_base_200bp_stat": false,
+      "criterion_1_breakdown": {
+        "er_gt_0": true,
+        "clb_975_t_gt_0": false,
+        "bonf2_gt_0": false
+      },
+      "criterion_2_s02_stress_300bp_er_gt_0": false,
+      "criterion_3_robustness": false,
+      "criterion_3_breakdown": {
+        "wf_early_gt_0": true,
+        "wf_late_gt_0": false,
+        "best_year_excl_gt_0": false,
+        "profitable_years_pass": false,
+        "profitable_years": 4,
+        "total_active_years": 7,
+        "required_profitable_years": 5,
+        "both_indices_positive": false,
+        "us500_er_gt_0": true,
+        "jp225_er_gt_0": false
+      },
+      "criterion_4_capital_50k_10x_micro_cfd": true,
+      "criterion_4_breakdown": {
+        "mode1_dd_le_25_no_ruin": true,
+        "mode2a_micro_net_profit_gt_0": true,
+        "mode2a_micro_dd_le_25_no_ruin": true,
+        "mode2a_micro_min_mmr_ge_100": true
+      },
+      "criteria_passed_count": 1,
+      "criteria_total_count": 4,
+      "all_criteria_passed": false,
+      "official_verdict": "IS_FAIL_CANDIDATE_REJECT"
+    }
+  },
+  "track_b_exit_a_lsr_headline": {
+    "n": 155,
+    "s00_gross_er": 0.12423244970152178,
+    "s01_nofund_er": 0.09819166115864777,
+    "s01_base_200bp_er": 0.08322168364097103,
+    "s01_base_200bp_clb975": -0.08939867044082099,
+    "s01_base_200bp_bonf2": -0.11456803662991948,
+    "s02_stress_300bp_er": 0.05141288622374806,
+    "excess_alpha_vs_4d_bench": {
+      "strategy_label": "TRACK_B_EXIT_A_LSR",
+      "benchmark_label": "UNCONDITIONAL_BASELINE_4D_LONG",
+      "n_strategy": 155,
+      "n_benchmark": 945,
+      "strategy_mean_r": 0.08322168364097103,
+      "benchmark_mean_r": 0.05015414374437441,
+      "excess_mean_r": 0.03306753989659662,
+      "strategy_sharpe_pt": 0.08831149537857877,
+      "benchmark_sharpe_pt": 0.05712498494132678,
+      "welch_t_stat": 0.4087378082175853,
+      "welch_df": 200.3095559268808,
+      "welch_p_2side": 0.6831687293203225,
+      "welch_p_1side_gt": 0.34158436466016123,
+      "beats_benchmark_p05_1side": false
+    },
+    "cochran_q_us_vs_jp": {
+      "k_groups": 2,
+      "df": 1,
+      "fixed_effect_mean_r": 0.1041120235463419,
+      "cochran_q": 0.4200364853712676,
+      "p_value": 0.5169188393368721,
+      "i_squared_pct": 0.0,
+      "heterogeneous_p05": false
+    },
+    "mode1_dd_pct": 8.685364187417099,
+    "mode2a_micro_10x_net_jpy": 7674.93,
+    "mode2a_micro_10x_dd_pct": 7.67,
+    "mode2a_micro_10x_min_mmr_pct": 706.13,
+    "mode2a_std_10x_net_jpy": -32884.36,
+    "mode2a_std_10x_dd_pct": 68.31,
+    "verdict": {
+      "criterion_1_s01_base_200bp_stat": false,
+      "criterion_1_breakdown": {
+        "er_gt_0": true,
+        "clb_975_t_gt_0": false,
+        "bonf2_gt_0": false
+      },
+      "criterion_2_s02_stress_300bp_er_gt_0": true,
+      "criterion_3_robustness": false,
+      "criterion_3_breakdown": {
+        "wf_early_gt_0": true,
+        "wf_late_gt_0": true,
+        "best_year_excl_gt_0": false,
+        "profitable_years_pass": false,
+        "profitable_years": 4,
+        "total_active_years": 7,
+        "required_profitable_years": 5,
+        "both_indices_positive": true,
+        "us500_er_gt_0": true,
+        "jp225_er_gt_0": true
+      },
+      "criterion_4_capital_50k_10x_micro_cfd": true,
+      "criterion_4_breakdown": {
+        "mode1_dd_le_25_no_ruin": true,
+        "mode2a_micro_net_profit_gt_0": true,
+        "mode2a_micro_dd_le_25_no_ruin": true,
+        "mode2a_micro_min_mmr_ge_100": true
+      },
+      "criteria_passed_count": 2,
+      "criteria_total_count": 4,
+      "all_criteria_passed": false,
+      "official_verdict": "IS_FAIL_CANDIDATE_REJECT"
+    }
+  },
+  "deliverables_sha256": {
+    "stage2_results_summary_gsr_eqidx_001.json": "a7a157e0376ca996a2aafcaa14e1f14473eaac3a1ed80b4fe4216f24a1e69b2d",
+    "GSR-2027W11_Stage2_EQIDX001_Report.md": "dcb16baa570f9deafcac943feb812ec75eb4b26095fc6c831f3e940f58d335eb",
+    "stage2_eqidx001_summary_and_funding_stress_gsr_2027w11.csv": "6611159c688fb9f75ed04f38fb48cd49fc3a503e90fe64f89d7de7d0cdc9b522",
+    "stage2_eqidx001_9cell_yearly_symbol_gsr_2027w11.csv": "1c2dc6e81e15c49f8234e4b9e198357fb7c32c38a1ef9de17a76c64f02ed19ea",
+    "stage2_eqidx001_portfolio_streaks_dd_gsr_2027w11.csv": "1893eef0d786e47e7189e267fcb8f72e4a40f423771743c5fe1714c0bda964d3"
+  },
+  "local_ssd_trade_outcomes_parquet": {
+    "path": "C:\\GSR_EdgeDiscovery\\data\\ledgers\\gsr_2027w11\\is_2015_2021_stage2_trade_outcomes_gsr_eqidx_001.parquet",
+    "size_bytes": 1703448,
+    "sha256": "7fbb7eeb669f09932b639bc2d0e7ceee11310c9bd23b694307cfbc7146d56c20",
+    "rows": 8252,
+    "cols": 57
+  }
+}

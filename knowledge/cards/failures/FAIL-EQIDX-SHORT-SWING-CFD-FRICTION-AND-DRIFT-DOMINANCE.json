@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "failure_id": "FAIL-EQIDX-SHORT-SWING-CFD-FRICTION-AND-DRIFT-DOMINANCE",
+  "immutable": true,
+  "supersedes": null,
+  "title": "株価指数CFD 4-5日高回転スイングにおける摩擦・金利ドラグ圧縮および受動ドリフト優位 (Equity Index CFD 4-5d Short-Swing Turnover Friction Drag & Passive Drift Dominance)",
+  "physical_mechanism_label_free": "Although major equity indices (US500 and JP225) carry a genuine structural long-run equity risk premium and domestic 10x MICRO CFD contract sizing resolves the discrete-lot account distortion observed in spot Gold, rotating short 4-to-5-trading-day cash-open CFD swings repeatedly incurs round-trip spread, slippage, and daily sovereign-plus-broker overnight funding markups while conservatively omitting dividend credits. Under realistic volatility stop-losses and honest next-open gap-through-stop fills, high-turnover entry filters based on short-horizon daily RSI(2) pullbacks or month-end calendar windows struggle to separate statistically from passive unconditional index exposure, suffer adverse stop-outs during volatility expansions, and depend heavily on isolated favorable calendar years.",
+  "applicability_scope": {
+    "payoff_structure": "US500 (^GSPC) and JP225 (^N225) daily-bar 4-to-5-trading-day long-only CFD swings under domestic 10x MICRO sizing with volatility-floored stops, time-stop or next-bar trailing exits, and conservative zero dividend credit",
+    "timeframe": "Daily cash-open 4-trading-day Turn-of-the-Month and 5-trading-day SMA200 plus RSI(2) pullback horizons",
+    "execution_contract": "Conservative daily OHLC SL-first evaluation with honest next-open gap-through-SL fills, realistic spread plus round-trip slippage, and causal daily US 2Y / Japan 2Y sovereign funding plus retail broker markup",
+    "market_scope": "Major developed-market equity index CFDs (US500 and JP225) traded via short-horizon high-turnover daily swings on a 50,000 JPY domestic 10x account"
+  },
+  "reopen_conditions": [
+    "Shift to structurally distinct session or holding horizons that avoid high-turnover 4-to-5-day CFD drag, such as pure overnight-versus-intraday session decomposition or low-turnover 20+ trading-day trend and volatility-targeting on domestic 10x MICRO CFDs",
+    "Pivot primary exploration to higher-volatility alternative markets with stronger retail flow inefficiencies (such as Phase 3 Step 3-C crypto BTCUSD on verified IS-only historical data) or external cross-asset macro data fusion"
+  ],
+  "linked_case_ids": [
+    "GSR-EQIDX-001"
+  ],
+  "evidence_refs": [
+    {
+      "evidence_type": "DIRECTOR_RULING",
+      "repo_rel_path": "00_Project_Control/GSR-2027W11_decision.md",
+      "sha256": "67453574a500d4c23c49d7d4b8727631cb77c61134047c358e842953ea3c5706",
+      "note": "2027W11 Director final ruling documenting short-swing CFD drag and passive drift dominance on US500 and JP225"
+    },
+    {
+      "evidence_type": "IS_MEASURED_JSON",
+      "repo_rel_path": "research/gsr_2027w11/stage2_results_summary_gsr_eqidx_001.json",
+      "sha256": "a7a157e0376ca996a2aafcaa14e1f14473eaac3a1ed80b4fe4216f24a1e69b2d",
+      "note": "Measured Stage 2 IS summary quantifying gross-to-friction-to-funding compression and unconditional long benchmark comparisons"
+    },
+    {
+      "evidence_type": "HANDOVER_CONTRACT",
+      "repo_rel_path": "00_Project_Control/GSR-2027W11_Stage3_to_W12_Stage1_Handover.md",
+      "sha256": "f9c8091df713211ed76ce739c176f92ea751c516e6dc43de876b6c3e62c34ae3",
+      "note": "W11 Stage 3 handover to DIAG-TECH-SWING-001 and W12 alternative markets and external data fusion"
+    }
+  ]
+}

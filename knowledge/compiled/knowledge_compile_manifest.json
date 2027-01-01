@@ -5,17 +5,17 @@
   "oos_locked": true,
   "oos_rows_inspected": 0,
   "hierarchy_contract": "PRIMARY_CANONICAL > KNOWLEDGE_CARDS > COMPILED_VIEWS",
-  "source_cards_sha256": "ce6d3e837649cf7c7270a4226b4a185cdc2969b566aa3d3497739726bbdeb6e8",
+  "source_cards_sha256": "f68f24a67ad3a3404c991bb61f27b45f2857aa88d2c02b7f693514dbab051bc6",
   "schema_hashes": {
     "knowledge/schema/case_card.schema.json": "69b48c914379ff602d2df36fce41a7506de2e9d78458b77dd2bc1e03009634ba",
     "knowledge/schema/failure_card.schema.json": "e2d15cefe5f977540c80bce279a4b1439da6f9cefdd663efe8142451cb91d492"
   },
   "counts": {
-    "total_case_cards": 25,
-    "active_case_cards": 22,
+    "total_case_cards": 26,
+    "active_case_cards": 23,
     "superseded_case_cards": 3,
-    "total_failure_cards": 14,
-    "active_failure_cards": 14,
+    "total_failure_cards": 15,
+    "active_failure_cards": 15,
     "superseded_failure_cards": 0,
     "compiled_markdown_views": 4
   },
@@ -41,7 +41,8 @@
     "GSR-FXCS-001",
     "GSR-FXCARRY-001",
     "GSR-XAUUSD-001",
-    "GSR-XAUUSD-002"
+    "GSR-XAUUSD-002",
+    "GSR-EQIDX-001"
   ],
   "superseded_case_ids": [
     "GSR-TKYFIX-001",
@@ -51,6 +52,7 @@
   "active_failure_ids": [
     "FAIL-BO5M-BE-WALL",
     "FAIL-COMPRESSION-SL-PARADOX",
+    "FAIL-EQIDX-SHORT-SWING-CFD-FRICTION-AND-DRIFT-DOMINANCE",
     "FAIL-EURUSD-HOME-ADVERSE-SELECTION",
     "FAIL-FIXING-COVARIATE-SHIFT",
     "FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE",
@@ -80,6 +82,11 @@
       "repo_rel_path": "knowledge/cards/cases/GSR-CROSSLL-001.json",
       "id": "GSR-CROSSLL-001",
       "sha256": "eac6ebdd387e4722fc18ccb5f8cfb7a6cf6d8751a6428c48d8d5cce2ef9799af"
+    },
+    {
+      "repo_rel_path": "knowledge/cards/cases/GSR-EQIDX-001.json",
+      "id": "GSR-EQIDX-001",
+      "sha256": "c6023a832e4484f48d22442a3b01755034734f7d131aa093af7c569a7def4b62"
     },
     {
       "repo_rel_path": "knowledge/cards/cases/GSR-EVTOPEN-001.json",
@@ -202,6 +209,11 @@
       "sha256": "861ce36126fd929461c158de35331fa58565df116be5ea100e2ba0bd5b8d60bd"
     },
     {
+      "repo_rel_path": "knowledge/cards/failures/FAIL-EQIDX-SHORT-SWING-CFD-FRICTION-AND-DRIFT-DOMINANCE.json",
+      "id": "FAIL-EQIDX-SHORT-SWING-CFD-FRICTION-AND-DRIFT-DOMINANCE",
+      "sha256": "4c70bcc4daf16ec33800239770d8dea7e24dd17b3fc58e119f65919afa7bce8e"
+    },
+    {
       "repo_rel_path": "knowledge/cards/failures/FAIL-EURUSD-HOME-ADVERSE-SELECTION.json",
       "id": "FAIL-EURUSD-HOME-ADVERSE-SELECTION",
       "sha256": "3fbcd18852c8807ee011f100f9696c277be1b10aa58e00cdf7f77f651a998015"
@@ -265,23 +277,23 @@
   "compiled_views": [
     {
       "repo_rel_path": "knowledge/compiled/director_full_audit_brief.md",
-      "size_bytes": 45716,
-      "sha256": "bd1199d487d8ec8fe7cc522374bc1fec5f461d4dd6ab30b59ea6884d86415df1"
+      "size_bytes": 51301,
+      "sha256": "988329744d6cd63d5482ae9d455f71e8f5584035a0c8fb9f8f86401890a62eea"
     },
     {
       "repo_rel_path": "knowledge/compiled/explored_space_matrix.md",
-      "size_bytes": 5668,
-      "sha256": "a9d72bc1830e9a7cf7d7706fb8e496b804116abec8e07630fdf0cde9b585a327"
+      "size_bytes": 5971,
+      "sha256": "d12dce59b979c52f0ede9a8a4c11c5fb6c8abdb0344640a7b6c7900af0275fdd"
     },
     {
       "repo_rel_path": "knowledge/compiled/failure_dictionary.md",
-      "size_bytes": 40309,
-      "sha256": "89a4ad59650d43332287a4e3004e6eb6425e3c99d03bec010d824235993ae766"
+      "size_bytes": 44272,
+      "sha256": "8456c4fde6dacef8f6ec487d0938f0178879a709235f38c4af690c41664046b8"
     },
     {
       "repo_rel_path": "knowledge/compiled/stage1_label_free_brief.md",
-      "size_bytes": 51406,
-      "sha256": "5f0a3d6994b5cce4bd97de1216f471ddd0372ac9d0f87bfc153bf86e25c01964"
+      "size_bytes": 56239,
+      "sha256": "b6f10234e087c255588cb5fb2490e8093dbb49ba4e439da0784621068e50db32"
     }
   ]
 }

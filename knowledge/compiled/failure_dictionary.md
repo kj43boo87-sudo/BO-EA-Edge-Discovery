@@ -1,16 +1,17 @@
-<!-- GENERATED_DO_NOT_EDIT | view=failure_dictionary.md | source_cards_sha256=ce6d3e837649cf7c7270a4226b4a185cdc2969b566aa3d3497739726bbdeb6e8 -->
+<!-- GENERATED_DO_NOT_EDIT | view=failure_dictionary.md | source_cards_sha256=f68f24a67ad3a3404c991bb61f27b45f2857aa88d2c02b7f693514dbab051bc6 -->
 # Structural Failure Dictionary (Anti-False-Rejection Scoped Catalog)
 
 > **GENERATED_DO_NOT_EDIT**: This file is deterministically compiled by `tools/knowledge_compiler/compile_knowledge.py`.
-> **source_cards_sha256**: `ce6d3e837649cf7c7270a4226b4a185cdc2969b566aa3d3497739726bbdeb6e8`
+> **source_cards_sha256**: `f68f24a67ad3a3404c991bb61f27b45f2857aa88d2c02b7f693514dbab051bc6`
 > **Authority Hierarchy**: `PRIMARY_CANONICAL (00_Project_Control / research)` > `KNOWLEDGE_CARDS (knowledge/cards/*.json)` > `COMPILED_VIEWS (knowledge/compiled/*.md)`
 
-- **Active Structural Failure Cards**: `14` | **Superseded**: `0`
+- **Active Structural Failure Cards**: `15` | **Superseded**: `0`
 
 | Failure ID | Title | Payoff Scope | Timeframe Scope | Linked Cases |
 |---|---|---|---|---|
 | `FAIL-BO5M-BE-WALL` | 5分BO 固定ペイオフ右裾切り捨て障壁 (Fixed-Payout 5m Binary Truncated Right Tail) | Fixed binary payout (~1.85x) with draw-as-loss settlement | M1 / TICK entries with fixed 5-minute (300s) expiry | `BO-EUR-005, GSR-CLIMAX-001, GSR-PULLBACK-001, GSR-FAKEOUT-001, GSR-EXHAUST-001, GSR-SHOCKDECAY-001, GSR-VOLBRK-001, GSR-CROSSLL-001, GSR-LIQSHIFT-001, GSR-EVTOPEN-001` |
 | `FAIL-COMPRESSION-SL-PARADOX` | 圧縮-SLパラドックス (Volatility Compression Stop-Loss Shrinkage Paradox) | FX stop-loss strategies with volatility-proportional SL and no absolute/spread floor | M15 or lower-timeframe compression breakout entries | `GSR-FXVOL-001` |
+| `FAIL-EQIDX-SHORT-SWING-CFD-FRICTION-AND-DRIFT-DOMINANCE` | 株価指数CFD 4-5日高回転スイングにおける摩擦・金利ドラグ圧縮および受動ドリフト優位 (Equity Index CFD 4-5d Short-Swing Turnover Friction Drag & Passive Drift Dominance) | US500 (^GSPC) and JP225 (^N225) daily-bar 4-to-5-trading-day long-only CFD swings under domestic 10x MICRO sizing with volatility-floored stops, time-stop or next-bar trailing exits, and conservative zero dividend credit | Daily cash-open 4-trading-day Turn-of-the-Month and 5-trading-day SMA200 plus RSI(2) pullback horizons | `GSR-EQIDX-001` |
 | `FAIL-EURUSD-HOME-ADVERSE-SELECTION` | EURUSD ロンドン自国市場ストップ掃討・先着逆選択 (EURUSD Home-Market Liquidity Sweep & First-In Adverse Selection) | FX Asia-to-London breakout continuation with shared multi-pair portfolio risk cap | M30 London opening breakout window | `GSR-FXSES-001` |
 | `FAIL-FIXING-COVARIATE-SHIFT` | 定時フィキシング構造的非定常・共変量シフト崩壊 (Scheduled Fixing Regime & Covariate Shift) | Fixed 5-minute binary contrarian settlement around benchmark fixing timestamps | M1 pre-15m excursion triggers at fixed clock timestamps | `GSR-TKYFIX-002, GSR-LDNFIX-002` |
 | `FAIL-FX-CARRY-LOW-SN-AND-SPOT-DOMINANCE` | 主要3通貨FX金利差キャリー超低S/N・スポット変動支配崩壊 (Major FX 2Y Carry Low Signal-to-Noise & Spot Volatility Dominance) | Single-pair multi-day FX carry alignment and JPY risk-off unwind with volatility stop and 5 to 10 weekday time-stop or BE-trail under 50,000 JPY domestic 25x capital cap | NY-Close D1 bars joined causally (D 22:00 UTC to next weekday 02:00 UTC) with 5 to 10 weekday holding horizons | `GSR-FXCARRY-001` |
@@ -53,6 +54,23 @@
 - **Linked Case IDs**: `GSR-FXVOL-001`
 - **Primary Evidence Refs**:
   - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W01_decision.md` (SHA-256: `aca631a84c9a761935c018f7585f930fac18f185b537de20106a1945939493c9`) — 2027W01 Track B ruling establishing Compression-SL Paradox on GSR-FXVOL-001
+
+## `FAIL-EQIDX-SHORT-SWING-CFD-FRICTION-AND-DRIFT-DOMINANCE` — 株価指数CFD 4-5日高回転スイングにおける摩擦・金利ドラグ圧縮および受動ドリフト優位 (Equity Index CFD 4-5d Short-Swing Turnover Friction Drag & Passive Drift Dominance)
+
+- **Physical Mechanism (Label-Free)**: Although major equity indices (US500 and JP225) carry a genuine structural long-run equity risk premium and domestic 10x MICRO CFD contract sizing resolves the discrete-lot account distortion observed in spot Gold, rotating short 4-to-5-trading-day cash-open CFD swings repeatedly incurs round-trip spread, slippage, and daily sovereign-plus-broker overnight funding markups while conservatively omitting dividend credits. Under realistic volatility stop-losses and honest next-open gap-through-stop fills, high-turnover entry filters based on short-horizon daily RSI(2) pullbacks or month-end calendar windows struggle to separate statistically from passive unconditional index exposure, suffer adverse stop-outs during volatility expansions, and depend heavily on isolated favorable calendar years.
+- **Applicability Scope**:
+  - `payoff_structure`: US500 (^GSPC) and JP225 (^N225) daily-bar 4-to-5-trading-day long-only CFD swings under domestic 10x MICRO sizing with volatility-floored stops, time-stop or next-bar trailing exits, and conservative zero dividend credit
+  - `timeframe`: Daily cash-open 4-trading-day Turn-of-the-Month and 5-trading-day SMA200 plus RSI(2) pullback horizons
+  - `execution_contract`: Conservative daily OHLC SL-first evaluation with honest next-open gap-through-SL fills, realistic spread plus round-trip slippage, and causal daily US 2Y / Japan 2Y sovereign funding plus retail broker markup
+  - `market_scope`: Major developed-market equity index CFDs (US500 and JP225) traded via short-horizon high-turnover daily swings on a 50,000 JPY domestic 10x account
+- **Reopen Conditions (Legitimate Premise Changes)**:
+  - Shift to structurally distinct session or holding horizons that avoid high-turnover 4-to-5-day CFD drag, such as pure overnight-versus-intraday session decomposition or low-turnover 20+ trading-day trend and volatility-targeting on domestic 10x MICRO CFDs
+  - Pivot primary exploration to higher-volatility alternative markets with stronger retail flow inefficiencies (such as Phase 3 Step 3-C crypto BTCUSD on verified IS-only historical data) or external cross-asset macro data fusion
+- **Linked Case IDs**: `GSR-EQIDX-001`
+- **Primary Evidence Refs**:
+  - `[DIRECTOR_RULING]` `00_Project_Control/GSR-2027W11_decision.md` (SHA-256: `67453574a500d4c23c49d7d4b8727631cb77c61134047c358e842953ea3c5706`) — 2027W11 Director final ruling documenting short-swing CFD drag and passive drift dominance on US500 and JP225
+  - `[IS_MEASURED_JSON]` `research/gsr_2027w11/stage2_results_summary_gsr_eqidx_001.json` (SHA-256: `a7a157e0376ca996a2aafcaa14e1f14473eaac3a1ed80b4fe4216f24a1e69b2d`) — Measured Stage 2 IS summary quantifying gross-to-friction-to-funding compression and unconditional long benchmark comparisons
+  - `[HANDOVER_CONTRACT]` `00_Project_Control/GSR-2027W11_Stage3_to_W12_Stage1_Handover.md` (SHA-256: `f9c8091df713211ed76ce739c176f92ea751c516e6dc43de876b6c3e62c34ae3`) — W11 Stage 3 handover to DIAG-TECH-SWING-001 and W12 alternative markets and external data fusion
 
 ## `FAIL-EURUSD-HOME-ADVERSE-SELECTION` — EURUSD ロンドン自国市場ストップ掃討・先着逆選択 (EURUSD Home-Market Liquidity Sweep & First-In Adverse Selection)
 
